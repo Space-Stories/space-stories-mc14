@@ -15,9 +15,6 @@
     - id: CMMagazineSniperM96SFlak
       amount: 2
     - id: CMBackpackSniper
-    - id: RMCMK80
-    - id: CMMagazinePistolMK80
-      amount: 2
     - id: CMM96SSniperRifle
     - id: RMCKitSpotter
 #    - id: CMFacepaintSniper
@@ -43,9 +40,6 @@
     - id: RMCMagazineSniperXM43E1AntiMateriel
       amount: 2
     - id: CMBackpackSniper
-    - id: RMCMK80
-    - id: CMMagazinePistolMK80
-      amount: 2
     - id: RMCXM43E1AntiMaterielRifle
     - id: RMCKitSpotter
   #    - id: CMFacepaintSniper
@@ -75,9 +69,6 @@
     - id: RMCHandsM3G4
     - id: RMCArmorM3G4
     - id: RMCArmorHelmetM3G4 # hugger protection
-    - id: RMCMK80
-    - id: CMMagazinePistolMK80
-      amount: 2
     - id: RMCBinoculars
   - type: CMChangeUserOnVend
     addComponents:
@@ -111,9 +102,6 @@
       amount: 2
     - id: RMCRocket84mmWhitePhosphorus
       amount: 1
-    - id: RMCMK80
-    - id: CMMagazinePistolMK80
-      amount: 2
     - id: RMCExplosivePlastic
       amount: 2
     - id: RMCBinoculars
@@ -154,9 +142,6 @@
     - id: RMCMagazineRifleM4SPRA19Impact
       amount: 3
     - id: RMCBackpackScout
-    - id: RMCMK80
-    - id: CMMagazinePistolMK80
-      amount: 2
     - id: WeaponRifleM4SPRCustom
     - id: RMCThermalTarpFolded
     - id: RMCExplosivePlastic
@@ -194,9 +179,6 @@
     - id: RMCPouchFuelTank
     - id: CMFireExtinguisher
     - id: CMFireExtinguisherPortable
-    - id: RMCMK80
-    - id: CMMagazinePistolMK80
-      amount: 2
     - id: RMCBinoculars
   - type: CMChangeUserOnVend
     addComponents:
@@ -241,9 +223,6 @@
     - id: RMCRocket84mm
     - id: RMCRocket84mmAntiArmor
     - id: RMCRocket84mmWhitePhosphorus
-    - id: RMCMK80
-    - id: CMMagazinePistolMK80
-      amount: 2
     - id: RMCExplosivePlastic
       amount: 2
     - id: RMCBinoculars
