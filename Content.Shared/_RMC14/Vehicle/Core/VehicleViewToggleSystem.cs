@@ -97,17 +97,23 @@ public sealed class VehicleViewToggleSystem : EntitySystem
             return;
 
         var outside = ent.Comp.OutsideTarget.Value;
+        // Stories-VehicleViewport-Start
+        if (TerminatingOrDeleted(outside))
+            return;
+
         if (eye.Target == outside)
         {
-            _eye.SetTarget(ent.Owner, ent.Comp.InsideTarget, eye);
+            var insideTarget = ent.Comp.InsideTarget is { } inside && !TerminatingOrDeleted(inside) ? inside : (EntityUid?) null;
+            _eye.SetTarget(ent.Owner, insideTarget, eye);
             ent.Comp.IsOutside = false;
         }
         else
         {
-            ent.Comp.InsideTarget = eye.Target;
+            ent.Comp.InsideTarget = eye.Target is { } current && !TerminatingOrDeleted(current) ? current : null;
             _eye.SetTarget(ent.Owner, outside, eye);
             ent.Comp.IsOutside = true;
         }
+        // Stories-VehicleViewport-End
 
         EnsureSingleToggleAction(ent.Owner, ent.Comp);
         UpdateActionState(ent.Comp);

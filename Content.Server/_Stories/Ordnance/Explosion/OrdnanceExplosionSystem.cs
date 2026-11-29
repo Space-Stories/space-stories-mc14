@@ -385,6 +385,8 @@ public sealed class OrdnanceExplosionSystem : EntitySystem
             maxAngle = sourceAngle + halfAngle;
         }
 
+        var shooter = user is { } validUser && !TerminatingOrDeleted(validUser) ? validUser : (EntityUid?) null;
+
         for (var i = 0; i < stats.Shards; i++)
         {
             var shrapnel = Spawn(comp.ShrapnelProto, coords);
@@ -393,7 +395,7 @@ public sealed class OrdnanceExplosionSystem : EntitySystem
             if (HasComp<ProjectileComponent>(shrapnel))
             {
                 var direction = randomAngle.ToWorldVec();
-                _gun.ShootProjectile(shrapnel, direction, Vector2.Zero, sourceUid, user);
+                _gun.ShootProjectile(shrapnel, direction, Vector2.Zero, null, shooter);
             }
         }
     }

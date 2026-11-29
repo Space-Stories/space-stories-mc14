@@ -21,6 +21,7 @@ using Content.Shared.Throwing;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Physics;
@@ -67,7 +68,43 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         SubscribeLocalEvent<EmbeddableProjectileComponent, ComponentShutdown>(OnEmbeddableCompShutdown);
 
         SubscribeLocalEvent<EmbeddedContainerComponent, EntityTerminatingEvent>(OnEmbeddableTermination);
+        // Stories-Projectiles-Start
+        SubscribeLocalEvent<ProjectileComponent, ComponentGetState>(OnProjectileGetState);
+        SubscribeLocalEvent<ProjectileComponent, ComponentHandleState>(OnProjectileHandleState);
+        // Stories-Projectiles-End
     }
+
+    // Stories-Projectiles-Start
+    private void OnProjectileGetState(Entity<ProjectileComponent> ent, ref ComponentGetState args)
+    {
+        var comp = ent.Comp;
+        args.State = new ProjectileComponentState
+        {
+            Angle = comp.Angle,
+            Shooter = TryGetNetEntity(comp.Shooter, out var shooter) ? shooter : null,
+            Weapon = TryGetNetEntity(comp.Weapon, out var weapon) ? weapon : null,
+            IgnoreShooter = comp.IgnoreShooter,
+            ProjectileSpent = comp.ProjectileSpent,
+            MaxFixedRange = comp.MaxFixedRange,
+            QueueDeletion = comp.QueueDeletion,
+        };
+    }
+
+    private void OnProjectileHandleState(Entity<ProjectileComponent> ent, ref ComponentHandleState args)
+    {
+        if (args.Current is not ProjectileComponentState state)
+            return;
+
+        var comp = ent.Comp;
+        comp.Angle = state.Angle;
+        comp.Shooter = EnsureEntity<ProjectileComponent>(state.Shooter, ent.Owner);
+        comp.Weapon = EnsureEntity<ProjectileComponent>(state.Weapon, ent.Owner);
+        comp.IgnoreShooter = state.IgnoreShooter;
+        comp.ProjectileSpent = state.ProjectileSpent;
+        comp.MaxFixedRange = state.MaxFixedRange;
+        comp.QueueDeletion = state.QueueDeletion;
+    }
+    // Stories-Projectiles-End
 
     private void OnStartCollide(EntityUid uid, ProjectileComponent component, ref StartCollideEvent args)
     {
@@ -436,7 +473,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         }
 
         // Stories-ProjectileCollision-Start
-        if (component.Weapon is { } weapon)
+        if (component.Weapon is { } weapon && !TerminatingOrDeleted(weapon))
         {
             if (TryComp(weapon, out MountableWeaponComponent? mountable) &&
                 mountable.MountedTo != null &&

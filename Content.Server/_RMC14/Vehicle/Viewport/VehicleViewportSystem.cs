@@ -29,7 +29,20 @@ public sealed class VehicleViewportSystem : EntitySystem
         SubscribeLocalEvent<VehicleEnterComponent, GetVerbsEvent<AlternativeVerb>>(OnVehicleEnterVerbs);
         SubscribeLocalEvent<VehicleViewportUserComponent, MoveInputEvent>(OnUserMove);
         SubscribeLocalEvent<VehicleViewportUserComponent, MoveEvent>(OnUserMoved);
+        // Stories-VehicleViewport-Start
+        SubscribeLocalEvent<VehicleViewportUserComponent, ComponentShutdown>(OnUserShutdown);
+        // Stories-VehicleViewport-End
     }
+
+    // Stories-VehicleViewport-Start
+    private void OnUserShutdown(Entity<VehicleViewportUserComponent> ent, ref ComponentShutdown args)
+    {
+        if (ent.Comp.PeekTarget is { } peekTarget && Exists(peekTarget))
+            QueueDel(peekTarget);
+
+        ent.Comp.PeekTarget = null;
+    }
+    // Stories-VehicleViewport-End
 
     private void OnActivate(Entity<VehicleViewportComponent> ent, ref ActivateInWorldEvent args)
     {
@@ -53,12 +66,13 @@ public sealed class VehicleViewportSystem : EntitySystem
 
     private void OnUserMoved(Entity<VehicleViewportUserComponent> ent, ref MoveEvent args)
     {
-        if (_net.IsClient ||
-            ent.Comp.Source is not { } source ||
-            _interaction.InRangeUnobstructed(ent.Owner, source))
-        {
+        // Stories-VehicleViewport-Start
+        if (_net.IsClient || ent.Comp.Source is not { } source)
             return;
-        }
+
+        if (!TerminatingOrDeleted(source) && _interaction.InRangeUnobstructed(ent.Owner, source))
+            return;
+        // Stories-VehicleViewport-End
 
         CloseViewport(ent.Owner, ent.Comp);
     }
@@ -116,8 +130,10 @@ public sealed class VehicleViewportSystem : EntitySystem
         }
 
         var userState = EnsureComp<VehicleViewportUserComponent>(user);
+        // Stories-VehicleViewport-Start
         if (TryComp(user, out EyeComponent? newEye))
-            userState.PreviousTarget = newEye.Target;
+            userState.PreviousTarget = newEye.Target is { } prev && !TerminatingOrDeleted(prev) ? prev : null;
+        // Stories-VehicleViewport-End
         userState.Source = source;
 
         var watching = EnsureComp<VehicleWatchingComponent>(user);
@@ -139,15 +155,19 @@ public sealed class VehicleViewportSystem : EntitySystem
                 return true;
             }
 
-            CloseViewport(user, existing);
+            // Stories-VehicleViewport-Start
+            CloseViewport(user, existing, removeComponents: false);
+            // Stories-VehicleViewport-End
         }
 
         if (!_vehicles.TryGetInteriorEntryCoordinates(vehicle, entryIndex, out var peekCoords))
             return false;
 
         var userState = EnsureComp<VehicleViewportUserComponent>(user);
+        // Stories-VehicleViewport-Start
         if (TryComp(user, out EyeComponent? eye))
-            userState.PreviousTarget = eye.Target;
+            userState.PreviousTarget = eye.Target is { } prev && !TerminatingOrDeleted(prev) ? prev : null;
+        // Stories-VehicleViewport-End
         userState.Source = vehicle;
         userState.PeekTarget = Spawn(VehiclePeekAnchor, peekCoords);
 
@@ -160,22 +180,33 @@ public sealed class VehicleViewportSystem : EntitySystem
         return true;
     }
 
-    private void CloseViewport(EntityUid user, VehicleViewportUserComponent? state = null)
+    // Stories-VehicleViewport-Start
+    private void CloseViewport(EntityUid user, VehicleViewportUserComponent? state = null, bool removeComponents = true)
     {
         state ??= CompOrNull<VehicleViewportUserComponent>(user);
         if (state == null)
             return;
 
-        if (TryComp(user, out EyeComponent? eye))
-            _eye.SetTarget(user, state.PreviousTarget, eye);
+        var previousTarget = state.PreviousTarget is { } prev && !TerminatingOrDeleted(prev) ? prev : (EntityUid?) null;
 
-        if (state.Source != null)
+        if (!TerminatingOrDeleted(user) && TryComp(user, out EyeComponent? eye))
+            _eye.SetTarget(user, previousTarget, eye);
+
+        if (!TerminatingOrDeleted(user) && state.Source != null)
             _viewToggle.DisableViewToggle(user, state.Source.Value);
 
         if (state.PeekTarget is { } peekTarget && Exists(peekTarget))
             QueueDel(peekTarget);
 
-        RemCompDeferred<VehicleViewportUserComponent>(user);
-        RemCompDeferred<VehicleWatchingComponent>(user);
+        state.PreviousTarget = null;
+        state.Source = null;
+        state.PeekTarget = null;
+
+        if (removeComponents)
+        {
+            RemCompDeferred<VehicleViewportUserComponent>(user);
+            RemCompDeferred<VehicleWatchingComponent>(user);
+        }
     }
+    // Stories-VehicleViewport-End
 }
