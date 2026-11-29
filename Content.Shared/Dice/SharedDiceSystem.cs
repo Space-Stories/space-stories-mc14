@@ -41,9 +41,10 @@ public abstract class SharedDiceSystem : EntitySystem
         //No details check, since the sprite updates to show the side.
         using (args.PushGroup(nameof(DiceComponent)))
         {
-            args.PushMarkup(Loc.GetString("dice-component-on-examine-message-part-1", ("currentSide", GetSideDisplayName(entity)))); //Stories-Coin
-            args.PushMarkup(Loc.GetString("dice-component-on-examine-message-part-2",
-                ("currentSide", entity.Comp.CurrentValue)));
+            // Stories-Coin-Start
+            args.PushMarkup(Loc.GetString("dice-component-on-examine-message-part-1", ("sidesAmount", entity.Comp.Sides)));
+            args.PushMarkup(Loc.GetString("dice-component-on-examine-message-part-2", ("currentSide", GetSideDisplayName(entity))));
+            // Stories-Coin-End
         }
     }
 
