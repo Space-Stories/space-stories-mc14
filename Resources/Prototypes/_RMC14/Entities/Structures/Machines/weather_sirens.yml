@@ -27,6 +27,15 @@
   id: RMCWeatherSiren
   name: Weather Siren
   description: A siren used to play weather warnings for the colony.
+  components:
+  # Stories-WeatherSirenOffsets-Start
+  - type: WeatherSirenVisuals
+    pixelOffsets:
+      South: 0, -8
+      East: 18, 10
+      North: 0, 28
+      West: -18, 10
+  # Stories-WeatherSirenOffsets-End
 
 - type: entity
   parent: RMCWeatherSirenBase
@@ -34,6 +43,14 @@
   name: storm siren
   description: A siren used to announce storm warnings for the colony.
   components:
+  # Stories-WeatherSirenOffsets-Start
+  - type: WeatherSirenVisuals
+    pixelOffsets:
+      South: 0, 5
+      East: -3, 0
+      North: 0, -5
+      West: 3, 0
+  # Stories-WeatherSirenOffsets-End
   - type: RMCWeatherSiren
     kind: Storm
     warningSound: !type:SoundPathSpecifier
