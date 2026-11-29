@@ -378,6 +378,15 @@ public sealed class MotionDetectorSystem : EntitySystem
             if (detector.LastUser is not { } lastUser)
                 continue;
 
+            // Stories-MotionDetector-Start
+            if (TerminatingOrDeleted(lastUser))
+            {
+                detector.LastUser = null;
+                Disable((uid, detector));
+                continue;
+            }
+            // Stories-MotionDetector-End
+
             detector.LastScan = time;
             detector.NextScanAt = time + GetRefreshRate((uid, detector));
             Dirty(uid, detector);
