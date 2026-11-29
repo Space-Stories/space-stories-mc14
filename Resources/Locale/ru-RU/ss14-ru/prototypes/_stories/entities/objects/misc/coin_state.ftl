@@ -1,2 +1,2 @@
-coin-side-heads = Орёл
-coin-side-tails = Решка
+stories-coin-side-heads = Орёл
+stories-coin-side-tails = Решка
