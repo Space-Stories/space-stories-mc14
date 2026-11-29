@@ -772,7 +772,7 @@
   id: LiaisonRoleSpecificRMC
   name: rmc-loadout-group-role-specific
   minLimit: 0
-  maxLimit: 5
+  maxLimit: 5 # Stories-Beret
   loadouts:
   - RMCWeYaClipboard
   - RMCWeYaThermos
