@@ -66,6 +66,7 @@
           - RMCAttachmentGyroscopicStabilizer
           - RMCAttachmentVerticalGrip
           - RMCAttachmentUnderbarrelExtinguisher
+          - RMCAttachmentMiniFlamethrower # Stories-AttachmentMiniFlamethrower
   - type: AttachableHolderVisuals
     offsets:
       rmc-aslot-barrel: 0.81, 0.06
