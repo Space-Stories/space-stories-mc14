@@ -158,8 +158,8 @@
     currentValue: 1
     updateSpriteOnRoll: false
     sideNames:
-      1: coin-side-heads
-      2: coin-side-tails
+      1: stories-coin-side-heads
+      2: stories-coin-side-tails
   # Stories-Coin-End
 
 - type: entity
