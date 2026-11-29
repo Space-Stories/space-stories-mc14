@@ -95,6 +95,10 @@
         points: 4
       - id: CMStasisBagFolded
         points: 6
+        # Stories-SyringeCase-Start
+      - id: RMCSyringeCase
+        points: 6
+        # Stories-SyringeCase-End
     - name: Explosives
       entries:
       - id: CMPacketGrenadeHighExplosiveFilled
