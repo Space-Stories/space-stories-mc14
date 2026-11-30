@@ -38,6 +38,11 @@ public sealed partial class RMCPlanetSystem : EntitySystem // Stories-ZLevels
     public ImmutableDictionary<string, EntProtoId<RMCPlanetMapPrototypeComponent>> PlanetPaths { get; private set; } =
         ImmutableDictionary<string, EntProtoId<RMCPlanetMapPrototypeComponent>>.Empty;
 
+    // Stories-PlanetPoolFix-Start
+    public ImmutableArray<EntProtoId<RMCPlanetMapPrototypeComponent>> AllPlanets { get; private set; } =
+        ImmutableArray<EntProtoId<RMCPlanetMapPrototypeComponent>>.Empty;
+    // Stories-PlanetPoolFix-End
+
     public override void Initialize()
     {
         _rmcPlanetQuery = GetEntityQuery<RMCPlanetComponent>();
@@ -176,21 +181,28 @@ public sealed partial class RMCPlanetSystem : EntitySystem // Stories-ZLevels
     private void ReloadPlanets()
     {
         var planetPaths = new Dictionary<string, EntProtoId<RMCPlanetMapPrototypeComponent>>();
+        var allPlanets = ImmutableArray.CreateBuilder<EntProtoId<RMCPlanetMapPrototypeComponent>>(); // Stories-PlanetPoolFix
         foreach (var entity in _prototypes.EnumeratePrototypes<EntityPrototype>())
         {
             if (!entity.TryGetComponent(out RMCPlanetMapPrototypeComponent? planetMapPrototype, _compFactory))
                 continue;
 
-            planetPaths[planetMapPrototype.Map.ToString()] = entity.ID;
+            // Stories-PlanetPoolFix-Start
+            allPlanets.Add(entity.ID);
+            var path = planetMapPrototype.Map.ToString();
+            if (!planetPaths.ContainsKey(path) || planetMapPrototype.InRotation)
+                planetPaths[path] = entity.ID;
+            // Stories-PlanetPoolFix-End
         }
 
         PlanetPaths = planetPaths.ToImmutableDictionary();
+        AllPlanets = allPlanets.ToImmutable(); // Stories-PlanetPoolFix
     }
 
     public List<RMCPlanet> GetAllPlanets()
     {
         var candidates = new List<RMCPlanet>();
-        foreach (var planet in PlanetPaths.Values)
+        foreach (var planet in AllPlanets) // Stories-PlanetPoolFix
         {
             if (!_prototypes.TryIndex(planet, out var planetProto) ||
                 !planet.TryGet(out var comp, _prototypes, _compFactory))
