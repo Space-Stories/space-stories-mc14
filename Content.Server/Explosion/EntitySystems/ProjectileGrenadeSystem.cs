@@ -145,15 +145,22 @@ public sealed class ProjectileGrenadeSystem : EntitySystem
 
             shootCount++;
 
-            // RMC14
-            EntityUid? gunUid = shooter == null ? null : uid;
-            var shooterUid = shooter;
+            // Stories-Projectiles-Start
+            EntityUid? gunUid = null;
+            var shooterUid = shooter is { } validShooter && !TerminatingOrDeleted(validShooter)
+                ? validShooter
+                : (EntityUid?) null;
 
             if (TryComp(uid, out ProjectileComponent? clusterProjectile))
             {
-                gunUid = clusterProjectile.Weapon;
-                shooterUid = clusterProjectile.Shooter;
+                gunUid = clusterProjectile.Weapon is { } clusterWeapon && !TerminatingOrDeleted(clusterWeapon)
+                    ? clusterWeapon
+                    : null;
+                shooterUid = clusterProjectile.Shooter is { } clusterShooter && !TerminatingOrDeleted(clusterShooter)
+                    ? clusterShooter
+                    : null;
             }
+            // Stories-Projectiles-End
 
             // velocity is randomized to make the projectiles look
             // slightly uneven, doesn't really change much, but it looks better
