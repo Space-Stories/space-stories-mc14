@@ -29,6 +29,7 @@ using Robust.Shared.Map.Events;
 namespace Content.IntegrationTests.Tests
 {
     [TestFixture]
+    [NonParallelizable] // Stories-IntegrationTestsOOM
     public sealed class PostMapInitTest
     {
         private const bool SkipTestMaps = true;

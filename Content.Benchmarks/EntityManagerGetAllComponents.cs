@@ -1,18 +1,17 @@
+using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
-using Moq;
+using Content.IntegrationTests;
+using Content.IntegrationTests.Pair;
 using Robust.Shared.Analyzers;
-using Robust.Shared.Exceptions;
 using Robust.Shared.GameObjects;
-using Robust.Shared.IoC;
-using Robust.Shared.Log;
 using Robust.Shared.Map;
-using Robust.Shared.Reflection;
 
 namespace Content.Benchmarks
 {
     [Virtual]
     public partial class EntityManagerGetAllComponents
     {
+        private TestPair _pair = default!; // Stories-BenchmarksFix
         private IEntityManager _entityManager;
 
         [Params(5000)] public int N { get; set; }
@@ -30,41 +29,31 @@ namespace Content.Benchmarks
         [GlobalSetup]
         public void Setup()
         {
-            // Initialize component manager.
-            IoCManager.InitThread();
+            // Stories-BenchmarksFix-Start
+            BenchmarkHelper.SetPathOffset("../../../../");
+            PoolManager.Startup(typeof(EntityManagerGetAllComponents).Assembly);
+            _pair = PoolManager.GetServerClient().GetAwaiter().GetResult();
+            _entityManager = _pair.Server.EntMan;
 
-            IoCManager.Register<IEntityManager, EntityManager>();
-            IoCManager.Register<IRuntimeLog, RuntimeLog>();
-            IoCManager.Register<ILogManager, LogManager>();
-            IoCManager.Register<IDynamicTypeFactory, DynamicTypeFactory>();
-            IoCManager.Register<IEntitySystemManager, EntitySystemManager>();
-            IoCManager.RegisterInstance<IReflectionManager>(new Mock<IReflectionManager>().Object);
-
-            var dummyReg = new ComponentRegistration(
-                "Dummy",
-                typeof(DummyComponent),
-                CompIdx.Index<DummyComponent>());
-
-            var componentFactory = new Mock<IComponentFactory>();
-            componentFactory.Setup(p => p.GetComponent<DummyComponent>()).Returns(new DummyComponent());
-            componentFactory.Setup(m => m.GetIndex(typeof(DummyComponent))).Returns(CompIdx.Index<DummyComponent>());
-            componentFactory.Setup(p => p.GetRegistration(It.IsAny<DummyComponent>())).Returns(dummyReg);
-            componentFactory.Setup(p => p.GetAllRegistrations()).Returns(new[] { dummyReg });
-            componentFactory.Setup(p => p.GetAllRefTypes()).Returns(new[] { CompIdx.Index<DummyComponent>() });
-
-            IoCManager.RegisterInstance<IComponentFactory>(componentFactory.Object);
-
-            IoCManager.BuildGraph();
-            _entityManager = IoCManager.Resolve<IEntityManager>();
-            _entityManager.Initialize();
-
-            // Initialize N entities with one component.
-            for (var i = 0; i < N; i++)
+            _pair.Server.WaitPost(() =>
             {
-                var entity = _entityManager.SpawnEntity(null, EntityCoordinates.Invalid);
-                _entityManager.AddComponent<DummyComponent>(entity);
-            }
+                for (var i = 0; i < N; i++)
+                {
+                    var entity = _entityManager.SpawnEntity(null, EntityCoordinates.Invalid);
+                    _entityManager.AddComponent<DummyComponent>(entity);
+                }
+            }).GetAwaiter().GetResult();
+            // Stories-BenchmarksFix-End
         }
+
+        // Stories-BenchmarksFix-Start
+        [GlobalCleanup]
+        public async Task Cleanup()
+        {
+            await _pair.DisposeAsync();
+            PoolManager.Shutdown();
+        }
+        // Stories-BenchmarksFix-End
 
         [Benchmark]
         public int Run()
@@ -89,6 +78,7 @@ namespace Content.Benchmarks
             return count;
         }
 
+        [RegisterComponent] // Stories-BenchmarksFix
         private sealed partial class DummyComponent : Component
         {
         }
