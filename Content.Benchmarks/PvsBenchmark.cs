@@ -47,7 +47,7 @@ public class PvsBenchmark
     public void Setup()
     {
 #if !DEBUG
-        ProgramShared.PathOffset = "../../../../";
+        BenchmarkHelper.SetPathOffset("../../../../"); // Stories-BenchmarksFix
 #endif
         PoolManager.Startup();
 
