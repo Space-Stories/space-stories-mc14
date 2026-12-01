@@ -218,6 +218,7 @@ public static partial class PoolManager
             {
                 await testOut.WriteLineAsync(
                     $"{nameof(GetServerClientPair)}: Creating pair, because settings of pool settings");
+                EvictIdlePairs(0); // Stories-IntegrationTestsOOM
                 pair = await CreateServerClientPair(poolSettings, testOut);
             }
             else
@@ -328,7 +329,40 @@ public static partial class PoolManager
             else
                 throw new InvalidOperationException($"Attempted to return a pair in an invalid state. Pair: {pair.Id}. State: {pair.State}.");
         }
+
+        EvictIdlePairs(2); // Stories-IntegrationTestsOOM
     }
+
+    // Stories-IntegrationTestsOOM-Start
+    private static void EvictIdlePairs(int maxIdle)
+    {
+        List<TestPair>? toKill = null;
+        lock (PairLock)
+        {
+            var idle = Pairs.Where(kv => !kv.Value).Select(kv => kv.Key).OrderBy(p => p.Id).ToList();
+            var excess = idle.Count - maxIdle;
+            if (excess > 0)
+            {
+                toKill = idle.Take(excess).ToList();
+                foreach (var p in toKill)
+                {
+                    Pairs.Remove(p);
+                }
+            }
+        }
+
+        if (toKill != null)
+        {
+            foreach (var p in toKill)
+            {
+                p.Kill();
+            }
+
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+        }
+    }
+    // Stories-IntegrationTestsOOM-End
 
     private static void DieIfPoolFailure()
     {
