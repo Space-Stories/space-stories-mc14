@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Content.Server.DeviceLinking.Systems;
+using Content.Shared._RMC14.Components;
 using Content.Shared.DeviceLinking;
 using Content.Shared.Prototypes;
 using Robust.Shared.GameObjects;
@@ -51,6 +52,25 @@ public sealed class DeviceLinkingTest
 
                     if (!proto.TryGetComponent<DeviceLinkSinkComponent>(out var protoSinkComp, compFact))
                         continue;
+
+                    // Stories-DeviceLinkTestFix-Start
+                    if (proto.TryGetComponent<RemoveComponentsComponent>(out var removeComp, compFact))
+                    {
+                        var sinkCompName = compFact.GetComponentName<DeviceLinkSinkComponent>();
+                        var removed = false;
+                        foreach (var compToRemove in removeComp.Components)
+                        {
+                            if (compToRemove.Key == sinkCompName)
+                            {
+                                removed = true;
+                                break;
+                            }
+                        }
+
+                        if (removed)
+                            continue;
+                    }
+                    // Stories-DeviceLinkTestFix-End
 
                     foreach (var port in protoSinkComp.Ports)
                     {
