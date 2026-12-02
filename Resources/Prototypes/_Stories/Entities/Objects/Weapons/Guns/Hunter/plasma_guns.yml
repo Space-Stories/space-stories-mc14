@@ -62,7 +62,9 @@
   components:
   - type: Sprite
     sprite: _Stories/Objects/Weapons/Guns/Hunter/plasma_carbine.rsi
-    state: plasma-carbine
+    layers:
+    - state: plasma-carbine
+      map: [ "enum.GunVisualLayers.Base" ]
   - type: Clothing
     sprite: _Stories/Objects/Weapons/Guns/Hunter/plasma_carbine.rsi
     slots:
@@ -215,12 +217,9 @@
     layers:
     - state: base
       sprite: _Stories/Objects/Weapons/Guns/Hunter/defoliator.rsi
-    - state: empty
-      sprite: _Stories/Objects/Weapons/Guns/Hunter/defoliator.rsi
-      color: "#DD9B00"
-      map: ["enum.RMCFlamerVisualLayers.Strip"]
-    - state: lit
+    - state: mag-0
   - type: Item
+    size: Huge
     sprite: _Stories/Objects/Weapons/Guns/Hunter/defoliator.rsi
   - type: Clothing
     sprite: _Stories/Objects/Weapons/Guns/Hunter/defoliator.rsi
