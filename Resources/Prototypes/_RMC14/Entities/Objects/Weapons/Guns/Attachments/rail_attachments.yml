@@ -518,11 +518,6 @@
       offset: 14
       allowMovement: false
       doAfter: 0
-    - name: 2x
-      zoom: 1
-      offset: 14
-      allowMovement: true
-      doAfter: 0
 
 - type: entity
   parent: RMCM96SIntegratedScope
@@ -542,6 +537,25 @@
       state: xm43e1_scope
     actionName: Look through the XM43E1's Integrated Scope
     actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. In 2x mode you can move slowly while looking through the scope, but in 4x mode you will pull your eye away before moving.
+
+- type: entity
+  parent: RMCM96SIntegratedScope
+  id: RMCM96CIntegratedScope
+  name: M96C integrated scope
+  description: This isn't supposed to come off the gun. How did you get it?
+  components:
+  - type: Sprite
+    state: m96c_scope
+  - type: Tag
+    tags:
+    - RMCAttachmentRail
+    - RMCM96CIntegratedScope
+  - type: AttachableToggleable
+    icon:
+      sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
+      state: m96c_scope
+    actionName: Look through the M96C Integrated Scope
+    actionDesc: Lets you see further.
 
 - type: entity
   parent: RMCM96SIntegratedScope
@@ -776,6 +790,9 @@
 
 - type: Tag
   id: RMCXM43E1IntegratedScope
+
+- type: Tag
+  id: RMCM96CIntegratedScope
 
 - type: Tag
   id: RMCType88IntegratedScope
