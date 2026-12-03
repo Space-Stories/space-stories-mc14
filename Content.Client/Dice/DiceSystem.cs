@@ -16,6 +16,11 @@ public sealed class DiceSystem : SharedDiceSystem
 
     private void OnDiceAfterHandleState(Entity<DiceComponent> entity, ref AfterAutoHandleStateEvent args)
     {
+        // Stories-Coin-Start
+        if (!entity.Comp.UpdateSpriteOnRoll)
+            return;
+        // Stories-Coin-End
+        
         if (!TryComp<SpriteComponent>(entity, out var sprite))
             return;
 
