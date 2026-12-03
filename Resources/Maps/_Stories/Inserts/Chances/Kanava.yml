@@ -4,8 +4,8 @@ meta:
   engineVersion: 264.0.2
   forkId: ""
   forkVersion: ""
-  time: 11/24/2026 09:18:51
-  entityCount: 3020
+  time: 11/29/2026 16:37:45
+  entityCount: 2902
 maps: []
 grids:
 - 1
@@ -447,23 +447,23 @@ entities:
       areas:
         -28,87: RMCAreaLv522AtmosNorthCommandCentre
         -28,88: RMCAreaLv522AtmosNorthCommandCentre
-        -28,89: RMCAreaLv522Oob
-        -28,90: RMCAreaLv522Oob
-        -28,91: RMCAreaLv522Oob
-        -28,92: RMCAreaLv522Oob
-        -28,93: RMCAreaLv522Oob
-        -28,94: RMCAreaLv522Oob
-        -28,95: RMCAreaLv522Oob
-        -28,96: RMCAreaLv522Oob
-        -28,97: RMCAreaLv522Oob
-        -28,98: RMCAreaLv522Oob
-        -28,99: RMCAreaLv522Oob
-        -28,100: RMCAreaLv522Oob
+        -28,89: RMCAreaLv522AtmosEastReactor
+        -28,90: RMCAreaLv522AtmosEastReactor
+        -28,91: RMCAreaLv522AtmosEastReactor
+        -28,92: RMCAreaLv522AtmosEastReactor
+        -28,93: RMCAreaLv522AtmosEastReactor
+        -28,94: RMCAreaLv522AtmosEastReactor
+        -28,95: RMCAreaLv522AtmosEastReactor
+        -28,96: RMCAreaLv522AtmosEastReactor
+        -28,97: RMCAreaLv522AtmosEastReactor
+        -28,98: RMCAreaLv522AtmosEastReactor
+        -28,99: RMCAreaLv522AtmosEastReactor
+        -28,100: RMCAreaLv522AtmosEastReactor
         -28,101: RMCAreaLv522Oob
         -28,102: RMCAreaLv522Oob
         -27,87: RMCAreaLv522AtmosNorthCommandCentre
-        -27,88: RMCAreaLv522AtmosEastReactor
-        -27,89: RMCAreaLv522AtmosEastReactor
+        -27,88: RMCAreaLv522AtmosNorthCommandCentre
+        -27,89: RMCAreaLv522AtmosNorthCommandCentre
         -27,90: RMCAreaLv522AtmosEastReactor
         -27,91: RMCAreaLv522AtmosEastReactor
         -27,92: RMCAreaLv522AtmosEastReactor
@@ -479,7 +479,7 @@ entities:
         -27,102: RMCAreaLv522Oob
         -26,87: RMCAreaLv522AtmosNorthCommandCentre
         -26,88: RMCAreaLv522AtmosNorthCommandCentre
-        -26,89: RMCAreaLv522AtmosEastReactor
+        -26,89: RMCAreaLv522AtmosNorthCommandCentre
         -26,90: RMCAreaLv522AtmosEastReactor
         -26,91: RMCAreaLv522AtmosEastReactor
         -26,92: RMCAreaLv522AtmosEastReactor
@@ -495,7 +495,7 @@ entities:
         -26,102: RMCAreaLv522Oob
         -25,87: RMCAreaLv522AtmosNorthCommandCentre
         -25,88: RMCAreaLv522AtmosNorthCommandCentre
-        -25,89: RMCAreaLv522AtmosEastReactor
+        -25,89: RMCAreaLv522AtmosNorthCommandCentre
         -25,90: RMCAreaLv522AtmosEastReactor
         -25,91: RMCAreaLv522AtmosEastReactor
         -25,92: RMCAreaLv522AtmosEastReactor
@@ -511,7 +511,7 @@ entities:
         -25,102: RMCAreaLv522Oob
         -24,87: RMCAreaLv522AtmosNorthCommandCentre
         -24,88: RMCAreaLv522AtmosNorthCommandCentre
-        -24,89: RMCAreaLv522AtmosEastReactor
+        -24,89: RMCAreaLv522AtmosNorthCommandCentre
         -24,90: RMCAreaLv522AtmosEastReactor
         -24,91: RMCAreaLv522AtmosEastReactor
         -24,92: RMCAreaLv522AtmosEastReactor
@@ -526,8 +526,8 @@ entities:
         -24,101: RMCAreaLv522AtmosEastReactor
         -24,102: RMCAreaLv522Oob
         -23,87: RMCAreaLv522AtmosNorthCommandCentre
-        -23,88: RMCAreaLv522AtmosEastReactor
-        -23,89: RMCAreaLv522AtmosEastReactor
+        -23,88: RMCAreaLv522AtmosNorthCommandCentre
+        -23,89: RMCAreaLv522AtmosNorthCommandCentre
         -23,90: RMCAreaLv522AtmosEastReactor
         -23,91: RMCAreaLv522AtmosEastReactor
         -23,92: RMCAreaLv522AtmosEastReactor
@@ -542,8 +542,8 @@ entities:
         -23,101: RMCAreaLv522AtmosEastReactor
         -23,102: RMCAreaLv522Oob
         -22,87: RMCAreaLv522AtmosNorthCommandCentre
-        -22,88: RMCAreaLv522Oob
-        -22,89: RMCAreaLv522AtmosEastReactor
+        -22,88: RMCAreaLv522AtmosNorthCommandCentre
+        -22,89: RMCAreaLv522AtmosNorthCommandCentre
         -22,90: RMCAreaLv522AtmosEastReactor
         -22,91: RMCAreaLv522AtmosEastReactor
         -22,92: RMCAreaLv522AtmosEastReactor
@@ -558,8 +558,8 @@ entities:
         -22,101: RMCAreaLv522AtmosEastReactor
         -22,102: RMCAreaLv522Oob
         -21,87: RMCAreaLv522AtmosNorthCommandCentre
-        -21,88: RMCAreaLv522AtmosEastReactor
-        -21,89: RMCAreaLv522AtmosEastReactor
+        -21,88: RMCAreaLv522AtmosNorthCommandCentre
+        -21,89: RMCAreaLv522AtmosNorthCommandCentre
         -21,90: RMCAreaLv522AtmosEastReactor
         -21,91: RMCAreaLv522AtmosEastReactor
         -21,92: RMCAreaLv522AtmosEastReactor
@@ -623,13 +623,13 @@ entities:
         -18,102: RMCAreaLv522Oob
         -17,87: RMCAreaLv522AtmosNorthCommandCentre
         -17,88: RMCAreaLv522AtmosNorthCommandCentre
-        -17,89: RMCAreaLv522Oob
-        -17,90: RMCAreaLv522Oob
-        -17,91: RMCAreaLv522Oob
-        -17,92: RMCAreaLv522Oob
-        -17,93: RMCAreaLv522Oob
-        -17,94: RMCAreaLv522Oob
-        -17,95: RMCAreaLv522Oob
+        -17,89: RMCAreaLv522AtmosEastReactor
+        -17,90: RMCAreaLv522AtmosEastReactor
+        -17,91: RMCAreaLv522AtmosEastReactor
+        -17,92: RMCAreaLv522AtmosEastReactor
+        -17,93: RMCAreaLv522AtmosEastReactor
+        -17,94: RMCAreaLv522AtmosEastReactor
+        -17,95: RMCAreaLv522AtmosEastReactor
         -17,96: RMCAreaLv522AtmosEastReactor
         -17,97: RMCAreaLv522AtmosEastReactor
         -17,98: RMCAreaLv522AtmosEastReactor
@@ -639,14 +639,14 @@ entities:
         -17,102: RMCAreaLv522Oob
         -16,87: RMCAreaLv522AtmosNorthCommandCentre
         -16,88: RMCAreaLv522AtmosNorthCommandCentre
-        -16,89: RMCAreaLv522Oob
-        -16,90: RMCAreaLv522Oob
-        -16,91: RMCAreaLv522Oob
-        -16,92: RMCAreaLv522Oob
-        -16,93: RMCAreaLv522Oob
-        -16,94: RMCAreaLv522Oob
-        -16,95: RMCAreaLv522Oob
-        -16,96: RMCAreaLv522Oob
+        -16,89: RMCAreaLv522AtmosEastReactor
+        -16,90: RMCAreaLv522AtmosEastReactor
+        -16,91: RMCAreaLv522AtmosEastReactor
+        -16,92: RMCAreaLv522AtmosEastReactor
+        -16,93: RMCAreaLv522AtmosEastReactor
+        -16,94: RMCAreaLv522AtmosEastReactor
+        -16,95: RMCAreaLv522AtmosEastReactor
+        -16,96: RMCAreaLv522AtmosEastReactor
         -16,97: RMCAreaLv522Oob
         -16,98: RMCAreaLv522Oob
         -16,99: RMCAreaLv522Oob
@@ -655,13 +655,13 @@ entities:
         -16,102: RMCAreaLv522Oob
         -15,87: RMCAreaLv522AtmosNorthCommandCentre
         -15,88: RMCAreaLv522AtmosNorthCommandCentre
-        -15,89: RMCAreaLv522Oob
-        -15,90: RMCAreaLv522Oob
-        -15,91: RMCAreaLv522Oob
-        -15,92: RMCAreaLv522Oob
-        -15,93: RMCAreaLv522Oob
-        -15,94: RMCAreaLv522Oob
-        -15,95: RMCAreaLv522Oob
+        -15,89: RMCAreaLv522AtmosEastReactor
+        -15,90: RMCAreaLv522AtmosEastReactor
+        -15,91: RMCAreaLv522AtmosEastReactor
+        -15,92: RMCAreaLv522AtmosEastReactor
+        -15,93: RMCAreaLv522AtmosEastReactor
+        -15,94: RMCAreaLv522AtmosEastReactor
+        -15,95: RMCAreaLv522AtmosEastReactor
         -15,96: RMCAreaLv522Oob
         -15,97: RMCAreaLv522Oob
         -15,98: RMCAreaLv522Oob
@@ -674,10 +674,10 @@ entities:
         -14,89: RMCAreaLv522Oob
         -14,90: RMCAreaLv522Oob
         -14,91: RMCAreaLv522Oob
-        -14,92: RMCAreaLv522Oob
-        -14,93: RMCAreaLv522Oob
-        -14,94: RMCAreaLv522Oob
-        -14,95: RMCAreaLv522Oob
+        -14,92: RMCAreaLv522AtmosEastReactor
+        -14,93: RMCAreaLv522AtmosEastReactor
+        -14,94: RMCAreaLv522AtmosEastReactor
+        -14,95: RMCAreaLv522AtmosEastReactor
         -14,96: RMCAreaLv522Oob
         -14,97: RMCAreaLv522Oob
         -14,98: RMCAreaLv522Oob
@@ -691,8 +691,8 @@ entities:
         -13,90: RMCAreaLv522Oob
         -13,91: RMCAreaLv522Oob
         -13,92: RMCAreaLv522Oob
-        -13,93: RMCAreaLv522Oob
-        -13,94: RMCAreaLv522Oob
+        -13,93: RMCAreaLv522AtmosEastReactor
+        -13,94: RMCAreaLv522AtmosEastReactor
         -13,95: RMCAreaLv522Oob
         -13,96: RMCAreaLv522Oob
         -13,97: RMCAreaLv522Oob
@@ -707,7 +707,7 @@ entities:
         -12,90: RMCAreaLv522Oob
         -12,91: RMCAreaLv522Oob
         -12,92: RMCAreaLv522Oob
-        -12,93: RMCAreaLv522Oob
+        -12,93: RMCAreaLv522AtmosEastReactor
         -12,94: RMCAreaLv522Oob
         -12,95: RMCAreaLv522Oob
         -12,96: RMCAreaLv522Oob
@@ -1686,107 +1686,107 @@ entities:
         49,93: RMCAreaLv522Oob
         49,94: RMCAreaLv522Oob
         49,95: RMCAreaLv522Oob
-        49,96: RMCAreaLv522AtmosEastReactor
-        49,97: RMCAreaLv522AtmosEastReactor
-        49,98: RMCAreaLv522AtmosEastReactor
-        49,99: RMCAreaLv522AtmosEastReactor
-        49,100: RMCAreaLv522AtmosEastReactor
+        49,96: RMCAreaCorsatGammaHallwaymain
+        49,97: RMCAreaCorsatGammaHallwaymain
+        49,98: RMCAreaCorsatGammaHallwaymain
+        49,99: RMCAreaCorsatGammaHallwaymain
+        49,100: RMCAreaCorsatGammaHallwaymain
         49,101: RMCAreaLv522Oob
         49,102: RMCAreaLv522Oob
         50,87: RMCAreaLv522Oob
         50,88: RMCAreaLv522Oob
         50,89: RMCAreaLv522Oob
-        50,90: RMCAreaLv522AtmosEastReactor
-        50,91: RMCAreaLv522AtmosEastReactor
-        50,92: RMCAreaLv522AtmosEastReactor
-        50,93: RMCAreaLv522AtmosEastReactor
-        50,94: RMCAreaLv522AtmosEastReactor
+        50,90: RMCAreaBosenmoriBashoSewageSystem
+        50,91: RMCAreaBosenmoriBashoSewageSystem
+        50,92: RMCAreaBosenmoriBashoSewageSystem
+        50,93: RMCAreaBosenmoriBashoSewageSystem
+        50,94: RMCAreaBosenmoriBashoSewageSystem
         50,95: RMCAreaLv522Oob
-        50,96: RMCAreaLv522AtmosEastReactor
-        50,97: RMCAreaLv522AtmosEastReactor
-        50,98: RMCAreaLv522AtmosEastReactor
-        50,99: RMCAreaLv522AtmosEastReactor
-        50,100: RMCAreaLv522AtmosEastReactor
+        50,96: RMCAreaCorsatGammaHallwaymain
+        50,97: RMCAreaCorsatGammaHallwaymain
+        50,98: RMCAreaCorsatGammaHallwaymain
+        50,99: RMCAreaCorsatGammaHallwaymain
+        50,100: RMCAreaCorsatGammaHallwaymain
         50,101: RMCAreaLv522Oob
         50,102: RMCAreaLv522Oob
         51,87: RMCAreaLv522Oob
         51,88: RMCAreaLv522Oob
         51,89: RMCAreaLv522Oob
-        51,90: RMCAreaLv522AtmosEastReactor
-        51,91: RMCAreaLv522AtmosEastReactor
-        51,92: RMCAreaLv522AtmosEastReactor
-        51,93: RMCAreaLv522AtmosEastReactor
-        51,94: RMCAreaLv522AtmosEastReactor
+        51,90: RMCAreaBosenmoriBashoSewageSystem
+        51,91: RMCAreaBosenmoriBashoSewageSystem
+        51,92: RMCAreaBosenmoriBashoSewageSystem
+        51,93: RMCAreaBosenmoriBashoSewageSystem
+        51,94: RMCAreaBosenmoriBashoSewageSystem
         51,95: RMCAreaLv522Oob
-        51,96: RMCAreaLv522AtmosEastReactor
-        51,97: RMCAreaLv522AtmosEastReactor
-        51,98: RMCAreaLv522AtmosEastReactor
-        51,99: RMCAreaLv522AtmosEastReactor
-        51,100: RMCAreaLv522AtmosEastReactor
+        51,96: RMCAreaCorsatGammaHallwaymain
+        51,97: RMCAreaCorsatGammaHallwaymain
+        51,98: RMCAreaCorsatGammaHallwaymain
+        51,99: RMCAreaCorsatGammaHallwaymain
+        51,100: RMCAreaCorsatGammaHallwaymain
         51,101: RMCAreaLv522Oob
         51,102: RMCAreaLv522Oob
         52,87: RMCAreaLv522Oob
         52,88: RMCAreaLv522Oob
         52,89: RMCAreaLv522Oob
-        52,90: RMCAreaLv522AtmosEastReactor
-        52,91: RMCAreaLv522AtmosEastReactor
-        52,92: RMCAreaLv522AtmosEastReactor
-        52,93: RMCAreaLv522AtmosEastReactor
-        52,94: RMCAreaLv522AtmosEastReactor
+        52,90: RMCAreaBosenmoriBashoSewageSystem
+        52,91: RMCAreaBosenmoriBashoSewageSystem
+        52,92: RMCAreaBosenmoriBashoSewageSystem
+        52,93: RMCAreaBosenmoriBashoSewageSystem
+        52,94: RMCAreaBosenmoriBashoSewageSystem
         52,95: RMCAreaLv522Oob
-        52,96: RMCAreaLv522AtmosEastReactor
-        52,97: RMCAreaLv522AtmosEastReactor
-        52,98: RMCAreaLv522AtmosEastReactor
-        52,99: RMCAreaLv522AtmosEastReactor
-        52,100: RMCAreaLv522AtmosEastReactor
+        52,96: RMCAreaCorsatGammaHallwaymain
+        52,97: RMCAreaCorsatGammaHallwaymain
+        52,98: RMCAreaCorsatGammaHallwaymain
+        52,99: RMCAreaCorsatGammaHallwaymain
+        52,100: RMCAreaCorsatGammaHallwaymain
         52,101: RMCAreaLv522Oob
         52,102: RMCAreaLv522Oob
         53,87: RMCAreaLv522Oob
         53,88: RMCAreaLv522Oob
-        53,89: RMCAreaLv522AtmosEastReactor
-        53,90: RMCAreaLv522AtmosEastReactor
-        53,91: RMCAreaLv522AtmosEastReactor
-        53,92: RMCAreaLv522AtmosEastReactor
-        53,93: RMCAreaLv522AtmosEastReactor
-        53,94: RMCAreaLv522AtmosEastReactor
-        53,95: RMCAreaLv522AtmosEastReactor
-        53,96: RMCAreaLv522AtmosEastReactor
-        53,97: RMCAreaLv522AtmosEastReactor
-        53,98: RMCAreaLv522AtmosEastReactor
-        53,99: RMCAreaLv522AtmosEastReactor
-        53,100: RMCAreaLv522AtmosEastReactor
+        53,89: RMCAreaBosenmoriBashoSewageSystem
+        53,90: RMCAreaBosenmoriBashoSewageSystem
+        53,91: RMCAreaBosenmoriBashoSewageSystem
+        53,92: RMCAreaBosenmoriBashoSewageSystem
+        53,93: RMCAreaBosenmoriBashoSewageSystem
+        53,94: RMCAreaBosenmoriBashoSewageSystem
+        53,95: RMCAreaBosenmoriBashoSewageSystem
+        53,96: RMCAreaCorsatGammaHallwaymain
+        53,97: RMCAreaCorsatGammaHallwaymain
+        53,98: RMCAreaCorsatGammaHallwaymain
+        53,99: RMCAreaCorsatGammaHallwaymain
+        53,100: RMCAreaCorsatGammaHallwaymain
         53,101: RMCAreaLv522Oob
         53,102: RMCAreaLv522Oob
         54,87: RMCAreaLv522Oob
         54,88: RMCAreaLv522Oob
-        54,89: RMCAreaLv522AtmosEastReactor
-        54,90: RMCAreaLv522AtmosEastReactor
-        54,91: RMCAreaLv522AtmosEastReactor
-        54,92: RMCAreaLv522AtmosEastReactor
-        54,93: RMCAreaLv522AtmosEastReactor
-        54,94: RMCAreaLv522AtmosEastReactor
-        54,95: RMCAreaLv522AtmosEastReactor
-        54,96: RMCAreaLv522AtmosEastReactor
-        54,97: RMCAreaLv522AtmosEastReactor
-        54,98: RMCAreaLv522AtmosEastReactor
-        54,99: RMCAreaLv522AtmosEastReactor
-        54,100: RMCAreaLv522AtmosEastReactor
+        54,89: RMCAreaBosenmoriBashoSewageSystem
+        54,90: RMCAreaBosenmoriBashoSewageSystem
+        54,91: RMCAreaBosenmoriBashoSewageSystem
+        54,92: RMCAreaBosenmoriBashoSewageSystem
+        54,93: RMCAreaBosenmoriBashoSewageSystem
+        54,94: RMCAreaBosenmoriBashoSewageSystem
+        54,95: RMCAreaBosenmoriBashoSewageSystem
+        54,96: RMCAreaCorsatGammaHallwaymain
+        54,97: RMCAreaCorsatGammaHallwaymain
+        54,98: RMCAreaCorsatGammaHallwaymain
+        54,99: RMCAreaCorsatGammaHallwaymain
+        54,100: RMCAreaCorsatGammaHallwaymain
         54,101: RMCAreaLv522Oob
         54,102: RMCAreaLv522Oob
         55,87: RMCAreaLv522Oob
         55,88: RMCAreaLv522Oob
-        55,89: RMCAreaLv522AtmosEastReactor
-        55,90: RMCAreaLv522AtmosEastReactor
-        55,91: RMCAreaLv522AtmosEastReactor
-        55,92: RMCAreaLv522AtmosEastReactor
-        55,93: RMCAreaLv522AtmosEastReactor
-        55,94: RMCAreaLv522AtmosEastReactor
-        55,95: RMCAreaLv522AtmosEastReactor
-        55,96: RMCAreaLv522AtmosEastReactor
-        55,97: RMCAreaLv522AtmosEastReactor
-        55,98: RMCAreaLv522AtmosEastReactor
-        55,99: RMCAreaLv522AtmosEastReactor
-        55,100: RMCAreaLv522AtmosEastReactor
+        55,89: RMCAreaBosenmoriBashoSewageSystem
+        55,90: RMCAreaBosenmoriBashoSewageSystem
+        55,91: RMCAreaBosenmoriBashoSewageSystem
+        55,92: RMCAreaBosenmoriBashoSewageSystem
+        55,93: RMCAreaBosenmoriBashoSewageSystem
+        55,94: RMCAreaBosenmoriBashoSewageSystem
+        55,95: RMCAreaBosenmoriBashoSewageSystem
+        55,96: RMCAreaCorsatGammaHallwaymain
+        55,97: RMCAreaCorsatGammaHallwaymain
+        55,98: RMCAreaCorsatGammaHallwaymain
+        55,99: RMCAreaCorsatGammaHallwaymain
+        55,100: RMCAreaCorsatGammaHallwaymain
         55,101: RMCAreaLv522Oob
         55,102: RMCAreaLv522Oob
         56,65: RMCAreaLv522Oob
@@ -1813,18 +1813,18 @@ entities:
         56,86: RMCAreaLv522Oob
         56,87: RMCAreaLv522Oob
         56,88: RMCAreaLv522Oob
-        56,89: RMCAreaLv522AtmosEastReactor
-        56,90: RMCAreaLv522AtmosEastReactor
-        56,91: RMCAreaLv522AtmosEastReactor
-        56,92: RMCAreaLv522AtmosEastReactor
-        56,93: RMCAreaLv522AtmosEastReactor
-        56,94: RMCAreaLv522AtmosEastReactor
-        56,95: RMCAreaLv522AtmosEastReactor
-        56,96: RMCAreaLv522AtmosEastReactor
-        56,97: RMCAreaLv522AtmosEastReactor
-        56,98: RMCAreaLv522AtmosEastReactor
-        56,99: RMCAreaLv522AtmosEastReactor
-        56,100: RMCAreaLv522AtmosEastReactor
+        56,89: RMCAreaBosenmoriBashoSewageSystem
+        56,90: RMCAreaBosenmoriBashoSewageSystem
+        56,91: RMCAreaBosenmoriBashoSewageSystem
+        56,92: RMCAreaBosenmoriBashoSewageSystem
+        56,93: RMCAreaBosenmoriBashoSewageSystem
+        56,94: RMCAreaBosenmoriBashoSewageSystem
+        56,95: RMCAreaBosenmoriBashoSewageSystem
+        56,96: RMCAreaCorsatGammaHallwaymain
+        56,97: RMCAreaCorsatGammaHallwaymain
+        56,98: RMCAreaCorsatGammaHallwaymain
+        56,99: RMCAreaCorsatGammaHallwaymain
+        56,100: RMCAreaCorsatGammaHallwaymain
         56,101: RMCAreaLv522Oob
         56,102: RMCAreaLv522Oob
         57,65: RMCAreaLv522Oob
@@ -1851,18 +1851,18 @@ entities:
         57,86: RMCAreaLv522Oob
         57,87: RMCAreaLv522Oob
         57,88: RMCAreaLv522Oob
-        57,89: RMCAreaLv522AtmosEastReactor
-        57,90: RMCAreaLv522AtmosEastReactor
-        57,91: RMCAreaLv522AtmosEastReactor
-        57,92: RMCAreaLv522AtmosEastReactor
-        57,93: RMCAreaLv522AtmosEastReactor
-        57,94: RMCAreaLv522AtmosEastReactor
-        57,95: RMCAreaLv522AtmosEastReactor
-        57,96: RMCAreaLv522AtmosEastReactor
-        57,97: RMCAreaLv522AtmosEastReactor
-        57,98: RMCAreaLv522AtmosEastReactor
-        57,99: RMCAreaLv522AtmosEastReactor
-        57,100: RMCAreaLv522AtmosEastReactor
+        57,89: RMCAreaBosenmoriBashoSewageSystem
+        57,90: RMCAreaBosenmoriBashoSewageSystem
+        57,91: RMCAreaBosenmoriBashoSewageSystem
+        57,92: RMCAreaBosenmoriBashoSewageSystem
+        57,93: RMCAreaBosenmoriBashoSewageSystem
+        57,94: RMCAreaBosenmoriBashoSewageSystem
+        57,95: RMCAreaBosenmoriBashoSewageSystem
+        57,96: RMCAreaCorsatGammaHallwaymain
+        57,97: RMCAreaCorsatGammaHallwaymain
+        57,98: RMCAreaCorsatGammaHallwaymain
+        57,99: RMCAreaCorsatGammaHallwaymain
+        57,100: RMCAreaCorsatGammaHallwaymain
         57,101: RMCAreaLv522Oob
         57,102: RMCAreaLv522Oob
         58,65: RMCAreaLv522Oob
@@ -1889,18 +1889,18 @@ entities:
         58,86: RMCAreaLv522Oob
         58,87: RMCAreaLv522Oob
         58,88: RMCAreaLv522Oob
-        58,89: RMCAreaLv522AtmosEastReactor
-        58,90: RMCAreaLv522AtmosEastReactor
-        58,91: RMCAreaLv522AtmosEastReactor
-        58,92: RMCAreaLv522AtmosEastReactor
-        58,93: RMCAreaLv522AtmosEastReactor
-        58,94: RMCAreaLv522AtmosEastReactor
-        58,95: RMCAreaLv522AtmosEastReactor
-        58,96: RMCAreaLv522AtmosEastReactor
-        58,97: RMCAreaLv522AtmosEastReactor
-        58,98: RMCAreaLv522AtmosEastReactor
-        58,99: RMCAreaLv522AtmosEastReactor
-        58,100: RMCAreaLv522AtmosEastReactor
+        58,89: RMCAreaBosenmoriBashoSewageSystem
+        58,90: RMCAreaBosenmoriBashoSewageSystem
+        58,91: RMCAreaBosenmoriBashoSewageSystem
+        58,92: RMCAreaBosenmoriBashoSewageSystem
+        58,93: RMCAreaBosenmoriBashoSewageSystem
+        58,94: RMCAreaBosenmoriBashoSewageSystem
+        58,95: RMCAreaBosenmoriBashoSewageSystem
+        58,96: RMCAreaCorsatGammaHallwaymain
+        58,97: RMCAreaCorsatGammaHallwaymain
+        58,98: RMCAreaCorsatGammaHallwaymain
+        58,99: RMCAreaCorsatGammaHallwaymain
+        58,100: RMCAreaCorsatGammaHallwaymain
         58,101: RMCAreaLv522Oob
         58,102: RMCAreaLv522Oob
         59,65: RMCAreaLv522Oob
@@ -1927,18 +1927,18 @@ entities:
         59,86: RMCAreaLv522Oob
         59,87: RMCAreaLv522Oob
         59,88: RMCAreaLv522Oob
-        59,89: RMCAreaLv522AtmosEastReactor
-        59,90: RMCAreaLv522AtmosEastReactor
-        59,91: RMCAreaLv522AtmosEastReactor
-        59,92: RMCAreaLv522AtmosEastReactor
-        59,93: RMCAreaLv522AtmosEastReactor
-        59,94: RMCAreaLv522AtmosEastReactor
-        59,95: RMCAreaLv522AtmosEastReactor
-        59,96: RMCAreaLv522AtmosEastReactor
-        59,97: RMCAreaLv522AtmosEastReactor
-        59,98: RMCAreaLv522AtmosEastReactor
-        59,99: RMCAreaLv522AtmosEastReactor
-        59,100: RMCAreaLv522AtmosEastReactor
+        59,89: RMCAreaBosenmoriBashoSewageSystem
+        59,90: RMCAreaBosenmoriBashoSewageSystem
+        59,91: RMCAreaBosenmoriBashoSewageSystem
+        59,92: RMCAreaBosenmoriBashoSewageSystem
+        59,93: RMCAreaBosenmoriBashoSewageSystem
+        59,94: RMCAreaBosenmoriBashoSewageSystem
+        59,95: RMCAreaBosenmoriBashoSewageSystem
+        59,96: RMCAreaCorsatGammaHallwaymain
+        59,97: RMCAreaCorsatGammaHallwaymain
+        59,98: RMCAreaCorsatGammaHallwaymain
+        59,99: RMCAreaCorsatGammaHallwaymain
+        59,100: RMCAreaCorsatGammaHallwaymain
         59,101: RMCAreaLv522Oob
         59,102: RMCAreaLv522Oob
         60,65: RMCAreaLv522Oob
@@ -1965,18 +1965,18 @@ entities:
         60,86: RMCAreaLv522Oob
         60,87: RMCAreaLv522Oob
         60,88: RMCAreaLv522Oob
-        60,89: RMCAreaLv522AtmosEastReactor
-        60,90: RMCAreaLv522AtmosEastReactor
-        60,91: RMCAreaLv522AtmosEastReactor
-        60,92: RMCAreaLv522AtmosEastReactor
-        60,93: RMCAreaLv522AtmosEastReactor
-        60,94: RMCAreaLv522AtmosEastReactor
-        60,95: RMCAreaLv522AtmosEastReactor
-        60,96: RMCAreaLv522AtmosEastReactor
-        60,97: RMCAreaLv522AtmosEastReactor
-        60,98: RMCAreaLv522AtmosEastReactor
-        60,99: RMCAreaLv522AtmosEastReactor
-        60,100: RMCAreaLv522AtmosEastReactor
+        60,89: RMCAreaBosenmoriBashoSewageSystem
+        60,90: RMCAreaBosenmoriBashoSewageSystem
+        60,91: RMCAreaBosenmoriBashoSewageSystem
+        60,92: RMCAreaBosenmoriBashoSewageSystem
+        60,93: RMCAreaBosenmoriBashoSewageSystem
+        60,94: RMCAreaBosenmoriBashoSewageSystem
+        60,95: RMCAreaBosenmoriBashoSewageSystem
+        60,96: RMCAreaCorsatGammaHallwaymain
+        60,97: RMCAreaCorsatGammaHallwaymain
+        60,98: RMCAreaCorsatGammaHallwaymain
+        60,99: RMCAreaCorsatGammaHallwaymain
+        60,100: RMCAreaCorsatGammaHallwaymain
         60,101: RMCAreaLv522Oob
         60,102: RMCAreaLv522Oob
         61,65: RMCAreaLv522Oob
@@ -2003,18 +2003,18 @@ entities:
         61,86: RMCAreaLv522Oob
         61,87: RMCAreaLv522Oob
         61,88: RMCAreaLv522Oob
-        61,89: RMCAreaLv522AtmosEastReactor
-        61,90: RMCAreaLv522AtmosEastReactor
-        61,91: RMCAreaLv522AtmosEastReactor
-        61,92: RMCAreaLv522AtmosEastReactor
-        61,93: RMCAreaLv522AtmosEastReactor
-        61,94: RMCAreaLv522AtmosEastReactor
-        61,95: RMCAreaLv522AtmosEastReactor
-        61,96: RMCAreaLv522AtmosEastReactor
-        61,97: RMCAreaLv522AtmosEastReactor
-        61,98: RMCAreaLv522AtmosEastReactor
-        61,99: RMCAreaLv522AtmosEastReactor
-        61,100: RMCAreaLv522AtmosEastReactor
+        61,89: RMCAreaBosenmoriBashoSewageSystem
+        61,90: RMCAreaBosenmoriBashoSewageSystem
+        61,91: RMCAreaBosenmoriBashoSewageSystem
+        61,92: RMCAreaBosenmoriBashoSewageSystem
+        61,93: RMCAreaBosenmoriBashoSewageSystem
+        61,94: RMCAreaBosenmoriBashoSewageSystem
+        61,95: RMCAreaBosenmoriBashoSewageSystem
+        61,96: RMCAreaCorsatGammaHallwaymain
+        61,97: RMCAreaCorsatGammaHallwaymain
+        61,98: RMCAreaCorsatGammaHallwaymain
+        61,99: RMCAreaCorsatGammaHallwaymain
+        61,100: RMCAreaCorsatGammaHallwaymain
         61,101: RMCAreaLv522Oob
         61,102: RMCAreaLv522Oob
         62,65: RMCAreaLv522Oob
@@ -2041,23 +2041,23 @@ entities:
         62,86: RMCAreaLv522Oob
         62,87: RMCAreaLv522Oob
         62,88: RMCAreaLv522Oob
-        62,89: RMCAreaLv522AtmosEastReactor
-        62,90: RMCAreaLv522AtmosEastReactor
-        62,91: RMCAreaLv522AtmosEastReactor
-        62,92: RMCAreaLv522AtmosEastReactor
-        62,93: RMCAreaLv522AtmosEastReactor
-        62,94: RMCAreaLv522AtmosEastReactor
-        62,95: RMCAreaLv522AtmosEastReactor
-        62,96: RMCAreaLv522AtmosEastReactor
-        62,97: RMCAreaLv522AtmosEastReactor
-        62,98: RMCAreaLv522AtmosEastReactor
-        62,99: RMCAreaLv522AtmosEastReactor
-        62,100: RMCAreaLv522AtmosEastReactor
+        62,89: RMCAreaBosenmoriBashoSewageSystem
+        62,90: RMCAreaBosenmoriBashoSewageSystem
+        62,91: RMCAreaBosenmoriBashoSewageSystem
+        62,92: RMCAreaBosenmoriBashoSewageSystem
+        62,93: RMCAreaBosenmoriBashoSewageSystem
+        62,94: RMCAreaBosenmoriBashoSewageSystem
+        62,95: RMCAreaBosenmoriBashoSewageSystem
+        62,96: RMCAreaCorsatGammaHallwaymain
+        62,97: RMCAreaCorsatGammaHallwaymain
+        62,98: RMCAreaCorsatGammaHallwaymain
+        62,99: RMCAreaCorsatGammaHallwaymain
+        62,100: RMCAreaCorsatGammaHallwaymain
         62,101: RMCAreaLv522Oob
         62,102: RMCAreaLv522Oob
         63,65: RMCAreaLv522Oob
-        63,66: RMCAreaLv522AtmosEastReactor
-        63,67: RMCAreaLv522AtmosEastReactor
+        63,66: RMCAreaBosenmoriBashoSewageSystem
+        63,67: RMCAreaBosenmoriBashoSewageSystem
         63,68: RMCAreaLv522Oob
         63,69: RMCAreaLv522Oob
         63,70: RMCAreaLv522Oob
@@ -2079,23 +2079,23 @@ entities:
         63,86: RMCAreaLv522Oob
         63,87: RMCAreaLv522Oob
         63,88: RMCAreaLv522Oob
-        63,89: RMCAreaLv522AtmosEastReactor
-        63,90: RMCAreaLv522AtmosEastReactor
-        63,91: RMCAreaLv522AtmosEastReactor
-        63,92: RMCAreaLv522AtmosEastReactor
-        63,93: RMCAreaLv522AtmosEastReactor
-        63,94: RMCAreaLv522AtmosEastReactor
-        63,95: RMCAreaLv522AtmosEastReactor
-        63,96: RMCAreaLv522AtmosEastReactor
-        63,97: RMCAreaLv522AtmosEastReactor
-        63,98: RMCAreaLv522AtmosEastReactor
-        63,99: RMCAreaLv522AtmosEastReactor
-        63,100: RMCAreaLv522AtmosEastReactor
+        63,89: RMCAreaBosenmoriBashoSewageSystem
+        63,90: RMCAreaBosenmoriBashoSewageSystem
+        63,91: RMCAreaBosenmoriBashoSewageSystem
+        63,92: RMCAreaBosenmoriBashoSewageSystem
+        63,93: RMCAreaBosenmoriBashoSewageSystem
+        63,94: RMCAreaBosenmoriBashoSewageSystem
+        63,95: RMCAreaBosenmoriBashoSewageSystem
+        63,96: RMCAreaCorsatGammaHallwaymain
+        63,97: RMCAreaCorsatGammaHallwaymain
+        63,98: RMCAreaCorsatGammaHallwaymain
+        63,99: RMCAreaCorsatGammaHallwaymain
+        63,100: RMCAreaCorsatGammaHallwaymain
         63,101: RMCAreaLv522Oob
         63,102: RMCAreaLv522Oob
         64,65: RMCAreaLv522Oob
-        64,66: RMCAreaLv522AtmosEastReactor
-        64,67: RMCAreaLv522AtmosEastReactor
+        64,66: RMCAreaBosenmoriBashoSewageSystem
+        64,67: RMCAreaBosenmoriBashoSewageSystem
         64,68: RMCAreaLv522Oob
         64,69: RMCAreaLv522Oob
         64,70: RMCAreaLv522Oob
@@ -2117,31 +2117,31 @@ entities:
         64,86: RMCAreaLv522Oob
         64,87: RMCAreaLv522Oob
         64,88: RMCAreaLv522Oob
-        64,89: RMCAreaLv522AtmosEastReactor
-        64,90: RMCAreaLv522AtmosEastReactor
-        64,91: RMCAreaLv522AtmosEastReactor
-        64,92: RMCAreaLv522AtmosEastReactor
-        64,93: RMCAreaLv522AtmosEastReactor
-        64,94: RMCAreaLv522AtmosEastReactor
-        64,95: RMCAreaLv522AtmosEastReactor
-        64,96: RMCAreaLv522AtmosEastReactor
-        64,97: RMCAreaLv522AtmosEastReactor
-        64,98: RMCAreaLv522AtmosEastReactor
-        64,99: RMCAreaLv522AtmosEastReactor
-        64,100: RMCAreaLv522AtmosEastReactor
+        64,89: RMCAreaBosenmoriBashoSewageSystem
+        64,90: RMCAreaBosenmoriBashoSewageSystem
+        64,91: RMCAreaBosenmoriBashoSewageSystem
+        64,92: RMCAreaBosenmoriBashoSewageSystem
+        64,93: RMCAreaBosenmoriBashoSewageSystem
+        64,94: RMCAreaBosenmoriBashoSewageSystem
+        64,95: RMCAreaBosenmoriBashoSewageSystem
+        64,96: RMCAreaCorsatGammaHallwaymain
+        64,97: RMCAreaCorsatGammaHallwaymain
+        64,98: RMCAreaCorsatGammaHallwaymain
+        64,99: RMCAreaCorsatGammaHallwaymain
+        64,100: RMCAreaCorsatGammaHallwaymain
         64,101: RMCAreaLv522Oob
         64,102: RMCAreaLv522Oob
         65,65: RMCAreaLv522Oob
         65,66: RMCAreaLv522Oob
-        65,67: RMCAreaLv522AtmosEastReactor
-        65,68: RMCAreaLv522AtmosEastReactor
-        65,69: RMCAreaLv522AtmosEastReactor
-        65,70: RMCAreaLv522AtmosEastReactor
-        65,71: RMCAreaLv522AtmosEastReactor
-        65,72: RMCAreaLv522AtmosEastReactor
-        65,73: RMCAreaLv522AtmosEastReactor
-        65,74: RMCAreaLv522AtmosEastReactor
-        65,75: RMCAreaLv522AtmosEastReactor
+        65,67: RMCAreaBosenmoriBashoSewageSystem
+        65,68: RMCAreaBosenmoriBashoSewageSystem
+        65,69: RMCAreaBosenmoriBashoSewageSystem
+        65,70: RMCAreaBosenmoriBashoSewageSystem
+        65,71: RMCAreaBosenmoriBashoSewageSystem
+        65,72: RMCAreaBosenmoriBashoSewageSystem
+        65,73: RMCAreaBosenmoriBashoSewageSystem
+        65,74: RMCAreaBosenmoriBashoSewageSystem
+        65,75: RMCAreaBosenmoriBashoSewageSystem
         65,76: RMCAreaLv522Oob
         65,77: RMCAreaLv522Oob
         65,78: RMCAreaLv522Oob
@@ -2155,654 +2155,654 @@ entities:
         65,86: RMCAreaLv522Oob
         65,87: RMCAreaLv522Oob
         65,88: RMCAreaLv522Oob
-        65,89: RMCAreaLv522AtmosEastReactor
-        65,90: RMCAreaLv522AtmosEastReactor
-        65,91: RMCAreaLv522AtmosEastReactor
-        65,92: RMCAreaLv522AtmosEastReactor
-        65,93: RMCAreaLv522AtmosEastReactor
-        65,94: RMCAreaLv522AtmosEastReactor
-        65,95: RMCAreaLv522AtmosEastReactor
-        65,96: RMCAreaLv522AtmosEastReactor
-        65,97: RMCAreaLv522AtmosEastReactor
-        65,98: RMCAreaLv522AtmosEastReactor
-        65,99: RMCAreaLv522AtmosEastReactor
-        65,100: RMCAreaLv522AtmosEastReactor
+        65,89: RMCAreaBosenmoriBashoSewageSystem
+        65,90: RMCAreaBosenmoriBashoSewageSystem
+        65,91: RMCAreaBosenmoriBashoSewageSystem
+        65,92: RMCAreaBosenmoriBashoSewageSystem
+        65,93: RMCAreaBosenmoriBashoSewageSystem
+        65,94: RMCAreaBosenmoriBashoSewageSystem
+        65,95: RMCAreaLv522Oob
+        65,96: RMCAreaLv522Oob
+        65,97: RMCAreaLv522Oob
+        65,98: RMCAreaLv522Oob
+        65,99: RMCAreaLv522Oob
+        65,100: RMCAreaLv522Oob
         65,101: RMCAreaLv522Oob
         65,102: RMCAreaLv522Oob
         66,65: RMCAreaLv522Oob
         66,66: RMCAreaLv522Oob
-        66,67: RMCAreaLv522AtmosEastReactor
-        66,68: RMCAreaLv522AtmosEastReactor
-        66,69: RMCAreaLv522AtmosEastReactor
-        66,70: RMCAreaLv522AtmosEastReactor
-        66,71: RMCAreaLv522AtmosEastReactor
-        66,72: RMCAreaLv522AtmosEastReactor
-        66,73: RMCAreaLv522AtmosEastReactor
-        66,74: RMCAreaLv522AtmosEastReactor
-        66,75: RMCAreaLv522AtmosEastReactor
+        66,67: RMCAreaBosenmoriBashoSewageSystem
+        66,68: RMCAreaBosenmoriBashoSewageSystem
+        66,69: RMCAreaBosenmoriBashoSewageSystem
+        66,70: RMCAreaBosenmoriBashoSewageSystem
+        66,71: RMCAreaBosenmoriBashoSewageSystem
+        66,72: RMCAreaBosenmoriBashoSewageSystem
+        66,73: RMCAreaBosenmoriBashoSewageSystem
+        66,74: RMCAreaBosenmoriBashoSewageSystem
+        66,75: RMCAreaBosenmoriBashoSewageSystem
         66,76: RMCAreaLv522Oob
         66,77: RMCAreaLv522Oob
         66,78: RMCAreaLv522Oob
         66,79: RMCAreaLv522Oob
         66,80: RMCAreaLv522Oob
         66,81: RMCAreaLv522Oob
-        66,82: RMCAreaLv522AtmosEastReactor
-        66,83: RMCAreaLv522AtmosEastReactor
-        66,84: RMCAreaLv522AtmosEastReactor
+        66,82: RMCAreaBosenmoriBashoSewageSystem
+        66,83: RMCAreaBosenmoriBashoSewageSystem
+        66,84: RMCAreaBosenmoriBashoSewageSystem
         66,85: RMCAreaLv522Oob
         66,86: RMCAreaLv522Oob
         66,87: RMCAreaLv522Oob
         66,88: RMCAreaLv522Oob
-        66,89: RMCAreaLv522AtmosEastReactor
-        66,90: RMCAreaLv522AtmosEastReactor
-        66,91: RMCAreaLv522AtmosEastReactor
-        66,92: RMCAreaLv522AtmosEastReactor
-        66,93: RMCAreaLv522AtmosEastReactor
-        66,94: RMCAreaLv522AtmosEastReactor
-        66,95: RMCAreaLv522AtmosEastReactor
-        66,96: RMCAreaLv522AtmosEastReactor
-        66,97: RMCAreaLv522AtmosEastReactor
-        66,98: RMCAreaLv522AtmosEastReactor
-        66,99: RMCAreaLv522AtmosEastReactor
-        66,100: RMCAreaLv522AtmosEastReactor
+        66,89: RMCAreaBosenmoriBashoSewageSystem
+        66,90: RMCAreaBosenmoriBashoSewageSystem
+        66,91: RMCAreaBosenmoriBashoSewageSystem
+        66,92: RMCAreaBosenmoriBashoSewageSystem
+        66,93: RMCAreaBosenmoriBashoSewageSystem
+        66,94: RMCAreaBosenmoriBashoSewageSystem
+        66,95: RMCAreaLv522Oob
+        66,96: RMCAreaLv522Oob
+        66,97: RMCAreaLv522Oob
+        66,98: RMCAreaLv522Oob
+        66,99: RMCAreaLv522Oob
+        66,100: RMCAreaLv522Oob
         66,101: RMCAreaLv522Oob
         66,102: RMCAreaLv522Oob
         67,65: RMCAreaLv522Oob
         67,66: RMCAreaLv522Oob
-        67,67: RMCAreaLv522AtmosEastReactor
-        67,68: RMCAreaLv522AtmosEastReactor
-        67,69: RMCAreaLv522AtmosEastReactor
-        67,70: RMCAreaLv522AtmosEastReactor
-        67,71: RMCAreaLv522AtmosEastReactor
-        67,72: RMCAreaLv522AtmosEastReactor
-        67,73: RMCAreaLv522AtmosEastReactor
-        67,74: RMCAreaLv522AtmosEastReactor
-        67,75: RMCAreaLv522AtmosEastReactor
-        67,76: RMCAreaLv522AtmosEastReactor
-        67,77: RMCAreaLv522AtmosEastReactor
-        67,78: RMCAreaLv522AtmosEastReactor
-        67,79: RMCAreaLv522AtmosEastReactor
-        67,80: RMCAreaLv522AtmosEastReactor
-        67,81: RMCAreaLv522AtmosEastReactor
-        67,82: RMCAreaLv522AtmosEastReactor
-        67,83: RMCAreaLv522AtmosEastReactor
-        67,84: RMCAreaLv522AtmosEastReactor
-        67,85: RMCAreaLv522AtmosEastReactor
-        67,86: RMCAreaLv522AtmosEastReactor
-        67,87: RMCAreaLv522AtmosEastReactor
-        67,88: RMCAreaLv522AtmosEastReactor
-        67,89: RMCAreaLv522AtmosEastReactor
-        67,90: RMCAreaLv522AtmosEastReactor
-        67,91: RMCAreaLv522AtmosEastReactor
-        67,92: RMCAreaLv522AtmosEastReactor
-        67,93: RMCAreaLv522AtmosEastReactor
-        67,94: RMCAreaLv522AtmosEastReactor
-        67,95: RMCAreaLv522AtmosEastReactor
-        67,96: RMCAreaLv522AtmosEastReactor
-        67,97: RMCAreaLv522AtmosEastReactor
-        67,98: RMCAreaLv522AtmosEastReactor
-        67,99: RMCAreaLv522AtmosEastReactor
-        67,100: RMCAreaLv522AtmosEastReactor
+        67,67: RMCAreaBosenmoriBashoSewageSystem
+        67,68: RMCAreaBosenmoriBashoSewageSystem
+        67,69: RMCAreaBosenmoriBashoSewageSystem
+        67,70: RMCAreaBosenmoriBashoSewageSystem
+        67,71: RMCAreaBosenmoriBashoSewageSystem
+        67,72: RMCAreaBosenmoriBashoSewageSystem
+        67,73: RMCAreaBosenmoriBashoSewageSystem
+        67,74: RMCAreaBosenmoriBashoSewageSystem
+        67,75: RMCAreaBosenmoriBashoSewageSystem
+        67,76: RMCAreaBosenmoriBashoSewageSystem
+        67,77: RMCAreaBosenmoriBashoSewageSystem
+        67,78: RMCAreaBosenmoriBashoSewageSystem
+        67,79: RMCAreaBosenmoriBashoSewageSystem
+        67,80: RMCAreaBosenmoriBashoSewageSystem
+        67,81: RMCAreaBosenmoriBashoSewageSystem
+        67,82: RMCAreaBosenmoriBashoSewageSystem
+        67,83: RMCAreaBosenmoriBashoSewageSystem
+        67,84: RMCAreaBosenmoriBashoSewageSystem
+        67,85: RMCAreaBosenmoriBashoSewageSystem
+        67,86: RMCAreaBosenmoriBashoSewageSystem
+        67,87: RMCAreaBosenmoriBashoSewageSystem
+        67,88: RMCAreaBosenmoriBashoSewageSystem
+        67,89: RMCAreaBosenmoriBashoSewageSystem
+        67,90: RMCAreaBosenmoriBashoSewageSystem
+        67,91: RMCAreaBosenmoriBashoSewageSystem
+        67,92: RMCAreaBosenmoriBashoSewageSystem
+        67,93: RMCAreaBosenmoriBashoSewageSystem
+        67,94: RMCAreaBosenmoriBashoSewageSystem
+        67,95: RMCAreaLv522Oob
+        67,96: RMCAreaLv522Oob
+        67,97: RMCAreaLv522Oob
+        67,98: RMCAreaLv522Oob
+        67,99: RMCAreaLv522Oob
+        67,100: RMCAreaLv522Oob
         67,101: RMCAreaLv522Oob
         67,102: RMCAreaLv522Oob
         68,65: RMCAreaLv522Oob
         68,66: RMCAreaLv522Oob
-        68,67: RMCAreaLv522AtmosEastReactor
-        68,68: RMCAreaLv522AtmosEastReactor
-        68,69: RMCAreaLv522AtmosEastReactor
-        68,70: RMCAreaLv522AtmosEastReactor
-        68,71: RMCAreaLv522AtmosEastReactor
-        68,72: RMCAreaLv522AtmosEastReactor
-        68,73: RMCAreaLv522AtmosEastReactor
-        68,74: RMCAreaLv522AtmosEastReactor
-        68,75: RMCAreaLv522AtmosEastReactor
-        68,76: RMCAreaLv522AtmosEastReactor
-        68,77: RMCAreaLv522AtmosEastReactor
-        68,78: RMCAreaLv522AtmosEastReactor
-        68,79: RMCAreaLv522AtmosEastReactor
-        68,80: RMCAreaLv522AtmosEastReactor
-        68,81: RMCAreaLv522AtmosEastReactor
-        68,82: RMCAreaLv522AtmosEastReactor
-        68,83: RMCAreaLv522AtmosEastReactor
-        68,84: RMCAreaLv522AtmosEastReactor
-        68,85: RMCAreaLv522AtmosEastReactor
-        68,86: RMCAreaLv522AtmosEastReactor
-        68,87: RMCAreaLv522AtmosEastReactor
-        68,88: RMCAreaLv522AtmosEastReactor
-        68,89: RMCAreaLv522AtmosEastReactor
-        68,90: RMCAreaLv522AtmosEastReactor
-        68,91: RMCAreaLv522AtmosEastReactor
-        68,92: RMCAreaLv522AtmosEastReactor
-        68,93: RMCAreaLv522AtmosEastReactor
-        68,94: RMCAreaLv522AtmosEastReactor
-        68,95: RMCAreaLv522AtmosEastReactor
-        68,96: RMCAreaLv522AtmosEastReactor
-        68,97: RMCAreaLv522AtmosEastReactor
-        68,98: RMCAreaLv522AtmosEastReactor
-        68,99: RMCAreaLv522AtmosEastReactor
-        68,100: RMCAreaLv522AtmosEastReactor
+        68,67: RMCAreaBosenmoriBashoSewageSystem
+        68,68: RMCAreaBosenmoriBashoSewageSystem
+        68,69: RMCAreaBosenmoriBashoSewageSystem
+        68,70: RMCAreaBosenmoriBashoSewageSystem
+        68,71: RMCAreaBosenmoriBashoSewageSystem
+        68,72: RMCAreaBosenmoriBashoSewageSystem
+        68,73: RMCAreaBosenmoriBashoSewageSystem
+        68,74: RMCAreaBosenmoriBashoSewageSystem
+        68,75: RMCAreaBosenmoriBashoSewageSystem
+        68,76: RMCAreaBosenmoriBashoSewageSystem
+        68,77: RMCAreaBosenmoriBashoSewageSystem
+        68,78: RMCAreaBosenmoriBashoSewageSystem
+        68,79: RMCAreaBosenmoriBashoSewageSystem
+        68,80: RMCAreaBosenmoriBashoSewageSystem
+        68,81: RMCAreaBosenmoriBashoSewageSystem
+        68,82: RMCAreaBosenmoriBashoSewageSystem
+        68,83: RMCAreaBosenmoriBashoSewageSystem
+        68,84: RMCAreaBosenmoriBashoSewageSystem
+        68,85: RMCAreaBosenmoriBashoSewageSystem
+        68,86: RMCAreaBosenmoriBashoSewageSystem
+        68,87: RMCAreaBosenmoriBashoSewageSystem
+        68,88: RMCAreaBosenmoriBashoSewageSystem
+        68,89: RMCAreaBosenmoriBashoSewageSystem
+        68,90: RMCAreaBosenmoriBashoSewageSystem
+        68,91: RMCAreaBosenmoriBashoSewageSystem
+        68,92: RMCAreaBosenmoriBashoSewageSystem
+        68,93: RMCAreaBosenmoriBashoSewageSystem
+        68,94: RMCAreaBosenmoriBashoSewageSystem
+        68,95: RMCAreaLv522Oob
+        68,96: RMCAreaLv522Oob
+        68,97: RMCAreaLv522Oob
+        68,98: RMCAreaLv522Oob
+        68,99: RMCAreaLv522Oob
+        68,100: RMCAreaLv522Oob
         68,101: RMCAreaLv522Oob
         68,102: RMCAreaLv522Oob
         69,65: RMCAreaLv522Oob
         69,66: RMCAreaLv522Oob
-        69,67: RMCAreaLv522Oob
-        69,68: RMCAreaLv522AtmosEastReactor
-        69,69: RMCAreaLv522AtmosEastReactor
-        69,70: RMCAreaLv522AtmosEastReactor
-        69,71: RMCAreaLv522AtmosEastReactor
-        69,72: RMCAreaLv522AtmosEastReactor
-        69,73: RMCAreaLv522AtmosEastReactor
-        69,74: RMCAreaLv522AtmosEastReactor
-        69,75: RMCAreaLv522AtmosEastReactor
-        69,76: RMCAreaLv522AtmosEastReactor
-        69,77: RMCAreaLv522AtmosEastReactor
-        69,78: RMCAreaLv522AtmosEastReactor
-        69,79: RMCAreaLv522AtmosEastReactor
-        69,80: RMCAreaLv522AtmosEastReactor
-        69,81: RMCAreaLv522AtmosEastReactor
-        69,82: RMCAreaLv522AtmosEastReactor
-        69,83: RMCAreaLv522AtmosEastReactor
-        69,84: RMCAreaLv522AtmosEastReactor
-        69,85: RMCAreaLv522AtmosEastReactor
-        69,86: RMCAreaLv522AtmosEastReactor
-        69,87: RMCAreaLv522AtmosEastReactor
-        69,88: RMCAreaLv522AtmosEastReactor
-        69,89: RMCAreaLv522AtmosEastReactor
-        69,90: RMCAreaLv522AtmosEastReactor
-        69,91: RMCAreaLv522AtmosEastReactor
-        69,92: RMCAreaLv522AtmosEastReactor
-        69,93: RMCAreaLv522AtmosEastReactor
-        69,94: RMCAreaLv522AtmosEastReactor
-        69,95: RMCAreaLv522AtmosEastReactor
-        69,96: RMCAreaLv522AtmosEastReactor
-        69,97: RMCAreaLv522AtmosEastReactor
-        69,98: RMCAreaLv522AtmosEastReactor
-        69,99: RMCAreaLv522AtmosEastReactor
-        69,100: RMCAreaLv522AtmosEastReactor
+        69,67: RMCAreaBosenmoriBashoSewageSystem
+        69,68: RMCAreaBosenmoriBashoSewageSystem
+        69,69: RMCAreaBosenmoriBashoSewageSystem
+        69,70: RMCAreaBosenmoriBashoSewageSystem
+        69,71: RMCAreaBosenmoriBashoSewageSystem
+        69,72: RMCAreaBosenmoriBashoSewageSystem
+        69,73: RMCAreaBosenmoriBashoSewageSystem
+        69,74: RMCAreaBosenmoriBashoSewageSystem
+        69,75: RMCAreaBosenmoriBashoSewageSystem
+        69,76: RMCAreaBosenmoriBashoSewageSystem
+        69,77: RMCAreaBosenmoriBashoSewageSystem
+        69,78: RMCAreaBosenmoriBashoSewageSystem
+        69,79: RMCAreaBosenmoriBashoSewageSystem
+        69,80: RMCAreaBosenmoriBashoSewageSystem
+        69,81: RMCAreaBosenmoriBashoSewageSystem
+        69,82: RMCAreaBosenmoriBashoSewageSystem
+        69,83: RMCAreaBosenmoriBashoSewageSystem
+        69,84: RMCAreaBosenmoriBashoSewageSystem
+        69,85: RMCAreaBosenmoriBashoSewageSystem
+        69,86: RMCAreaBosenmoriBashoSewageSystem
+        69,87: RMCAreaBosenmoriBashoSewageSystem
+        69,88: RMCAreaBosenmoriBashoSewageSystem
+        69,89: RMCAreaBosenmoriBashoSewageSystem
+        69,90: RMCAreaBosenmoriBashoSewageSystem
+        69,91: RMCAreaBosenmoriBashoSewageSystem
+        69,92: RMCAreaBosenmoriBashoSewageSystem
+        69,93: RMCAreaBosenmoriBashoSewageSystem
+        69,94: RMCAreaBosenmoriBashoSewageSystem
+        69,95: RMCAreaLv522Oob
+        69,96: RMCAreaLv522Oob
+        69,97: RMCAreaLv522Oob
+        69,98: RMCAreaLv522Oob
+        69,99: RMCAreaLv522Oob
+        69,100: RMCAreaLv522Oob
         69,101: RMCAreaLv522Oob
         69,102: RMCAreaLv522Oob
         70,65: RMCAreaLv522Oob
         70,66: RMCAreaLv522Oob
-        70,67: RMCAreaLv522AtmosEastReactor
-        70,68: RMCAreaLv522AtmosEastReactor
-        70,69: RMCAreaLv522AtmosEastReactor
-        70,70: RMCAreaLv522AtmosEastReactor
-        70,71: RMCAreaLv522AtmosEastReactor
-        70,72: RMCAreaLv522AtmosEastReactor
-        70,73: RMCAreaLv522AtmosEastReactor
-        70,74: RMCAreaLv522AtmosEastReactor
-        70,75: RMCAreaLv522AtmosEastReactor
-        70,76: RMCAreaLv522AtmosEastReactor
-        70,77: RMCAreaLv522AtmosEastReactor
-        70,78: RMCAreaLv522AtmosEastReactor
-        70,79: RMCAreaLv522AtmosEastReactor
-        70,80: RMCAreaLv522AtmosEastReactor
-        70,81: RMCAreaLv522AtmosEastReactor
-        70,82: RMCAreaLv522AtmosEastReactor
-        70,83: RMCAreaLv522AtmosEastReactor
-        70,84: RMCAreaLv522AtmosEastReactor
-        70,85: RMCAreaLv522AtmosEastReactor
-        70,86: RMCAreaLv522AtmosEastReactor
-        70,87: RMCAreaLv522AtmosEastReactor
-        70,88: RMCAreaLv522AtmosEastReactor
-        70,89: RMCAreaLv522AtmosEastReactor
-        70,90: RMCAreaLv522AtmosEastReactor
-        70,91: RMCAreaLv522AtmosEastReactor
-        70,92: RMCAreaLv522AtmosEastReactor
-        70,93: RMCAreaLv522AtmosEastReactor
-        70,94: RMCAreaLv522AtmosEastReactor
-        70,95: RMCAreaLv522AtmosEastReactor
-        70,96: RMCAreaLv522AtmosEastReactor
-        70,97: RMCAreaLv522AtmosEastReactor
-        70,98: RMCAreaLv522AtmosEastReactor
-        70,99: RMCAreaLv522AtmosEastReactor
-        70,100: RMCAreaLv522AtmosEastReactor
+        70,67: RMCAreaBosenmoriBashoSewageSystem
+        70,68: RMCAreaBosenmoriBashoSewageSystem
+        70,69: RMCAreaBosenmoriBashoSewageSystem
+        70,70: RMCAreaBosenmoriBashoSewageSystem
+        70,71: RMCAreaBosenmoriBashoSewageSystem
+        70,72: RMCAreaBosenmoriBashoSewageSystem
+        70,73: RMCAreaBosenmoriBashoSewageSystem
+        70,74: RMCAreaBosenmoriBashoSewageSystem
+        70,75: RMCAreaBosenmoriBashoSewageSystem
+        70,76: RMCAreaBosenmoriBashoSewageSystem
+        70,77: RMCAreaBosenmoriBashoSewageSystem
+        70,78: RMCAreaBosenmoriBashoSewageSystem
+        70,79: RMCAreaBosenmoriBashoSewageSystem
+        70,80: RMCAreaBosenmoriBashoSewageSystem
+        70,81: RMCAreaBosenmoriBashoSewageSystem
+        70,82: RMCAreaBosenmoriBashoSewageSystem
+        70,83: RMCAreaBosenmoriBashoSewageSystem
+        70,84: RMCAreaBosenmoriBashoSewageSystem
+        70,85: RMCAreaBosenmoriBashoSewageSystem
+        70,86: RMCAreaBosenmoriBashoSewageSystem
+        70,87: RMCAreaBosenmoriBashoSewageSystem
+        70,88: RMCAreaBosenmoriBashoSewageSystem
+        70,89: RMCAreaBosenmoriBashoSewageSystem
+        70,90: RMCAreaBosenmoriBashoSewageSystem
+        70,91: RMCAreaBosenmoriBashoSewageSystem
+        70,92: RMCAreaBosenmoriBashoSewageSystem
+        70,93: RMCAreaBosenmoriBashoSewageSystem
+        70,94: RMCAreaBosenmoriBashoSewageSystem
+        70,95: RMCAreaLv522Oob
+        70,96: RMCAreaLv522Oob
+        70,97: RMCAreaLv522Oob
+        70,98: RMCAreaLv522Oob
+        70,99: RMCAreaLv522Oob
+        70,100: RMCAreaLv522Oob
         70,101: RMCAreaLv522Oob
         70,102: RMCAreaLv522Oob
         71,65: RMCAreaLv522Oob
         71,66: RMCAreaLv522Oob
-        71,67: RMCAreaLv522AtmosEastReactor
-        71,68: RMCAreaLv522AtmosEastReactor
-        71,69: RMCAreaLv522AtmosEastReactor
-        71,70: RMCAreaLv522AtmosEastReactor
-        71,71: RMCAreaLv522AtmosEastReactor
-        71,72: RMCAreaLv522AtmosEastReactor
-        71,73: RMCAreaLv522AtmosEastReactor
-        71,74: RMCAreaLv522AtmosEastReactor
-        71,75: RMCAreaLv522AtmosEastReactor
-        71,76: RMCAreaLv522AtmosEastReactor
-        71,77: RMCAreaLv522AtmosEastReactor
-        71,78: RMCAreaLv522AtmosEastReactor
-        71,79: RMCAreaLv522AtmosEastReactor
-        71,80: RMCAreaLv522AtmosEastReactor
-        71,81: RMCAreaLv522AtmosEastReactor
-        71,82: RMCAreaLv522AtmosEastReactor
-        71,83: RMCAreaLv522AtmosEastReactor
-        71,84: RMCAreaLv522AtmosEastReactor
-        71,85: RMCAreaLv522AtmosEastReactor
-        71,86: RMCAreaLv522AtmosEastReactor
-        71,87: RMCAreaLv522AtmosEastReactor
-        71,88: RMCAreaLv522AtmosEastReactor
-        71,89: RMCAreaLv522AtmosEastReactor
-        71,90: RMCAreaLv522AtmosEastReactor
-        71,91: RMCAreaLv522AtmosEastReactor
-        71,92: RMCAreaLv522AtmosEastReactor
-        71,93: RMCAreaLv522AtmosEastReactor
-        71,94: RMCAreaLv522AtmosEastReactor
-        71,95: RMCAreaLv522AtmosEastReactor
-        71,96: RMCAreaLv522AtmosEastReactor
-        71,97: RMCAreaLv522AtmosEastReactor
-        71,98: RMCAreaLv522AtmosEastReactor
-        71,99: RMCAreaLv522AtmosEastReactor
-        71,100: RMCAreaLv522AtmosEastReactor
+        71,67: RMCAreaBosenmoriBashoSewageSystem
+        71,68: RMCAreaBosenmoriBashoSewageSystem
+        71,69: RMCAreaBosenmoriBashoSewageSystem
+        71,70: RMCAreaBosenmoriBashoSewageSystem
+        71,71: RMCAreaBosenmoriBashoSewageSystem
+        71,72: RMCAreaBosenmoriBashoSewageSystem
+        71,73: RMCAreaBosenmoriBashoSewageSystem
+        71,74: RMCAreaBosenmoriBashoSewageSystem
+        71,75: RMCAreaBosenmoriBashoSewageSystem
+        71,76: RMCAreaBosenmoriBashoSewageSystem
+        71,77: RMCAreaBosenmoriBashoSewageSystem
+        71,78: RMCAreaBosenmoriBashoSewageSystem
+        71,79: RMCAreaBosenmoriBashoSewageSystem
+        71,80: RMCAreaBosenmoriBashoSewageSystem
+        71,81: RMCAreaBosenmoriBashoSewageSystem
+        71,82: RMCAreaBosenmoriBashoSewageSystem
+        71,83: RMCAreaBosenmoriBashoSewageSystem
+        71,84: RMCAreaBosenmoriBashoSewageSystem
+        71,85: RMCAreaBosenmoriBashoSewageSystem
+        71,86: RMCAreaBosenmoriBashoSewageSystem
+        71,87: RMCAreaBosenmoriBashoSewageSystem
+        71,88: RMCAreaBosenmoriBashoSewageSystem
+        71,89: RMCAreaBosenmoriBashoSewageSystem
+        71,90: RMCAreaBosenmoriBashoSewageSystem
+        71,91: RMCAreaBosenmoriBashoSewageSystem
+        71,92: RMCAreaBosenmoriBashoSewageSystem
+        71,93: RMCAreaBosenmoriBashoSewageSystem
+        71,94: RMCAreaBosenmoriBashoSewageSystem
+        71,95: RMCAreaLv522Oob
+        71,96: RMCAreaLv522Oob
+        71,97: RMCAreaLv522Oob
+        71,98: RMCAreaLv522Oob
+        71,99: RMCAreaLv522Oob
+        71,100: RMCAreaLv522Oob
         71,101: RMCAreaLv522Oob
         71,102: RMCAreaLv522Oob
         72,65: RMCAreaLv522Oob
         72,66: RMCAreaLv522Oob
-        72,67: RMCAreaLv522AtmosEastReactor
-        72,68: RMCAreaLv522AtmosEastReactor
-        72,69: RMCAreaLv522AtmosEastReactor
-        72,70: RMCAreaLv522AtmosEastReactor
-        72,71: RMCAreaLv522AtmosEastReactor
-        72,72: RMCAreaLv522AtmosEastReactor
-        72,73: RMCAreaLv522AtmosEastReactor
-        72,74: RMCAreaLv522AtmosEastReactor
-        72,75: RMCAreaLv522AtmosEastReactor
-        72,76: RMCAreaLv522AtmosEastReactor
-        72,77: RMCAreaLv522AtmosEastReactor
-        72,78: RMCAreaLv522AtmosEastReactor
-        72,79: RMCAreaLv522AtmosEastReactor
-        72,80: RMCAreaLv522AtmosEastReactor
-        72,81: RMCAreaLv522AtmosEastReactor
-        72,82: RMCAreaLv522AtmosEastReactor
-        72,83: RMCAreaLv522AtmosEastReactor
-        72,84: RMCAreaLv522AtmosEastReactor
-        72,85: RMCAreaLv522AtmosEastReactor
-        72,86: RMCAreaLv522AtmosEastReactor
-        72,87: RMCAreaLv522AtmosEastReactor
-        72,88: RMCAreaLv522AtmosEastReactor
-        72,89: RMCAreaLv522AtmosEastReactor
-        72,90: RMCAreaLv522AtmosEastReactor
-        72,91: RMCAreaLv522AtmosEastReactor
-        72,92: RMCAreaLv522AtmosEastReactor
-        72,93: RMCAreaLv522AtmosEastReactor
-        72,94: RMCAreaLv522AtmosEastReactor
-        72,95: RMCAreaLv522AtmosEastReactor
-        72,96: RMCAreaLv522AtmosEastReactor
-        72,97: RMCAreaLv522AtmosEastReactor
-        72,98: RMCAreaLv522AtmosEastReactor
-        72,99: RMCAreaLv522AtmosEastReactor
-        72,100: RMCAreaLv522AtmosEastReactor
+        72,67: RMCAreaBosenmoriBashoSewageSystem
+        72,68: RMCAreaBosenmoriBashoSewageSystem
+        72,69: RMCAreaBosenmoriBashoSewageSystem
+        72,70: RMCAreaBosenmoriBashoSewageSystem
+        72,71: RMCAreaBosenmoriBashoSewageSystem
+        72,72: RMCAreaBosenmoriBashoSewageSystem
+        72,73: RMCAreaBosenmoriBashoSewageSystem
+        72,74: RMCAreaBosenmoriBashoSewageSystem
+        72,75: RMCAreaBosenmoriBashoSewageSystem
+        72,76: RMCAreaBosenmoriBashoSewageSystem
+        72,77: RMCAreaBosenmoriBashoSewageSystem
+        72,78: RMCAreaBosenmoriBashoSewageSystem
+        72,79: RMCAreaBosenmoriBashoSewageSystem
+        72,80: RMCAreaBosenmoriBashoSewageSystem
+        72,81: RMCAreaBosenmoriBashoSewageSystem
+        72,82: RMCAreaBosenmoriBashoSewageSystem
+        72,83: RMCAreaBosenmoriBashoSewageSystem
+        72,84: RMCAreaBosenmoriBashoSewageSystem
+        72,85: RMCAreaBosenmoriBashoSewageSystem
+        72,86: RMCAreaBosenmoriBashoSewageSystem
+        72,87: RMCAreaBosenmoriBashoSewageSystem
+        72,88: RMCAreaBosenmoriBashoSewageSystem
+        72,89: RMCAreaBosenmoriBashoSewageSystem
+        72,90: RMCAreaBosenmoriBashoSewageSystem
+        72,91: RMCAreaBosenmoriBashoSewageSystem
+        72,92: RMCAreaBosenmoriBashoSewageSystem
+        72,93: RMCAreaBosenmoriBashoSewageSystem
+        72,94: RMCAreaBosenmoriBashoSewageSystem
+        72,95: RMCAreaLv522Oob
+        72,96: RMCAreaLv522Oob
+        72,97: RMCAreaLv522Oob
+        72,98: RMCAreaLv522Oob
+        72,99: RMCAreaLv522Oob
+        72,100: RMCAreaLv522Oob
         72,101: RMCAreaLv522Oob
         72,102: RMCAreaLv522Oob
         73,65: RMCAreaLv522Oob
         73,66: RMCAreaLv522Oob
-        73,67: RMCAreaLv522AtmosEastReactor
-        73,68: RMCAreaLv522AtmosEastReactor
-        73,69: RMCAreaLv522AtmosEastReactor
-        73,70: RMCAreaLv522AtmosEastReactor
-        73,71: RMCAreaLv522AtmosEastReactor
-        73,72: RMCAreaLv522AtmosEastReactor
-        73,73: RMCAreaLv522AtmosEastReactor
-        73,74: RMCAreaLv522AtmosEastReactor
-        73,75: RMCAreaLv522AtmosEastReactor
-        73,76: RMCAreaLv522AtmosEastReactor
-        73,77: RMCAreaLv522AtmosEastReactor
-        73,78: RMCAreaLv522AtmosEastReactor
-        73,79: RMCAreaLv522AtmosEastReactor
-        73,80: RMCAreaLv522AtmosEastReactor
-        73,81: RMCAreaLv522AtmosEastReactor
-        73,82: RMCAreaLv522AtmosEastReactor
-        73,83: RMCAreaLv522AtmosEastReactor
-        73,84: RMCAreaLv522AtmosEastReactor
-        73,85: RMCAreaLv522AtmosEastReactor
-        73,86: RMCAreaLv522AtmosEastReactor
-        73,87: RMCAreaLv522AtmosEastReactor
-        73,88: RMCAreaLv522AtmosEastReactor
-        73,89: RMCAreaLv522AtmosEastReactor
-        73,90: RMCAreaLv522AtmosEastReactor
-        73,91: RMCAreaLv522AtmosEastReactor
-        73,92: RMCAreaLv522AtmosEastReactor
-        73,93: RMCAreaLv522AtmosEastReactor
-        73,94: RMCAreaLv522AtmosEastReactor
-        73,95: RMCAreaLv522AtmosEastReactor
-        73,96: RMCAreaLv522AtmosEastReactor
-        73,97: RMCAreaLv522AtmosEastReactor
-        73,98: RMCAreaLv522AtmosEastReactor
-        73,99: RMCAreaLv522AtmosEastReactor
-        73,100: RMCAreaLv522AtmosEastReactor
+        73,67: RMCAreaBosenmoriBashoSewageSystem
+        73,68: RMCAreaBosenmoriBashoSewageSystem
+        73,69: RMCAreaBosenmoriBashoSewageSystem
+        73,70: RMCAreaBosenmoriBashoSewageSystem
+        73,71: RMCAreaBosenmoriBashoSewageSystem
+        73,72: RMCAreaBosenmoriBashoSewageSystem
+        73,73: RMCAreaBosenmoriBashoSewageSystem
+        73,74: RMCAreaBosenmoriBashoSewageSystem
+        73,75: RMCAreaBosenmoriBashoSewageSystem
+        73,76: RMCAreaBosenmoriBashoSewageSystem
+        73,77: RMCAreaBosenmoriBashoSewageSystem
+        73,78: RMCAreaBosenmoriBashoSewageSystem
+        73,79: RMCAreaBosenmoriBashoSewageSystem
+        73,80: RMCAreaBosenmoriBashoSewageSystem
+        73,81: RMCAreaBosenmoriBashoSewageSystem
+        73,82: RMCAreaBosenmoriBashoSewageSystem
+        73,83: RMCAreaBosenmoriBashoSewageSystem
+        73,84: RMCAreaBosenmoriBashoSewageSystem
+        73,85: RMCAreaBosenmoriBashoSewageSystem
+        73,86: RMCAreaBosenmoriBashoSewageSystem
+        73,87: RMCAreaBosenmoriBashoSewageSystem
+        73,88: RMCAreaBosenmoriBashoSewageSystem
+        73,89: RMCAreaBosenmoriBashoSewageSystem
+        73,90: RMCAreaBosenmoriBashoSewageSystem
+        73,91: RMCAreaBosenmoriBashoSewageSystem
+        73,92: RMCAreaBosenmoriBashoSewageSystem
+        73,93: RMCAreaBosenmoriBashoSewageSystem
+        73,94: RMCAreaBosenmoriBashoSewageSystem
+        73,95: RMCAreaLv522Oob
+        73,96: RMCAreaLv522Oob
+        73,97: RMCAreaLv522Oob
+        73,98: RMCAreaLv522Oob
+        73,99: RMCAreaLv522Oob
+        73,100: RMCAreaLv522Oob
         73,101: RMCAreaLv522Oob
         73,102: RMCAreaLv522Oob
         74,65: RMCAreaLv522Oob
-        74,66: RMCAreaLv522AtmosEastReactor
-        74,67: RMCAreaLv522AtmosEastReactor
-        74,68: RMCAreaLv522AtmosEastReactor
-        74,69: RMCAreaLv522AtmosEastReactor
-        74,70: RMCAreaLv522AtmosEastReactor
-        74,71: RMCAreaLv522AtmosEastReactor
-        74,72: RMCAreaLv522AtmosEastReactor
-        74,73: RMCAreaLv522AtmosEastReactor
-        74,74: RMCAreaLv522AtmosEastReactor
-        74,75: RMCAreaLv522AtmosEastReactor
-        74,76: RMCAreaLv522AtmosEastReactor
-        74,77: RMCAreaLv522AtmosEastReactor
-        74,78: RMCAreaLv522AtmosEastReactor
-        74,79: RMCAreaLv522AtmosEastReactor
-        74,80: RMCAreaLv522AtmosEastReactor
-        74,81: RMCAreaLv522AtmosEastReactor
-        74,82: RMCAreaLv522AtmosEastReactor
-        74,83: RMCAreaLv522AtmosEastReactor
-        74,84: RMCAreaLv522AtmosEastReactor
-        74,85: RMCAreaLv522AtmosEastReactor
-        74,86: RMCAreaLv522AtmosEastReactor
-        74,87: RMCAreaLv522AtmosEastReactor
-        74,88: RMCAreaLv522AtmosEastReactor
-        74,89: RMCAreaLv522AtmosEastReactor
-        74,90: RMCAreaLv522AtmosEastReactor
-        74,91: RMCAreaLv522AtmosEastReactor
-        74,92: RMCAreaLv522AtmosEastReactor
-        74,93: RMCAreaLv522AtmosEastReactor
-        74,94: RMCAreaLv522AtmosEastReactor
-        74,95: RMCAreaLv522AtmosEastReactor
-        74,96: RMCAreaLv522AtmosEastReactor
-        74,97: RMCAreaLv522AtmosEastReactor
-        74,98: RMCAreaLv522AtmosEastReactor
-        74,99: RMCAreaLv522AtmosEastReactor
-        74,100: RMCAreaLv522AtmosEastReactor
+        74,66: RMCAreaBosenmoriBashoSewageSystem
+        74,67: RMCAreaBosenmoriBashoSewageSystem
+        74,68: RMCAreaBosenmoriBashoSewageSystem
+        74,69: RMCAreaBosenmoriBashoSewageSystem
+        74,70: RMCAreaBosenmoriBashoSewageSystem
+        74,71: RMCAreaBosenmoriBashoSewageSystem
+        74,72: RMCAreaBosenmoriBashoSewageSystem
+        74,73: RMCAreaBosenmoriBashoSewageSystem
+        74,74: RMCAreaBosenmoriBashoSewageSystem
+        74,75: RMCAreaBosenmoriBashoSewageSystem
+        74,76: RMCAreaBosenmoriBashoSewageSystem
+        74,77: RMCAreaBosenmoriBashoSewageSystem
+        74,78: RMCAreaBosenmoriBashoSewageSystem
+        74,79: RMCAreaBosenmoriBashoSewageSystem
+        74,80: RMCAreaBosenmoriBashoSewageSystem
+        74,81: RMCAreaBosenmoriBashoSewageSystem
+        74,82: RMCAreaBosenmoriBashoSewageSystem
+        74,83: RMCAreaBosenmoriBashoSewageSystem
+        74,84: RMCAreaBosenmoriBashoSewageSystem
+        74,85: RMCAreaBosenmoriBashoSewageSystem
+        74,86: RMCAreaBosenmoriBashoSewageSystem
+        74,87: RMCAreaBosenmoriBashoSewageSystem
+        74,88: RMCAreaBosenmoriBashoSewageSystem
+        74,89: RMCAreaBosenmoriBashoSewageSystem
+        74,90: RMCAreaBosenmoriBashoSewageSystem
+        74,91: RMCAreaBosenmoriBashoSewageSystem
+        74,92: RMCAreaBosenmoriBashoSewageSystem
+        74,93: RMCAreaBosenmoriBashoSewageSystem
+        74,94: RMCAreaBosenmoriBashoSewageSystem
+        74,95: RMCAreaLv522Oob
+        74,96: RMCAreaLv522Oob
+        74,97: RMCAreaLv522Oob
+        74,98: RMCAreaLv522Oob
+        74,99: RMCAreaLv522Oob
+        74,100: RMCAreaLv522Oob
         74,101: RMCAreaLv522Oob
         74,102: RMCAreaLv522Oob
         75,65: RMCAreaLv522Oob
         75,66: RMCAreaLv522Oob
-        75,67: RMCAreaLv522AtmosEastReactor
-        75,68: RMCAreaLv522AtmosEastReactor
-        75,69: RMCAreaLv522AtmosEastReactor
-        75,70: RMCAreaLv522AtmosEastReactor
-        75,71: RMCAreaLv522AtmosEastReactor
-        75,72: RMCAreaLv522AtmosEastReactor
-        75,73: RMCAreaLv522AtmosEastReactor
-        75,74: RMCAreaLv522AtmosEastReactor
-        75,75: RMCAreaLv522AtmosEastReactor
-        75,76: RMCAreaLv522AtmosEastReactor
-        75,77: RMCAreaLv522AtmosEastReactor
-        75,78: RMCAreaLv522AtmosEastReactor
-        75,79: RMCAreaLv522AtmosEastReactor
-        75,80: RMCAreaLv522AtmosEastReactor
-        75,81: RMCAreaLv522AtmosEastReactor
-        75,82: RMCAreaLv522AtmosEastReactor
-        75,83: RMCAreaLv522AtmosEastReactor
-        75,84: RMCAreaLv522AtmosEastReactor
-        75,85: RMCAreaLv522AtmosEastReactor
-        75,86: RMCAreaLv522AtmosEastReactor
-        75,87: RMCAreaLv522AtmosEastReactor
-        75,88: RMCAreaLv522AtmosEastReactor
-        75,89: RMCAreaLv522AtmosEastReactor
-        75,90: RMCAreaLv522AtmosEastReactor
-        75,91: RMCAreaLv522AtmosEastReactor
-        75,92: RMCAreaLv522AtmosEastReactor
-        75,93: RMCAreaLv522AtmosEastReactor
-        75,94: RMCAreaLv522AtmosEastReactor
-        75,95: RMCAreaLv522AtmosEastReactor
-        75,96: RMCAreaLv522AtmosEastReactor
-        75,97: RMCAreaLv522AtmosEastReactor
-        75,98: RMCAreaLv522AtmosEastReactor
-        75,99: RMCAreaLv522AtmosEastReactor
-        75,100: RMCAreaLv522AtmosEastReactor
+        75,67: RMCAreaBosenmoriBashoSewageSystem
+        75,68: RMCAreaBosenmoriBashoSewageSystem
+        75,69: RMCAreaBosenmoriBashoSewageSystem
+        75,70: RMCAreaBosenmoriBashoSewageSystem
+        75,71: RMCAreaBosenmoriBashoSewageSystem
+        75,72: RMCAreaBosenmoriBashoSewageSystem
+        75,73: RMCAreaBosenmoriBashoSewageSystem
+        75,74: RMCAreaBosenmoriBashoSewageSystem
+        75,75: RMCAreaBosenmoriBashoSewageSystem
+        75,76: RMCAreaBosenmoriBashoSewageSystem
+        75,77: RMCAreaBosenmoriBashoSewageSystem
+        75,78: RMCAreaBosenmoriBashoSewageSystem
+        75,79: RMCAreaBosenmoriBashoSewageSystem
+        75,80: RMCAreaBosenmoriBashoSewageSystem
+        75,81: RMCAreaBosenmoriBashoSewageSystem
+        75,82: RMCAreaBosenmoriBashoSewageSystem
+        75,83: RMCAreaBosenmoriBashoSewageSystem
+        75,84: RMCAreaBosenmoriBashoSewageSystem
+        75,85: RMCAreaBosenmoriBashoSewageSystem
+        75,86: RMCAreaBosenmoriBashoSewageSystem
+        75,87: RMCAreaBosenmoriBashoSewageSystem
+        75,88: RMCAreaBosenmoriBashoSewageSystem
+        75,89: RMCAreaBosenmoriBashoSewageSystem
+        75,90: RMCAreaBosenmoriBashoSewageSystem
+        75,91: RMCAreaBosenmoriBashoSewageSystem
+        75,92: RMCAreaBosenmoriBashoSewageSystem
+        75,93: RMCAreaBosenmoriBashoSewageSystem
+        75,94: RMCAreaBosenmoriBashoSewageSystem
+        75,95: RMCAreaLv522Oob
+        75,96: RMCAreaLv522Oob
+        75,97: RMCAreaLv522Oob
+        75,98: RMCAreaLv522Oob
+        75,99: RMCAreaLv522Oob
+        75,100: RMCAreaLv522Oob
         75,101: RMCAreaLv522Oob
         75,102: RMCAreaLv522Oob
         76,65: RMCAreaLv522Oob
         76,66: RMCAreaLv522Oob
-        76,67: RMCAreaLv522AtmosEastReactor
-        76,68: RMCAreaLv522AtmosEastReactor
-        76,69: RMCAreaLv522AtmosEastReactor
-        76,70: RMCAreaLv522AtmosEastReactor
-        76,71: RMCAreaLv522AtmosEastReactor
-        76,72: RMCAreaLv522AtmosEastReactor
-        76,73: RMCAreaLv522AtmosEastReactor
-        76,74: RMCAreaLv522AtmosEastReactor
-        76,75: RMCAreaLv522AtmosEastReactor
-        76,76: RMCAreaLv522AtmosEastReactor
-        76,77: RMCAreaLv522AtmosEastReactor
-        76,78: RMCAreaLv522AtmosEastReactor
-        76,79: RMCAreaLv522AtmosEastReactor
-        76,80: RMCAreaLv522AtmosEastReactor
-        76,81: RMCAreaLv522AtmosEastReactor
-        76,82: RMCAreaLv522AtmosEastReactor
-        76,83: RMCAreaLv522AtmosEastReactor
-        76,84: RMCAreaLv522AtmosEastReactor
-        76,85: RMCAreaLv522AtmosEastReactor
-        76,86: RMCAreaLv522AtmosEastReactor
-        76,87: RMCAreaLv522AtmosEastReactor
-        76,88: RMCAreaLv522AtmosEastReactor
-        76,89: RMCAreaLv522AtmosEastReactor
-        76,90: RMCAreaLv522AtmosEastReactor
-        76,91: RMCAreaLv522AtmosEastReactor
-        76,92: RMCAreaLv522AtmosEastReactor
-        76,93: RMCAreaLv522AtmosEastReactor
-        76,94: RMCAreaLv522AtmosEastReactor
-        76,95: RMCAreaLv522AtmosEastReactor
-        76,96: RMCAreaLv522AtmosEastReactor
-        76,97: RMCAreaLv522AtmosEastReactor
-        76,98: RMCAreaLv522AtmosEastReactor
-        76,99: RMCAreaLv522AtmosEastReactor
-        76,100: RMCAreaLv522AtmosEastReactor
+        76,67: RMCAreaBosenmoriBashoSewageSystem
+        76,68: RMCAreaBosenmoriBashoSewageSystem
+        76,69: RMCAreaBosenmoriBashoSewageSystem
+        76,70: RMCAreaBosenmoriBashoSewageSystem
+        76,71: RMCAreaBosenmoriBashoSewageSystem
+        76,72: RMCAreaBosenmoriBashoSewageSystem
+        76,73: RMCAreaBosenmoriBashoSewageSystem
+        76,74: RMCAreaBosenmoriBashoSewageSystem
+        76,75: RMCAreaBosenmoriBashoSewageSystem
+        76,76: RMCAreaBosenmoriBashoSewageSystem
+        76,77: RMCAreaBosenmoriBashoSewageSystem
+        76,78: RMCAreaBosenmoriBashoSewageSystem
+        76,79: RMCAreaBosenmoriBashoSewageSystem
+        76,80: RMCAreaBosenmoriBashoSewageSystem
+        76,81: RMCAreaBosenmoriBashoSewageSystem
+        76,82: RMCAreaBosenmoriBashoSewageSystem
+        76,83: RMCAreaBosenmoriBashoSewageSystem
+        76,84: RMCAreaBosenmoriBashoSewageSystem
+        76,85: RMCAreaBosenmoriBashoSewageSystem
+        76,86: RMCAreaBosenmoriBashoSewageSystem
+        76,87: RMCAreaBosenmoriBashoSewageSystem
+        76,88: RMCAreaBosenmoriBashoSewageSystem
+        76,89: RMCAreaBosenmoriBashoSewageSystem
+        76,90: RMCAreaBosenmoriBashoSewageSystem
+        76,91: RMCAreaBosenmoriBashoSewageSystem
+        76,92: RMCAreaBosenmoriBashoSewageSystem
+        76,93: RMCAreaBosenmoriBashoSewageSystem
+        76,94: RMCAreaBosenmoriBashoSewageSystem
+        76,95: RMCAreaLv522Oob
+        76,96: RMCAreaLv522Oob
+        76,97: RMCAreaLv522Oob
+        76,98: RMCAreaLv522Oob
+        76,99: RMCAreaLv522Oob
+        76,100: RMCAreaLv522Oob
         76,101: RMCAreaLv522Oob
         76,102: RMCAreaLv522Oob
         77,65: RMCAreaLv522Oob
         77,66: RMCAreaLv522Oob
-        77,67: RMCAreaLv522AtmosEastReactor
-        77,68: RMCAreaLv522AtmosEastReactor
-        77,69: RMCAreaLv522AtmosEastReactor
-        77,70: RMCAreaLv522AtmosEastReactor
-        77,71: RMCAreaLv522AtmosEastReactor
-        77,72: RMCAreaLv522AtmosEastReactor
-        77,73: RMCAreaLv522AtmosEastReactor
-        77,74: RMCAreaLv522AtmosEastReactor
-        77,75: RMCAreaLv522AtmosEastReactor
-        77,76: RMCAreaLv522AtmosEastReactor
-        77,77: RMCAreaLv522AtmosEastReactor
-        77,78: RMCAreaLv522AtmosEastReactor
-        77,79: RMCAreaLv522AtmosEastReactor
-        77,80: RMCAreaLv522AtmosEastReactor
-        77,81: RMCAreaLv522AtmosEastReactor
-        77,82: RMCAreaLv522AtmosEastReactor
-        77,83: RMCAreaLv522AtmosEastReactor
-        77,84: RMCAreaLv522AtmosEastReactor
-        77,85: RMCAreaLv522AtmosEastReactor
-        77,86: RMCAreaLv522AtmosEastReactor
-        77,87: RMCAreaLv522AtmosEastReactor
-        77,88: RMCAreaLv522AtmosEastReactor
-        77,89: RMCAreaLv522AtmosEastReactor
-        77,90: RMCAreaLv522AtmosEastReactor
-        77,91: RMCAreaLv522AtmosEastReactor
-        77,92: RMCAreaLv522AtmosEastReactor
-        77,93: RMCAreaLv522AtmosEastReactor
-        77,94: RMCAreaLv522AtmosEastReactor
-        77,95: RMCAreaLv522AtmosEastReactor
-        77,96: RMCAreaLv522AtmosEastReactor
-        77,97: RMCAreaLv522AtmosEastReactor
-        77,98: RMCAreaLv522AtmosEastReactor
-        77,99: RMCAreaLv522AtmosEastReactor
-        77,100: RMCAreaLv522AtmosEastReactor
+        77,67: RMCAreaBosenmoriBashoSewageSystem
+        77,68: RMCAreaBosenmoriBashoSewageSystem
+        77,69: RMCAreaBosenmoriBashoSewageSystem
+        77,70: RMCAreaBosenmoriBashoSewageSystem
+        77,71: RMCAreaBosenmoriBashoSewageSystem
+        77,72: RMCAreaBosenmoriBashoSewageSystem
+        77,73: RMCAreaBosenmoriBashoSewageSystem
+        77,74: RMCAreaBosenmoriBashoSewageSystem
+        77,75: RMCAreaBosenmoriBashoSewageSystem
+        77,76: RMCAreaBosenmoriBashoSewageSystem
+        77,77: RMCAreaBosenmoriBashoSewageSystem
+        77,78: RMCAreaBosenmoriBashoSewageSystem
+        77,79: RMCAreaBosenmoriBashoSewageSystem
+        77,80: RMCAreaBosenmoriBashoSewageSystem
+        77,81: RMCAreaBosenmoriBashoSewageSystem
+        77,82: RMCAreaBosenmoriBashoSewageSystem
+        77,83: RMCAreaBosenmoriBashoSewageSystem
+        77,84: RMCAreaBosenmoriBashoSewageSystem
+        77,85: RMCAreaBosenmoriBashoSewageSystem
+        77,86: RMCAreaBosenmoriBashoSewageSystem
+        77,87: RMCAreaBosenmoriBashoSewageSystem
+        77,88: RMCAreaBosenmoriBashoSewageSystem
+        77,89: RMCAreaBosenmoriBashoSewageSystem
+        77,90: RMCAreaBosenmoriBashoSewageSystem
+        77,91: RMCAreaBosenmoriBashoSewageSystem
+        77,92: RMCAreaBosenmoriBashoSewageSystem
+        77,93: RMCAreaBosenmoriBashoSewageSystem
+        77,94: RMCAreaBosenmoriBashoSewageSystem
+        77,95: RMCAreaLv522Oob
+        77,96: RMCAreaLv522Oob
+        77,97: RMCAreaLv522Oob
+        77,98: RMCAreaLv522Oob
+        77,99: RMCAreaLv522Oob
+        77,100: RMCAreaLv522Oob
         77,101: RMCAreaLv522Oob
         77,102: RMCAreaLv522Oob
         78,65: RMCAreaLv522Oob
         78,66: RMCAreaLv522Oob
-        78,67: RMCAreaLv522AtmosEastReactor
-        78,68: RMCAreaLv522AtmosEastReactor
-        78,69: RMCAreaLv522AtmosEastReactor
-        78,70: RMCAreaLv522AtmosEastReactor
-        78,71: RMCAreaLv522AtmosEastReactor
-        78,72: RMCAreaLv522AtmosEastReactor
-        78,73: RMCAreaLv522AtmosEastReactor
-        78,74: RMCAreaLv522AtmosEastReactor
-        78,75: RMCAreaLv522AtmosEastReactor
-        78,76: RMCAreaLv522AtmosEastReactor
-        78,77: RMCAreaLv522AtmosEastReactor
-        78,78: RMCAreaLv522AtmosEastReactor
-        78,79: RMCAreaLv522AtmosEastReactor
-        78,80: RMCAreaLv522AtmosEastReactor
-        78,81: RMCAreaLv522AtmosEastReactor
-        78,82: RMCAreaLv522AtmosEastReactor
-        78,83: RMCAreaLv522AtmosEastReactor
-        78,84: RMCAreaLv522AtmosEastReactor
-        78,85: RMCAreaLv522AtmosEastReactor
-        78,86: RMCAreaLv522AtmosEastReactor
-        78,87: RMCAreaLv522AtmosEastReactor
-        78,88: RMCAreaLv522AtmosEastReactor
-        78,89: RMCAreaLv522AtmosEastReactor
-        78,90: RMCAreaLv522AtmosEastReactor
-        78,91: RMCAreaLv522AtmosEastReactor
-        78,92: RMCAreaLv522AtmosEastReactor
-        78,93: RMCAreaLv522AtmosEastReactor
-        78,94: RMCAreaLv522AtmosEastReactor
-        78,95: RMCAreaLv522AtmosEastReactor
-        78,96: RMCAreaLv522AtmosEastReactor
-        78,97: RMCAreaLv522AtmosEastReactor
-        78,98: RMCAreaLv522AtmosEastReactor
-        78,99: RMCAreaLv522AtmosEastReactor
-        78,100: RMCAreaLv522AtmosEastReactor
+        78,67: RMCAreaBosenmoriBashoSewageSystem
+        78,68: RMCAreaBosenmoriBashoSewageSystem
+        78,69: RMCAreaBosenmoriBashoSewageSystem
+        78,70: RMCAreaBosenmoriBashoSewageSystem
+        78,71: RMCAreaBosenmoriBashoSewageSystem
+        78,72: RMCAreaBosenmoriBashoSewageSystem
+        78,73: RMCAreaBosenmoriBashoSewageSystem
+        78,74: RMCAreaBosenmoriBashoSewageSystem
+        78,75: RMCAreaBosenmoriBashoSewageSystem
+        78,76: RMCAreaBosenmoriBashoSewageSystem
+        78,77: RMCAreaBosenmoriBashoSewageSystem
+        78,78: RMCAreaBosenmoriBashoSewageSystem
+        78,79: RMCAreaBosenmoriBashoSewageSystem
+        78,80: RMCAreaBosenmoriBashoSewageSystem
+        78,81: RMCAreaBosenmoriBashoSewageSystem
+        78,82: RMCAreaBosenmoriBashoSewageSystem
+        78,83: RMCAreaBosenmoriBashoSewageSystem
+        78,84: RMCAreaBosenmoriBashoSewageSystem
+        78,85: RMCAreaBosenmoriBashoSewageSystem
+        78,86: RMCAreaBosenmoriBashoSewageSystem
+        78,87: RMCAreaBosenmoriBashoSewageSystem
+        78,88: RMCAreaBosenmoriBashoSewageSystem
+        78,89: RMCAreaBosenmoriBashoSewageSystem
+        78,90: RMCAreaBosenmoriBashoSewageSystem
+        78,91: RMCAreaBosenmoriBashoSewageSystem
+        78,92: RMCAreaBosenmoriBashoSewageSystem
+        78,93: RMCAreaBosenmoriBashoSewageSystem
+        78,94: RMCAreaBosenmoriBashoSewageSystem
+        78,95: RMCAreaLv522Oob
+        78,96: RMCAreaLv522Oob
+        78,97: RMCAreaLv522Oob
+        78,98: RMCAreaLv522Oob
+        78,99: RMCAreaLv522Oob
+        78,100: RMCAreaLv522Oob
         78,101: RMCAreaLv522Oob
         78,102: RMCAreaLv522Oob
         79,65: RMCAreaLv522Oob
         79,66: RMCAreaLv522Oob
-        79,67: RMCAreaLv522AtmosEastReactor
-        79,68: RMCAreaLv522AtmosEastReactor
-        79,69: RMCAreaLv522AtmosEastReactor
-        79,70: RMCAreaLv522AtmosEastReactor
-        79,71: RMCAreaLv522AtmosEastReactor
-        79,72: RMCAreaLv522AtmosEastReactor
-        79,73: RMCAreaLv522AtmosEastReactor
-        79,74: RMCAreaLv522AtmosEastReactor
-        79,75: RMCAreaLv522AtmosEastReactor
-        79,76: RMCAreaLv522AtmosEastReactor
-        79,77: RMCAreaLv522AtmosEastReactor
-        79,78: RMCAreaLv522AtmosEastReactor
-        79,79: RMCAreaLv522AtmosEastReactor
-        79,80: RMCAreaLv522AtmosEastReactor
-        79,81: RMCAreaLv522AtmosEastReactor
-        79,82: RMCAreaLv522AtmosEastReactor
-        79,83: RMCAreaLv522AtmosEastReactor
-        79,84: RMCAreaLv522AtmosEastReactor
-        79,85: RMCAreaLv522AtmosEastReactor
-        79,86: RMCAreaLv522AtmosEastReactor
-        79,87: RMCAreaLv522AtmosEastReactor
-        79,88: RMCAreaLv522AtmosEastReactor
-        79,89: RMCAreaLv522AtmosEastReactor
-        79,90: RMCAreaLv522AtmosEastReactor
-        79,91: RMCAreaLv522AtmosEastReactor
-        79,92: RMCAreaLv522AtmosEastReactor
-        79,93: RMCAreaLv522AtmosEastReactor
-        79,94: RMCAreaLv522AtmosEastReactor
-        79,95: RMCAreaLv522AtmosEastReactor
-        79,96: RMCAreaLv522AtmosEastReactor
-        79,97: RMCAreaLv522AtmosEastReactor
-        79,98: RMCAreaLv522AtmosEastReactor
-        79,99: RMCAreaLv522AtmosEastReactor
-        79,100: RMCAreaLv522AtmosEastReactor
+        79,67: RMCAreaBosenmoriBashoSewageSystem
+        79,68: RMCAreaBosenmoriBashoSewageSystem
+        79,69: RMCAreaBosenmoriBashoSewageSystem
+        79,70: RMCAreaBosenmoriBashoSewageSystem
+        79,71: RMCAreaBosenmoriBashoSewageSystem
+        79,72: RMCAreaBosenmoriBashoSewageSystem
+        79,73: RMCAreaBosenmoriBashoSewageSystem
+        79,74: RMCAreaBosenmoriBashoSewageSystem
+        79,75: RMCAreaBosenmoriBashoSewageSystem
+        79,76: RMCAreaBosenmoriBashoSewageSystem
+        79,77: RMCAreaBosenmoriBashoSewageSystem
+        79,78: RMCAreaBosenmoriBashoSewageSystem
+        79,79: RMCAreaBosenmoriBashoSewageSystem
+        79,80: RMCAreaBosenmoriBashoSewageSystem
+        79,81: RMCAreaBosenmoriBashoSewageSystem
+        79,82: RMCAreaBosenmoriBashoSewageSystem
+        79,83: RMCAreaBosenmoriBashoSewageSystem
+        79,84: RMCAreaBosenmoriBashoSewageSystem
+        79,85: RMCAreaBosenmoriBashoSewageSystem
+        79,86: RMCAreaBosenmoriBashoSewageSystem
+        79,87: RMCAreaBosenmoriBashoSewageSystem
+        79,88: RMCAreaBosenmoriBashoSewageSystem
+        79,89: RMCAreaBosenmoriBashoSewageSystem
+        79,90: RMCAreaBosenmoriBashoSewageSystem
+        79,91: RMCAreaBosenmoriBashoSewageSystem
+        79,92: RMCAreaBosenmoriBashoSewageSystem
+        79,93: RMCAreaBosenmoriBashoSewageSystem
+        79,94: RMCAreaBosenmoriBashoSewageSystem
+        79,95: RMCAreaBosenmoriBashoSewageSystem
+        79,96: RMCAreaBosenmoriBashoSewageSystem
+        79,97: RMCAreaBosenmoriBashoSewageSystem
+        79,98: RMCAreaBosenmoriBashoSewageSystem
+        79,99: RMCAreaBosenmoriBashoSewageSystem
+        79,100: RMCAreaBosenmoriBashoSewageSystem
         79,101: RMCAreaLv522Oob
         79,102: RMCAreaLv522Oob
         80,65: RMCAreaLv522Oob
-        80,66: RMCAreaLv522AtmosEastReactor
-        80,67: RMCAreaLv522AtmosEastReactor
-        80,68: RMCAreaLv522AtmosEastReactor
-        80,69: RMCAreaLv522AtmosEastReactor
-        80,70: RMCAreaLv522AtmosEastReactor
-        80,71: RMCAreaLv522AtmosEastReactor
-        80,72: RMCAreaLv522AtmosEastReactor
-        80,73: RMCAreaLv522AtmosEastReactor
-        80,74: RMCAreaLv522AtmosEastReactor
-        80,75: RMCAreaLv522AtmosEastReactor
-        80,76: RMCAreaLv522AtmosEastReactor
-        80,77: RMCAreaLv522AtmosEastReactor
-        80,78: RMCAreaLv522AtmosEastReactor
-        80,79: RMCAreaLv522AtmosEastReactor
-        80,80: RMCAreaLv522AtmosEastReactor
-        80,81: RMCAreaLv522AtmosEastReactor
-        80,82: RMCAreaLv522AtmosEastReactor
-        80,83: RMCAreaLv522AtmosEastReactor
-        80,84: RMCAreaLv522AtmosEastReactor
-        80,85: RMCAreaLv522AtmosEastReactor
-        80,86: RMCAreaLv522AtmosEastReactor
-        80,87: RMCAreaLv522AtmosEastReactor
-        80,88: RMCAreaLv522AtmosEastReactor
-        80,89: RMCAreaLv522AtmosEastReactor
-        80,90: RMCAreaLv522AtmosEastReactor
-        80,91: RMCAreaLv522AtmosEastReactor
-        80,92: RMCAreaLv522AtmosEastReactor
-        80,93: RMCAreaLv522AtmosEastReactor
-        80,94: RMCAreaLv522AtmosEastReactor
-        80,95: RMCAreaLv522AtmosEastReactor
-        80,96: RMCAreaLv522AtmosEastReactor
-        80,97: RMCAreaLv522AtmosEastReactor
-        80,98: RMCAreaLv522AtmosEastReactor
-        80,99: RMCAreaLv522AtmosEastReactor
-        80,100: RMCAreaLv522AtmosEastReactor
+        80,66: RMCAreaBosenmoriBashoSewageSystem
+        80,67: RMCAreaBosenmoriBashoSewageSystem
+        80,68: RMCAreaBosenmoriBashoSewageSystem
+        80,69: RMCAreaBosenmoriBashoSewageSystem
+        80,70: RMCAreaBosenmoriBashoSewageSystem
+        80,71: RMCAreaBosenmoriBashoSewageSystem
+        80,72: RMCAreaBosenmoriBashoSewageSystem
+        80,73: RMCAreaBosenmoriBashoSewageSystem
+        80,74: RMCAreaBosenmoriBashoSewageSystem
+        80,75: RMCAreaBosenmoriBashoSewageSystem
+        80,76: RMCAreaBosenmoriBashoSewageSystem
+        80,77: RMCAreaBosenmoriBashoSewageSystem
+        80,78: RMCAreaBosenmoriBashoSewageSystem
+        80,79: RMCAreaBosenmoriBashoSewageSystem
+        80,80: RMCAreaBosenmoriBashoSewageSystem
+        80,81: RMCAreaBosenmoriBashoSewageSystem
+        80,82: RMCAreaBosenmoriBashoSewageSystem
+        80,83: RMCAreaBosenmoriBashoSewageSystem
+        80,84: RMCAreaBosenmoriBashoSewageSystem
+        80,85: RMCAreaBosenmoriBashoSewageSystem
+        80,86: RMCAreaBosenmoriBashoSewageSystem
+        80,87: RMCAreaBosenmoriBashoSewageSystem
+        80,88: RMCAreaBosenmoriBashoSewageSystem
+        80,89: RMCAreaBosenmoriBashoSewageSystem
+        80,90: RMCAreaBosenmoriBashoSewageSystem
+        80,91: RMCAreaBosenmoriBashoSewageSystem
+        80,92: RMCAreaBosenmoriBashoSewageSystem
+        80,93: RMCAreaBosenmoriBashoSewageSystem
+        80,94: RMCAreaBosenmoriBashoSewageSystem
+        80,95: RMCAreaBosenmoriBashoSewageSystem
+        80,96: RMCAreaBosenmoriBashoSewageSystem
+        80,97: RMCAreaBosenmoriBashoSewageSystem
+        80,98: RMCAreaBosenmoriBashoSewageSystem
+        80,99: RMCAreaBosenmoriBashoSewageSystem
+        80,100: RMCAreaBosenmoriBashoSewageSystem
         80,101: RMCAreaLv522Oob
         80,102: RMCAreaLv522Oob
         81,65: RMCAreaLv522Oob
-        81,66: RMCAreaLv522AtmosEastReactor
-        81,67: RMCAreaLv522AtmosEastReactor
-        81,68: RMCAreaLv522AtmosEastReactor
-        81,69: RMCAreaLv522AtmosEastReactor
-        81,70: RMCAreaLv522AtmosEastReactor
-        81,71: RMCAreaLv522AtmosEastReactor
-        81,72: RMCAreaLv522AtmosEastReactor
-        81,73: RMCAreaLv522AtmosEastReactor
-        81,74: RMCAreaLv522AtmosEastReactor
-        81,75: RMCAreaLv522AtmosEastReactor
-        81,76: RMCAreaLv522AtmosEastReactor
-        81,77: RMCAreaLv522AtmosEastReactor
-        81,78: RMCAreaLv522AtmosEastReactor
-        81,79: RMCAreaLv522AtmosEastReactor
-        81,80: RMCAreaLv522AtmosEastReactor
-        81,81: RMCAreaLv522AtmosEastReactor
-        81,82: RMCAreaLv522AtmosEastReactor
-        81,83: RMCAreaLv522AtmosEastReactor
-        81,84: RMCAreaLv522AtmosEastReactor
-        81,85: RMCAreaLv522AtmosEastReactor
-        81,86: RMCAreaLv522AtmosEastReactor
-        81,87: RMCAreaLv522AtmosEastReactor
-        81,88: RMCAreaLv522AtmosEastReactor
-        81,89: RMCAreaLv522AtmosEastReactor
-        81,90: RMCAreaLv522AtmosEastReactor
-        81,91: RMCAreaLv522AtmosEastReactor
-        81,92: RMCAreaLv522AtmosEastReactor
-        81,93: RMCAreaLv522AtmosEastReactor
-        81,94: RMCAreaLv522AtmosEastReactor
-        81,95: RMCAreaLv522AtmosEastReactor
-        81,96: RMCAreaLv522AtmosEastReactor
-        81,97: RMCAreaLv522AtmosEastReactor
-        81,98: RMCAreaLv522AtmosEastReactor
-        81,99: RMCAreaLv522AtmosEastReactor
-        81,100: RMCAreaLv522AtmosEastReactor
+        81,66: RMCAreaBosenmoriBashoSewageSystem
+        81,67: RMCAreaBosenmoriBashoSewageSystem
+        81,68: RMCAreaBosenmoriBashoSewageSystem
+        81,69: RMCAreaBosenmoriBashoSewageSystem
+        81,70: RMCAreaBosenmoriBashoSewageSystem
+        81,71: RMCAreaBosenmoriBashoSewageSystem
+        81,72: RMCAreaBosenmoriBashoSewageSystem
+        81,73: RMCAreaBosenmoriBashoSewageSystem
+        81,74: RMCAreaBosenmoriBashoSewageSystem
+        81,75: RMCAreaBosenmoriBashoSewageSystem
+        81,76: RMCAreaBosenmoriBashoSewageSystem
+        81,77: RMCAreaBosenmoriBashoSewageSystem
+        81,78: RMCAreaBosenmoriBashoSewageSystem
+        81,79: RMCAreaBosenmoriBashoSewageSystem
+        81,80: RMCAreaBosenmoriBashoSewageSystem
+        81,81: RMCAreaBosenmoriBashoSewageSystem
+        81,82: RMCAreaBosenmoriBashoSewageSystem
+        81,83: RMCAreaBosenmoriBashoSewageSystem
+        81,84: RMCAreaBosenmoriBashoSewageSystem
+        81,85: RMCAreaBosenmoriBashoSewageSystem
+        81,86: RMCAreaBosenmoriBashoSewageSystem
+        81,87: RMCAreaBosenmoriBashoSewageSystem
+        81,88: RMCAreaBosenmoriBashoSewageSystem
+        81,89: RMCAreaBosenmoriBashoSewageSystem
+        81,90: RMCAreaBosenmoriBashoSewageSystem
+        81,91: RMCAreaBosenmoriBashoSewageSystem
+        81,92: RMCAreaBosenmoriBashoSewageSystem
+        81,93: RMCAreaBosenmoriBashoSewageSystem
+        81,94: RMCAreaBosenmoriBashoSewageSystem
+        81,95: RMCAreaBosenmoriBashoSewageSystem
+        81,96: RMCAreaBosenmoriBashoSewageSystem
+        81,97: RMCAreaBosenmoriBashoSewageSystem
+        81,98: RMCAreaBosenmoriBashoSewageSystem
+        81,99: RMCAreaBosenmoriBashoSewageSystem
+        81,100: RMCAreaBosenmoriBashoSewageSystem
         81,101: RMCAreaLv522Oob
         81,102: RMCAreaLv522Oob
         82,65: RMCAreaLv522Oob
-        82,66: RMCAreaLv522AtmosEastReactor
-        82,67: RMCAreaLv522AtmosEastReactor
-        82,68: RMCAreaLv522AtmosEastReactor
-        82,69: RMCAreaLv522AtmosEastReactor
-        82,70: RMCAreaLv522AtmosEastReactor
-        82,71: RMCAreaLv522AtmosEastReactor
-        82,72: RMCAreaLv522AtmosEastReactor
-        82,73: RMCAreaLv522AtmosEastReactor
-        82,74: RMCAreaLv522AtmosEastReactor
-        82,75: RMCAreaLv522AtmosEastReactor
-        82,76: RMCAreaLv522AtmosEastReactor
-        82,77: RMCAreaLv522AtmosEastReactor
-        82,78: RMCAreaLv522AtmosEastReactor
-        82,79: RMCAreaLv522AtmosEastReactor
-        82,80: RMCAreaLv522AtmosEastReactor
-        82,81: RMCAreaLv522AtmosEastReactor
-        82,82: RMCAreaLv522AtmosEastReactor
-        82,83: RMCAreaLv522AtmosEastReactor
-        82,84: RMCAreaLv522AtmosEastReactor
-        82,85: RMCAreaLv522AtmosEastReactor
-        82,86: RMCAreaLv522AtmosEastReactor
-        82,87: RMCAreaLv522AtmosEastReactor
-        82,88: RMCAreaLv522AtmosEastReactor
-        82,89: RMCAreaLv522AtmosEastReactor
-        82,90: RMCAreaLv522AtmosEastReactor
+        82,66: RMCAreaBosenmoriBashoSewageSystem
+        82,67: RMCAreaBosenmoriBashoSewageSystem
+        82,68: RMCAreaBosenmoriBashoSewageSystem
+        82,69: RMCAreaBosenmoriBashoSewageSystem
+        82,70: RMCAreaBosenmoriBashoSewageSystem
+        82,71: RMCAreaBosenmoriBashoSewageSystem
+        82,72: RMCAreaBosenmoriBashoSewageSystem
+        82,73: RMCAreaBosenmoriBashoSewageSystem
+        82,74: RMCAreaBosenmoriBashoSewageSystem
+        82,75: RMCAreaBosenmoriBashoSewageSystem
+        82,76: RMCAreaBosenmoriBashoSewageSystem
+        82,77: RMCAreaBosenmoriBashoSewageSystem
+        82,78: RMCAreaBosenmoriBashoSewageSystem
+        82,79: RMCAreaBosenmoriBashoSewageSystem
+        82,80: RMCAreaBosenmoriBashoSewageSystem
+        82,81: RMCAreaBosenmoriBashoSewageSystem
+        82,82: RMCAreaBosenmoriBashoSewageSystem
+        82,83: RMCAreaBosenmoriBashoSewageSystem
+        82,84: RMCAreaBosenmoriBashoSewageSystem
+        82,85: RMCAreaBosenmoriBashoSewageSystem
+        82,86: RMCAreaBosenmoriBashoSewageSystem
+        82,87: RMCAreaBosenmoriBashoSewageSystem
+        82,88: RMCAreaBosenmoriBashoSewageSystem
+        82,89: RMCAreaBosenmoriBashoSewageSystem
+        82,90: RMCAreaBosenmoriBashoSewageSystem
         82,91: RMCAreaLv522AtmosEastReactor
         82,92: RMCAreaLv522AtmosEastReactor
         82,93: RMCAreaLv522AtmosEastReactor
@@ -2810,36 +2810,36 @@ entities:
         82,95: RMCAreaLv522AtmosEastReactor
         82,96: RMCAreaLv522AtmosEastReactor
         82,97: RMCAreaLv522AtmosEastReactor
-        82,98: RMCAreaLv522AtmosEastReactor
-        82,99: RMCAreaLv522AtmosEastReactor
-        82,100: RMCAreaLv522AtmosEastReactor
+        82,98: RMCAreaBosenmoriBashoSewageSystem
+        82,99: RMCAreaBosenmoriBashoSewageSystem
+        82,100: RMCAreaBosenmoriBashoSewageSystem
         82,101: RMCAreaLv522Oob
         82,102: RMCAreaLv522Oob
         83,65: RMCAreaLv522Oob
-        83,66: RMCAreaLv522AtmosEastReactor
-        83,67: RMCAreaLv522AtmosEastReactor
-        83,68: RMCAreaLv522AtmosEastReactor
-        83,69: RMCAreaLv522AtmosEastReactor
-        83,70: RMCAreaLv522AtmosEastReactor
-        83,71: RMCAreaLv522AtmosEastReactor
-        83,72: RMCAreaLv522AtmosEastReactor
-        83,73: RMCAreaLv522AtmosEastReactor
-        83,74: RMCAreaLv522AtmosEastReactor
-        83,75: RMCAreaLv522AtmosEastReactor
-        83,76: RMCAreaLv522AtmosEastReactor
-        83,77: RMCAreaLv522AtmosEastReactor
-        83,78: RMCAreaLv522AtmosEastReactor
-        83,79: RMCAreaLv522AtmosEastReactor
-        83,80: RMCAreaLv522AtmosEastReactor
-        83,81: RMCAreaLv522AtmosEastReactor
-        83,82: RMCAreaLv522AtmosEastReactor
-        83,83: RMCAreaLv522AtmosEastReactor
-        83,84: RMCAreaLv522AtmosEastReactor
-        83,85: RMCAreaLv522AtmosEastReactor
-        83,86: RMCAreaLv522AtmosEastReactor
-        83,87: RMCAreaLv522AtmosEastReactor
-        83,88: RMCAreaLv522AtmosEastReactor
-        83,89: RMCAreaLv522AtmosEastReactor
+        83,66: RMCAreaBosenmoriBashoSewageSystem
+        83,67: RMCAreaBosenmoriBashoSewageSystem
+        83,68: RMCAreaBosenmoriBashoSewageSystem
+        83,69: RMCAreaBosenmoriBashoSewageSystem
+        83,70: RMCAreaBosenmoriBashoSewageSystem
+        83,71: RMCAreaBosenmoriBashoSewageSystem
+        83,72: RMCAreaBosenmoriBashoSewageSystem
+        83,73: RMCAreaBosenmoriBashoSewageSystem
+        83,74: RMCAreaBosenmoriBashoSewageSystem
+        83,75: RMCAreaBosenmoriBashoSewageSystem
+        83,76: RMCAreaBosenmoriBashoSewageSystem
+        83,77: RMCAreaBosenmoriBashoSewageSystem
+        83,78: RMCAreaBosenmoriBashoSewageSystem
+        83,79: RMCAreaBosenmoriBashoSewageSystem
+        83,80: RMCAreaBosenmoriBashoSewageSystem
+        83,81: RMCAreaBosenmoriBashoSewageSystem
+        83,82: RMCAreaBosenmoriBashoSewageSystem
+        83,83: RMCAreaBosenmoriBashoSewageSystem
+        83,84: RMCAreaBosenmoriBashoSewageSystem
+        83,85: RMCAreaBosenmoriBashoSewageSystem
+        83,86: RMCAreaBosenmoriBashoSewageSystem
+        83,87: RMCAreaBosenmoriBashoSewageSystem
+        83,88: RMCAreaBosenmoriBashoSewageSystem
+        83,89: RMCAreaBosenmoriBashoSewageSystem
         83,90: RMCAreaLv522AtmosEastReactor
         83,91: RMCAreaLv522AtmosEastReactor
         83,92: RMCAreaLv522AtmosEastReactor
@@ -2848,9 +2848,9 @@ entities:
         83,95: RMCAreaLv522AtmosEastReactor
         83,96: RMCAreaLv522AtmosEastReactor
         83,97: RMCAreaLv522AtmosEastReactor
-        83,98: RMCAreaLv522AtmosEastReactor
-        83,99: RMCAreaLv522AtmosEastReactor
-        83,100: RMCAreaLv522AtmosEastReactor
+        83,98: RMCAreaBosenmoriBashoSewageSystem
+        83,99: RMCAreaBosenmoriBashoSewageSystem
+        83,100: RMCAreaBosenmoriBashoSewageSystem
         83,101: RMCAreaLv522Oob
         83,102: RMCAreaLv522Oob
         84,65: RMCAreaLv522Oob
@@ -2886,9 +2886,9 @@ entities:
         84,95: RMCAreaLv522AtmosEastReactor
         84,96: RMCAreaLv522AtmosEastReactor
         84,97: RMCAreaLv522AtmosEastReactor
-        84,98: RMCAreaLv522AtmosEastReactor
-        84,99: RMCAreaLv522AtmosEastReactor
-        84,100: RMCAreaLv522AtmosEastReactor
+        84,98: RMCAreaBosenmoriBashoSewageSystem
+        84,99: RMCAreaBosenmoriBashoSewageSystem
+        84,100: RMCAreaBosenmoriBashoSewageSystem
         84,101: RMCAreaLv522Oob
         84,102: RMCAreaLv522Oob
         85,65: RMCAreaLv522Oob
@@ -2924,9 +2924,9 @@ entities:
         85,95: RMCAreaLv522AtmosEastReactor
         85,96: RMCAreaLv522AtmosEastReactor
         85,97: RMCAreaLv522AtmosEastReactor
-        85,98: RMCAreaLv522AtmosEastReactor
-        85,99: RMCAreaLv522AtmosEastReactor
-        85,100: RMCAreaLv522AtmosEastReactor
+        85,98: RMCAreaBosenmoriBashoSewageSystem
+        85,99: RMCAreaBosenmoriBashoSewageSystem
+        85,100: RMCAreaBosenmoriBashoSewageSystem
         85,101: RMCAreaLv522Oob
         85,102: RMCAreaLv522Oob
         86,65: RMCAreaLv522Oob
@@ -2962,9 +2962,9 @@ entities:
         86,95: RMCAreaLv522AtmosEastReactor
         86,96: RMCAreaLv522AtmosEastReactor
         86,97: RMCAreaLv522AtmosEastReactor
-        86,98: RMCAreaLv522AtmosEastReactor
-        86,99: RMCAreaLv522AtmosEastReactor
-        86,100: RMCAreaLv522AtmosEastReactor
+        86,98: RMCAreaBosenmoriBashoSewageSystem
+        86,99: RMCAreaBosenmoriBashoSewageSystem
+        86,100: RMCAreaBosenmoriBashoSewageSystem
         86,101: RMCAreaLv522Oob
         86,102: RMCAreaLv522Oob
         87,65: RMCAreaLv522Oob
@@ -2993,16 +2993,16 @@ entities:
         87,88: RMCAreaLv522AtmosEastReactor
         87,89: RMCAreaLv522AtmosEastReactor
         87,90: RMCAreaLv522AtmosEastReactor
-        87,91: RMCAreaLv522AtmosEastReactor
-        87,92: RMCAreaLv522AtmosEastReactor
-        87,93: RMCAreaLv522AtmosEastReactor
-        87,94: RMCAreaLv522AtmosEastReactor
-        87,95: RMCAreaLv522AtmosEastReactor
-        87,96: RMCAreaLv522AtmosEastReactor
-        87,97: RMCAreaLv522AtmosEastReactor
-        87,98: RMCAreaLv522AtmosEastReactor
-        87,99: RMCAreaLv522AtmosEastReactor
-        87,100: RMCAreaLv522AtmosEastReactor
+        87,91: RMCAreaBosenmoriBashoSewageSystem
+        87,92: RMCAreaBosenmoriBashoSewageSystem
+        87,93: RMCAreaBosenmoriBashoSewageSystem
+        87,94: RMCAreaBosenmoriBashoSewageSystem
+        87,95: RMCAreaBosenmoriBashoSewageSystem
+        87,96: RMCAreaBosenmoriBashoSewageSystem
+        87,97: RMCAreaBosenmoriBashoSewageSystem
+        87,98: RMCAreaBosenmoriBashoSewageSystem
+        87,99: RMCAreaBosenmoriBashoSewageSystem
+        87,100: RMCAreaBosenmoriBashoSewageSystem
         87,101: RMCAreaLv522Oob
         87,102: RMCAreaLv522Oob
         88,65: RMCAreaLv522Oob
@@ -3031,16 +3031,16 @@ entities:
         88,88: RMCAreaLv522AtmosEastReactor
         88,89: RMCAreaLv522AtmosEastReactor
         88,90: RMCAreaLv522AtmosEastReactor
-        88,91: RMCAreaLv522AtmosEastReactor
-        88,92: RMCAreaLv522AtmosEastReactor
-        88,93: RMCAreaLv522AtmosEastReactor
-        88,94: RMCAreaLv522AtmosEastReactor
-        88,95: RMCAreaLv522AtmosEastReactor
-        88,96: RMCAreaLv522AtmosEastReactor
-        88,97: RMCAreaLv522AtmosEastReactor
-        88,98: RMCAreaLv522AtmosEastReactor
-        88,99: RMCAreaLv522AtmosEastReactor
-        88,100: RMCAreaLv522AtmosEastReactor
+        88,91: RMCAreaBosenmoriBashoSewageSystem
+        88,92: RMCAreaBosenmoriBashoSewageSystem
+        88,93: RMCAreaBosenmoriBashoSewageSystem
+        88,94: RMCAreaBosenmoriBashoSewageSystem
+        88,95: RMCAreaBosenmoriBashoSewageSystem
+        88,96: RMCAreaBosenmoriBashoSewageSystem
+        88,97: RMCAreaBosenmoriBashoSewageSystem
+        88,98: RMCAreaBosenmoriBashoSewageSystem
+        88,99: RMCAreaBosenmoriBashoSewageSystem
+        88,100: RMCAreaBosenmoriBashoSewageSystem
         88,101: RMCAreaLv522Oob
         88,102: RMCAreaLv522Oob
         89,65: RMCAreaLv522Oob
@@ -3069,16 +3069,16 @@ entities:
         89,88: RMCAreaLv522AtmosEastReactor
         89,89: RMCAreaLv522AtmosEastReactor
         89,90: RMCAreaLv522AtmosEastReactor
-        89,91: RMCAreaLv522AtmosEastReactor
-        89,92: RMCAreaLv522AtmosEastReactor
-        89,93: RMCAreaLv522AtmosEastReactor
-        89,94: RMCAreaLv522AtmosEastReactor
-        89,95: RMCAreaLv522AtmosEastReactor
-        89,96: RMCAreaLv522AtmosEastReactor
-        89,97: RMCAreaLv522AtmosEastReactor
-        89,98: RMCAreaLv522AtmosEastReactor
-        89,99: RMCAreaLv522AtmosEastReactor
-        89,100: RMCAreaLv522AtmosEastReactor
+        89,91: RMCAreaBosenmoriBashoSewageSystem
+        89,92: RMCAreaBosenmoriBashoSewageSystem
+        89,93: RMCAreaBosenmoriBashoSewageSystem
+        89,94: RMCAreaBosenmoriBashoSewageSystem
+        89,95: RMCAreaBosenmoriBashoSewageSystem
+        89,96: RMCAreaBosenmoriBashoSewageSystem
+        89,97: RMCAreaBosenmoriBashoSewageSystem
+        89,98: RMCAreaBosenmoriBashoSewageSystem
+        89,99: RMCAreaBosenmoriBashoSewageSystem
+        89,100: RMCAreaBosenmoriBashoSewageSystem
         89,101: RMCAreaLv522Oob
         89,102: RMCAreaLv522Oob
         90,65: RMCAreaLv522Oob
@@ -3107,16 +3107,16 @@ entities:
         90,88: RMCAreaLv522AtmosEastReactor
         90,89: RMCAreaLv522AtmosEastReactor
         90,90: RMCAreaLv522AtmosEastReactor
-        90,91: RMCAreaLv522AtmosEastReactor
-        90,92: RMCAreaLv522AtmosEastReactor
-        90,93: RMCAreaLv522AtmosEastReactor
-        90,94: RMCAreaLv522AtmosEastReactor
-        90,95: RMCAreaLv522AtmosEastReactor
-        90,96: RMCAreaLv522AtmosEastReactor
-        90,97: RMCAreaLv522AtmosEastReactor
-        90,98: RMCAreaLv522AtmosEastReactor
-        90,99: RMCAreaLv522AtmosEastReactor
-        90,100: RMCAreaLv522AtmosEastReactor
+        90,91: RMCAreaBosenmoriBashoSewageSystem
+        90,92: RMCAreaBosenmoriBashoSewageSystem
+        90,93: RMCAreaBosenmoriBashoSewageSystem
+        90,94: RMCAreaBosenmoriBashoSewageSystem
+        90,95: RMCAreaBosenmoriBashoSewageSystem
+        90,96: RMCAreaBosenmoriBashoSewageSystem
+        90,97: RMCAreaBosenmoriBashoSewageSystem
+        90,98: RMCAreaBosenmoriBashoSewageSystem
+        90,99: RMCAreaBosenmoriBashoSewageSystem
+        90,100: RMCAreaBosenmoriBashoSewageSystem
         90,101: RMCAreaLv522Oob
         90,102: RMCAreaLv522Oob
         91,65: RMCAreaLv522Oob
@@ -3146,15 +3146,15 @@ entities:
         91,89: RMCAreaLv522AtmosEastReactor
         91,90: RMCAreaLv522AtmosEastReactor
         91,91: RMCAreaLv522AtmosEastReactor
-        91,92: RMCAreaLv522AtmosEastReactor
-        91,93: RMCAreaLv522AtmosEastReactor
-        91,94: RMCAreaLv522AtmosEastReactor
-        91,95: RMCAreaLv522AtmosEastReactor
-        91,96: RMCAreaLv522AtmosEastReactor
-        91,97: RMCAreaLv522AtmosEastReactor
-        91,98: RMCAreaLv522AtmosEastReactor
-        91,99: RMCAreaLv522AtmosEastReactor
-        91,100: RMCAreaLv522AtmosEastReactor
+        91,92: RMCAreaBosenmoriBashoSewageSystem
+        91,93: RMCAreaBosenmoriBashoSewageSystem
+        91,94: RMCAreaBosenmoriBashoSewageSystem
+        91,95: RMCAreaBosenmoriBashoSewageSystem
+        91,96: RMCAreaBosenmoriBashoSewageSystem
+        91,97: RMCAreaBosenmoriBashoSewageSystem
+        91,98: RMCAreaBosenmoriBashoSewageSystem
+        91,99: RMCAreaBosenmoriBashoSewageSystem
+        91,100: RMCAreaBosenmoriBashoSewageSystem
         91,101: RMCAreaLv522Oob
         91,102: RMCAreaLv522Oob
         92,65: RMCAreaLv522Oob
@@ -3184,15 +3184,15 @@ entities:
         92,89: RMCAreaLv522AtmosEastReactor
         92,90: RMCAreaLv522AtmosEastReactor
         92,91: RMCAreaLv522AtmosEastReactor
-        92,92: RMCAreaLv522AtmosEastReactor
-        92,93: RMCAreaLv522AtmosEastReactor
-        92,94: RMCAreaLv522AtmosEastReactor
-        92,95: RMCAreaLv522AtmosEastReactor
-        92,96: RMCAreaLv522AtmosEastReactor
-        92,97: RMCAreaLv522AtmosEastReactor
-        92,98: RMCAreaLv522AtmosEastReactor
-        92,99: RMCAreaLv522AtmosEastReactor
-        92,100: RMCAreaLv522AtmosEastReactor
+        92,92: RMCAreaBosenmoriBashoSewageSystem
+        92,93: RMCAreaBosenmoriBashoSewageSystem
+        92,94: RMCAreaBosenmoriBashoSewageSystem
+        92,95: RMCAreaBosenmoriBashoSewageSystem
+        92,96: RMCAreaBosenmoriBashoSewageSystem
+        92,97: RMCAreaBosenmoriBashoSewageSystem
+        92,98: RMCAreaBosenmoriBashoSewageSystem
+        92,99: RMCAreaBosenmoriBashoSewageSystem
+        92,100: RMCAreaBosenmoriBashoSewageSystem
         92,101: RMCAreaLv522Oob
         92,102: RMCAreaLv522Oob
         93,65: RMCAreaLv522Oob
@@ -3222,15 +3222,15 @@ entities:
         93,89: RMCAreaLv522AtmosEastReactor
         93,90: RMCAreaLv522AtmosEastReactor
         93,91: RMCAreaLv522AtmosEastReactor
-        93,92: RMCAreaLv522AtmosEastReactor
-        93,93: RMCAreaLv522AtmosEastReactor
-        93,94: RMCAreaLv522AtmosEastReactor
-        93,95: RMCAreaLv522AtmosEastReactor
-        93,96: RMCAreaLv522AtmosEastReactor
-        93,97: RMCAreaLv522AtmosEastReactor
-        93,98: RMCAreaLv522AtmosEastReactor
-        93,99: RMCAreaLv522AtmosEastReactor
-        93,100: RMCAreaLv522AtmosEastReactor
+        93,92: RMCAreaBosenmoriBashoSewageSystem
+        93,93: RMCAreaBosenmoriBashoSewageSystem
+        93,94: RMCAreaBosenmoriBashoSewageSystem
+        93,95: RMCAreaBosenmoriBashoSewageSystem
+        93,96: RMCAreaBosenmoriBashoSewageSystem
+        93,97: RMCAreaBosenmoriBashoSewageSystem
+        93,98: RMCAreaBosenmoriBashoSewageSystem
+        93,99: RMCAreaBosenmoriBashoSewageSystem
+        93,100: RMCAreaBosenmoriBashoSewageSystem
         93,101: RMCAreaLv522Oob
         93,102: RMCAreaLv522Oob
         94,65: RMCAreaLv522Oob
@@ -3260,15 +3260,15 @@ entities:
         94,89: RMCAreaLv522AtmosEastReactor
         94,90: RMCAreaLv522AtmosEastReactor
         94,91: RMCAreaLv522Oob
-        94,92: RMCAreaLv522AtmosEastReactor
-        94,93: RMCAreaLv522AtmosEastReactor
-        94,94: RMCAreaLv522AtmosEastReactor
-        94,95: RMCAreaLv522AtmosEastReactor
-        94,96: RMCAreaLv522AtmosEastReactor
-        94,97: RMCAreaLv522AtmosEastReactor
-        94,98: RMCAreaLv522AtmosEastReactor
-        94,99: RMCAreaLv522AtmosEastReactor
-        94,100: RMCAreaLv522AtmosEastReactor
+        94,92: RMCAreaBosenmoriBashoSewageSystem
+        94,93: RMCAreaBosenmoriBashoSewageSystem
+        94,94: RMCAreaBosenmoriBashoSewageSystem
+        94,95: RMCAreaBosenmoriBashoSewageSystem
+        94,96: RMCAreaBosenmoriBashoSewageSystem
+        94,97: RMCAreaBosenmoriBashoSewageSystem
+        94,98: RMCAreaBosenmoriBashoSewageSystem
+        94,99: RMCAreaBosenmoriBashoSewageSystem
+        94,100: RMCAreaBosenmoriBashoSewageSystem
         94,101: RMCAreaLv522Oob
         94,102: RMCAreaLv522Oob
         95,65: RMCAreaLv522Oob
@@ -3298,11 +3298,11 @@ entities:
         95,89: RMCAreaLv522AtmosEastReactor
         95,90: RMCAreaLv522AtmosEastReactor
         95,91: RMCAreaLv522Oob
-        95,92: RMCAreaLv522AtmosEastReactor
-        95,93: RMCAreaLv522AtmosEastReactor
-        95,94: RMCAreaLv522AtmosEastReactor
-        95,95: RMCAreaLv522AtmosEastReactor
-        95,96: RMCAreaLv522AtmosEastReactor
+        95,92: RMCAreaBosenmoriBashoSewageSystem
+        95,93: RMCAreaBosenmoriBashoSewageSystem
+        95,94: RMCAreaBosenmoriBashoSewageSystem
+        95,95: RMCAreaBosenmoriBashoSewageSystem
+        95,96: RMCAreaBosenmoriBashoSewageSystem
         95,97: RMCAreaLv522Oob
         95,98: RMCAreaLv522Oob
         95,99: RMCAreaLv522Oob
@@ -3385,6 +3385,9 @@ entities:
         97,100: RMCAreaLv522Oob
         97,101: RMCAreaLv522Oob
         97,102: RMCAreaLv522Oob
+    - type: Shuttle
+      dampingModifier: 0.25
+    - type: ZLevelsLaddersCache
 - proto: ActionToggleInternals
   entities:
   - uid: 30855
@@ -10189,13 +10192,6 @@ entities:
     - type: Transform
       pos: 22.288086,89.74162
       parent: 1
-- proto: RMCMechPowerLoaderWreckageGreen
-  entities:
-  - uid: 49
-    components:
-    - type: Transform
-      pos: -34,-27
-      parent: 1
 - proto: RMCNonToxicToxicWaterDeep
   entities:
   - uid: 967
@@ -11266,716 +11262,6 @@ entities:
     - type: Transform
       pos: 52.813633,93.52635
       parent: 1
-- proto: RMCSpawnerRandomCrateLoot
-  entities:
-  - uid: 4
-    components:
-    - type: Transform
-      anchored: False
-      pos: -32.5,43.5
-      parent: 1
-  - uid: 5
-    components:
-    - type: Transform
-      anchored: False
-      pos: -56.5,26.5
-      parent: 1
-  - uid: 6
-    components:
-    - type: Transform
-      anchored: False
-      pos: -70.5,-68.5
-      parent: 1
-  - uid: 13
-    components:
-    - type: Transform
-      anchored: False
-      pos: -57.5,28.5
-      parent: 1
-  - uid: 14
-    components:
-    - type: Transform
-      anchored: False
-      pos: -58.5,-75.5
-      parent: 1
-  - uid: 16
-    components:
-    - type: Transform
-      anchored: False
-      pos: -87.5,-66.5
-      parent: 1
-  - uid: 17
-    components:
-    - type: Transform
-      anchored: False
-      pos: -85.5,-64.5
-      parent: 1
-  - uid: 28
-    components:
-    - type: Transform
-      anchored: False
-      pos: -74.5,53.5
-      parent: 1
-  - uid: 29
-    components:
-    - type: Transform
-      anchored: False
-      pos: -62.5,50.5
-      parent: 1
-  - uid: 39
-    components:
-    - type: Transform
-      anchored: False
-      pos: -54.5,-79.5
-      parent: 1
-  - uid: 41
-    components:
-    - type: Transform
-      anchored: False
-      pos: -41.5,63.5
-      parent: 1
-  - uid: 45
-    components:
-    - type: Transform
-      anchored: False
-      pos: -60.5,50.5
-      parent: 1
-  - uid: 46
-    components:
-    - type: Transform
-      anchored: False
-      pos: -76.5,20.5
-      parent: 1
-  - uid: 47
-    components:
-    - type: Transform
-      anchored: False
-      pos: -48.5,-95.5
-      parent: 1
-  - uid: 50
-    components:
-    - type: Transform
-      anchored: False
-      pos: -63.5,-89.5
-      parent: 1
-  - uid: 53
-    components:
-    - type: Transform
-      anchored: False
-      pos: -78.5,-22.5
-      parent: 1
-  - uid: 54
-    components:
-    - type: Transform
-      anchored: False
-      pos: -75.5,-37.5
-      parent: 1
-  - uid: 59
-    components:
-    - type: Transform
-      anchored: False
-      pos: -63.5,-84.5
-      parent: 1
-  - uid: 67
-    components:
-    - type: Transform
-      anchored: False
-      pos: -38.5,52.5
-      parent: 1
-  - uid: 68
-    components:
-    - type: Transform
-      anchored: False
-      pos: -34.5,56.5
-      parent: 1
-  - uid: 73
-    components:
-    - type: Transform
-      anchored: False
-      pos: -75.5,-40.5
-      parent: 1
-  - uid: 80
-    components:
-    - type: Transform
-      anchored: False
-      pos: -75.5,-39.5
-      parent: 1
-  - uid: 85
-    components:
-    - type: Transform
-      anchored: False
-      pos: -74.5,-39.5
-      parent: 1
-  - uid: 86
-    components:
-    - type: Transform
-      anchored: False
-      pos: -69.5,-16.5
-      parent: 1
-  - uid: 88
-    components:
-    - type: Transform
-      anchored: False
-      pos: -53.5,-78.5
-      parent: 1
-  - uid: 89
-    components:
-    - type: Transform
-      anchored: False
-      pos: -54.5,-78.5
-      parent: 1
-  - uid: 90
-    components:
-    - type: Transform
-      anchored: False
-      pos: -55.5,-79.5
-      parent: 1
-  - uid: 91
-    components:
-    - type: Transform
-      anchored: False
-      pos: -68.5,-87.5
-      parent: 1
-  - uid: 92
-    components:
-    - type: Transform
-      anchored: False
-      pos: -60.5,-90.5
-      parent: 1
-  - uid: 93
-    components:
-    - type: Transform
-      anchored: False
-      pos: -61.5,-92.5
-      parent: 1
-  - uid: 94
-    components:
-    - type: Transform
-      anchored: False
-      pos: -63.5,45.5
-      parent: 1
-  - uid: 95
-    components:
-    - type: Transform
-      anchored: False
-      pos: -70.5,53.5
-      parent: 1
-  - uid: 97
-    components:
-    - type: Transform
-      anchored: False
-      pos: -56.5,-79.5
-      parent: 1
-  - uid: 98
-    components:
-    - type: Transform
-      anchored: False
-      pos: -63.5,44.5
-      parent: 1
-  - uid: 99
-    components:
-    - type: Transform
-      anchored: False
-      pos: -84.5,-63.5
-      parent: 1
-  - uid: 100
-    components:
-    - type: Transform
-      anchored: False
-      pos: -84.5,-59.5
-      parent: 1
-  - uid: 101
-    components:
-    - type: Transform
-      anchored: False
-      pos: -87.5,-63.5
-      parent: 1
-  - uid: 102
-    components:
-    - type: Transform
-      anchored: False
-      pos: -69.5,-20.5
-      parent: 1
-  - uid: 106
-    components:
-    - type: Transform
-      anchored: False
-      pos: -75.5,-15.5
-      parent: 1
-  - uid: 111
-    components:
-    - type: Transform
-      anchored: False
-      pos: -88.5,-53.5
-      parent: 1
-  - uid: 116
-    components:
-    - type: Transform
-      anchored: False
-      pos: -84.5,-60.5
-      parent: 1
-  - uid: 117
-    components:
-    - type: Transform
-      anchored: False
-      pos: -69.5,-63.5
-      parent: 1
-  - uid: 118
-    components:
-    - type: Transform
-      anchored: False
-      pos: -70.5,-29.5
-      parent: 1
-  - uid: 120
-    components:
-    - type: Transform
-      anchored: False
-      pos: -42.5,65.5
-      parent: 1
-  - uid: 128
-    components:
-    - type: Transform
-      anchored: False
-      pos: -76.5,19.5
-      parent: 1
-  - uid: 129
-    components:
-    - type: Transform
-      anchored: False
-      pos: -77.5,19.5
-      parent: 1
-  - uid: 130
-    components:
-    - type: Transform
-      anchored: False
-      pos: -76.5,21.5
-      parent: 1
-  - uid: 131
-    components:
-    - type: Transform
-      anchored: False
-      pos: -77.5,21.5
-      parent: 1
-  - uid: 132
-    components:
-    - type: Transform
-      anchored: False
-      pos: -76.5,52.5
-      parent: 1
-  - uid: 133
-    components:
-    - type: Transform
-      anchored: False
-      pos: -75.5,-43.5
-      parent: 1
-  - uid: 134
-    components:
-    - type: Transform
-      anchored: False
-      pos: -76.5,53.5
-      parent: 1
-  - uid: 135
-    components:
-    - type: Transform
-      anchored: False
-      pos: -67.5,52.5
-      parent: 1
-  - uid: 136
-    components:
-    - type: Transform
-      anchored: False
-      pos: -72.5,52.5
-      parent: 1
-  - uid: 137
-    components:
-    - type: Transform
-      anchored: False
-      pos: -68.5,-16.5
-      parent: 1
-  - uid: 138
-    components:
-    - type: Transform
-      anchored: False
-      pos: -62.5,53.5
-      parent: 1
-  - uid: 139
-    components:
-    - type: Transform
-      anchored: False
-      pos: -63.5,51.5
-      parent: 1
-  - uid: 140
-    components:
-    - type: Transform
-      anchored: False
-      pos: -58.5,52.5
-      parent: 1
-  - uid: 141
-    components:
-    - type: Transform
-      anchored: False
-      pos: -61.5,50.5
-      parent: 1
-  - uid: 142
-    components:
-    - type: Transform
-      anchored: False
-      pos: -61.5,52.5
-      parent: 1
-  - uid: 143
-    components:
-    - type: Transform
-      anchored: False
-      pos: -60.5,52.5
-      parent: 1
-  - uid: 144
-    components:
-    - type: Transform
-      anchored: False
-      pos: -50.5,52.5
-      parent: 1
-  - uid: 145
-    components:
-    - type: Transform
-      anchored: False
-      pos: -56.5,25.5
-      parent: 1
-  - uid: 146
-    components:
-    - type: Transform
-      anchored: False
-      pos: -58.5,62.5
-      parent: 1
-  - uid: 147
-    components:
-    - type: Transform
-      anchored: False
-      pos: -51.5,56.5
-      parent: 1
-  - uid: 148
-    components:
-    - type: Transform
-      anchored: False
-      pos: -52.5,53.5
-      parent: 1
-  - uid: 149
-    components:
-    - type: Transform
-      anchored: False
-      pos: -51.5,52.5
-      parent: 1
-  - uid: 150
-    components:
-    - type: Transform
-      anchored: False
-      pos: -56.5,62.5
-      parent: 1
-  - uid: 151
-    components:
-    - type: Transform
-      anchored: False
-      pos: -44.5,51.5
-      parent: 1
-  - uid: 152
-    components:
-    - type: Transform
-      anchored: False
-      pos: -38.5,65.5
-      parent: 1
-  - uid: 227
-    components:
-    - type: Transform
-      anchored: False
-      pos: -84.5,-62.5
-      parent: 1
-  - uid: 228
-    components:
-    - type: Transform
-      anchored: False
-      pos: -84.5,-64.5
-      parent: 1
-  - uid: 229
-    components:
-    - type: Transform
-      anchored: False
-      pos: -84.5,-51.5
-      parent: 1
-  - uid: 230
-    components:
-    - type: Transform
-      anchored: False
-      pos: -59.5,-75.5
-      parent: 1
-  - uid: 231
-    components:
-    - type: Transform
-      anchored: False
-      pos: -58.5,-83.5
-      parent: 1
-  - uid: 232
-    components:
-    - type: Transform
-      anchored: False
-      pos: -55.5,-76.5
-      parent: 1
-  - uid: 233
-    components:
-    - type: Transform
-      anchored: False
-      pos: -57.5,-87.5
-      parent: 1
-  - uid: 234
-    components:
-    - type: Transform
-      anchored: False
-      pos: -59.5,-79.5
-      parent: 1
-  - uid: 235
-    components:
-    - type: Transform
-      anchored: False
-      pos: -58.5,-82.5
-      parent: 1
-  - uid: 236
-    components:
-    - type: Transform
-      anchored: False
-      pos: -46.5,-92.5
-      parent: 1
-  - uid: 237
-    components:
-    - type: Transform
-      anchored: False
-      pos: -55.5,-86.5
-      parent: 1
-  - uid: 239
-    components:
-    - type: Transform
-      anchored: False
-      pos: -56.5,-87.5
-      parent: 1
-  - uid: 240
-    components:
-    - type: Transform
-      anchored: False
-      pos: -62.5,-84.5
-      parent: 1
-  - uid: 241
-    components:
-    - type: Transform
-      anchored: False
-      pos: -70.5,-85.5
-      parent: 1
-  - uid: 242
-    components:
-    - type: Transform
-      anchored: False
-      pos: -62.5,-92.5
-      parent: 1
-  - uid: 243
-    components:
-    - type: Transform
-      anchored: False
-      pos: -61.5,-89.5
-      parent: 1
-  - uid: 247
-    components:
-    - type: Transform
-      anchored: False
-      pos: -38.5,66.5
-      parent: 1
-  - uid: 248
-    components:
-    - type: Transform
-      anchored: False
-      pos: -32.5,56.5
-      parent: 1
-  - uid: 249
-    components:
-    - type: Transform
-      anchored: False
-      pos: -42.5,63.5
-      parent: 1
-  - uid: 252
-    components:
-    - type: Transform
-      anchored: False
-      pos: -70.5,-14.5
-      parent: 1
-  - uid: 253
-    components:
-    - type: Transform
-      anchored: False
-      pos: -56.5,-76.5
-      parent: 1
-  - uid: 256
-    components:
-    - type: Transform
-      anchored: False
-      pos: -39.5,53.5
-      parent: 1
-  - uid: 257
-    components:
-    - type: Transform
-      anchored: False
-      pos: -43.5,52.5
-      parent: 1
-  - uid: 258
-    components:
-    - type: Transform
-      anchored: False
-      pos: -39.5,52.5
-      parent: 1
-  - uid: 259
-    components:
-    - type: Transform
-      anchored: False
-      pos: -33.5,43.5
-      parent: 1
-  - uid: 261
-    components:
-    - type: Transform
-      anchored: False
-      pos: -74.5,-37.5
-      parent: 1
-  - uid: 266
-    components:
-    - type: Transform
-      anchored: False
-      pos: -68.5,-85.5
-      parent: 1
-  - uid: 270
-    components:
-    - type: Transform
-      anchored: False
-      pos: -82.5,39.5
-      parent: 1
-  - uid: 276
-    components:
-    - type: Transform
-      anchored: False
-      pos: -81.5,-50.5
-      parent: 1
-  - uid: 310
-    components:
-    - type: Transform
-      anchored: False
-      pos: -64.5,42.5
-      parent: 1
-  - uid: 311
-    components:
-    - type: Transform
-      anchored: False
-      pos: -77.5,-14.5
-      parent: 1
-  - uid: 313
-    components:
-    - type: Transform
-      anchored: False
-      pos: -75.5,-42.5
-      parent: 1
-  - uid: 328
-    components:
-    - type: Transform
-      anchored: False
-      pos: -67.5,-67.5
-      parent: 1
-  - uid: 329
-    components:
-    - type: Transform
-      anchored: False
-      pos: -67.5,-66.5
-      parent: 1
-  - uid: 330
-    components:
-    - type: Transform
-      anchored: False
-      pos: -69.5,-68.5
-      parent: 1
-  - uid: 331
-    components:
-    - type: Transform
-      anchored: False
-      pos: -87.5,-67.5
-      parent: 1
-  - uid: 332
-    components:
-    - type: Transform
-      anchored: False
-      pos: -89.5,-53.5
-      parent: 1
-  - uid: 333
-    components:
-    - type: Transform
-      anchored: False
-      pos: -85.5,-52.5
-      parent: 1
-  - uid: 334
-    components:
-    - type: Transform
-      anchored: False
-      pos: -83.5,-51.5
-      parent: 1
-  - uid: 338
-    components:
-    - type: Transform
-      anchored: False
-      pos: -62.5,-89.5
-      parent: 1
-  - uid: 339
-    components:
-    - type: Transform
-      anchored: False
-      pos: -65.5,-92.5
-      parent: 1
-  - uid: 340
-    components:
-    - type: Transform
-      anchored: False
-      pos: -54.5,-75.5
-      parent: 1
-  - uid: 351
-    components:
-    - type: Transform
-      anchored: False
-      pos: -75.5,-36.5
-      parent: 1
-  - uid: 354
-    components:
-    - type: Transform
-      anchored: False
-      pos: -69.5,-15.5
-      parent: 1
-  - uid: 357
-    components:
-    - type: Transform
-      anchored: False
-      pos: -40.5,52.5
-      parent: 1
-  - uid: 361
-    components:
-    - type: Transform
-      anchored: False
-      pos: -39.5,66.5
-      parent: 1
-  - uid: 363
-    components:
-    - type: Transform
-      anchored: False
-      pos: -69.5,-13.5
-      parent: 1
-  - uid: 1884
-    components:
-    - type: Transform
-      anchored: False
-      pos: -75.5,-36.5
-      parent: 1
-  - uid: 3210
-    components:
-    - type: Transform
-      anchored: False
-      pos: -35.5,27.5
-      parent: 1
 - proto: RMCSpawnerRandomPowercell
   entities:
   - uid: 2125
@@ -12716,205 +12002,507 @@ entities:
       parent: 1
 - proto: RMCWallCorsat
   entities:
-  - uid: 304
+  - uid: 4
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -18.5,91.5
       parent: 1
-  - uid: 305
+  - uid: 5
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -20.5,88.5
       parent: 1
-  - uid: 495
+  - uid: 6
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -26.5,88.5
       parent: 1
-  - uid: 496
+  - uid: 10
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -26.5,89.5
       parent: 1
-  - uid: 497
+  - uid: 11
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -26.5,90.5
       parent: 1
-  - uid: 498
+  - uid: 12
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -21.5,91.5
       parent: 1
-  - uid: 502
+  - uid: 13
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -19.5,91.5
       parent: 1
-  - uid: 503
+  - uid: 14
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -21.5,93.5
       parent: 1
-  - uid: 504
+  - uid: 15
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -20.5,91.5
       parent: 1
-  - uid: 505
+  - uid: 16
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -20.5,89.5
       parent: 1
-  - uid: 511
+  - uid: 17
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -26.5,91.5
       parent: 1
-  - uid: 512
+  - uid: 18
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -26.5,92.5
       parent: 1
-  - uid: 513
+  - uid: 19
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -26.5,93.5
       parent: 1
-  - uid: 514
+  - uid: 20
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -26.5,94.5
       parent: 1
-  - uid: 515
+  - uid: 21
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -26.5,95.5
       parent: 1
-  - uid: 516
+  - uid: 22
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -26.5,96.5
       parent: 1
-  - uid: 571
+  - uid: 23
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -22.5,88.5
       parent: 1
-  - uid: 572
+  - uid: 24
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -21.5,96.5
       parent: 1
-  - uid: 576
+  - uid: 26
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -22.5,89.5
       parent: 1
-  - uid: 581
+  - uid: 27
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -20.5,90.5
       parent: 1
-  - uid: 594
+  - uid: 28
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -19.5,96.5
       parent: 1
-  - uid: 599
+  - uid: 29
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -20.5,96.5
       parent: 1
-  - uid: 619
+  - uid: 30
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -17.5,91.5
       parent: 1
-  - uid: 620
+  - uid: 31
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -17.5,92.5
       parent: 1
-  - uid: 621
+  - uid: 32
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -17.5,93.5
       parent: 1
-  - uid: 622
+  - uid: 33
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -17.5,94.5
       parent: 1
-  - uid: 623
+  - uid: 34
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -17.5,95.5
       parent: 1
-  - uid: 624
+  - uid: 35
     components:
     - type: Transform
-      rot: 3.141592653589793 rad
       pos: -17.5,96.5
       parent: 1
-- proto: RMCWallCorsatHull
-  entities:
-  - uid: 517
+  - uid: 36
     components:
     - type: Transform
       pos: -26.5,97.5
       parent: 1
-  - uid: 518
+  - uid: 37
     components:
     - type: Transform
       pos: -26.5,98.5
       parent: 1
-  - uid: 519
+  - uid: 38
     components:
     - type: Transform
       pos: -26.5,99.5
       parent: 1
-  - uid: 520
+  - uid: 39
     components:
     - type: Transform
       pos: -26.5,100.5
+      parent: 1
+  - uid: 48
+    components:
+    - type: Transform
+      pos: -19.5,90.5
+      parent: 1
+  - uid: 51
+    components:
+    - type: Transform
+      pos: -18.5,90.5
+      parent: 1
+  - uid: 57
+    components:
+    - type: Transform
+      pos: -17.5,90.5
+      parent: 1
+  - uid: 60
+    components:
+    - type: Transform
+      pos: -16.5,96.5
+      parent: 1
+  - uid: 61
+    components:
+    - type: Transform
+      pos: -16.5,97.5
+      parent: 1
+  - uid: 63
+    components:
+    - type: Transform
+      pos: -27.5,89.5
+      parent: 1
+  - uid: 64
+    components:
+    - type: Transform
+      pos: -19.5,89.5
+      parent: 1
+  - uid: 65
+    components:
+    - type: Transform
+      pos: -18.5,89.5
+      parent: 1
+  - uid: 66
+    components:
+    - type: Transform
+      pos: -17.5,89.5
+      parent: 1
+  - uid: 67
+    components:
+    - type: Transform
+      pos: -16.5,89.5
+      parent: 1
+  - uid: 68
+    components:
+    - type: Transform
+      pos: -15.5,89.5
+      parent: 1
+  - uid: 69
+    components:
+    - type: Transform
+      pos: -14.5,89.5
+      parent: 1
+  - uid: 70
+    components:
+    - type: Transform
+      pos: -27.5,90.5
+      parent: 1
+  - uid: 71
+    components:
+    - type: Transform
+      pos: -27.5,91.5
+      parent: 1
+  - uid: 72
+    components:
+    - type: Transform
+      pos: -27.5,92.5
+      parent: 1
+  - uid: 73
+    components:
+    - type: Transform
+      pos: -27.5,93.5
+      parent: 1
+  - uid: 74
+    components:
+    - type: Transform
+      pos: -27.5,94.5
+      parent: 1
+  - uid: 75
+    components:
+    - type: Transform
+      pos: -27.5,95.5
+      parent: 1
+  - uid: 76
+    components:
+    - type: Transform
+      pos: -27.5,96.5
+      parent: 1
+  - uid: 77
+    components:
+    - type: Transform
+      pos: -27.5,97.5
+      parent: 1
+  - uid: 78
+    components:
+    - type: Transform
+      pos: -27.5,98.5
+      parent: 1
+  - uid: 79
+    components:
+    - type: Transform
+      pos: -27.5,99.5
+      parent: 1
+  - uid: 80
+    components:
+    - type: Transform
+      pos: -27.5,100.5
+      parent: 1
+  - uid: 81
+    components:
+    - type: Transform
+      pos: -16.5,90.5
+      parent: 1
+  - uid: 82
+    components:
+    - type: Transform
+      pos: -16.5,91.5
+      parent: 1
+  - uid: 83
+    components:
+    - type: Transform
+      pos: -16.5,92.5
+      parent: 1
+  - uid: 84
+    components:
+    - type: Transform
+      pos: -16.5,93.5
+      parent: 1
+  - uid: 85
+    components:
+    - type: Transform
+      pos: -16.5,94.5
+      parent: 1
+  - uid: 86
+    components:
+    - type: Transform
+      pos: -16.5,95.5
+      parent: 1
+  - uid: 87
+    components:
+    - type: Transform
+      pos: -15.5,90.5
+      parent: 1
+  - uid: 88
+    components:
+    - type: Transform
+      pos: -15.5,91.5
+      parent: 1
+  - uid: 89
+    components:
+    - type: Transform
+      pos: -15.5,92.5
+      parent: 1
+  - uid: 90
+    components:
+    - type: Transform
+      pos: -15.5,93.5
+      parent: 1
+  - uid: 91
+    components:
+    - type: Transform
+      pos: -15.5,94.5
+      parent: 1
+  - uid: 92
+    components:
+    - type: Transform
+      pos: -15.5,95.5
+      parent: 1
+  - uid: 93
+    components:
+    - type: Transform
+      pos: -15.5,96.5
+      parent: 1
+  - uid: 94
+    components:
+    - type: Transform
+      pos: -14.5,90.5
+      parent: 1
+  - uid: 95
+    components:
+    - type: Transform
+      pos: -14.5,91.5
+      parent: 1
+  - uid: 96
+    components:
+    - type: Transform
+      pos: -14.5,92.5
+      parent: 1
+  - uid: 97
+    components:
+    - type: Transform
+      pos: -14.5,93.5
+      parent: 1
+  - uid: 98
+    components:
+    - type: Transform
+      pos: -14.5,94.5
+      parent: 1
+  - uid: 99
+    components:
+    - type: Transform
+      pos: -14.5,95.5
+      parent: 1
+  - uid: 100
+    components:
+    - type: Transform
+      pos: -13.5,92.5
+      parent: 1
+  - uid: 101
+    components:
+    - type: Transform
+      pos: -13.5,93.5
+      parent: 1
+  - uid: 102
+    components:
+    - type: Transform
+      pos: -13.5,94.5
+      parent: 1
+  - uid: 103
+    components:
+    - type: Transform
+      pos: -13.5,95.5
+      parent: 1
+  - uid: 104
+    components:
+    - type: Transform
+      pos: -12.5,93.5
+      parent: 1
+  - uid: 105
+    components:
+    - type: Transform
+      pos: -12.5,94.5
+      parent: 1
+  - uid: 106
+    components:
+    - type: Transform
+      pos: -11.5,93.5
+      parent: 1
+- proto: RMCWallCorsatHull
+  entities:
+  - uid: 40
+    components:
+    - type: Transform
+      pos: -19.5,99.5
+      parent: 1
+  - uid: 41
+    components:
+    - type: Transform
+      pos: -20.5,99.5
+      parent: 1
+  - uid: 42
+    components:
+    - type: Transform
+      pos: -20.5,98.5
+      parent: 1
+  - uid: 43
+    components:
+    - type: Transform
+      pos: -20.5,100.5
+      parent: 1
+  - uid: 44
+    components:
+    - type: Transform
+      pos: -19.5,100.5
+      parent: 1
+  - uid: 45
+    components:
+    - type: Transform
+      pos: -21.5,97.5
+      parent: 1
+  - uid: 46
+    components:
+    - type: Transform
+      pos: -21.5,101.5
+      parent: 1
+  - uid: 47
+    components:
+    - type: Transform
+      pos: -20.5,101.5
+      parent: 1
+  - uid: 49
+    components:
+    - type: Transform
+      pos: -19.5,98.5
+      parent: 1
+  - uid: 50
+    components:
+    - type: Transform
+      pos: -19.5,101.5
+      parent: 1
+  - uid: 52
+    components:
+    - type: Transform
+      pos: -20.5,97.5
+      parent: 1
+  - uid: 53
+    components:
+    - type: Transform
+      pos: -18.5,98.5
+      parent: 1
+  - uid: 54
+    components:
+    - type: Transform
+      pos: -18.5,99.5
+      parent: 1
+  - uid: 55
+    components:
+    - type: Transform
+      pos: -18.5,100.5
+      parent: 1
+  - uid: 56
+    components:
+    - type: Transform
+      pos: -18.5,101.5
+      parent: 1
+  - uid: 58
+    components:
+    - type: Transform
+      pos: -19.5,97.5
+      parent: 1
+  - uid: 59
+    components:
+    - type: Transform
+      pos: -17.5,98.5
+      parent: 1
+  - uid: 62
+    components:
+    - type: Transform
+      pos: -16.5,98.5
       parent: 1
   - uid: 521
     components:
     - type: Transform
       pos: -26.5,101.5
-      parent: 1
-  - uid: 523
-    components:
-    - type: Transform
-      pos: -19.5,99.5
       parent: 1
   - uid: 533
     components:
@@ -12926,165 +12514,20 @@ entities:
     - type: Transform
       pos: -24.5,101.5
       parent: 1
-  - uid: 548
-    components:
-    - type: Transform
-      pos: -20.5,99.5
-      parent: 1
   - uid: 553
     components:
     - type: Transform
       pos: -22.5,97.5
-      parent: 1
-  - uid: 555
-    components:
-    - type: Transform
-      pos: -20.5,98.5
       parent: 1
   - uid: 557
     components:
     - type: Transform
       pos: -23.5,101.5
       parent: 1
-  - uid: 564
-    components:
-    - type: Transform
-      pos: -20.5,100.5
-      parent: 1
-  - uid: 565
-    components:
-    - type: Transform
-      pos: -19.5,100.5
-      parent: 1
   - uid: 569
     components:
     - type: Transform
       pos: -22.5,101.5
-      parent: 1
-  - uid: 575
-    components:
-    - type: Transform
-      pos: -21.5,97.5
-      parent: 1
-  - uid: 580
-    components:
-    - type: Transform
-      pos: -21.5,101.5
-      parent: 1
-  - uid: 592
-    components:
-    - type: Transform
-      pos: -20.5,101.5
-      parent: 1
-  - uid: 593
-    components:
-    - type: Transform
-      pos: -19.5,90.5
-      parent: 1
-  - uid: 601
-    components:
-    - type: Transform
-      pos: -19.5,98.5
-      parent: 1
-  - uid: 604
-    components:
-    - type: Transform
-      pos: -19.5,101.5
-      parent: 1
-  - uid: 605
-    components:
-    - type: Transform
-      pos: -18.5,90.5
-      parent: 1
-  - uid: 611
-    components:
-    - type: Transform
-      pos: -20.5,97.5
-      parent: 1
-  - uid: 613
-    components:
-    - type: Transform
-      pos: -18.5,98.5
-      parent: 1
-  - uid: 614
-    components:
-    - type: Transform
-      pos: -18.5,99.5
-      parent: 1
-  - uid: 615
-    components:
-    - type: Transform
-      pos: -18.5,100.5
-      parent: 1
-  - uid: 617
-    components:
-    - type: Transform
-      pos: -18.5,101.5
-      parent: 1
-  - uid: 618
-    components:
-    - type: Transform
-      pos: -17.5,90.5
-      parent: 1
-  - uid: 625
-    components:
-    - type: Transform
-      pos: -19.5,97.5
-      parent: 1
-  - uid: 626
-    components:
-    - type: Transform
-      pos: -17.5,98.5
-      parent: 1
-  - uid: 627
-    components:
-    - type: Transform
-      pos: -16.5,96.5
-      parent: 1
-  - uid: 628
-    components:
-    - type: Transform
-      pos: -16.5,97.5
-      parent: 1
-  - uid: 629
-    components:
-    - type: Transform
-      pos: -16.5,98.5
-      parent: 1
-  - uid: 14469
-    components:
-    - type: Transform
-      pos: -27.5,89.5
-      parent: 1
-  - uid: 14496
-    components:
-    - type: Transform
-      pos: -19.5,89.5
-      parent: 1
-  - uid: 14500
-    components:
-    - type: Transform
-      pos: -18.5,89.5
-      parent: 1
-  - uid: 14502
-    components:
-    - type: Transform
-      pos: -17.5,89.5
-      parent: 1
-  - uid: 14504
-    components:
-    - type: Transform
-      pos: -16.5,89.5
-      parent: 1
-  - uid: 14509
-    components:
-    - type: Transform
-      pos: -15.5,89.5
-      parent: 1
-  - uid: 14512
-    components:
-    - type: Transform
-      pos: -14.5,89.5
       parent: 1
   - uid: 14514
     components:
@@ -16170,61 +15613,6 @@ entities:
     - type: Transform
       pos: 96.5,97.5
       parent: 1
-  - uid: 20523
-    components:
-    - type: Transform
-      pos: -27.5,90.5
-      parent: 1
-  - uid: 20524
-    components:
-    - type: Transform
-      pos: -27.5,91.5
-      parent: 1
-  - uid: 20525
-    components:
-    - type: Transform
-      pos: -27.5,92.5
-      parent: 1
-  - uid: 20526
-    components:
-    - type: Transform
-      pos: -27.5,93.5
-      parent: 1
-  - uid: 20527
-    components:
-    - type: Transform
-      pos: -27.5,94.5
-      parent: 1
-  - uid: 20528
-    components:
-    - type: Transform
-      pos: -27.5,95.5
-      parent: 1
-  - uid: 20529
-    components:
-    - type: Transform
-      pos: -27.5,96.5
-      parent: 1
-  - uid: 20530
-    components:
-    - type: Transform
-      pos: -27.5,97.5
-      parent: 1
-  - uid: 20531
-    components:
-    - type: Transform
-      pos: -27.5,98.5
-      parent: 1
-  - uid: 20532
-    components:
-    - type: Transform
-      pos: -27.5,99.5
-      parent: 1
-  - uid: 20533
-    components:
-    - type: Transform
-      pos: -27.5,100.5
-      parent: 1
   - uid: 20534
     components:
     - type: Transform
@@ -16245,36 +15633,6 @@ entities:
     - type: Transform
       pos: -17.5,101.5
       parent: 1
-  - uid: 20682
-    components:
-    - type: Transform
-      pos: -16.5,90.5
-      parent: 1
-  - uid: 20683
-    components:
-    - type: Transform
-      pos: -16.5,91.5
-      parent: 1
-  - uid: 20684
-    components:
-    - type: Transform
-      pos: -16.5,92.5
-      parent: 1
-  - uid: 20685
-    components:
-    - type: Transform
-      pos: -16.5,93.5
-      parent: 1
-  - uid: 20686
-    components:
-    - type: Transform
-      pos: -16.5,94.5
-      parent: 1
-  - uid: 20687
-    components:
-    - type: Transform
-      pos: -16.5,95.5
-      parent: 1
   - uid: 20691
     components:
     - type: Transform
@@ -16289,41 +15647,6 @@ entities:
     components:
     - type: Transform
       pos: -16.5,101.5
-      parent: 1
-  - uid: 20700
-    components:
-    - type: Transform
-      pos: -15.5,90.5
-      parent: 1
-  - uid: 20701
-    components:
-    - type: Transform
-      pos: -15.5,91.5
-      parent: 1
-  - uid: 20702
-    components:
-    - type: Transform
-      pos: -15.5,92.5
-      parent: 1
-  - uid: 20703
-    components:
-    - type: Transform
-      pos: -15.5,93.5
-      parent: 1
-  - uid: 20704
-    components:
-    - type: Transform
-      pos: -15.5,94.5
-      parent: 1
-  - uid: 20705
-    components:
-    - type: Transform
-      pos: -15.5,95.5
-      parent: 1
-  - uid: 20706
-    components:
-    - type: Transform
-      pos: -15.5,96.5
       parent: 1
   - uid: 20707
     components:
@@ -16349,36 +15672,6 @@ entities:
     components:
     - type: Transform
       pos: -15.5,101.5
-      parent: 1
-  - uid: 20716
-    components:
-    - type: Transform
-      pos: -14.5,90.5
-      parent: 1
-  - uid: 20717
-    components:
-    - type: Transform
-      pos: -14.5,91.5
-      parent: 1
-  - uid: 20718
-    components:
-    - type: Transform
-      pos: -14.5,92.5
-      parent: 1
-  - uid: 20719
-    components:
-    - type: Transform
-      pos: -14.5,93.5
-      parent: 1
-  - uid: 20720
-    components:
-    - type: Transform
-      pos: -14.5,94.5
-      parent: 1
-  - uid: 20721
-    components:
-    - type: Transform
-      pos: -14.5,95.5
       parent: 1
   - uid: 20722
     components:
@@ -16419,26 +15712,6 @@ entities:
     components:
     - type: Transform
       pos: -13.5,91.5
-      parent: 1
-  - uid: 20733
-    components:
-    - type: Transform
-      pos: -13.5,92.5
-      parent: 1
-  - uid: 20734
-    components:
-    - type: Transform
-      pos: -13.5,93.5
-      parent: 1
-  - uid: 20735
-    components:
-    - type: Transform
-      pos: -13.5,94.5
-      parent: 1
-  - uid: 20736
-    components:
-    - type: Transform
-      pos: -13.5,95.5
       parent: 1
   - uid: 20737
     components:
@@ -16484,16 +15757,6 @@ entities:
     components:
     - type: Transform
       pos: -12.5,92.5
-      parent: 1
-  - uid: 20750
-    components:
-    - type: Transform
-      pos: -12.5,93.5
-      parent: 1
-  - uid: 20751
-    components:
-    - type: Transform
-      pos: -12.5,94.5
       parent: 1
   - uid: 20752
     components:
@@ -16544,11 +15807,6 @@ entities:
     components:
     - type: Transform
       pos: -11.5,92.5
-      parent: 1
-  - uid: 20766
-    components:
-    - type: Transform
-      pos: -11.5,93.5
       parent: 1
   - uid: 20767
     components:
@@ -19780,6 +19038,11 @@ entities:
       parent: 1
 - proto: XenoTunnel
   entities:
+  - uid: 107
+    components:
+    - type: Transform
+      pos: 57.5,72.5
+      parent: 1
   - uid: 27128
     components:
     - type: Transform
