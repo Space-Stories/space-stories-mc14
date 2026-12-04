@@ -20,6 +20,7 @@ using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.UserInterface;
 using Content.Shared._RMC14.Vehicle;
 using Content.Shared._RMC14.Xenonids;
+using Content.Shared._Stories.Ordnance;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
@@ -332,6 +333,13 @@ public sealed class OrbitalCannonSystem : EntitySystem
                 Log.Info($"Orbital bombardment impact blocked by indestructible walls, no valid alternative found");
                 return;
             }
+        }
+
+        if (HasComp<OrdnanceCasingComponent>(ent))
+        {
+            var impact = new OrbitalBombardmentImpactEvent(coordinates);
+            RaiseLocalEvent(ent.Owner, ref impact);
+            return;
         }
 
         Spawn(ent.Comp.Explosion, coordinates);

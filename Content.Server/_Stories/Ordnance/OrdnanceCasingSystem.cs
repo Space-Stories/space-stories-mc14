@@ -4,6 +4,7 @@ using Content.Server._Stories.Ordnance.Explosion;
 using Content.Server.Explosion.Components;
 using Content.Server.Explosion.EntitySystems;
 using Content.Shared._RMC14.Explosion;
+using Content.Shared._RMC14.OrbitalCannon;
 using Content.Shared._Stories.Ordnance;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Explosion.Components;
@@ -50,6 +51,7 @@ public sealed class OrdnanceCasingSystem : EntitySystem
         SubscribeLocalEvent<OrdnanceCasingComponent, OrdnancePulseEvent>(OnPulse);
         SubscribeLocalEvent<OrdnanceCasingComponent, OrdnanceDetonateEvent>(OnDetonateEvent);
         SubscribeLocalEvent<OrdnanceCasingComponent, OrdnanceCasingLockedEvent>(OnCasingLocked);
+        SubscribeLocalEvent<OrdnanceCasingComponent, OrbitalBombardmentImpactEvent>(OnOrbitalBombardmentImpact);
 
         SubscribeLocalEvent<OrdnanceCustomWarheadProjectileComponent, TriggerEvent>(OnCustomWarheadTrigger);
         SubscribeLocalEvent<OrdnanceCustomWarheadProjectileComponent, ProjectileHitEvent>(OnCustomWarheadHit);
@@ -147,6 +149,24 @@ public sealed class OrdnanceCasingSystem : EntitySystem
     private void OnDetonateEvent(Entity<OrdnanceCasingComponent> ent, ref OrdnanceDetonateEvent args)
     {
         _ordnanceExplosion.Detonate(ent, args.User);
+    }
+
+    private void OnOrbitalBombardmentImpact(Entity<OrdnanceCasingComponent> ent, ref OrbitalBombardmentImpactEvent args)
+    {
+        if (!_ordnanceCasing.HasValidTrigger(ent.Owner, ent.Comp))
+        {
+            QueueDel(ent);
+            return;
+        }
+
+        _reagentCache.Clear();
+        _ordnanceExplosion.PopulateContentsCache(ent.Owner, ent.Comp, _reagentCache);
+
+        var stats = _ordnanceExplosion.CalculateExplosionStats(_reagentCache, ent.Comp);
+        if (stats.Power > 0 || stats.FireRadius > 0 || stats.Shards > 0)
+            _ordnanceExplosion.ExecuteExplosion(args.Coordinates, stats, ent.Comp, ent.Owner, null);
+
+        QueueDel(ent);
     }
 
     private void OnGunTakeAmmo(Entity<GunComponent> ent, ref TakeAmmoEvent args)

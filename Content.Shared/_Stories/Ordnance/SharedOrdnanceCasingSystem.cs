@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using Content.Shared._RMC14.Explosion;
 using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._RMC14.Weapons.Ranged.IFF;
@@ -123,21 +125,50 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
         if (TryComp<RMCLandmineComponent>(uid, out var mine) && mine.Armed) return true;
         if (!TryComp<OrdnanceCasingComponent>(uid, out var casing)) return false;
 
-        if (_itemSlots.GetItemOrNull(uid, casing.TriggerSlotId) is { } holderUid &&
-            TryComp<OrdnanceAssemblyHolderComponent>(holderUid, out var holder))
+        foreach (var (_, holder) in GetTriggerHolders(uid, casing))
         {
-            if (holder.Part1 != null)
+            foreach (var part in GetAssemblyParts(holder))
             {
-                if (TryComp<OrdnanceTimerComponent>(holder.Part1, out var t1) && t1.Enabled) return true;
-                if (TryComp<OrdnanceProxSensorComponent>(holder.Part1, out var p1) && p1.Enabled) return true;
-            }
-            if (holder.Part2 != null)
-            {
-                if (TryComp<OrdnanceTimerComponent>(holder.Part2, out var t2) && t2.Enabled) return true;
-                if (TryComp<OrdnanceProxSensorComponent>(holder.Part2, out var p2) && p2.Enabled) return true;
+                if (TryComp<OrdnanceTimerComponent>(part, out var timer) && timer.Enabled) return true;
+                if (TryComp<OrdnanceProxSensorComponent>(part, out var prox) && prox.Enabled) return true;
             }
         }
+
         return false;
+    }
+
+    private IEnumerable<string> GetTriggerSlotIds(OrdnanceCasingComponent casing)
+    {
+        yield return casing.TriggerSlotId;
+
+        foreach (var slotId in casing.AdditionalTriggerSlotIds)
+        {
+            if (slotId != casing.TriggerSlotId)
+                yield return slotId;
+        }
+    }
+
+    private IEnumerable<(EntityUid Uid, OrdnanceAssemblyHolderComponent Holder)> GetTriggerHolders(EntityUid uid, OrdnanceCasingComponent casing)
+    {
+        foreach (var slotId in GetTriggerSlotIds(casing))
+        {
+            if (_itemSlots.GetItemOrNull(uid, slotId) is { } holderUid &&
+                TryComp<OrdnanceAssemblyHolderComponent>(holderUid, out var holder))
+                yield return (holderUid, holder);
+        }
+    }
+
+    private static IEnumerable<EntityUid> GetAssemblyParts(OrdnanceAssemblyHolderComponent holder)
+    {
+        if (holder.Part1 is { } part1)
+            yield return part1;
+        if (holder.Part2 is { } part2)
+            yield return part2;
+    }
+
+    private int CountIgniters(OrdnanceAssemblyHolderComponent holder)
+    {
+        return GetAssemblyParts(holder).Count(part => HasComp<OrdnanceIgniterComponent>(part));
     }
 
     private void OnDefuseDoAfter(Entity<OrdnanceCasingComponent> ent, ref OrdnanceDefuseDoAfterEvent args)
@@ -150,19 +181,21 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
             var isFriendly = false;
             EntityUid? primer = null;
 
-            if (_itemSlots.GetItemOrNull(ent, ent.Comp.TriggerSlotId) is { } holderUid &&
-                TryComp<OrdnanceAssemblyHolderComponent>(holderUid, out var holder))
+            foreach (var (_, holder) in GetTriggerHolders(ent, ent.Comp))
             {
-                if (holder.Part1 != null)
+                foreach (var part in GetAssemblyParts(holder))
                 {
-                    if (TryComp<OrdnanceProxSensorComponent>(holder.Part1, out var p1) && p1.Primer != null) primer = p1.Primer;
-                    else if (TryComp<OrdnanceTimerComponent>(holder.Part1, out var t1) && t1.Primer != null) primer = t1.Primer;
+                    if (TryComp<OrdnanceProxSensorComponent>(part, out var prox) && prox.Primer != null)
+                        primer = prox.Primer;
+                    else if (TryComp<OrdnanceTimerComponent>(part, out var timer) && timer.Primer != null)
+                        primer = timer.Primer;
+
+                    if (primer != null)
+                        break;
                 }
-                if (primer == null && holder.Part2 != null)
-                {
-                    if (TryComp<OrdnanceProxSensorComponent>(holder.Part2, out var p2) && p2.Primer != null) primer = p2.Primer;
-                    else if (TryComp<OrdnanceTimerComponent>(holder.Part2, out var t2) && t2.Primer != null) primer = t2.Primer;
-                }
+
+                if (primer != null)
+                    break;
             }
 
             if (primer != null)
@@ -187,12 +220,11 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
 
     private void OnEntityStuck(Entity<OrdnanceCasingComponent> ent, ref EntityStuckEvent args)
     {
-        if (_itemSlots.GetItemOrNull(ent, ent.Comp.TriggerSlotId) is { } holderUid &&
-            TryComp<OrdnanceAssemblyHolderComponent>(holderUid, out var holder))
+        foreach (var (_, holder) in GetTriggerHolders(ent, ent.Comp))
         {
             var ev = new OrdnancePrimeEvent(args.User);
-            if (holder.Part1 != null) RaiseLocalEvent(holder.Part1.Value, ref ev);
-            if (holder.Part2 != null) RaiseLocalEvent(holder.Part2.Value, ref ev);
+            foreach (var part in GetAssemblyParts(holder))
+                RaiseLocalEvent(part, ref ev);
         }
         UpdateAppearance(ent);
     }
@@ -208,12 +240,11 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
     {
         if (args.Cancelled) return;
 
-        if (_itemSlots.GetItemOrNull(ent, ent.Comp.TriggerSlotId) is { } holderUid &&
-            TryComp<OrdnanceAssemblyHolderComponent>(holderUid, out var holder))
+        foreach (var (_, holder) in GetTriggerHolders(ent, ent.Comp))
         {
             var ev = new OrdnancePrimeEvent(args.User);
-            if (holder.Part1 != null) RaiseLocalEvent(holder.Part1.Value, ref ev);
-            if (holder.Part2 != null) RaiseLocalEvent(holder.Part2.Value, ref ev);
+            foreach (var part in GetAssemblyParts(holder))
+                RaiseLocalEvent(part, ref ev);
         }
         UpdateAppearance(ent);
     }
@@ -227,38 +258,21 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
 
     private void UnprimeAssembly(Entity<OrdnanceCasingComponent> ent)
     {
-        if (_itemSlots.GetItemOrNull(ent, ent.Comp.TriggerSlotId) is { } holderUid &&
-            TryComp<OrdnanceAssemblyHolderComponent>(holderUid, out var holder))
+        foreach (var (_, holder) in GetTriggerHolders(ent, ent.Comp))
         {
-            if (holder.Part1 != null)
+            foreach (var part in GetAssemblyParts(holder))
             {
-                if (TryComp<OrdnanceProxSensorComponent>(holder.Part1.Value, out var prox1))
+                if (TryComp<OrdnanceProxSensorComponent>(part, out var prox))
                 {
-                    prox1.Enabled = false;
-                    prox1.Armed = false;
-                    prox1.TriggerDelayRemaining = 0;
-                    Dirty(holder.Part1.Value, prox1);
+                    prox.Enabled = false;
+                    prox.Armed = false;
+                    prox.TriggerDelayRemaining = 0;
+                    Dirty(part, prox);
                 }
-                if (TryComp<OrdnanceTimerComponent>(holder.Part1.Value, out var timer1))
+                if (TryComp<OrdnanceTimerComponent>(part, out var timer))
                 {
-                    timer1.Enabled = false;
-                    Dirty(holder.Part1.Value, timer1);
-                }
-            }
-
-            if (holder.Part2 != null)
-            {
-                if (TryComp<OrdnanceProxSensorComponent>(holder.Part2.Value, out var prox2))
-                {
-                    prox2.Enabled = false;
-                    prox2.Armed = false;
-                    prox2.TriggerDelayRemaining = 0;
-                    Dirty(holder.Part2.Value, prox2);
-                }
-                if (TryComp<OrdnanceTimerComponent>(holder.Part2.Value, out var timer2))
-                {
-                    timer2.Enabled = false;
-                    Dirty(holder.Part2.Value, timer2);
+                    timer.Enabled = false;
+                    Dirty(part, timer);
                 }
             }
         }
@@ -287,22 +301,36 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
         if (!comp.IsAssembly)
             return true;
 
+        if (comp.RequiredAssemblyMode == "FourDualIgniter")
+        {
+            var triggerSlots = GetTriggerSlotIds(comp).Distinct().ToArray();
+            if (triggerSlots.Length != 4)
+                return false;
+
+            foreach (var slotId in triggerSlots)
+            {
+                if (_itemSlots.GetItemOrNull(uid, slotId) is not { } slotHolder ||
+                    !TryComp<OrdnanceAssemblyHolderComponent>(slotHolder, out var slotAssembly) ||
+                    !slotAssembly.IsLocked ||
+                    CountIgniters(slotAssembly) != 2)
+                    return false;
+            }
+
+            return true;
+        }
+
         if (_itemSlots.GetItemOrNull(uid, comp.TriggerSlotId) is not { } holderUid ||
             !TryComp<OrdnanceAssemblyHolderComponent>(holderUid, out var holder))
             return false;
 
-        var igniters = 0;
-        if (holder.Part1 != null && HasComp<OrdnanceIgniterComponent>(holder.Part1.Value)) igniters++;
-        if (holder.Part2 != null && HasComp<OrdnanceIgniterComponent>(holder.Part2.Value)) igniters++;
+        var igniters = CountIgniters(holder);
 
-        var hasTimer = (holder.Part1 != null && HasComp<OrdnanceTimerComponent>(holder.Part1.Value)) ||
-                       (holder.Part2 != null && HasComp<OrdnanceTimerComponent>(holder.Part2.Value));
+        var parts = GetAssemblyParts(holder).ToArray();
+        var hasTimer = parts.Any(part => HasComp<OrdnanceTimerComponent>(part));
 
-        var hasProx = (holder.Part1 != null && HasComp<OrdnanceProxSensorComponent>(holder.Part1.Value)) ||
-                      (holder.Part2 != null && HasComp<OrdnanceProxSensorComponent>(holder.Part2.Value));
+        var hasProx = parts.Any(part => HasComp<OrdnanceProxSensorComponent>(part));
 
-        var hasSignaller = (holder.Part1 != null && HasComp<OrdnanceSignallerComponent>(holder.Part1.Value)) ||
-                           (holder.Part2 != null && HasComp<OrdnanceSignallerComponent>(holder.Part2.Value));
+        var hasSignaller = parts.Any(part => HasComp<OrdnanceSignallerComponent>(part));
 
         return comp.RequiredAssemblyMode switch
         {
@@ -322,7 +350,7 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
 
         if (ent.Comp.IsLocked && HasComp<StickyComponent>(ent))
         {
-            if (_itemSlots.GetItemOrNull(ent, ent.Comp.TriggerSlotId) is { } hUid)
+            foreach (var (hUid, _) in GetTriggerHolders(ent, ent.Comp))
             {
                 var newEv = new UseInHandEvent(args.User);
                 RaiseLocalEvent(hUid, newEv);
@@ -337,16 +365,19 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
             if (HasComp<OnUseTimerTriggerComponent>(ent))
                 return;
 
-            if (_itemSlots.GetItemOrNull(ent, ent.Comp.TriggerSlotId) is { } holderUid)
+            var primed = false;
+            foreach (var (_, holder) in GetTriggerHolders(ent, ent.Comp))
             {
                 var ev = new OrdnancePrimeEvent(args.User);
 
-                if (TryComp<OrdnanceAssemblyHolderComponent>(holderUid, out var holder))
-                {
-                    if (holder.Part1 != null) RaiseLocalEvent(holder.Part1.Value, ref ev);
-                    if (holder.Part2 != null) RaiseLocalEvent(holder.Part2.Value, ref ev);
-                }
+                foreach (var part in GetAssemblyParts(holder))
+                    RaiseLocalEvent(part, ref ev);
 
+                primed = true;
+            }
+
+            if (primed)
+            {
                 args.Handled = true;
                 _popup.PopupClient(Loc.GetString("stories-ordnance-casing-primed"), ent, args.User);
                 UpdateAppearance(ent);
@@ -371,7 +402,21 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
 
         EnsureComp<ItemSlotsComponent>(ent);
 
-        if (_tag.HasTag(ent, "RMCLaunchTube"))
+        if (ent.Comp.RequiredAssemblyMode == "FourDualIgniter")
+        {
+            var completedPairs = GetTriggerHolders(ent, ent.Comp)
+                .Count(pair => pair.Holder.IsLocked && CountIgniters(pair.Holder) == 2);
+
+            state = completedPairs switch
+            {
+                0 => "icon_empty",
+                1 => "icon_1",
+                2 => "icon_2",
+                3 => "icon_3",
+                _ => ent.Comp.IsLocked ? "icon_ready" : "icon_ready_yellow",
+            };
+        }
+        else if (_tag.HasTag(ent, "RMCLaunchTube"))
         {
             if (!_itemSlots.TryGetSlot(ent, ent.Comp.FuelSlotId, out _))
             {
@@ -402,9 +447,12 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
             });
         }
 
-        if (!_itemSlots.TryGetSlot(ent, ent.Comp.TriggerSlotId, out _))
+        foreach (var slotId in GetTriggerSlotIds(ent.Comp))
         {
-            _itemSlots.AddItemSlot(ent, ent.Comp.TriggerSlotId, new ItemSlot
+            if (_itemSlots.TryGetSlot(ent, slotId, out _))
+                continue;
+
+            _itemSlots.AddItemSlot(ent, slotId, new ItemSlot
             {
                 Whitelist = new EntityWhitelist { Components = new[] { "OrdnanceAssemblyHolder" } },
                 Name = Loc.GetString("stories-ordnance-trigger-slot-name")
@@ -460,7 +508,8 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
             {
                 _itemSlots.SetLock(ent, ent.Comp.BeakerSlot1Id, ent.Comp.IsLocked);
                 _itemSlots.SetLock(ent, ent.Comp.BeakerSlot2Id, ent.Comp.IsLocked);
-                _itemSlots.SetLock(ent, ent.Comp.TriggerSlotId, ent.Comp.IsLocked);
+                foreach (var slotId in GetTriggerSlotIds(ent.Comp))
+                    _itemSlots.SetLock(ent, slotId, ent.Comp.IsLocked);
             }
 
             if (ent.Comp.IsLocked)
@@ -503,14 +552,9 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
         if (!ent.Comp.IsAssembly)
             return;
 
-        if (_itemSlots.GetItemOrNull(ent, ent.Comp.TriggerSlotId) is not { } holderUid ||
-            !TryComp<OrdnanceAssemblyHolderComponent>(holderUid, out var holder))
-            return;
-
         var igniterCount = 0;
-
-        if (holder.Part1 != null && HasComp<OrdnanceIgniterComponent>(holder.Part1.Value)) igniterCount++;
-        if (holder.Part2 != null && HasComp<OrdnanceIgniterComponent>(holder.Part2.Value)) igniterCount++;
+        foreach (var (_, holder) in GetTriggerHolders(ent, ent.Comp))
+            igniterCount += CountIgniters(holder);
 
         if (igniterCount == 2 && ent.Comp.DualIgniterConeAngle != null)
         {
@@ -585,7 +629,7 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
         if (args.Cancelled || args.Slot == null || !ent.Comp.IsAssembly)
             return;
 
-        if (args.Slot.ID == ent.Comp.TriggerSlotId)
+        if (GetTriggerSlotIds(ent.Comp).Contains(args.Slot.ID))
         {
             if (!TryComp<OrdnanceAssemblyHolderComponent>(args.Item, out var holder))
             {
@@ -601,23 +645,17 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
                 return;
             }
 
-            var igniters = 0;
-            if (holder.Part1 != null && HasComp<OrdnanceIgniterComponent>(holder.Part1.Value)) igniters++;
-            if (holder.Part2 != null && HasComp<OrdnanceIgniterComponent>(holder.Part2.Value)) igniters++;
-
-            var hasTimer = (holder.Part1 != null && HasComp<OrdnanceTimerComponent>(holder.Part1.Value)) ||
-                           (holder.Part2 != null && HasComp<OrdnanceTimerComponent>(holder.Part2.Value));
-
-            var hasProx = (holder.Part1 != null && HasComp<OrdnanceProxSensorComponent>(holder.Part1.Value)) ||
-                          (holder.Part2 != null && HasComp<OrdnanceProxSensorComponent>(holder.Part2.Value));
-
-            var hasSignaller = (holder.Part1 != null && HasComp<OrdnanceSignallerComponent>(holder.Part1.Value)) ||
-                               (holder.Part2 != null && HasComp<OrdnanceSignallerComponent>(holder.Part2.Value));
+            var parts = GetAssemblyParts(holder).ToArray();
+            var igniters = CountIgniters(holder);
+            var hasTimer = parts.Any(part => HasComp<OrdnanceTimerComponent>(part));
+            var hasProx = parts.Any(part => HasComp<OrdnanceProxSensorComponent>(part));
+            var hasSignaller = parts.Any(part => HasComp<OrdnanceSignallerComponent>(part));
 
             var isValid = ent.Comp.RequiredAssemblyMode switch
             {
                 "TimerIgniter" => hasTimer && igniters == 1,
                 "DualIgniter" => igniters == 2,
+                "FourDualIgniter" => igniters == 2,
                 "Plastic" => (hasTimer || hasProx || hasSignaller) && igniters == 1,
                 "Mine" => (hasProx && igniters == 1) || igniters == 2,
                 "Any" => true,
@@ -675,13 +713,13 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
         var isTimerEnabled = false;
         var isProxEnabled = false;
 
-        if (_itemSlots.GetItemOrNull(ent, ent.Comp.TriggerSlotId) is { } holderUid &&
-            TryComp<OrdnanceAssemblyHolderComponent>(holderUid, out var holder))
+        foreach (var (_, holder) in GetTriggerHolders(ent, ent.Comp))
         {
-            if (holder.Part1 != null && TryComp<OrdnanceTimerComponent>(holder.Part1, out var t1) && t1.Enabled) isTimerEnabled = true;
-            if (holder.Part2 != null && TryComp<OrdnanceTimerComponent>(holder.Part2, out var t2) && t2.Enabled) isTimerEnabled = true;
-            if (holder.Part1 != null && TryComp<OrdnanceProxSensorComponent>(holder.Part1, out var p1) && p1.Enabled) isProxEnabled = true;
-            if (holder.Part2 != null && TryComp<OrdnanceProxSensorComponent>(holder.Part2, out var p2) && p2.Enabled) isProxEnabled = true;
+            foreach (var part in GetAssemblyParts(holder))
+            {
+                if (TryComp<OrdnanceTimerComponent>(part, out var timer) && timer.Enabled) isTimerEnabled = true;
+                if (TryComp<OrdnanceProxSensorComponent>(part, out var prox) && prox.Enabled) isProxEnabled = true;
+            }
         }
 
         var isMineArmed = TryComp<RMCLandmineComponent>(ent, out var mine) && mine.Armed;
@@ -703,7 +741,8 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
         }
         else
         {
-            var hasTrigger = _itemSlots.GetItemOrNull(ent, ent.Comp.TriggerSlotId) != null;
+            var hasTrigger = GetTriggerSlotIds(ent.Comp)
+                .Any(slotId => _itemSlots.GetItemOrNull(ent, slotId) != null);
 
             if (isTicking || isTimerEnabled)
             {
