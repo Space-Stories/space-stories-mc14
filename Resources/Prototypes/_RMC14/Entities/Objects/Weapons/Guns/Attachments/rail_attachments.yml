@@ -540,25 +540,6 @@
 
 - type: entity
   parent: RMCM96SIntegratedScope
-  id: RMCM96CIntegratedScope
-  name: M96C integrated scope
-  description: This isn't supposed to come off the gun. How did you get it?
-  components:
-  - type: Sprite
-    state: m96c_scope
-  - type: Tag
-    tags:
-    - RMCAttachmentRail
-    - RMCM96CIntegratedScope
-  - type: AttachableToggleable
-    icon:
-      sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
-      state: m96c_scope
-    actionName: Look through the M96C Integrated Scope
-    actionDesc: Lets you see further.
-
-- type: entity
-  parent: RMCM96SIntegratedScope
   id: RMCType88IntegratedScope
   name: Type 88 integrated scope
   description: This isn't supposed to come off the gun. How did you get it?
@@ -790,9 +771,6 @@
 
 - type: Tag
   id: RMCXM43E1IntegratedScope
-
-- type: Tag
-  id: RMCM96CIntegratedScope
 
 - type: Tag
   id: RMCType88IntegratedScope
