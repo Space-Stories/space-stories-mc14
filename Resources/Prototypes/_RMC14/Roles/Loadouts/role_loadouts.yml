@@ -942,6 +942,10 @@
   id: JobCMSurvivorCorporate
   points: 7
   groups:
+  # Stories-CorporateLodauts-Start
+  - LiaisonBackpackRMC
+  - LiaisonRoleSpecificRMC
+  # Stories-CorporateLodauts-End
   - EyewearRMC
   - MasksRMC
   - PaperworkRMC
