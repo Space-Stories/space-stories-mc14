@@ -151,3 +151,20 @@
   parent: BaseSpeciesDummy
   id: STMobHunterDummy
   categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: STMobHunter
+  id: STMobHunterSoldier
+  name: Hunter Soldier Ghost Role
+  components:
+  - type: RandomHumanoidSpawner
+    settings: STJobHunterSoldier
+
+- type: entity
+  parent: STMobHunter
+  id: STMobHunterEnforcer
+  name: Hunter Enforcer Ghost Role
+  components:
+  - type: RandomHumanoidSpawner
+    settings: STJobHunterEnforcer
+

@@ -212,3 +212,102 @@
     maxIntensity: 170
   - type: CMExplosionEffect
   - type: RMCScorchEffect
+
+- type: entity
+  parent: STPlasmaBoltBaseProjectile
+  id: STPistolBolt
+  name: pistol bolt
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Weapons/Ammunition/Projectiles/pulse_projectiles.rsi
+    layers:
+    - state: bullet
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Projectile
+    damage:
+      types:
+        Heat: 40
+
+- type: entity
+  parent: STPlasmaBoltBaseProjectile
+  id: STPistolBoltIncendiary
+  name: pistol Incendiary bolt
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Weapons/Guns/Projectiles/Hunter/incendiarypulse.rsi
+    layers:
+    - state: bullet
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Projectile
+    damage:
+      types:
+        Heat: 10
+  - type: IgniteOnProjectileHit
+
+- type: entity
+  parent: STPlasmaBoltBaseProjectile
+  id: STRifleIncendiaryBolt
+  name: rifle incendiary bolt
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Weapons/Guns/Projectiles/Hunter/incendiarypulse.rsi
+    layers:
+    - state: bullet
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Projectile
+    damage:
+      types:
+        Heat: 40
+  - type: IgniteOnProjectileHit
+  - type: RifleBolt
+    stunTime: 4
+    bonusXenoDamage:
+      types:
+        Heat: 41.25
+
+- type: entity
+  parent: STHunterBaseItem
+  id: STWeaponDualPlasmaCannons
+  name: dual plasma cannons
+  description: A pair of powerful, shoulder-mounted energy weapons that are remotely operated via bracers. Unlike normal plasma casters, they only feature one fire mode, and are designed to obliterate most targets without leaving any material behind.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Weapons/Guns/Hunter/dual_plasma.rsi
+    layers:
+    - state: icon
+  - type: Item
+    size: Normal
+  - type: Gun
+    fireRate: 0.3
+    resetOnHandSelected: false
+    soundGunshot: /Audio/_Stories/Weapons/pred_plasmacaster_fire.ogg
+  - type: BasicEntityAmmoProvider
+    proto: STDualPlasmaProjectile
+    capacity: 1
+    count: 1
+  - type: DualPlasmaCannon
+
+- type: entity
+  parent: STPlasmaBoltBaseProjectile
+  id: STDualPlasmaProjectile
+  name: dual plasma bolt
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Weapons/Ammunition/Projectiles/pulse_projectiles.rsi
+    layers:
+    - state: bullet
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Projectile
+    damage:
+      types:
+        Heat: 150
+  - type: ExplodeOnTrigger
+  - type: TriggerOnCollide
+    fixtureID: projectile
+  - type: Explosive
+    explosionType: RMC
+    totalIntensity: 60
+    intensitySlope: 20
+    maxIntensity: 40
+  - type: CMExplosionEffect
+  - type: RMCScorchEffect

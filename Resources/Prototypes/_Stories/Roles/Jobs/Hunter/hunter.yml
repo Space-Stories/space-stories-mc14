@@ -9,7 +9,7 @@
   joinNotifyCrew: false
   hasIcon: false
   roleWeight: 0
-  hidden: true
+  hidden: false
 
 - type: job
   parent: STHunter
@@ -73,3 +73,81 @@
     - !type:RoleTimeRequirement
       role: STJobHunter
       time: 1
+
+- type: job
+  parent: STJobHunterBase
+  id: STJobHunterSoldier
+  name: st-job-name-hunter-soldier
+  description: st-job-description-hunter-soldier
+  playTimeTracker: STJobHunterSoldier
+  startingGear: STHunterSoldierGear
+  dummyStartingGear: STGearHunterEquipped
+  joinNotifyCrew: false
+  icon: STJobIconHunterSoldier
+  roleWeight: 0
+  hidden: false
+  accessGroups:
+  - STAccessHunterEnforcer
+  - STAccessHunterSoldier
+
+- type: job
+  parent: STJobHunterBase
+  id: STJobHunterEnforcer
+  name: st-job-name-hunter-enforcer
+  description: st-job-description-hunter-enforcer
+  playTimeTracker: STJobHunterEnforcer
+  startingGear: STHunterEnforcerGear
+  dummyStartingGear: STGearHunterEquipped
+  joinNotifyCrew: false
+  icon: STJobIconHunterEnforcer
+  roleWeight: 0
+  hidden: false
+  accessGroups:
+  - STAccessHunterEnforcer
+  - STAccessHunterSoldier
+
+- type: startingGear
+  id: STHunterSoldierGear
+  equipment:
+    jumpsuit: STMeshHunter
+    outerClothing: STFullArmorHunterEnforcer
+    shoes: STFullGreavesHunterEnforcer
+    head: STHelmetHunterEnforcer
+    ears: STHeadsetHunterEnforcer
+    gloves: STBracerHunterEnforcer
+    back: STDeviceEnforcerCannonPack
+    belt: STHunterPouch
+    pocket1: STPouchMediCompFilled
+    pocket2: STPouchMediCompFilled
+  inhand:
+    - STWeaponDefoliator
+
+- type: startingGear
+  id: STHunterEnforcerGear
+  equipment:
+    jumpsuit: STMeshHunter
+    outerClothing: STFullArmorHunterEnforcerLeader
+    shoes: STFullGreavesHunterEnforcer
+    head: STHelmetHunterEnforcer
+    ears: STHeadsetHunterEnforcer
+    gloves: STBracerHunterEnforcer
+    back: STDeviceEnforcerCannonPack
+    belt: STHunterPouch
+    pocket1: STPouchMediCompFilled
+    pocket2: STPouchMediCompFilled
+  inhand:
+    - STWeaponDefoliator
+
+- type: jobIcon
+  parent: CMJobIconBase
+  id: STJobIconHunterSoldier
+  icon:
+    sprite: _Stories/Interface/Misc/hunter_marks.rsi
+    state: soldierhud
+
+- type: jobIcon
+  parent: CMJobIconBase
+  id: STJobIconHunterEnforcer
+  icon:
+    sprite: _Stories/Interface/Misc/hunter_marks.rsi
+    state: enforcerhud

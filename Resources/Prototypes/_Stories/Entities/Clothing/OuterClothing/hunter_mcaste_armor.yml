@@ -1,0 +1,46 @@
+- type: entity
+  parent: STArmorClanHunterHeavyBase
+  id: STFullArmorHunterEnforcerLeader
+  name: Nracha-Dte command power armor
+  description: Produced only by artisans overseen directly by the Council of Ancients, the Nracha-Dte-type is a powered suit of armor built for war rather than hunting. It is heavy, and absurdly protective. This one features a ceremonial pauldron labeling the wearer as an Enforcer.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Clothing/OuterClothing/Armor/Hunter/ClanArmor/enforcer.rsi
+    layers:
+    - state: 2-icon
+  - type: Clothing
+    sprite: _Stories/Objects/Clothing/OuterClothing/Armor/Hunter/ClanArmor/enforcer.rsi
+    equipDelay: 10
+    unequipDelay: 10
+    unequipSound:
+      path: /Audio/_RMC14/Medical/air_release.ogg
+    clothingVisuals:
+      outerClothing:
+      - state: 2-equipped-OUTERCLOTHING
+  - type: Item
+    size: Huge
+  - type: CMArmor
+    melee: 30
+    bullet: 30
+    bio: 15
+    explosionArmor: 40
+  - type: ClothingSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+  - type: RMCGrantLeapProtection
+
+- type: entity
+  parent: STFullArmorHunterEnforcerLeader
+  id: STFullArmorHunterEnforcer
+  name: Nracha-Dte power armor
+  description: Produced only by artisans overseen directly by the Council of Ancients, the Nracha-Dte-Type is a powered suit of armor built for war rather than hunting. It is heavy, and absurdly protective.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Clothing/OuterClothing/Armor/Hunter/ClanArmor/enforcer.rsi
+    layers:
+    - state: 1-icon
+  - type: Clothing
+    sprite: _Stories/Objects/Clothing/OuterClothing/Armor/Hunter/ClanArmor/enforcer.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: 1-equipped-OUTERCLOTHING

@@ -193,3 +193,31 @@
   description: alerts-bracer-power-desc
   minSeverity: 0
   maxSeverity: 9
+
+- type: alert
+  id: STCannonPackPower
+  icons:
+  - sprite: /Textures/_Stories/Interface/Alerts/Energy/base.rsi
+    state: powerbar_empty
+  - sprite: /Textures/_Stories/Interface/Alerts/Energy/base.rsi
+    state: powerbar_0
+  - sprite: /Textures/_Stories/Interface/Alerts/Energy/base.rsi
+    state: powerbar_1
+  - sprite: /Textures/_Stories/Interface/Alerts/Energy/base.rsi
+    state: powerbar_2
+  - sprite: /Textures/_Stories/Interface/Alerts/Energy/base.rsi
+    state: powerbar_3
+  - sprite: /Textures/_Stories/Interface/Alerts/Energy/base.rsi
+    state: powerbar_4
+  - sprite: /Textures/_Stories/Interface/Alerts/Energy/base.rsi
+    state: powerbar_5
+  - sprite: /Textures/_Stories/Interface/Alerts/Energy/base.rsi
+    state: powerbar_6
+  - sprite: /Textures/_Stories/Interface/Alerts/Energy/base.rsi
+    state: powerbar_7
+  - sprite: /Textures/_Stories/Interface/Alerts/Energy/base.rsi
+    state: powerbar_full
+  name: alerts-bracer-power-name
+  description: alerts-bracer-power-desc
+  minSeverity: 0
+  maxSeverity: 9
