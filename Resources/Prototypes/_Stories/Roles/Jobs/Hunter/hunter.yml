@@ -106,7 +106,7 @@
   - STAccessHunterEnforcer
   - STAccessHunterSoldier
 
-  - type: startingGear
+- type: startingGear
   id: STHunterSoldierGear
   equipment:
     jumpsuit: STMeshHunter
