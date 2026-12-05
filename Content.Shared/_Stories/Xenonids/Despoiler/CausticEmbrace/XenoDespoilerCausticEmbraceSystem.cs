@@ -5,6 +5,7 @@ using Content.Shared._RMC14.Emplacements;
 using Content.Shared._RMC14.Map;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared.Climbing.Systems;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Damage;
 using Content.Shared.Interaction;
@@ -38,6 +39,7 @@ public sealed class XenoDespoilerCausticEmbraceSystem : EntitySystem
     [Dependency] private readonly XenoDespoilerCatalyzeFlagSystem _catalyze = default!;
     [Dependency] private readonly SharedXenoDespoilerAcidSystem _acid = default!;
     [Dependency] private readonly XenoSystem _xeno = default!;
+    [Dependency] private readonly ClimbSystem _climb = default!;
 
     private EntityQuery<XenoDespoilerLingeringAcidComponent> _lingeringQuery;
 
@@ -82,6 +84,7 @@ public sealed class XenoDespoilerCausticEmbraceSystem : EntitySystem
             args.Handled = true;
 
             _xform.SetCoordinates(uid, _xform.GetMoverCoordinates(victim.Value));
+            _climb.SyncClimbingState(uid);
 
             if (action.PounceSound is { } empoweredSound)
                 _audio.PlayPredicted(empoweredSound, uid, uid);
@@ -109,6 +112,7 @@ public sealed class XenoDespoilerCausticEmbraceSystem : EntitySystem
         args.Handled = true;
 
         _xform.SetCoordinates(uid, landing);
+        _climb.SyncClimbingState(uid);
 
         if (action.PounceSound is { } sound)
             _audio.PlayPredicted(sound, uid, uid);

@@ -43,6 +43,7 @@ public sealed partial class ClimbSystem : VirtualController
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly SharedStunSystem _stunSystem = default!;
     [Dependency] private readonly SharedTransformSystem _xformSystem = default!;
+    [Dependency] private readonly EntityLookupSystem _lookup = default!;
     //RMC14
     [Dependency] private readonly RMCMovementSystem _rmcMovement = default!;
 
@@ -448,6 +449,69 @@ public sealed partial class ClimbSystem : VirtualController
         var ev = new EndClimbEvent();
         RaiseLocalEvent(uid, ref ev);
         Dirty(uid, climbing);
+    }
+
+    /// <summary>
+    /// Для рывков, прыжков и телепортов: после перемещения переводит существо
+    /// в состояние "сверху", если оно оказалось на объекте, на который можно залезть,
+    /// и возвращает в обычное состояние, если такого объекта под ним нет.
+    /// </summary>
+    public void SyncClimbingState(EntityUid uid)
+    {
+        if (TerminatingOrDeleted(uid) ||
+            !TryComp(uid, out ClimbingComponent? climbing) ||
+            !TryComp(uid, out FixturesComponent? fixtures))
+            return;
+
+        if (!IsOnClimbable(uid))
+        {
+            if (climbing.IsClimbing)
+                StopClimb(uid, climbing, fixtures);
+
+            return;
+        }
+
+        if (!climbing.IsClimbing)
+        {
+            if (!ReplaceFixtures(uid, climbing, fixtures))
+                return;
+
+            climbing.IsClimbing = true;
+        }
+
+        // Само перемещение могло вернуть часть масок, отключаем их снова
+        DisableClimbMasks(uid, climbing, fixtures);
+        climbing.NextTransition = null;
+        Dirty(uid, climbing);
+    }
+
+    private bool IsOnClimbable(EntityUid uid)
+    {
+        var coords = Transform(uid).Coordinates;
+        foreach (var other in _lookup.GetEntitiesInRange(coords, 0.35f))
+        {
+            // CanCollide отсеивает объекты, которые только что сломали
+            if (_climbableQuery.HasComp(other) &&
+                TryComp(other, out PhysicsComponent? body) &&
+                body.CanCollide)
+                return true;
+        }
+
+        return false;
+    }
+
+    private void DisableClimbMasks(EntityUid uid, ClimbingComponent climbing, FixturesComponent fixtures)
+    {
+        foreach (var (name, fixture) in fixtures.Fixtures)
+        {
+            var bits = fixture.CollisionMask & ClimbingCollisionGroup;
+            if (!fixture.Hard || bits == 0)
+                continue;
+
+            climbing.DisabledFixtureMasks.TryGetValue(name, out var saved);
+            climbing.DisabledFixtureMasks[name] = saved | bits;
+            _physics.SetCollisionMask(uid, name, fixture, fixture.CollisionMask & ~ClimbingCollisionGroup, fixtures);
+        }
     }
 
     /// <summary>
