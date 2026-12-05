@@ -7,7 +7,7 @@ using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
-using Content.Shared._RMC14.Weapons.Ranged; // Stories
+using Content.Shared._RMC14.Weapons.Ranged;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Weapons.Ranged.Systems;
@@ -18,7 +18,7 @@ public sealed class BatteryWeaponFireModesSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
     [Dependency] private readonly AccessReaderSystem _accessReaderSystem = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
-    [Dependency] private readonly RMCSelectiveFireSystem _selectiveFireSystem = default!; // Stories
+    [Dependency] private readonly RMCSelectiveFireSystem _selectiveFireSystem = default!; // Stories-PlasmaFireModes-Start
 
     public override void Initialize()
     {
@@ -145,7 +145,6 @@ public sealed class BatteryWeaponFireModesSystem : EntitySystem
             RaiseLocalEvent(uid, ref updateClientAmmoEvent);
         }
 
-        // Stories
         if (TryComp(uid, out RMCSelectiveFireComponent? selectiveFireComponent))
         {
             if (fireMode.FireRate > 0)
@@ -174,6 +173,6 @@ public sealed class BatteryWeaponFireModesSystem : EntitySystem
                 // Refresh GunComponent.FireRate from the restored BaseFireRate
                 _selectiveFireSystem.RefreshFireModeGunValues((uid, selectiveFireComponent));
             }
-        } // Stories
+        } // Stories-PlasmaFireModes-End
     }
 }

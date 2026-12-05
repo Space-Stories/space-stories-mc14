@@ -1,0 +1,60 @@
+- type: entity
+  parent: STHunterBaseItem
+  id: STDualPlasmaCannonPackAttachment
+  name: dual plasma cannon attachment
+  description: A powerful shoulder-mounted plasma cannon stored in the cannon pack. Deploy it to wield in both hands.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    sprite: _Stories/Objects/Weapons/Guns/Hunter/dual_plasma.rsi
+    state: icon
+  - type: Gun
+    fireRate: 0.3
+    resetOnHandSelected: false
+    soundGunshot: /Audio/_Stories/Weapons/pred_plasmacaster_fire.ogg
+  - type: BasicEntityAmmoProvider
+    proto: STDualPlasmaProjectile
+    capacity: 1
+    count: 1
+
+- type: entity
+  parent: STHunterBaseItem
+  id: STCannonPackBase
+  name: plasma cannon pack
+  description: A heavy back-mounted powerpack for supporting a set of dual plasma cannons. The pack's entire volume is taken up by capacitors and electronics used in operating the cannons, remotely linked to a bracer for operation.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Devices/mcaste_cannonpack.rsi
+    layers:
+    - state: icon
+  - type: Clothing
+    equipDelay: 0
+    unequipDelay: 0
+    slots:
+    - Back
+  - type: CannonPack
+    packPowerAlert: STCannonPackPower
+    maxCharge: 2000
+    charge: 2000
+    regenRate: 100
+    reducedRegenRate: 100
+    deployCost: 50
+    shotCost: 1000
+    toggleDualPlasmaCannonsActionId: STActionToggleDualPlasmaCaster
+  - type: ItemSlots
+    slots:
+      st-cannonpack-cannon-slot:
+        name: st-cannonpack-cannon-slot
+        insertOnInteract: false
+        ejectOnInteract: false
+        insertSound: /Audio/_Stories/Weapons/pred_attach.ogg
+        ejectSound: /Audio/_Stories/Machines/click.ogg
+
+- type: entity
+  parent: STCannonPackBase
+  id: STDeviceEnforcerCannonPack
+  components:
+  - type: ContainerFill
+    containers:
+      st-cannonpack-cannon-slot: [ STDualPlasmaCannonPackAttachment ]

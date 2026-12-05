@@ -49,6 +49,11 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 0.75
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
   - type: GunUserWhitelist
     whitelist:
       components:
@@ -91,16 +96,16 @@
     baseFireRate: 3
   - type: Wieldable
   - type: ProjectileBatteryAmmoProvider
-    proto: STPistolBoltIncendiary
+    proto: STRifleIncendiaryBolt
     fireCost: 1
   - type: Battery
     maxCharge: 40
     startingCharge: 40
   - type: BatteryWeaponFireModes
     fireModes:
-    - proto: STPistolBoltIncendiary
+    - proto: STRifleIncendiaryBolt
       fireCost: 1
-      fireRate: 3.2
+      fireRate: 3
     - proto: STPlasmaBoltLethalProjectile
       fireCost: 2
       fireRate: 1.9
@@ -207,7 +212,7 @@
       - Hunter
 
 - type: entity
-  parent: [ RMCWeaponFlamer, STHunterBaseItem ]
+  parent: [ CMBaseWeaponGun, STHunterBaseItem ]
   id: STWeaponDefoliator
   name: heavy gel defoliator
   description: A high-power incendiary device used to rapidly expunge evidence of hives or dishonorable foes. Unsurprisingly, it is just as effective in direct combat, and lightweight enough to be fired with one hand.
@@ -218,6 +223,11 @@
     - state: base
       sprite: _Stories/Objects/Weapons/Guns/Hunter/defoliator.rsi
     - state: mag-0
+      sprite: _Stories/Objects/Weapons/Guns/Hunter/defoliator.rsi
+      map: [ "enum.GunVisualLayers.Mag" ]
+    - state: lit
+      sprite: _Stories/Objects/Weapons/Guns/Hunter/defoliator.rsi
+      map: ["enum.RMCIgniterVisuals.Ignited"]
   - type: Item
     size: Huge
     sprite: _Stories/Objects/Weapons/Guns/Hunter/defoliator.rsi
@@ -225,9 +235,19 @@
     sprite: _Stories/Objects/Weapons/Guns/Hunter/defoliator.rsi
     slots:
     - Back
+    - suitstorage
   - type: Gun
+    cameraRecoilScalar: 0
+    fireRate: 0.4
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
     soundGunshot:
       collection: RMCFlamerFL3Shoot
+  - type: ShootUseDelay
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -242,9 +262,14 @@
   - type: Wieldable
   - type: WieldableSpeedModifiers
     base: 0.9
-    light: 0.8
+    light: 0.7
     medium: 0.7
     heavy: 0.6
+  - type: RMCFlamerAmmoProvider
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
   - type: AttachableHolder
     slots: {}
   - type: GunUserWhitelist

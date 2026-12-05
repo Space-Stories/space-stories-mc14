@@ -22,3 +22,15 @@
     defaultChannel: STHunter
   - type: Sprite
     state: cypherkey
+
+- type: entity
+  parent: [STHunterBaseItem, CMEncryptionKey]
+  id: STEncryptionKeyHunterEnforcer
+  name: hunter encryption key
+  components:
+  - type: EncryptionKey
+    channels:
+    - STHunterEnforcer
+    defaultChannel: STHunter
+  - type: Sprite
+    state: cypherkey

@@ -185,3 +185,19 @@
     sprite: _Stories/Objects/Clothing/Hands/Bracer/samurai.rsi
   - type: HunterBracer
     bracerPowerAlert: STBracerPowerSilver
+
+- type: entity
+  parent: STBracerHunter
+  id: STBracerHunterEnforcer
+  name: militarized bracers
+  description: A set of high-tech bracers that are relatively simple when compared to those used in hunting, forgoing most advanced functions in exchange for an auto-self destruct system that activates on death.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Clothing/Hands/Bracer/enforcer.rsi
+  - type: Clothing
+    sprite: _Stories/Objects/Clothing/Hands/Bracer/enforcer.rsi
+  - type: HunterBracer
+    bracerPowerAlert: STBracerPowerSilver
+    disableCloak: true
+  - type: ItemSlots
+    slots: {}

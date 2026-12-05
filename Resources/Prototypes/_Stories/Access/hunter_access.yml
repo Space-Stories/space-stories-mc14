@@ -39,3 +39,19 @@
   - STAccessHunterElite
   - STAccessHunterElder
   - STAccessHunterAncient
+
+- type: accessGroup
+  id: STAccessHunterEnforcer
+  tags:
+  - STAccessHunterSecure
+  - STAccessHunterElite
+  - STAccessHunterElder
+  - STAccessHunterAncient
+
+  - type: accessGroup
+  id: STAccessHunterSoldier
+  tags:
+  - STAccessHunterSecure
+  - STAccessHunterElite
+  - STAccessHunterElder
+  - STAccessHunterAncient

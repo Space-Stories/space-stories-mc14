@@ -241,7 +241,7 @@
   - type: Projectile
     damage:
       types:
-        Heat: 20
+        Heat: 10
   - type: IgniteOnProjectileHit
 
 - type: entity
@@ -265,27 +265,32 @@
       types:
         Heat: 41.25
 
-
 - type: entity
-  parent: STPlasmaBoltBaseProjectile
-  id: STCarbineIncencidaryBolt
-  name: carbine Incendiary bolt
+  parent: STHunterBaseItem
+  id: STWeaponDualPlasmaCannons
+  name: dual plasma cannons
+  description: A pair of powerful, shoulder-mounted energy weapons that are remotely operated via bracers. Unlike normal plasma casters, they only feature one fire mode, and are designed to obliterate most targets without leaving any material behind.
   components:
   - type: Sprite
-    sprite: _Stories/Objects/Weapons/Guns/Projectiles/Hunter/incendiarypulse.rsi
+    sprite: _Stories/Objects/Weapons/Guns/Hunter/dual_plasma.rsi
     layers:
-    - state: bullet
-      map: ["enum.AmmoVisualLayers.Base"]
-  - type: Projectile
-    damage:
-      types:
-        Heat: 45
-  - type: IgniteOnProjectileHit
+    - state: icon
+  - type: Item
+    size: Normal
+  - type: Gun
+    fireRate: 0.3
+    resetOnHandSelected: false
+    soundGunshot: /Audio/_Stories/Weapons/pred_plasmacaster_fire.ogg
+  - type: BasicEntityAmmoProvider
+    proto: STDualPlasmaProjectile
+    capacity: 1
+    count: 1
+  - type: DualPlasmaCannon
 
 - type: entity
   parent: STPlasmaBoltBaseProjectile
-  id: STCarbineBoltLethal
-  name: carbine high-impact bolt
+  id: STDualPlasmaProjectile
+  name: dual plasma bolt
   components:
   - type: Sprite
     sprite: _Stories/Objects/Weapons/Ammunition/Projectiles/pulse_projectiles.rsi
@@ -295,7 +300,7 @@
   - type: Projectile
     damage:
       types:
-        Heat: 70
+        Heat: 150
   - type: ExplodeOnTrigger
   - type: TriggerOnCollide
     fixtureID: projectile

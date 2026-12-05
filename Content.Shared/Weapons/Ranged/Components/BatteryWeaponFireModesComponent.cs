@@ -27,19 +27,19 @@ public sealed partial class BatteryWeaponFireModesComponent : Component
     [AutoNetworkedField]
     public int CurrentFireMode;
 
-    /// <summary> // Stories start
+    /// <summary> // Stories-PlasmaFireModes-Start
     /// The original BaseFireRate from RMCSelectiveFireComponent, saved when a fire mode with custom fireRate is selected.
     /// </summary>
     [DataField]
-    [AutoNetworkedField] // Stories end
+    [AutoNetworkedField]
     public float OriginalBaseFireRate = 0f;
 
     /// <summary> // Stories start
     /// Whether a custom fire rate has been applied.
     /// </summary>
     [DataField]
-    [AutoNetworkedField] // Stories End
-    public bool HasCustomFireRate = false; // Stories
+    [AutoNetworkedField]
+    public bool HasCustomFireRate = false;
 }
 
 [DataDefinition, Serializable, NetSerializable]
@@ -57,12 +57,12 @@ public sealed partial class BatteryWeaponFireMode
     [DataField]
     public float FireCost = 100;
 
-    /// <summary> // Stories Start
+    /// <summary>
     /// The fire rate to apply when this projectile type is selected. Overrides BaseFireRate on RMCSelectiveFireComponent.
-    /// Set to 0 to leave BaseFireRate unchanged.
+    /// Set to 0 to restore the original BaseFireRate.
     /// </summary>
     [DataField]
-    public float FireRate; // Stories end
+    public float FireRate; // Stories-PlasmaFireModes-End
 }
 
 [Serializable, NetSerializable]

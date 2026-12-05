@@ -15,8 +15,11 @@ namespace Content.Shared._Stories.Hunter;
 public sealed class RifleBoltSystem : EntitySystem
 {
     [Dependency] private readonly INetManager _net = default!;
+
     [Dependency] private readonly DamageableSystem _damageable = default!;
+
     [Dependency] private readonly MobStateSystem _mobState = default!;
+
     [Dependency] private readonly SharedStunSystem _stun = default!;
 
     public override void Initialize()
@@ -36,15 +39,13 @@ public sealed class RifleBoltSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        var shooter = ent.Owner;
-
         if (HasComp<MarineComponent>(target))
         {
             _stun.TryParalyze(target, ent.Comp.StunTime, true);
         }
         else if (HasComp<XenoComponent>(target) && !ent.Comp.BonusXenoDamage.Empty)
         {
-            _damageable.TryChangeDamage(target, ent.Comp.BonusXenoDamage, origin: shooter);
+            _damageable.TryChangeDamage(target, ent.Comp.BonusXenoDamage, origin: args.Shooter, tool: ent.Owner);
         }
     }
 }

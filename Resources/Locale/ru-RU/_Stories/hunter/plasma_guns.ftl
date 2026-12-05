@@ -22,3 +22,5 @@ ent-STCarbineIncencidaryBolt = зажигательный болт караби�
     .desc = { ent-STPlasmaBoltBaseProjectile.desc }
 ent-STCarbineBoltLethal = взрывной болт карабина
     .desc = { ent-STPlasmaBoltBaseProjectile.desc }
+ent-STDualPlasmaProjectile = болт спаренной винтовки
+    .desc = { ent-STPlasmaBoltBaseProjectile.desc }
