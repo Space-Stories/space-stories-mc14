@@ -41,6 +41,7 @@
     minFireRadius: 10
     minFireIntensity: 15
     minFireDuration: 15
+    allowStarShape: false
   - type: Appearance
   - type: GenericVisualizer
     visuals:
