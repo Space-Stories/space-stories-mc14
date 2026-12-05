@@ -422,6 +422,20 @@
             sprite: _RMC14/Interface/tech_tree.rsi
             state: upgrade
       -
+        - name: rmc-intel-tech-ob-chemical-name # Stories-OrbitalChemicalWarhead
+          description: rmc-intel-tech-ob-chemical-description
+          cost: 7
+          increase: 2
+          repurchasable: true
+          events:
+          - !type:TechLogisticsDeliveryEvent
+            object: STOrbitalCannonWarheadExplosive
+          - !type:TechAnnounceEvent
+            author: rmc-intel-tech-announcement-special-assets-author
+            message: rmc-intel-tech-announcement-ob-chemical
+          icon:
+            sprite: _RMC14/Interface/tech_tree.rsi
+            state: ob_he
         - name: rmc-intel-tech-wake-troops-name
           description: rmc-intel-tech-wake-troops-description
           cost: 6
