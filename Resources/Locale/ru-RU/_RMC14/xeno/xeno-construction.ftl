@@ -18,7 +18,7 @@ rmc-xeno-construction-no-map-resin-hole = Здесь нет твердой по�
 rmc-xeno-construction-must-have-weeds-resin-hole = Отверстия из смолы должны быть построены на сорняках.
 rmc-xeno-construction-blocked = Мы не можем здесь это построить.
 rmc-xeno-construction-blocked-resin-hole = Здесь уже что-то построено.
-rmc-xeno-construction-failed-cant-build-resin-hole = We sense this is not a suitable area for creating a resin hole.
+rmc-xeno-construction-failed-cant-build-resin-hole = Мы чувствуем, что это место не подходит для создания смоляного отверстия.
 rmc-xeno-construction-blocked-structure = Здесь уже что-то построено.
 rmc-xeno-construction-similar-too-close-resin-hole = Поблизости есть и другие смоляные отверстия!
 rmc-xeno-construction-dead-body = Тело на пути!
@@ -98,10 +98,26 @@ rmc-xeno-construction-egg-morpher-already-full = Этот морфер для я
 
 rmc-xeno-egg-morpher-return-self = { CAPITALIZE($parasite) } заползает в морфер яйца.
 
-rmc-xeno-construction-egg-morpher-examine = Укрывается: { $cur_paras }/{ $max_paras } лицехватов.
+rmc-xeno-construction-egg-morpher-examine-count = Внутри { $cur_paras }/{ $max_paras } { $cur_paras ->
+    [one] лицехват
+    [few] лицехвата
+   *[other] лицехватов
+}.
+rmc-xeno-construction-egg-morpher-examine-next-spawn = Новый лицехват вырастет через [bold]{ $time_left }[/bold] { $time_left ->
+    [one] секунду
+    [few] секунды
+   *[many] секунд
+}.
 
 rmc-xeno-construction-recovery-node-heal-target = Вы чувствуете, как вас окутывает теплая аура.
 rmc-xeno-construction-recovery-node-heal-other = { CAPITALIZE($target) } светится, когда его окутывает теплая аура.
+rmc-xeno-construction-recovery-node-xeno-examine = Восстанавливает { -rmc-xeno-construction-recovery-node-type-text(type: $type) } у соседних ксеноморфов.
+-rmc-xeno-construction-recovery-node-type-text =
+    { $type ->
+        [Health] [color=green]здоровье[/color]
+        [Plasma] [color=cyan]плазму[/color]
+        *[other] [color=red]неизвестно[/color]
+    }
 
 rmc-xeno-construction-no-map-structure = Здесь недостаточно твердая почва.
 rmc-xeno-construction-must-have-weeds-structure = Это можно построить только на сорняках!
@@ -127,3 +143,5 @@ rmc-xeno-designer-greater-surge-cooldown = Нам нужно подождать,
 rmc-xeno-designer-greater-surge-none = Поблизости нет узлов дизайнера.
 rmc-xeno-designer-greater-surge-success = Мы преобразовали { $count } узлов дизайнера в толстые стенки из смолы.
 rmc-xeno-designer-infuse-node = Вы вводите плазму в лимфатический узел.
+
+rmc-xeno-weedbound-examined = Вы чувствуете, что эта постройка обрушится, если исчезнет смола, с которой она срослась.

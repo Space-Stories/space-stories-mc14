@@ -1,6 +1,6 @@
 ent-RMCBinoculars = бинокль
     .desc = Бинокль, выданный военным.
-    .suffix = Джунгли
+    .suffix = RMC
 ent-RMCBinocularsPVE = тактический монокуляр
     .desc = Монокуляр, выданный военным.
     .suffix = PVE

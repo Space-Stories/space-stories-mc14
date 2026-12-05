@@ -15,6 +15,7 @@ using Robust.Shared.Utility;
 namespace Content.IntegrationTests._RMC14;
 
 [TestFixture]
+[NonParallelizable] // Stories-IntegrationTestsOOM
 public sealed class RMCUpstreamTileAndPlatingCheck
 {
     private readonly ProtoId<ContentTileDefinition> _tilePrototypeId = "Plating";
@@ -80,47 +81,74 @@ public sealed class RMCUpstreamTileAndPlatingCheck
                             var tileErrorsBefore = new HashSet<string>();
                             var tileErrorsAfter = new HashSet<string>();
                             sMapLoaderSystem.TryLoadGeneric(new ResPath(file), out var map, out var grids, mapLoadOpts);
-                            if (grids == null)
-                                continue;
-                            foreach (var grid in grids)
+                            // Stories-IntegrationTestsOOM-Start
+                            try
                             {
-                                var allTiles = sMapSystem.GetAllTiles(grid, grid.Comp);
-                                foreach (var tile in allTiles)
+                            // Stories-IntegrationTestsOOM-End
+                                if (grids == null)
+                                    continue;
+                                foreach (var grid in grids)
                                 {
-                                    if (tile.Tile.TypeId == tileDefinition.TileId)
+                                    var allTiles = sMapSystem.GetAllTiles(grid, grid.Comp);
+                                    foreach (var tile in allTiles)
                                     {
-                                        tileErrorsBefore.Add(tile.GridIndices.ToString());
-                                        continue;
+                                        if (tile.Tile.TypeId == tileDefinition.TileId)
+                                        {
+                                            tileErrorsBefore.Add(tile.GridIndices.ToString());
+                                            continue;
+                                        }
+
+                                        sTileSystem.PryTile(tile);
+                                        if (!sMapSystem.TryGetTile(grid, tile.GridIndices, out var priedTile))
+                                            continue;
+
+                                        if (priedTile.TypeId == tileDefinition.TileId)
+                                        {
+                                            tileErrorsAfter.Add($"{tile.GridIndices.ToString()}, {tile.Tile.TypeId}");
+                                        }
                                     }
+                                }
 
-                                    sTileSystem.PryTile(tile);
-                                    if (!sMapSystem.TryGetTile(grid, tile.GridIndices, out var priedTile))
-                                        continue;
+                                if (tileErrorsBefore.Count == 0 && tileErrorsAfter.Count == 0)
+                                    continue;
 
-                                    if (priedTile.TypeId == tileDefinition.TileId)
+                                var msg = $"For {file} found:";
+                                if (tileErrorsBefore.Count > 0)
+                                {
+                                    msg +=
+                                        ("\nUpstream Plating was used (use [self gridtile tiletype:FromProtoId \"Plating\" replacetile:FromProtoId \"CMFloorPlating\"] over the grid to fix this issue.)");
+                                }
+
+                                if (tileErrorsAfter.Count > 0)
+                                {
+                                    msg +=
+                                        ($"\nupstream tiles or improperly parented tiles at \n{string.Join("\n", tileErrorsAfter)}\n");
+                                }
+
+                                Assert.Fail(msg);
+                            // Stories-IntegrationTestsOOM-Start
+                            }
+                            finally
+                            {
+                                if (grids != null)
+                                {
+                                    foreach (var grid in grids)
                                     {
-                                        tileErrorsAfter.Add($"{tile.GridIndices.ToString()}, {tile.Tile.TypeId}");
+                                        if (!server.EntMan.Deleted(grid))
+                                            server.EntMan.DeleteEntity(grid);
+                                    }
+                                }
+
+                                if (map != null)
+                                {
+                                    foreach (var loadedMap in map)
+                                    {
+                                        if (!server.EntMan.Deleted(loadedMap))
+                                            server.EntMan.DeleteEntity(loadedMap);
                                     }
                                 }
                             }
-
-                            if (tileErrorsBefore.Count == 0 && tileErrorsAfter.Count == 0)
-                                continue;
-
-                            var msg = $"For {file} found:";
-                            if (tileErrorsBefore.Count > 0)
-                            {
-                                msg +=
-                                    ("\nUpstream Plating was used (use [self gridtile tiletype:FromProtoId \"Plating\" replacetile:FromProtoId \"CMFloorPlating\"] over the grid to fix this issue.)");
-                            }
-
-                            if (tileErrorsAfter.Count > 0)
-                            {
-                                msg +=
-                                    ($"\nupstream tiles or improperly parented tiles at \n{string.Join("\n", tileErrorsAfter)}\n");
-                            }
-
-                            Assert.Fail(msg);
+                            // Stories-IntegrationTestsOOM-End
                         }
                     }
                 );

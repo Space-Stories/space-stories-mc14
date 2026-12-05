@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable; // Stories-ZLevels
 using System.Linq;
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.Power;
@@ -18,7 +18,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._RMC14.Rules;
 
-public sealed class RMCPlanetSystem : EntitySystem
+public sealed partial class RMCPlanetSystem : EntitySystem // Stories-ZLevels
 {
     [Dependency] private readonly IComponentFactory _compFactory = default!;
     [Dependency] private readonly IConfigurationManager _config = default!;
@@ -37,6 +37,11 @@ public sealed class RMCPlanetSystem : EntitySystem
 
     public ImmutableDictionary<string, EntProtoId<RMCPlanetMapPrototypeComponent>> PlanetPaths { get; private set; } =
         ImmutableDictionary<string, EntProtoId<RMCPlanetMapPrototypeComponent>>.Empty;
+
+    // Stories-PlanetPoolFix-Start
+    public ImmutableArray<EntProtoId<RMCPlanetMapPrototypeComponent>> AllPlanets { get; private set; } =
+        ImmutableArray<EntProtoId<RMCPlanetMapPrototypeComponent>>.Empty;
+    // Stories-PlanetPoolFix-End
 
     public override void Initialize()
     {
@@ -153,14 +158,14 @@ public sealed class RMCPlanetSystem : EntitySystem
         if (_transform.GetGrid(entCoords) is { } gridId &&
             TryComp(gridId, out RMCPlanetComponent? gridPlanet))
         {
-            offset = gridPlanet.Offset;
+            offset = GetPlanetCoordinateOffset((gridId, gridPlanet)); // Stories-ZLevels
             return true;
         }
 
         if (_transform.GetMap(entCoords) is { } mapId &&
             TryComp(mapId, out RMCPlanetComponent? mapPlanet))
         {
-            offset = mapPlanet.Offset;
+            offset = GetPlanetCoordinateOffset((mapId, mapPlanet)); // Stories-ZLevels
             return true;
         }
 
@@ -170,36 +175,34 @@ public sealed class RMCPlanetSystem : EntitySystem
 
     public bool TryPlanetToCoordinates(Vector2i coordinates, out MapCoordinates mapCoordinates)
     {
-        var planets = EntityQueryEnumerator<RMCPlanetComponent>();
-        while (planets.MoveNext(out var uid, out var comp))
-        {
-            var mapId = _transform.GetMapId(uid);
-            mapCoordinates = new MapCoordinates(coordinates - comp.Offset, mapId);
-            return true;
-        }
-
-        mapCoordinates = default;
-        return false;
+        return TryPlanetToCoordinates(coordinates, 0, out mapCoordinates); // Stories-ZLevels
     }
 
     private void ReloadPlanets()
     {
         var planetPaths = new Dictionary<string, EntProtoId<RMCPlanetMapPrototypeComponent>>();
+        var allPlanets = ImmutableArray.CreateBuilder<EntProtoId<RMCPlanetMapPrototypeComponent>>(); // Stories-PlanetPoolFix
         foreach (var entity in _prototypes.EnumeratePrototypes<EntityPrototype>())
         {
             if (!entity.TryGetComponent(out RMCPlanetMapPrototypeComponent? planetMapPrototype, _compFactory))
                 continue;
 
-            planetPaths[planetMapPrototype.Map.ToString()] = entity.ID;
+            // Stories-PlanetPoolFix-Start
+            allPlanets.Add(entity.ID);
+            var path = planetMapPrototype.Map.ToString();
+            if (!planetPaths.ContainsKey(path) || planetMapPrototype.InRotation)
+                planetPaths[path] = entity.ID;
+            // Stories-PlanetPoolFix-End
         }
 
         PlanetPaths = planetPaths.ToImmutableDictionary();
+        AllPlanets = allPlanets.ToImmutable(); // Stories-PlanetPoolFix
     }
 
     public List<RMCPlanet> GetAllPlanets()
     {
         var candidates = new List<RMCPlanet>();
-        foreach (var planet in PlanetPaths.Values)
+        foreach (var planet in AllPlanets) // Stories-PlanetPoolFix
         {
             if (!_prototypes.TryIndex(planet, out var planetProto) ||
                 !planet.TryGet(out var comp, _prototypes, _compFactory))
@@ -257,6 +260,12 @@ public sealed class RMCPlanetSystem : EntitySystem
 
         EnsureComp<RMCPlanetComponent>(map.Value);
         EnsureComp<TacticalMapComponent>(map.Value);
+        // Stories-ZLevels-Start
+
+        var ev = new RMCPlanetMapLoadedEvent(map.Value.Owner, path);
+        RaiseLocalEvent(ref ev);
+
+        // Stories-ZLevels-End
         _rmcPower.RecalculatePower();
         return map.Value.Comp.MapId;
     }
