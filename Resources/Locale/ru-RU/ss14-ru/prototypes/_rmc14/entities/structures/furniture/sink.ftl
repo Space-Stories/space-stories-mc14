@@ -4,3 +4,6 @@ ent-CMSinkEmpty = раковина
 ent-CMSink = раковина
     .desc = { ent-CMSinkEmpty.desc }
     .suffix = Вода
+ent-RMCSinkPuddle = лужа
+    .desc = Лужа, хочется надеяться, чистой воды.
+    .suffix = { ent-CMSink.suffix }

@@ -1,0 +1,10 @@
+ent-RMCMachineDistilleryBase = { ent-BaseMachinePowered }
+    .desc = { ent-BaseMachinePowered.desc }
+ent-RMCMachineDistilleryMill = мельница
+    .desc = Устройство, которое перемалывает продукты.
+ent-RMCMachineDistilleryFermenter = ферментер
+    .desc = Устройство, которое сбраживает продукты в алкогольные напитки.
+ent-RMCMachineDistilleryStill = дистиллятор
+    .desc = Устройство, которое производит крепкий алкоголь из алкогольных напитков.
+ent-RMCMachineDistillerySqueezer = соковыжималка
+    .desc = Устройство, которое выдавливает экстракты из продуктов.

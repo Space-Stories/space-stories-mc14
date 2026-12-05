@@ -163,3 +163,9 @@ rmc-intel-tech-announcement-wake-troops = Дополнительные войс�
 rmc-intel-tech-announcement-wake-specialist = Дополнительный специалист выводится из криосна.
 rmc-intel-tech-announcement-tier-4 = УРОВЕНЬ ОЦЕНКИ УГРОЗЫ ПОВЫШЕН ДО 4. Средства УРОВНЯ 4 разрешены для реагирования на ситуацию.
 rmc-intel-tech-announcement-nuclear-device = Развертывание ядерного боеприпаса разрешено. Он будет доставлен в отдел снабжения через ASRS.
+
+rmc-intel-detector-not-on = Сначала включите детектор данных.
+rmc-intel-detector-has-intel = Детектор данных обнаружил у вас разведданные.
+rmc-intel-detector-no-intel = Детектор данных не реагирует.
+rmc-intel-detector-cooldown = Детектору данных нужно остыть, прежде чем можно будет выполнить ещё одно самосканирование.
+rmc-intel-detector-self-check-examine = Используйте детектор данных на себе, чтобы выполнить самосканирование разведданных.

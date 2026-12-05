@@ -19,7 +19,11 @@ public sealed class VehicleViewportSystem : EntitySystem
         if (!args.HasDirectionalMovement)
             return;
 
+        // Stories-VehicleViewport-Start
+        var previousTarget = ent.Comp.PreviousTarget is { } prev && !TerminatingOrDeleted(prev) ? prev : (EntityUid?) null;
+
         if (TryComp(ent, out EyeComponent? eye))
-            _eye.SetTarget(ent.Owner, ent.Comp.PreviousTarget, eye);
+            _eye.SetTarget(ent.Owner, previousTarget, eye);
+        // Stories-VehicleViewport-End
     }
 }

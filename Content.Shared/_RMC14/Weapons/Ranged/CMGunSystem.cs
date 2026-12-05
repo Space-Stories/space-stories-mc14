@@ -58,6 +58,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Content.Shared._RMC14.Xenonids.Rest;
 
 namespace Content.Shared._RMC14.Weapons.Ranged;
 
@@ -159,6 +160,7 @@ public sealed class CMGunSystem : EntitySystem
         SubscribeLocalEvent<UserBlockShootingInsideContainersComponent, ShotAttemptedEvent>(OnUserBlockShootingInsideContainersAttemptShoot);
 
         // Stories-RMCAmmoEject-Start
+        SubscribeLocalEvent<RMCAmmoEjectComponent, ActivateInWorldEvent>(OnAmmoEjectActivateInWorld);
         SubscribeLocalEvent<RMCAmmoEjectComponent, GetVerbsEvent<AlternativeVerb>>(OnAmmoEjectAltVerb);
         SubscribeLocalEvent<HandsComponent, RMCUnloadWeaponEvent>(OnUnloadWeapon);
         // Stories-RMCAmmoEject-End
@@ -505,7 +507,7 @@ public sealed class CMGunSystem : EntitySystem
                 continue;
             }
 
-            if (_standing.IsDown(gunComp.Target.Value))
+            if (_standing.IsDown(gunComp.Target.Value) || HasComp<XenoRestingComponent>(gunComp.Target.Value))
             {
                 projectileComp.Damage *= gun.Comp.ProneDamageMult;
                 Dirty(projectile, projectileComp);
@@ -692,6 +694,14 @@ public sealed class CMGunSystem : EntitySystem
     }
 
     // Stories-RMCAmmoEject-Start
+    private void OnAmmoEjectActivateInWorld(Entity<RMCAmmoEjectComponent> gun, ref ActivateInWorldEvent args)
+    {
+        if (!args.Complex || args.Handled || !HasComp<AttachableToggleableComponent>(gun))
+            return;
+
+        args.Handled = TryEjectAmmo(gun, args.User);
+    }
+
     private void OnAmmoEjectAltVerb(Entity<RMCAmmoEjectComponent> gun, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract || args.Hands == null)

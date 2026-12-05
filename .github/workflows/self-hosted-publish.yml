@@ -6,16 +6,23 @@ concurrency:
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 7 * * *'
+    - cron: '22 2 * * *'
 
 jobs:
   build:
     runs-on: self-hosted
 
     steps:
-    - uses: actions/checkout@v3.6.0
+    - uses: actions/checkout@v4.2.2
       with:
-        submodules: 'recursive'
+        submodules: false
+
+    - name: Setup Submodules
+      run: |
+        git submodule sync
+        git submodule update --init --force --depth=1 RobustToolbox RSI.NET
+        git submodule sync --recursive
+        git submodule update --init --force --depth=1 --recursive
 
     - name: Get Engine Tag
       run: |

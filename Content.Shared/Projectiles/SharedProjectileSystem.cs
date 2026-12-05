@@ -5,6 +5,8 @@ using Content.Shared._RMC14.Weapons.Ranged.Prediction;
 using Content.Shared._RMC14.Weapons.Ranged;
 using Content.Shared._RMC14.Xenonids.Damage;
 using Content.Shared._RMC14.Xenonids.Projectile;
+using Content.Shared._Stories.ZLevels.Core;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Camera;
 using Content.Shared.Damage;
@@ -19,6 +21,7 @@ using Content.Shared.Throwing;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Physics;
@@ -50,6 +53,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
     [Dependency] private readonly DamageableSystem _damageableSystem = default!;
     [Dependency] private readonly SharedGunSystem _guns = default!;
     [Dependency] private readonly SharedCameraRecoilSystem _sharedCameraRecoil = default!;
+    [Dependency] private readonly SharedZLevelsSystem _zLevels = default!; // Stories-ZLevels
 
     public override void Initialize()
     {
@@ -64,7 +68,43 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         SubscribeLocalEvent<EmbeddableProjectileComponent, ComponentShutdown>(OnEmbeddableCompShutdown);
 
         SubscribeLocalEvent<EmbeddedContainerComponent, EntityTerminatingEvent>(OnEmbeddableTermination);
+        // Stories-Projectiles-Start
+        SubscribeLocalEvent<ProjectileComponent, ComponentGetState>(OnProjectileGetState);
+        SubscribeLocalEvent<ProjectileComponent, ComponentHandleState>(OnProjectileHandleState);
+        // Stories-Projectiles-End
     }
+
+    // Stories-Projectiles-Start
+    private void OnProjectileGetState(Entity<ProjectileComponent> ent, ref ComponentGetState args)
+    {
+        var comp = ent.Comp;
+        args.State = new ProjectileComponentState
+        {
+            Angle = comp.Angle,
+            Shooter = TryGetNetEntity(comp.Shooter, out var shooter) ? shooter : null,
+            Weapon = TryGetNetEntity(comp.Weapon, out var weapon) ? weapon : null,
+            IgnoreShooter = comp.IgnoreShooter,
+            ProjectileSpent = comp.ProjectileSpent,
+            MaxFixedRange = comp.MaxFixedRange,
+            QueueDeletion = comp.QueueDeletion,
+        };
+    }
+
+    private void OnProjectileHandleState(Entity<ProjectileComponent> ent, ref ComponentHandleState args)
+    {
+        if (args.Current is not ProjectileComponentState state)
+            return;
+
+        var comp = ent.Comp;
+        comp.Angle = state.Angle;
+        comp.Shooter = EnsureEntity<ProjectileComponent>(state.Shooter, ent.Owner);
+        comp.Weapon = EnsureEntity<ProjectileComponent>(state.Weapon, ent.Owner);
+        comp.IgnoreShooter = state.IgnoreShooter;
+        comp.ProjectileSpent = state.ProjectileSpent;
+        comp.MaxFixedRange = state.MaxFixedRange;
+        comp.QueueDeletion = state.QueueDeletion;
+    }
+    // Stories-Projectiles-End
 
     private void OnStartCollide(EntityUid uid, ProjectileComponent component, ref StartCollideEvent args)
     {
@@ -129,7 +169,24 @@ public abstract partial class SharedProjectileSystem : EntitySystem
             RaiseLocalEvent(target, ref popupEv);
         //
 
-        var filter = Filter.Pvs(coordinates, entityMan: EntityManager);
+        // Stories-ZLevels-Start
+        var isCrossZ = false;
+        var shooterEntity = component.Shooter ?? (TryComp(projectile, out PredictedProjectileServerComponent? sp) ? sp.Shooter?.AttachedEntity : null);
+        if (shooterEntity != null && Exists(shooterEntity.Value))
+        {
+            var sMap = Transform(shooterEntity.Value).MapID;
+            var tMap = _transform.GetMapId(coordinates);
+            if (sMap != tMap && sMap != MapId.Nullspace && tMap != MapId.Nullspace && _zLevels.AreInSameNetwork(sMap, tMap))
+            {
+                isCrossZ = true;
+            }
+        }
+
+        var filter = isCrossZ
+            ? StoriesFilter.ZPvs(target, EntityManager)
+            : Filter.Pvs(coordinates, entityMan: EntityManager);
+        // Stories-ZLevels-End
+
         if (_guns.GunPrediction)
         {
             // TODO RMC14 clean this up once gun prediction is using new lag compensation
@@ -416,7 +473,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         }
 
         // Stories-ProjectileCollision-Start
-        if (component.Weapon is { } weapon)
+        if (component.Weapon is { } weapon && !TerminatingOrDeleted(weapon))
         {
             if (TryComp(weapon, out MountableWeaponComponent? mountable) &&
                 mountable.MountedTo != null &&
@@ -452,6 +509,11 @@ public abstract partial class SharedProjectileSystem : EntitySystem
 
         component.Shooter = shooterId;
         Dirty(id, component);
+        // Stories-ZLevels-Start
+
+        var ev = new ProjectileSetShooterEvent(shooterId.Value);
+        RaiseLocalEvent(id, ref ev);
+        // Stories-ZLevels-End
     }
 
     [Serializable, NetSerializable]
@@ -460,6 +522,11 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         public override DoAfterEvent Clone() => this;
     }
 }
+// Stories-ZLevels-Start
+
+[ByRefEvent]
+public record struct ProjectileSetShooterEvent(EntityUid Shooter);
+// Stories-ZLevels-End
 
 [Serializable, NetSerializable]
 public sealed class ImpactEffectEvent : EntityEventArgs

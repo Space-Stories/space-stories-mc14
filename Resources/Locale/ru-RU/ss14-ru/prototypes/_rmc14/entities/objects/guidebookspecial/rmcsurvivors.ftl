@@ -1,0 +1,16 @@
+ent-RMCGuidebookRoleSurvivorCivilian = Выживший гражданский
+    .desc = { ent-CMGuidebookRole.desc }
+ent-RMCGuidebookRoleSurvivorCorporate = Выживший корпоративный сотрудник
+    .desc = { ent-CMGuidebookRole.desc }
+ent-RMCGuidebookRoleSurvivorDoctor = Выживший врач
+    .desc = { ent-CMGuidebookRole.desc }
+ent-RMCGuidebookRoleSurvivorEngineer = Выживший инженер
+    .desc = { ent-CMGuidebookRole.desc }
+ent-RMCGuidebookRoleSurvivorScientist = Выживший учёный
+    .desc = { ent-CMGuidebookRole.desc }
+ent-RMCGuidebookRoleSurvivorSecurity = Выживший охранник
+    .desc = { ent-CMGuidebookRole.desc }
+ent-RMCGuidebookRoleSurvivorCommander = Выживший командир
+    .desc = { ent-CMGuidebookRole.desc }
+ent-RMCGuidebookRoleSurvivorSynthetic = Выживший синтетик
+    .desc = { ent-CMGuidebookRole.desc }

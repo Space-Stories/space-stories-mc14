@@ -26,7 +26,7 @@ public class MapLoadBenchmark
     [GlobalSetup]
     public void Setup()
     {
-        ProgramShared.PathOffset = "../../../../";
+        BenchmarkHelper.SetPathOffset("../../../../"); // Stories-BenchmarksFix
         PoolManager.Startup();
 
         _pair = PoolManager.GetServerClient().GetAwaiter().GetResult();

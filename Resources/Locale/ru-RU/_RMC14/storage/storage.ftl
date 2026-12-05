@@ -30,3 +30,13 @@ rmc-storage-hand-eject-unequips = Щелчок по { $storage } теперь с
 rmc-storage-hand-eject-open = Щелчок по { $storage } теперь открывает его.
 
 rmc-hijack-cabinet-locked = Этот шкаф автоматически разблокируется и откроется во время эвакуации.
+
+rmc-storage-shake = Потрясти
+rmc-storage-shake-fail-self = Вы трясёте { $target }, но ничего не выпадает.
+rmc-storage-shake-fail-self-empty = Вы трясёте { $target }, но ничего не выпадает. В { $target } словно бы пусто...
+rmc-storage-shake-fail-others = { CAPITALIZE($user) } трясёт { $target }, но ничего не выпадает.
+rmc-storage-shake-success-self = Вы трясёте { $target }, и из него выпадает { $item }.
+rmc-storage-shake-success-others = { CAPITALIZE($user) } трясёт { $target }, и из него выпадает { $item }.
+
+rmc-storage-equipped-otheraccessible-self-opening = Вы начинаете открывать { $item } на { $target }.
+rmc-storage-equipped-otheraccessible-other-opening = { CAPITALIZE($user) } пытается открыть ваш { $item }.
