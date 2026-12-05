@@ -48,7 +48,7 @@
   - STAccessHunterElder
   - STAccessHunterAncient
 
-  - type: accessGroup
+- type: accessGroup
   id: STAccessHunterSoldier
   tags:
   - STAccessHunterSecure

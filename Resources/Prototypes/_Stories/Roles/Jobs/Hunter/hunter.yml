@@ -83,7 +83,7 @@
   startingGear: STHunterSoldierGear
   dummyStartingGear: STGearHunterEquipped
   joinNotifyCrew: false
-  hasIcon: STJobIconHunterSoldier
+  icon: STJobIconHunterSoldier
   roleWeight: 0
   hidden: false
   accessGroups:
@@ -99,7 +99,7 @@
   startingGear: STHunterEnforcerGear
   dummyStartingGear: STGearHunterEquipped
   joinNotifyCrew: false
-  hasIcon: STJobIconHunterEnforcer
+  icon: STJobIconHunterEnforcer
   roleWeight: 0
   hidden: false
   accessGroups:
