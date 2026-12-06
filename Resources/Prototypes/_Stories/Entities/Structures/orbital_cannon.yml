@@ -31,14 +31,14 @@
     - ordnance_trigger_slot_4
     maxVolume: 1000
     requiredAssemblyMode: "FourDualIgniter"
-    maxExplosionPower: 4550
-    baseFalloff: 150
-    minFalloff: 115
+    maxExplosionPower: 5200
+    baseFalloff: 135
+    minFalloff: 100
     maxShards: 200
-    maxFireRadius: 18
+    maxFireRadius: 22
     maxFireIntensity: 60
     maxFireDuration: 90
-    minFireRadius: 10
+    minFireRadius: 12
     minFireIntensity: 15
     minFireDuration: 15
     allowStarShape: false
