@@ -276,16 +276,20 @@
     layers:
     - state: icon
   - type: Item
-    size: Normal
+    size: Large
   - type: Gun
     fireRate: 0.3
     resetOnHandSelected: false
     soundGunshot: /Audio/_Stories/Weapons/pred_plasmacaster_fire.ogg
   - type: BasicEntityAmmoProvider
     proto: STDualPlasmaProjectile
-    capacity: 1
-    count: 1
+   # capacity: 1
+   # count: 1
   - type: DualPlasmaCannon
+  - type: GunUserWhitelist
+    whitelist:
+      components:
+      - Hunter
 
 - type: entity
   parent: STPlasmaBoltBaseProjectile
@@ -300,14 +304,14 @@
   - type: Projectile
     damage:
       types:
-        Heat: 150
+        Heat: 175
   - type: ExplodeOnTrigger
   - type: TriggerOnCollide
     fixtureID: projectile
   - type: Explosive
     explosionType: RMC
-    totalIntensity: 60
-    intensitySlope: 20
-    maxIntensity: 40
+    totalIntensity: 100
+    intensitySlope: 50
+    maxIntensity: 70
   - type: CMExplosionEffect
   - type: RMCScorchEffect

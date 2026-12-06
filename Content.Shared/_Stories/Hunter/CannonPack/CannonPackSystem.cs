@@ -4,7 +4,9 @@ using Content.Shared._Stories.Hunter.Bracer;
 using Content.Shared._Stories.Hunter.CannonPack.Components;
 using Content.Shared.Actions;
 using Content.Shared.Alert;
+using Content.Shared.Body.Systems;
 using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Damage;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Examine;
@@ -20,6 +22,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -31,6 +34,8 @@ public sealed partial class CannonPackSystem : EntitySystem
     [Dependency] private readonly SharedActionsSystem _actions = default!;
     [Dependency] private readonly AlertsSystem _alerts = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedGunSystem _gunSystem = default!;
@@ -93,5 +98,23 @@ public sealed partial class CannonPackSystem : EntitySystem
         var maxCharge = (int)ent.Comp.MaxCharge;
 
         args.PushMarkup(Loc.GetString("st-cannonpack-examine-charge", ("charge", charge), ("maxCharge", maxCharge)));
+    }
+
+    private void PunishHumanUser(EntityUid user, Entity<CannonPackComponent> pack)
+    {
+        if (!_net.IsServer)
+            return;
+
+        _popup.PopupEntity(Loc.GetString("st-cannonpack-punishment-shock"), user, user, PopupType.MediumCaution);
+
+        _audio.PlayPvs(new SoundPathSpecifier("/Audio/Effects/sparks2.ogg"), user);
+        Spawn("EffectSparks", _transform.GetMapCoordinates(user));
+
+        var damage = new DamageSpecifier();
+        damage.DamageDict.Add("Shock", 10);
+        _damageable.TryChangeDamage(user, damage, origin: pack.Owner);
+
+        _stun.TryKnockdown(user, TimeSpan.FromSeconds(4), true);
+        _stun.TryStun(user, TimeSpan.FromSeconds(4), true);
     }
 }

@@ -89,3 +89,4 @@ st-cannonpack-deploy-fail = Не удалось развернуть пушки.
 st-cannonpack-deploy = Развернуть плазменные пушки
 st-cannonpack-retract = Убрать плазменные пушки
 st-cannonpack-cannon-slot = слот плазменных пушек
+st-cannonpack-punishment-shock = Обнаружен несанкционированный доступ. Активация контрмер.

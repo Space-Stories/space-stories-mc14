@@ -199,5 +199,7 @@
   - type: HunterBracer
     bracerPowerAlert: STBracerPowerSilver
     disableCloak: true
+    deathExplosion: true
   - type: ItemSlots
     slots: {}
+

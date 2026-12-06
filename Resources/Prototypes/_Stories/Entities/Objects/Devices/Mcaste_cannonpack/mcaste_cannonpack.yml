@@ -1,25 +1,5 @@
 - type: entity
   parent: STHunterBaseItem
-  id: STDualPlasmaCannonPackAttachment
-  name: dual plasma cannon attachment
-  description: A powerful shoulder-mounted plasma cannon stored in the cannon pack. Deploy it to wield in both hands.
-  components:
-  - type: Item
-    size: Small
-  - type: Sprite
-    sprite: _Stories/Objects/Weapons/Guns/Hunter/dual_plasma.rsi
-    state: icon
-  - type: Gun
-    fireRate: 0.3
-    resetOnHandSelected: false
-    soundGunshot: /Audio/_Stories/Weapons/pred_plasmacaster_fire.ogg
-  - type: BasicEntityAmmoProvider
-    proto: STDualPlasmaProjectile
-    capacity: 1
-    count: 1
-
-- type: entity
-  parent: STHunterBaseItem
   id: STCannonPackBase
   name: plasma cannon pack
   description: A heavy back-mounted powerpack for supporting a set of dual plasma cannons. The pack's entire volume is taken up by capacitors and electronics used in operating the cannons, remotely linked to a bracer for operation.
@@ -29,10 +9,12 @@
     layers:
     - state: icon
   - type: Clothing
-    equipDelay: 0
-    unequipDelay: 0
+    equipDelay: 0 # 10
+    unequipDelay: 0 # 10
     slots:
     - Back
+  - type: Item
+    size: Huge
   - type: CannonPack
     packPowerAlert: STCannonPackPower
     maxCharge: 2000
@@ -57,4 +39,4 @@
   components:
   - type: ContainerFill
     containers:
-      st-cannonpack-cannon-slot: [ STDualPlasmaCannonPackAttachment ]
+      st-cannonpack-cannon-slot: [ STWeaponDualPlasmaCannons ]

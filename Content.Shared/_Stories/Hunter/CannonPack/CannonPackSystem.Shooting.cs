@@ -72,20 +72,19 @@ public sealed partial class CannonPackSystem
         packComp.Charge -= totalCost;
         Dirty(packUid.Value, packComp);
 
+        // Restore ammo count so the cannons can keep firing as long as there is pack energy
+        if (TryComp<BasicEntityAmmoProviderComponent>(ent, out var ammoProvider))
+        {
+            ammoProvider.Count = ammoProvider.Capacity;
+            Dirty(ent, ammoProvider);
+        }
+
         // Update power alert for wearer
         var wearer = Transform(packUid.Value).ParentUid;
         if (wearer.IsValid())
         {
             var severity = ContentHelpers.RoundToLevels(MathF.Max(0f, packComp.Charge), packComp.MaxCharge, 10);
             _alerts.ShowAlert(wearer, packComp.PackPowerAlert, (short)severity);
-        }
-
-        // Spawn projectiles
-        args.Ammo.Clear();
-        for (var i = 0; i < totalShots; i++)
-        {
-            var projectile = Spawn("STDualPlasmaProjectile", args.Coordinates);
-            args.Ammo.Add((projectile, _gunSystem.EnsureShootable(projectile)));
         }
     }
 }

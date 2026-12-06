@@ -43,6 +43,14 @@
   id: STJobHunter
   isHumanoid: true
 
+- type: playTimeTracker
+  id: STJobHunterSoldier
+  isHumanoid: true
+
+- type: playTimeTracker
+  id: STJobHunterEnforcer
+  isHumanoid: true
+
 - type: entity
   parent: CMSpawnPointJobBase
   id: STSpawnPointHunter
@@ -72,6 +80,40 @@
     requirements:
     - !type:RoleTimeRequirement
       role: STJobHunter
+      time: 1
+
+- type: randomHumanoidSettings
+  parent: RMCRandomHumanoidBase
+  id: STJobHunterSoldier
+  components:
+  - type: GhostRole
+    name: st-job-name-hunter-soldier
+    description: st-job-description-hunter-soldier
+    rules: ghost-role-information-nonantagonist-rules
+    reregister: false
+    raffle:
+      settings: default
+    job: STJobHunterSoldier
+    requirements:
+    - !type:RoleTimeRequirement
+      role: STJobHunterSoldier
+      time: 1
+
+- type: randomHumanoidSettings
+  parent: RMCRandomHumanoidBase
+  id: STJobHunterEnforcer
+  components:
+  - type: GhostRole
+    name: st-job-name-hunter-enforcer
+    description: st-job-description-hunter-enforcer
+    rules: ghost-role-information-nonantagonist-rules
+    reregister: false
+    raffle:
+      settings: default
+    job: STJobHunterEnforcer
+    requirements:
+    - !type:RoleTimeRequirement
+      role: STJobHunterEnforcer
       time: 1
 
 - type: job

@@ -10,6 +10,7 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Network;
+using Robust.Shared.Player;
 
 namespace Content.Shared._Stories.Hunter.CannonPack;
 
@@ -40,6 +41,11 @@ public sealed partial class CannonPackSystem
         if (packComp.CannonsDeployed)
         {
             _popup.PopupEntity(Loc.GetString("st-cannonpack-already-deployed"), user, user);
+            return;
+        }
+        if (_net.IsServer && HasComp<ActorComponent>(user))
+        {
+            PunishHumanUser(user, pack);
             return;
         }
         if (!TryDrainPower(user, pack, packComp.DeployCost))

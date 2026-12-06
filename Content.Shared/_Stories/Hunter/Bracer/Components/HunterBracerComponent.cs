@@ -226,6 +226,9 @@ public sealed partial class HunterBracerComponent : Component
     public bool DisableCloak;
 
     [DataField]
+    public bool DeathExplosion;
+
+    [DataField]
     public TimeSpan UncloakWeaponLockDuration = TimeSpan.FromSeconds(1.0);
 
     [DataField]
