@@ -148,40 +148,6 @@
 
 - type: entity
   parent: CMFoodBase
-  id: RMCFoodMeatXeno
-  name: meat
-  description: A slab of acrid smelling meat.
-  components:
-  - type: Food
-    transferAmount: 6
-  - type: Sprite
-    sprite: _RMC14/Objects/Consumable/Food/meat.rsi
-    state: xenomeat
-  - type: Item
-    sprite: _RMC14/Objects/Consumable/Food/meat.rsi
-  - type: FlavorProfile
-    flavors:
-    - meaty
-    - acid
-  - type: Tag
-    tags:
-    - Raw
-    - Meat
-  - type: SliceableFood
-    count: 3
-    slice: FoodMeatXenoCutlet
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 9
-        reagents:
-        - ReagentId: Protein
-          Quantity: 3
-        - ReagentId: SulfuricAcid
-          Quantity: 6
-
-- type: entity
-  parent: CMFoodBase
   id: RMCFoodCarpFillet
   name: carp fillet
   description: A fillet of spess carp meat.

@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 06/11/2026 14:12:01
-  entityCount: 860
+  entityCount: 858
 maps: []
 grids:
 - 1
@@ -6349,17 +6349,3 @@ entities:
       pos: 27.551228,20.564407
       parent: 1
 ...
-- proto: STSpawnPointSurvivorCLFCoordinator
-  entities:
-  - uid: 859
-    components:
-    - type: Transform
-      pos: 8.5,15.5
-      parent: 1
-- proto: STSpawnPointSurvivorCLFSynth
-  entities:
-  - uid: 860
-    components:
-    - type: Transform
-      pos: 24.5,16.5
-      parent: 1

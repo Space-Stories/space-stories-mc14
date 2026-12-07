@@ -245,40 +245,6 @@
   suffix: Shuttle, External Hangar, Mobile Dock
 
 - type: entity
-  parent: RMCDoubleDoorPersonalSolid
-  id: RMCShuttleMobileDockDoubleDoorBase
-  abstract: true
-  components:
-  - type: Airlock
-    powered: true
-  - type: AccessReader
-    access: [["CMAccessERT"]]
-  - type: ApcPowerReceiver
-    powerLoad: 0
-    needsPower: false
-  - type: RMCPowerReceiver
-    idleLoad: 0
-    activeLoad: 0
-  - type: Docking
-  - type: DockingSignalControl
-  - type: RMCShuttleMobileDock
-
-- type: entity
-  parent: RMCShuttleMobileDockDoubleDoorBase
-  id: RMCShuttleInternalDoubleDoor
-  suffix: Shuttle, Internal, Mobile Dock
-
-- type: entity
-  parent: RMCShuttleMobileDockDoubleDoorBase
-  id: RMCShuttleExternalSideMobileDockDoubleDoor
-  suffix: Shuttle, External Side, Mobile Dock
-
-- type: entity
-  parent: RMCShuttleMobileDockDoubleDoorBase
-  id: RMCShuttleExternalHangarMobileDockDoubleDoor
-  suffix: Shuttle, External Hangar, Mobile Dock
-
-- type: entity
   parent: RMCDoubleDoorBase
   id: RMCDoubleDoorPreparations
   suffix: Preparations

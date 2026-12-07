@@ -24,7 +24,6 @@ public sealed partial class ScalingViewport
 {
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly IOverlayManager _overlayManager = default!;
     [Dependency] private readonly IPlacementManager _placement = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
@@ -181,7 +180,7 @@ public sealed partial class ScalingViewport
         }
 
         var grids = new List<Entity<MapGridComponent>>();
-        _map.FindGridsIntersecting(mapId, box, ref grids);
+        _mapSystem!.FindGridsIntersecting(mapId, box, ref grids);
         foreach (var grid in grids)
         {
             var gridUid = grid.Owner;
@@ -301,7 +300,7 @@ public sealed partial class ScalingViewport
         if (_visibleOpenings.Count < 15 && hasMapBelow)
         {
             var lowerGrids = new List<Entity<MapGridComponent>>();
-            _map.FindGridsIntersecting(mapBelowId, box, ref lowerGrids);
+            _mapSystem!.FindGridsIntersecting(mapBelowId, box, ref lowerGrids);
             foreach (var lowerGrid in lowerGrids)
             {
                 var lowerGridUid = lowerGrid.Owner;

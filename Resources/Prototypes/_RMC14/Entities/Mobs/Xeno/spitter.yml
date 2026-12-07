@@ -79,8 +79,7 @@
     evolvesTo:
     - RMCXenoBoiler
     - CMXenoPraetorian
-    - STXenoDespoiler # Stories-Despoiler
-    # - RMCXenoDespoiler # Stories-Despoiler
+    - RMCXenoDespoiler
   - type: XenoSpit
   - type: XenoChargeSpit
   - type: XenoSprayAcid

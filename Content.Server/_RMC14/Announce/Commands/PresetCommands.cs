@@ -14,9 +14,9 @@ namespace Content.Server._RMC14.Announce.Commands;
 [AdminCommand(AdminFlags.Moderator)]
 public sealed class AnnouncePresetCommand : IConsoleCommand
 {
-    public string Command => "announcepreset";
+    public string Command => "stannouncepreset";
     public string Description => "Send an announcement using any configured preset.";
-    public string Help => "announcepreset <presetId> \"<message>\" [--entity=<uid>] [--name=\"<speaker name>\"] [--target=All|Marines|Xenos]";
+    public string Help => "stannouncepreset <presetId> \"<message>\" [--entity=<uid>] [--name=\"<speaker name>\"] [--target=All|Marines|Xenos]";
 
     public void Execute(IConsoleShell shell, string argStr, string[] args)
     {

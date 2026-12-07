@@ -34,13 +34,6 @@
     value: 15
   - type: Smokable
     inhaleAmount: 0.01 # lasts 30 minutes
-  - type: SolutionContainerManager
-    solutions:
-      smokable:
-        maxVol: 30
-        reagents:
-        - ReagentId: Nicotine
-          Quantity: 18
 
 - type: entity
   id: CMTarbackCigarSpent

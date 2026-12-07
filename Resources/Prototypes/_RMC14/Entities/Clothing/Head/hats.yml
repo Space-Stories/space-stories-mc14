@@ -1055,48 +1055,6 @@
       Classic: _RMC14/Objects/Clothing/Head/Hats/durag_black/classic.rsi
       Urban: _RMC14/Objects/Clothing/Head/Hats/durag_black/urban.rsi
 
-# Bandana
-- type: entity
-  parent: ClothingHeadBase
-  id: RMCHeadBandana
-  name: bandana
-  suffix: RMC
-  description: Typically worn by heavy-weapon operators, mercenaries and scouts, the bandana serves as a lightweight and comfortable hat.
-  components:
-  - type: Sprite
-    sprite: _RMC14/Objects/Clothing/Head/Hats/bandana/jungle.rsi
-  - type: Clothing
-    sprite: _RMC14/Objects/Clothing/Head/Hats/bandana/jungle.rsi
-  - type: Appearance
-  - type: ItemCamouflage
-    camouflageVariations:
-      Jungle: _RMC14/Objects/Clothing/Head/Hats/bandana/jungle.rsi
-      Desert: _RMC14/Objects/Clothing/Head/Hats/bandana/desert.rsi
-      Snow: _RMC14/Objects/Clothing/Head/Hats/bandana/snow.rsi
-      Classic: _RMC14/Objects/Clothing/Head/Hats/bandana/classic.rsi
-      Urban: _RMC14/Objects/Clothing/Head/Hats/bandana/urban.rsi
-  - type: HideLayerClothing
-    slots:
-    - Hair
-
-- type: entity
-  parent: RMCHeadBandana
-  id: RMCHeadBandanaTan
-  name: tan bandana
-  components:
-  - type: Sprite
-    sprite: _RMC14/Objects/Clothing/Head/Hats/bandana_tan/jungle.rsi
-  - type: Clothing
-    sprite: _RMC14/Objects/Clothing/Head/Hats/bandana_tan/jungle.rsi
-  - type: Appearance
-  - type: ItemCamouflage
-    camouflageVariations:
-      Jungle: _RMC14/Objects/Clothing/Head/Hats/bandana_tan/jungle.rsi
-      Desert: _RMC14/Objects/Clothing/Head/Hats/bandana_tan/desert.rsi
-      Snow: _RMC14/Objects/Clothing/Head/Hats/bandana_tan/snow.rsi
-      Classic: _RMC14/Objects/Clothing/Head/Hats/bandana_tan/classic.rsi
-      Urban: _RMC14/Objects/Clothing/Head/Hats/bandana_tan/urban.rsi
-
 # Civilian
 
 - type: entity

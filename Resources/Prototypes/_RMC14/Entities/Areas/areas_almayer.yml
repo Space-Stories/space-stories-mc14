@@ -308,7 +308,9 @@
     state: selfdestruct
   - type: Area
     alwaysPowered: true
+    avoidBioscan: false
     noTunnel: true
+    unweedable: false
 
 - type: entity
   # Stories-ZLevels-End
@@ -1552,17 +1554,6 @@
     noTunnel: true
     unweedable: false
     excludeFromTacticalMap: true
-
-- type: entity
-  parent: RMCAreaAlmayerEngineering
-  id: RMCAreaAlmayerEngineeringAirmix
-  components:
-  - type: Sprite
-    state: selfdestruct
-  - type: Area
-    avoidBioscan: false
-    noTunnel: true
-    unweedable: false
 
 - type: entity
   parent: RMCAreaAlmayer

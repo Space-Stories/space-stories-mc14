@@ -399685,7 +399685,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -201.5,-31.5
-- proto: RMCWeyaWallStandard18=
+- proto: RMCWeyaWallStandard18
   entities:
   - uid: 58277
     components:

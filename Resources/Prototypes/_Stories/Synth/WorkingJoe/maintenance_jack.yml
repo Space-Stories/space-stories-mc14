@@ -14,12 +14,12 @@
   - type: MultipleTool
     statusShowBehavior: true
     entries:
-    - behavior: Prying
+    - behavior: [ Prying ]
       useSound:
         path: /Audio/Items/crowbar.ogg
       changeSound:
         path: /Audio/Machines/button.ogg
-    - behavior: Anchoring
+    - behavior: [ Anchoring ]
       useSound:
         path: /Audio/Items/wrench_drop.ogg
       changeSound:
