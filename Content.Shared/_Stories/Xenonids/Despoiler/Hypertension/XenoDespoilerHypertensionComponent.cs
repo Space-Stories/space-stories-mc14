@@ -4,7 +4,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 namespace Content.Shared._Stories.Xenonids.Despoiler;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
-public sealed partial class XenoDespoilerHypertensionComponent : Component
+public sealed partial class StoriesXenoDespoilerHypertensionComponent : Component
 {
     [DataField, AutoNetworkedField]
     public int MaxStacks = 4;

@@ -120,7 +120,7 @@
       damage:
         types:
           Heat: 1
-  - type: XenoDespoilerHypertension
+  - type: StoriesXenoDespoilerHypertension
     maxStacks: 4
     pointsPerStack: 200
     pointsPerSlash: 100

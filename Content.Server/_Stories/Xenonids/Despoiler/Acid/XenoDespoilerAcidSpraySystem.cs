@@ -25,10 +25,10 @@ public sealed class XenoDespoilerAcidSpraySystem : EntitySystem
         _xenoQuery = GetEntityQuery<XenoComponent>();
         _immunityQuery = GetEntityQuery<XenoDespoilerAcidImmunityComponent>();
 
-        SubscribeLocalEvent<XenoDespoilerAcidSprayComponent, StartCollideEvent>(OnCollide);
+        SubscribeLocalEvent<StoriesXenoDespoilerAcidSprayComponent, StartCollideEvent>(OnCollide);
     }
 
-    private void OnCollide(EntityUid uid, XenoDespoilerAcidSprayComponent comp, ref StartCollideEvent args)
+    private void OnCollide(EntityUid uid, StoriesXenoDespoilerAcidSprayComponent comp, ref StartCollideEvent args)
     {
         var target = args.OtherEntity;
         if (!_mobStateQuery.HasComp(target) || _xenoQuery.HasComp(target) || _immunityQuery.HasComp(target))

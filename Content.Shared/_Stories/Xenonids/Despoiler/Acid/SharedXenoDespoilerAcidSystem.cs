@@ -20,7 +20,7 @@ public sealed class SharedXenoDespoilerAcidSystem : EntitySystem
 
     private EntityQuery<XenoComponent> _xenoQuery;
     private EntityQuery<XenoDespoilerComponent> _despoilerQuery;
-    private EntityQuery<XenoDespoilerHypertensionComponent> _hyperQuery;
+    private EntityQuery<StoriesXenoDespoilerHypertensionComponent> _hyperQuery;
     private EntityQuery<MarineComponent> _marineQuery;
     private EntityQuery<UserAcidedComponent> _userAcidedQuery;
     private EntityQuery<XenoDespoilerAcidTierComponent> _tierQuery;
@@ -29,7 +29,7 @@ public sealed class SharedXenoDespoilerAcidSystem : EntitySystem
     {
         _xenoQuery = GetEntityQuery<XenoComponent>();
         _despoilerQuery = GetEntityQuery<XenoDespoilerComponent>();
-        _hyperQuery = GetEntityQuery<XenoDespoilerHypertensionComponent>();
+        _hyperQuery = GetEntityQuery<StoriesXenoDespoilerHypertensionComponent>();
         _marineQuery = GetEntityQuery<MarineComponent>();
         _userAcidedQuery = GetEntityQuery<UserAcidedComponent>();
         _tierQuery = GetEntityQuery<XenoDespoilerAcidTierComponent>();
@@ -37,7 +37,7 @@ public sealed class SharedXenoDespoilerAcidSystem : EntitySystem
         SubscribeLocalEvent<XenoDespoilerSlashOnHitComponent, MeleeHitEvent>(OnMeleeHit);
         SubscribeLocalEvent<XenoDespoilerSlashOnHitComponent, GetMeleeDamageEvent>(OnGetMeleeDamage);
         SubscribeLocalEvent<XenoDespoilerSlashOnHitComponent, RMCGetTailStabBonusDamageEvent>(OnGetTailStabBonusDamage);
-        SubscribeLocalEvent<XenoDespoilerHypertensionComponent, DamageChangedEvent>(OnDamageTaken);
+        SubscribeLocalEvent<StoriesXenoDespoilerHypertensionComponent, DamageChangedEvent>(OnDamageTaken);
         SubscribeLocalEvent<UserAcidedComponent, ComponentShutdown>(OnUserAcidedShutdown);
     }
 
@@ -61,7 +61,7 @@ public sealed class SharedXenoDespoilerAcidSystem : EntitySystem
             args.Damage += burn;
     }
 
-    private void OnDamageTaken(EntityUid uid, XenoDespoilerHypertensionComponent comp, DamageChangedEvent args)
+    private void OnDamageTaken(EntityUid uid, StoriesXenoDespoilerHypertensionComponent comp, DamageChangedEvent args)
     {
         if (_net.IsClient)
             return;

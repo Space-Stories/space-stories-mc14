@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 11/06/2026 22:32:15
-  entityCount: 39014
+  entityCount: 39016
 maps:
 - 1
 grids:
@@ -468,32 +468,33 @@ entities:
       minTimeBetweenEvents: 1200
       minTimeBetweenChecks: 0
       minCheckVariance: 0
+      startChance: 1
       weatherEvents:
-      - screenOverlay: Low
-        displayName: rmc-weather-name-duststorm
-        duration: 360
-        weatherType: RMCSolarisDust
+      - lightningSound: !type:SoundCollectionSpecifier
+          collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
-        lightningSound: !type:SoundCollectionSpecifier
-          collection: RMCThunder
         fireSmotheringStrength: 1
-        cleansDecals: False
+        cleansDecals: false
         effectMessage: rmc-weather-effect-dust
-        name: Duststorm
-      - screenOverlay: Medium
-        displayName: rmc-weather-name-rainstorm
+        weatherType: RMCSolarisDust
+        screenOverlay: Low
         duration: 360
-        weatherType: RMCTrijentRainLight
-        lightningChance: 0.01
+        name: Duststorm
+        displayName: rmc-weather-name-duststorm
+      - lightningSound: !type:SoundCollectionSpecifier
+          collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
-        lightningSound: !type:SoundCollectionSpecifier
-          collection: RMCThunder
+        lightningChance: 0.01
         fireSmotheringStrength: 4
+        weatherType: RMCTrijentRainLight
+        screenOverlay: Medium
+        duration: 360
         name: Rainstorm
+        displayName: rmc-weather-name-rainstorm
     - type: RMCAmbientLightEffects
     - type: BecomesStation
       id: Trijent
@@ -283834,6 +283835,7 @@ entities:
     - type: Transform
       pos: 181.5,-68.5
       parent: 1
+...
 - proto: STHunterTeleportDestination
   entities:
   - uid: 39015

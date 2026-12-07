@@ -20,10 +20,10 @@ public sealed class XenoDespoilerAcidBarrageProjectileSystem : EntitySystem
         _mobStateQuery = GetEntityQuery<MobStateComponent>();
         _xenoQuery = GetEntityQuery<XenoComponent>();
 
-        SubscribeLocalEvent<XenoDespoilerAcidBarrageProjectileComponent, ProjectileHitEvent>(OnHit);
+        SubscribeLocalEvent<StoriesXenoDespoilerAcidBarrageProjectileComponent, ProjectileHitEvent>(OnHit);
     }
 
-    private void OnHit(EntityUid uid, XenoDespoilerAcidBarrageProjectileComponent comp, ref ProjectileHitEvent args)
+    private void OnHit(EntityUid uid, StoriesXenoDespoilerAcidBarrageProjectileComponent comp, ref ProjectileHitEvent args)
     {
         if (args.Handled || comp.Shooter is not { } shooter)
             return;

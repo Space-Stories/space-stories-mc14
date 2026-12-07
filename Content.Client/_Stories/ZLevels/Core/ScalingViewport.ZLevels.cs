@@ -24,7 +24,7 @@ public sealed partial class ScalingViewport
 {
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
+    [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly IOverlayManager _overlayManager = default!;
     [Dependency] private readonly IPlacementManager _placement = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
@@ -180,7 +180,9 @@ public sealed partial class ScalingViewport
             ignoringEnt = localPlayer;
         }
 
-        foreach (var grid in _mapManager.FindGridsIntersecting(mapId, box))
+        var grids = new List<Entity<MapGridComponent>>();
+        _map.FindGridsIntersecting(mapId, box, ref grids);
+        foreach (var grid in grids)
         {
             var gridUid = grid.Owner;
             var gp0 = _mapSystem.TileIndicesFor(gridUid, grid, new MapCoordinates(new Vector2(box.Left, box.Bottom), mapId));
@@ -298,7 +300,9 @@ public sealed partial class ScalingViewport
         // Also check if lower map has grids extending into the viewport where upper map has no solid tile (e.g. edge of station, balcony, overhang)
         if (_visibleOpenings.Count < 15 && hasMapBelow)
         {
-            foreach (var lowerGrid in _mapManager.FindGridsIntersecting(mapBelowId, box))
+            var lowerGrids = new List<Entity<MapGridComponent>>();
+            _map.FindGridsIntersecting(mapBelowId, box, ref lowerGrids);
+            foreach (var lowerGrid in lowerGrids)
             {
                 var lowerGridUid = lowerGrid.Owner;
                 var lp0 = _mapSystem.TileIndicesFor(lowerGridUid, lowerGrid, new MapCoordinates(new Vector2(box.Left, box.Bottom), mapBelowId));
@@ -415,13 +419,13 @@ public sealed partial class ScalingViewport
         _physics ??= _entityManager.System<SharedPhysicsSystem>();
 
         var eyePos = _fallbackEye.Position;
-        if (!_mapManager.MapExists(eyePos.MapId))
+        if (!_mapSystem.MapExists(eyePos.MapId))
         {
             viewport.Render();
             return;
         }
 
-        var activeMapUid = _mapManager.GetMapEntityId(eyePos.MapId);
+        var activeMapUid = _mapSystem.GetMapOrInvalid(eyePos.MapId);
         if (!_zLevels.TryGetMapNetwork(activeMapUid, out _))
         {
             viewport.Render();

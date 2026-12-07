@@ -13,6 +13,7 @@
     nameFormat: name-format-rmc-operation
   - type: CMDistressSignalRule
     autoEnd: true
+  - type: RMCFirstDeployment
 
 - type: entity
   id: RMCMutiny

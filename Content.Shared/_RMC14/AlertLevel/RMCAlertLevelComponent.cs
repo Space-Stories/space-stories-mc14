@@ -76,4 +76,16 @@ public sealed partial class RMCAlertLevelComponent : Component
             _ => GreenAnnouncementPreset,
         };
     }
+
+    [DataField]
+    public EntProtoId<RMCAnnouncementPresetComponent> GreenOverlay = "RMCAnnouncementAlertGreen";
+
+    [DataField]
+    public EntProtoId<RMCAnnouncementPresetComponent> BlueOverlay = "RMCAnnouncementAlertBlue";
+
+    [DataField]
+    public EntProtoId<RMCAnnouncementPresetComponent> RedOverlay = "RMCAnnouncementAlertRed";
+
+    [DataField]
+    public EntProtoId<RMCAnnouncementPresetComponent> DeltaOverlay = "RMCAnnouncementAlertDelta";
 }

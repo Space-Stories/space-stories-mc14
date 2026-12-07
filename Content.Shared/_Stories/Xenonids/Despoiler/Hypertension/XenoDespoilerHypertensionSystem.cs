@@ -8,12 +8,12 @@ public sealed class XenoDespoilerHypertensionSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly INetManager _net = default!;
 
-    public void AddSlashPoints(EntityUid uid, XenoDespoilerHypertensionComponent comp)
+    public void AddSlashPoints(EntityUid uid, StoriesXenoDespoilerHypertensionComponent comp)
     {
         AddPoints(uid, comp, comp.PointsPerSlash);
     }
 
-    public void AddPoints(EntityUid uid, XenoDespoilerHypertensionComponent comp, float amount)
+    public void AddPoints(EntityUid uid, StoriesXenoDespoilerHypertensionComponent comp, float amount)
     {
         if (amount <= 0)
             return;
@@ -33,7 +33,7 @@ public sealed class XenoDespoilerHypertensionSystem : EntitySystem
         Dirty(uid, comp);
     }
 
-    public bool TrySpendStacks(EntityUid uid, XenoDespoilerHypertensionComponent comp, int count)
+    public bool TrySpendStacks(EntityUid uid, StoriesXenoDespoilerHypertensionComponent comp, int count)
     {
         if (comp.Stacks < count)
             return false;
@@ -49,7 +49,7 @@ public sealed class XenoDespoilerHypertensionSystem : EntitySystem
             return;
 
         var now = _timing.CurTime;
-        var query = EntityQueryEnumerator<XenoDespoilerHypertensionComponent>();
+        var query = EntityQueryEnumerator<StoriesXenoDespoilerHypertensionComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
             if (comp.Stacks <= 0 && comp.Points <= 0)

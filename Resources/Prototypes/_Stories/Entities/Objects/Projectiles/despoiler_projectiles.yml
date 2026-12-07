@@ -17,7 +17,7 @@
     deleteOnCollide: true
   - type: XenoProjectile
     deleteOnFriendlyXeno: true
-  - type: XenoDespoilerAcidBarrageProjectile
+  - type: StoriesXenoDespoilerAcidBarrageProjectile
   - type: SpawnOnTerminate
     spawn: STEffectDespoilerLingeringAcid
   - type: PointLight
@@ -81,7 +81,7 @@
     enabled: true
     radius: 0.9
     color: "#83ff66"
-  - type: XenoDespoilerAcidSpray
+  - type: StoriesXenoDespoilerAcidSpray
     damage:
       types:
         Heat: 30
@@ -106,7 +106,7 @@
   parent: STEffectDespoilerAcidSpray
   categories: [ HideSpawnMenu ]
   components:
-  - type: XenoDespoilerAcidSpray
+  - type: StoriesXenoDespoilerAcidSpray
     damage:
       types:
         Heat: 30

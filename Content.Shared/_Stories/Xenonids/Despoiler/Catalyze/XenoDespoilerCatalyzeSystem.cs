@@ -27,7 +27,7 @@ public sealed class XenoDespoilerCatalyzeSystem : EntitySystem
         if (args.Handled)
             return;
 
-        if (!TryComp<XenoDespoilerHypertensionComponent>(uid, out var hyper))
+        if (!TryComp<StoriesXenoDespoilerHypertensionComponent>(uid, out var hyper))
             return;
 
         if (!TryComp<XenoDespoilerCatalyzeActionComponent>(args.Action, out var action))

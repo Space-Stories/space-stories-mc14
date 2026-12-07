@@ -76,7 +76,7 @@ public sealed class XenoDespoilerBarrageChargeOverlay : Overlay
         var now = _timing.CurTime;
         var cullBounds = args.WorldAABB.Enlarged(SpriteCullPad);
 
-        var query = _entity.AllEntityQueryEnumerator<XenoDespoilerChargingBarrageComponent, SpriteComponent, TransformComponent>();
+        var query = _entity.AllEntityQueryEnumerator<StoriesXenoDespoilerChargingBarrageComponent, SpriteComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var charge, out var sprite, out var xform))
         {
             if (xform.MapID != args.MapId)

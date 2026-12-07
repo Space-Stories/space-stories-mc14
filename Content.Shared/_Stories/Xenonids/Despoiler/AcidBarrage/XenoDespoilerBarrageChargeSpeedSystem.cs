@@ -9,9 +9,9 @@ public sealed class XenoDespoilerBarrageChargeSpeedSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<XenoDespoilerChargingBarrageComponent, RefreshMovementSpeedModifiersEvent>(OnRefresh);
-        SubscribeLocalEvent<XenoDespoilerChargingBarrageComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<XenoDespoilerChargingBarrageComponent, ComponentShutdown>(OnShutdown);
+        SubscribeLocalEvent<StoriesXenoDespoilerChargingBarrageComponent, RefreshMovementSpeedModifiersEvent>(OnRefresh);
+        SubscribeLocalEvent<StoriesXenoDespoilerChargingBarrageComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<StoriesXenoDespoilerChargingBarrageComponent, ComponentShutdown>(OnShutdown);
 
         SubscribeLocalEvent<XenoDespoilerArmedBarrageComponent, AttackAttemptEvent>(OnAttackAttempt);
     }
@@ -21,17 +21,17 @@ public sealed class XenoDespoilerBarrageChargeSpeedSystem : EntitySystem
         args.Cancel();
     }
 
-    private void OnStartup(EntityUid uid, XenoDespoilerChargingBarrageComponent comp, ComponentStartup args)
+    private void OnStartup(EntityUid uid, StoriesXenoDespoilerChargingBarrageComponent comp, ComponentStartup args)
     {
         _speed.RefreshMovementSpeedModifiers(uid);
     }
 
-    private void OnShutdown(EntityUid uid, XenoDespoilerChargingBarrageComponent comp, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, StoriesXenoDespoilerChargingBarrageComponent comp, ComponentShutdown args)
     {
         _speed.RefreshMovementSpeedModifiers(uid);
     }
 
-    private void OnRefresh(EntityUid uid, XenoDespoilerChargingBarrageComponent comp, RefreshMovementSpeedModifiersEvent args)
+    private void OnRefresh(EntityUid uid, StoriesXenoDespoilerChargingBarrageComponent comp, RefreshMovementSpeedModifiersEvent args)
     {
         if (comp.LifeStage >= ComponentLifeStage.Stopping)
             return;

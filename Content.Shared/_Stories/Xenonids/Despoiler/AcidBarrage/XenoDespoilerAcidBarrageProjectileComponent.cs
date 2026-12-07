@@ -3,8 +3,8 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared._Stories.Xenonids.Despoiler;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-public sealed partial class XenoDespoilerAcidBarrageProjectileComponent : Component
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
+public sealed partial class StoriesXenoDespoilerAcidBarrageProjectileComponent : Component
 {
     [DataField, AutoNetworkedField]
     public EntityUid? Shooter;

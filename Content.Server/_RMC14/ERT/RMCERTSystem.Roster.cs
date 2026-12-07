@@ -29,6 +29,7 @@ using Content.Shared._RMC14.Evacuation;
 using Content.Shared._RMC14.Marines.Announce;
 using Content.Shared._RMC14.Rules;
 using Content.Shared.Buckle;
+using Content.Shared.Buckle.Components;
 using Content.Shared.Database;
 using Content.Shared.Doors.Components;
 using Content.Shared.Ghost.Roles.Components;
@@ -62,12 +63,11 @@ namespace Content.Server._RMC14.ERT;
 public sealed partial class RMCERTSystem
 {
 
-    private bool BuildRoster(RMCERTRequest request, RMCERTCallPrototype call, out string error)
+    private bool BuildRoster(RMCERTRequest request, RMCERTCall call, out string error)
     {
         error = string.Empty;
         // Required slots are guaranteed first, then optional slots fill out the SS13 mob_max equivalent.
-        var roles = call.Roles
-            .Where(r => r.AllowedSources == null || r.AllowedSources.Contains(request.Source))
+        var roles = call.Comp.Roles
             .OrderByDescending(r => r.Leader)
             .ThenByDescending(r => r.Priority)
             .ToList();
@@ -82,7 +82,7 @@ public sealed partial class RMCERTSystem
                 error = Loc.GetString("rmc-ert-error-empty-ghost-role-pool",
                     ("role", role.Id),
                     ("call", call.Name));
-                Log.Error($"ERT call {call.ID} role {role.Id} has no ghost role entity pool entries.");
+                Log.Error($"ERT call {call.Id} role {role.Id} has no ghost role entity pool entries.");
                 return false;
             }
 
@@ -95,7 +95,7 @@ public sealed partial class RMCERTSystem
                         ("role", role.Id),
                         ("call", call.Name),
                         ("weight", entry.Weight));
-                    Log.Error($"ERT call {call.ID} role {role.Id} has invalid ghost role entity pool weight {entry.Weight} for {entry.Entity}.");
+                    Log.Error($"ERT call {call.Id} role {role.Id} has invalid ghost role entity pool weight {entry.Weight} for {entry.Entity}.");
                     return false;
                 }
 
@@ -123,10 +123,10 @@ public sealed partial class RMCERTSystem
             }
         }
 
-        var targetMin = Math.Max(minTotal, call.Requirements.MinRequiredSlots);
+        var targetMin = Math.Max(minTotal, call.Comp.Requirements.MinRequiredSlots);
         var targetMax = maxTotal;
-        if (call.Requirements.MaxSlots > 0)
-            targetMax = Math.Min(targetMax, call.Requirements.MaxSlots);
+        if (call.Comp.Requirements.MaxSlots > 0)
+            targetMax = Math.Min(targetMax, call.Comp.Requirements.MaxSlots);
 
         if (targetMin > targetMax)
         {
@@ -189,7 +189,7 @@ public sealed partial class RMCERTSystem
         return request.PlannedRoster.Count > 0;
     }
 
-    private bool SpawnRosterSlots(RMCERTRequest request, RMCERTCallPrototype call, EntityUid? shuttle, out string error)
+    private bool SpawnRosterSlots(RMCERTRequest request, RMCERTCall call, EntityUid? shuttle, out string error)
     {
         error = string.Empty;
 
@@ -211,7 +211,7 @@ public sealed partial class RMCERTSystem
         return request.SpawnedGhostRoles.Count > 0;
     }
 
-    private bool SpawnShuttleCargo(RMCERTRequest request, RMCERTCallPrototype call, EntityUid? shuttle, out string error)
+    private bool SpawnShuttleCargo(RMCERTRequest request, RMCERTCall call, EntityUid? shuttle, out string error)
     {
         error = string.Empty;
         if (shuttle is not { Valid: true } shuttleUid || !Exists(shuttleUid))
@@ -220,24 +220,24 @@ public sealed partial class RMCERTSystem
             return false;
         }
 
-        if (call.ShuttleCargo.Count == 0)
+        if (call.Comp.ShuttleCargo.Count == 0)
         {
             error = Loc.GetString("rmc-ert-error-missing-shuttle-cargo", ("call", call.Name));
             return false;
         }
 
-        var cargoCount = call.ShuttleCargoCount > 0
-            ? call.ShuttleCargoCount
-            : call.ShuttleCargo.Count;
+        var cargoCount = call.Comp.ShuttleCargoCount > 0
+            ? call.Comp.ShuttleCargoCount
+            : call.Comp.ShuttleCargo.Count;
         var coordinates = GetShuttleCargoCoordinates(shuttleUid);
-        var cargoPool = call.ShuttleCargo.ToList();
+        var cargoPool = call.Comp.ShuttleCargo.ToList();
         var coordinatePool = coordinates.ToList();
         var spawnedCargo = new List<EntityUid>();
 
         for (var i = 0; i < cargoCount; i++)
         {
             if (cargoPool.Count == 0)
-                cargoPool = call.ShuttleCargo.ToList();
+                cargoPool = call.Comp.ShuttleCargo.ToList();
             if (coordinatePool.Count == 0)
                 coordinatePool = coordinates.ToList();
 
@@ -249,7 +249,7 @@ public sealed partial class RMCERTSystem
             var coords = coordinatePool[coordinateIndex];
             coordinatePool.RemoveAt(coordinateIndex);
 
-            spawnedCargo.Add(Spawn(cargo, coords));
+            spawnedCargo.Add(SpawnAttachedTo(cargo, coords));
         }
 
         AddERTRequestLog(LogImpact.Medium,
@@ -279,7 +279,7 @@ public sealed partial class RMCERTSystem
 
     private bool TryAddRosterSlot(
         RMCERTRequest request,
-        RMCERTCallPrototype call,
+        RMCERTCall call,
         RMCERTRoleEntry role,
         out string error)
     {
@@ -301,7 +301,7 @@ public sealed partial class RMCERTSystem
     }
 
     private bool TryPickGhostRoleEntity(
-        RMCERTCallPrototype call,
+        RMCERTCall call,
         RMCERTRoleEntry role,
         out EntProtoId ghostRoleEntity,
         out string error)
@@ -314,7 +314,7 @@ public sealed partial class RMCERTSystem
             error = Loc.GetString("rmc-ert-error-empty-ghost-role-pool",
                 ("role", role.Id),
                 ("call", call.Name));
-            Log.Error($"ERT call {call.ID} role {role.Id} has no ghost role entity pool entries.");
+            Log.Error($"ERT call {call.Id} role {role.Id} has no ghost role entity pool entries.");
             return false;
         }
 
@@ -327,7 +327,7 @@ public sealed partial class RMCERTSystem
             error = Loc.GetString("rmc-ert-error-empty-ghost-role-pool",
                 ("role", role.Id),
                 ("call", call.Name));
-            Log.Error($"ERT call {call.ID} role {role.Id} has no positive ghost role entity pool weights.");
+            Log.Error($"ERT call {call.Id} role {role.Id} has no positive ghost role entity pool weights.");
             return false;
         }
 
@@ -353,20 +353,20 @@ public sealed partial class RMCERTSystem
 
     private EntityUid SpawnResponseMember(
         RMCERTRequest request,
-        RMCERTCallPrototype call,
+        RMCERTCall call,
         RMCERTRosterSlot slot,
         EntityCoordinates coordinates)
     {
         EntityUid spawned;
         if (_prototypes.TryIndex(slot.GhostRoleEntity, out var entityPrototype) &&
-            entityPrototype.TryGetComponent<RandomHumanoidSpawnerComponent>(out var spawner, _componentFactory) &&
+            entityPrototype.TryComp<RandomHumanoidSpawnerComponent>(out var spawner, _componentFactory) &&
             !string.IsNullOrWhiteSpace(spawner.SettingsPrototypeId))
         {
             spawned = _randomHumanoid.SpawnRandomHumanoid(spawner.SettingsPrototypeId, coordinates, slot.RoleName);
         }
         else
         {
-            spawned = Spawn(slot.GhostRoleEntity, coordinates);
+            spawned = SpawnAttachedTo(slot.GhostRoleEntity, coordinates);
         }
 
         if (!TryComp(spawned, out GhostRoleComponent? ghostRole))
@@ -375,7 +375,7 @@ public sealed partial class RMCERTSystem
             var briefing = BuildMemberBriefing(request, call);
             ghostRole = _ghostRoles.CreateTakeoverRole(spawned,
                 slot.RoleName,
-                string.IsNullOrWhiteSpace(briefing) ? Loc.GetString(call.Name) : briefing,
+                string.IsNullOrWhiteSpace(briefing) ? call.Name : briefing,
                 makeSentient: false,
                 reregisterOnGhost: false);
         }
@@ -386,7 +386,7 @@ public sealed partial class RMCERTSystem
 
         var member = EnsureComp<RMCERTMemberComponent>(spawned);
         member.RequestId = request.Id;
-        member.Call = call.ID;
+        member.Call = call.Id;
         member.Role = slot.RoleId;
         member.Team = call.Name;
         Dirty(spawned, member);
@@ -394,12 +394,12 @@ public sealed partial class RMCERTSystem
         return spawned;
     }
 
-    private void ApplyResponderAccess(EntityUid responder, RMCERTCallPrototype call)
+    private void ApplyResponderAccess(EntityUid responder, RMCERTCall call)
     {
-        if (call.AccessGroups.Count == 0 || !_idCards.TryFindIdCard(responder, out var card))
+        if (call.Comp.AccessGroups.Count == 0 || !_idCards.TryFindIdCard(responder, out var card))
             return;
 
-        _idAccess.TryAddGroups(card, call.AccessGroups);
+        _idAccess.TryAddGroups(card, call.Comp.AccessGroups);
     }
 
     private bool TryAssignSeat(EntityUid member, EntityUid? shuttle, RMCERTRosterSlot slot, bool reservedOnly)
@@ -410,13 +410,13 @@ public sealed partial class RMCERTSystem
         // Prefer the highest-priority compatible seat so command and specialist slots claim their reserved positions first.
         var bestSeat = EntityUid.Invalid;
         var bestPriority = int.MinValue;
-        var query = EntityQueryEnumerator<RMCERTSeatComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var seat, out var xform))
+        var query = EntityQueryEnumerator<RMCERTSeatComponent, StrapComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var seat, out var strap, out var xform))
         {
             if (xform.GridUid != shuttleUid)
                 continue;
 
-            if (seat.OccupiedBy != null)
+            if (strap.BuckledEntities.Count > 0)
                 continue;
 
             var roleMatch = MatchesAny(seat.ReservedRoleTags, slot.RoleTags);
@@ -434,15 +434,9 @@ public sealed partial class RMCERTSystem
         if (!bestSeat.Valid)
             return false;
 
-        var bestSeatComp = Comp<RMCERTSeatComponent>(bestSeat);
-        bestSeatComp.OccupiedBy = GetNetEntity(member);
-        bestSeatComp.ReservationExpires = null;
-        Dirty(bestSeat, bestSeatComp);
-
         var coordinates = Transform(bestSeat).Coordinates;
         _transform.SetCoordinates(member, coordinates);
-        _buckle.TryBuckle(member, null, bestSeat, popup: false);
-        return true;
+        return _buckle.TryBuckle(member, null, bestSeat, popup: false);
     }
 
     private EntityCoordinates GetSpawnCoordinates(RMCERTRequest request, EntityUid? shuttle, RMCERTRosterSlot slot)

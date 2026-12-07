@@ -32,18 +32,18 @@ public abstract partial class SharedScopeSystem : EntitySystem
 {
     [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
     [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
+    [Dependency] private readonly SharedAudioSystem _audio = default!; // Stories-Hunter
+    [Dependency] private readonly BracerSystem _bracer = default!; // Stories-Hunter
     [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly SharedContentEyeSystem _contentEye = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedEyeSystem _eye = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly InventorySystem _inventory = default!; // Stories-Hunter
     [Dependency] private readonly SharedItemSystem _item = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly PullingSystem _pulling = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!; // Stories-Hunter
-    [Dependency] private readonly BracerSystem _bracer = default!; // Stories-Hunter
-    [Dependency] private readonly SharedAudioSystem _audio = default!; // Stories-Hunter
 
     public override void Initialize()
     {

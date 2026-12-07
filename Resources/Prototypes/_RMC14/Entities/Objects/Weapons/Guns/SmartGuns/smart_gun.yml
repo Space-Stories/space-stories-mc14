@@ -165,6 +165,11 @@
     skins:
       Default: /Textures/_Stories/Objects/Weapons/Guns/SmartGuns/m56b.rsi
       Impulse: /Textures/_Stories/Objects/Weapons/SmartGuns/smart_gun.rsi
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-smartgun
+    whitelist:
+      components:
+      - Xeno
 
 - type: entity
   parent: RMCSmartGunNoCamo

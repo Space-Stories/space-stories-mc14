@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 09/29/2026 18:58:54
-  entityCount: 26689
+  entityCount: 26697
 maps:
 - 1
 grids:
@@ -172,32 +172,33 @@ entities:
       minTimeBetweenEvents: 1200
       minTimeBetweenChecks: 0
       minCheckVariance: 0
+      startChance: 1
       weatherEvents:
-      - screenOverlay: Medium
-        displayName: rmc-weather-name-sandstorm
-        duration: 360
-        weatherType: RMCSolarisSand
+      - lightningSound: !type:SoundCollectionSpecifier
+          collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
-        lightningSound: !type:SoundCollectionSpecifier
-          collection: RMCThunder
         fireSmotheringStrength: 2
-        cleansDecals: False
+        cleansDecals: false
         effectMessage: rmc-weather-effect-sand
+        weatherType: RMCSolarisSand
+        screenOverlay: Medium
+        duration: 360
         name: Sandstorm
-      - screenOverlay: Medium
-        displayName: rmc-weather-name-rainstorm
-        duration: 240
-        weatherType: RMCStrataStormLight
-        lightningChance: 0.02
+        displayName: rmc-weather-name-sandstorm
+      - lightningSound: !type:SoundCollectionSpecifier
+          collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
-        lightningSound: !type:SoundCollectionSpecifier
-          collection: RMCThunder
+        lightningChance: 0.02
         fireSmotheringStrength: 4
+        weatherType: RMCStrataStormLight
+        screenOverlay: Medium
+        duration: 240
         name: Rainstorm
+        displayName: rmc-weather-name-rainstorm
     - type: RMCAmbientLightEffects
     - type: Broadphase
     - type: OccluderTree
@@ -179855,6 +179856,7 @@ entities:
     - type: Transform
       pos: 173.5,-124.5
       parent: 1
+...
 - proto: STHunterTeleportDestination
   entities:
   - uid: 26690

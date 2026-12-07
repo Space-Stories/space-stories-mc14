@@ -18,15 +18,15 @@ namespace Content.Client.Lobby
     ///     connection.
     ///     Stores preferences on the server through <see cref="SelectCharacter" /> and <see cref="UpdateCharacter" />.
     /// </summary>
-    public sealed class ClientPreferencesManager : IClientPreferencesManager
+    public sealed partial class ClientPreferencesManager : IClientPreferencesManager
     {
-        [Dependency] private readonly IClientNetManager _netManager = default!;
-        [Dependency] private readonly IBaseClient _baseClient = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!; // Stories-Sponsors
-        [Dependency] private readonly IPrototypeManager _prototypes = default!; // Stories-Sponsors
-        [Dependency] private readonly SponsorsManager _sponsorsManager = default!; // Stories-Sponsors
-        [Dependency] private readonly IEntityNetworkManager _netEntManager = default!; // Stories-Hunter
+        [Dependency] private IClientNetManager _netManager = default!;
+        [Dependency] private IBaseClient _baseClient = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private IConfigurationManager _cfg = default!; // Stories-Sponsors
+        [Dependency] private IPrototypeManager _prototypes = default!; // Stories-Sponsors
+        [Dependency] private SponsorsManager _sponsorsManager = default!; // Stories-Sponsors
+        [Dependency] private IEntityNetworkManager _netEntManager = default!; // Stories-Hunter
 
         public event Action? OnServerDataLoaded;
 

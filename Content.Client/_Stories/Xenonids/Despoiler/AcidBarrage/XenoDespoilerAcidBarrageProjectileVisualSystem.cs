@@ -9,21 +9,21 @@ public sealed class XenoDespoilerAcidBarrageProjectileVisualSystem : EntitySyste
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<XenoDespoilerAcidBarrageProjectileComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<XenoDespoilerAcidBarrageProjectileComponent, AfterAutoHandleStateEvent>(OnState);
+        SubscribeLocalEvent<StoriesXenoDespoilerAcidBarrageProjectileComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<StoriesXenoDespoilerAcidBarrageProjectileComponent, AfterAutoHandleStateEvent>(OnState);
     }
 
-    private void OnStartup(EntityUid uid, XenoDespoilerAcidBarrageProjectileComponent comp, ComponentStartup args)
+    private void OnStartup(EntityUid uid, StoriesXenoDespoilerAcidBarrageProjectileComponent comp, ComponentStartup args)
     {
         Apply(uid, comp);
     }
 
-    private void OnState(EntityUid uid, XenoDespoilerAcidBarrageProjectileComponent comp, ref AfterAutoHandleStateEvent args)
+    private void OnState(EntityUid uid, StoriesXenoDespoilerAcidBarrageProjectileComponent comp, ref AfterAutoHandleStateEvent args)
     {
         Apply(uid, comp);
     }
 
-    private void Apply(EntityUid uid, XenoDespoilerAcidBarrageProjectileComponent comp)
+    private void Apply(EntityUid uid, StoriesXenoDespoilerAcidBarrageProjectileComponent comp)
     {
         if (!TryComp<SpriteComponent>(uid, out var sprite))
             return;

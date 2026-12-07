@@ -33,15 +33,15 @@ public sealed class XenoDespoilerAcidBarrageSystem : EntitySystem
 
     private EntityQuery<XenoDespoilerComponent> _despoilerQuery;
     private EntityQuery<XenoDespoilerArmedBarrageComponent> _armedQuery;
-    private EntityQuery<XenoDespoilerChargingBarrageComponent> _chargingQuery;
-    private EntityQuery<XenoDespoilerAcidBarrageProjectileComponent> _projectileQuery;
+    private EntityQuery<StoriesXenoDespoilerChargingBarrageComponent> _chargingQuery;
+    private EntityQuery<StoriesXenoDespoilerAcidBarrageProjectileComponent> _projectileQuery;
 
     public override void Initialize()
     {
         _despoilerQuery = GetEntityQuery<XenoDespoilerComponent>();
         _armedQuery = GetEntityQuery<XenoDespoilerArmedBarrageComponent>();
-        _chargingQuery = GetEntityQuery<XenoDespoilerChargingBarrageComponent>();
-        _projectileQuery = GetEntityQuery<XenoDespoilerAcidBarrageProjectileComponent>();
+        _chargingQuery = GetEntityQuery<StoriesXenoDespoilerChargingBarrageComponent>();
+        _projectileQuery = GetEntityQuery<StoriesXenoDespoilerAcidBarrageProjectileComponent>();
 
         SubscribeLocalEvent<XenoDespoilerComponent, XenoDespoilerAcidBarrageActionEvent>(OnAction);
         SubscribeAllEvent<XenoDespoilerBarrageStartChargeRequest>(OnStartChargeRequest);
@@ -90,7 +90,7 @@ public sealed class XenoDespoilerAcidBarrageSystem : EntitySystem
         if (!TryGetBarrageAction(uid, out _, out var action))
             return;
 
-        var charging = EnsureComp<XenoDespoilerChargingBarrageComponent>(uid);
+        var charging = EnsureComp<StoriesXenoDespoilerChargingBarrageComponent>(uid);
         charging.StartedAt = _timing.CurTime;
         charging.ExpiresAt = _timing.CurTime + TimeSpan.FromSeconds(action.MaxChargeSeconds);
         charging.Empowered = _catalyze.IsEmpowered(uid, comp);
@@ -154,7 +154,7 @@ public sealed class XenoDespoilerAcidBarrageSystem : EntitySystem
             return;
 
         var now = _timing.CurTime;
-        var query = EntityQueryEnumerator<XenoDespoilerChargingBarrageComponent>();
+        var query = EntityQueryEnumerator<StoriesXenoDespoilerChargingBarrageComponent>();
         while (query.MoveNext(out var uid, out var charge))
         {
             if (!_actionBlocker.CanConsciouslyPerformAction(uid))
@@ -173,7 +173,7 @@ public sealed class XenoDespoilerAcidBarrageSystem : EntitySystem
 
     private void ResetBarrage(EntityUid uid, EntityUid? actionEnt = null)
     {
-        RemCompDeferred<XenoDespoilerChargingBarrageComponent>(uid);
+        RemCompDeferred<StoriesXenoDespoilerChargingBarrageComponent>(uid);
         RemCompDeferred<XenoDespoilerArmedBarrageComponent>(uid);
 
         if (actionEnt is null && TryGetBarrageAction(uid, out var found, out _))
@@ -203,7 +203,7 @@ public sealed class XenoDespoilerAcidBarrageSystem : EntitySystem
     }
 
     private void FireVolley(EntityUid uid, XenoDespoilerAcidBarrageActionComponent action,
-        XenoDespoilerChargingBarrageComponent charge, EntityCoordinates target)
+        StoriesXenoDespoilerChargingBarrageComponent charge, EntityCoordinates target)
     {
         if (_net.IsClient)
             return;

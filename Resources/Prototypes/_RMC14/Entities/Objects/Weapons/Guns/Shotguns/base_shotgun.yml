@@ -80,6 +80,11 @@
       state: all
   - type: RMCGunChamber
     enabled: false
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-shotgun
+    whitelist:
+      components:
+      - Xeno
 
 - type: entity
   abstract: true

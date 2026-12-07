@@ -26,12 +26,12 @@ public sealed class XenoDespoilerOozingWoundsSystem : EntitySystem
     [Dependency] private readonly SharedXenoHiveSystem _hive = default!;
     [Dependency] private readonly XenoDespoilerCatalyzeFlagSystem _catalyze = default!;
 
-    private EntityQuery<XenoDespoilerAcidSprayComponent> _sprayQuery;
+    private EntityQuery<StoriesXenoDespoilerAcidSprayComponent> _sprayQuery;
     private EntityQuery<XenoDespoilerLingeringAcidComponent> _lingeringQuery;
 
     public override void Initialize()
     {
-        _sprayQuery = GetEntityQuery<XenoDespoilerAcidSprayComponent>();
+        _sprayQuery = GetEntityQuery<StoriesXenoDespoilerAcidSprayComponent>();
         _lingeringQuery = GetEntityQuery<XenoDespoilerLingeringAcidComponent>();
 
         SubscribeLocalEvent<XenoDespoilerComponent, XenoDespoilerOozingWoundsActionEvent>(OnUse);

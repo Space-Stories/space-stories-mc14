@@ -3,10 +3,10 @@ using Content.Server._RMC14.Rules.DistressSignal;
 using Content.Server._Stories.TTS;
 using Content.Server.Administration.Logs;
 using Content.Server.Radio.EntitySystems;
+using Content.Shared._RMC14.AlertLevel;
+using Content.Shared._RMC14.Announce;
 using Content.Shared._RMC14.ARES;
 using Content.Shared._RMC14.ARES.Logs;
-using Content.Shared._RMC14.Announce;
-using Content.Shared._RMC14.AlertLevel;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Marines.Announce;
 using Content.Shared._RMC14.Marines.GroundsideOperations;
@@ -27,21 +27,19 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._RMC14.Marines;
 
-public sealed class MarineAnnounceSystem : SharedMarineAnnounceSystem
+public sealed partial class MarineAnnounceSystem : SharedMarineAnnounceSystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogs = default!;
-    [Dependency] private readonly AnnouncementRouterSystem _announcementRouter = default!;
-    [Dependency] private readonly RMCAlertLevelSystem _alertLevel = default!;
-    [Dependency] private readonly ARESCoreSystem _core = default!;
-    [Dependency] private readonly CMDistressSignalRuleSystem _distressSignal = default!;
-    [Dependency] private readonly SharedDropshipSystem _dropship = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly SquadSystem _squad = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    // Stories-TTS-Start
-    [Dependency] private readonly TTSSystem _tts = default!;
-    [Dependency] private readonly IConfigurationManager _configManager = default!;
-    // Stories-TTS-End
+    [Dependency] private IAdminLogManager _adminLogs = default!;
+    [Dependency] private RMCAlertLevelSystem _alertLevel = default!;
+    [Dependency] private RMCAnnouncementOverlaySystem _announcementOverlay = default!;
+    [Dependency] private AnnouncementRouterSystem _announcementRouter = default!;
+    [Dependency] private IConfigurationManager _configManager = default!; // Stories-TTS
+    [Dependency] private ARESCoreSystem _core = default!;
+    [Dependency] private CMDistressSignalRuleSystem _distressSignal = default!;
+    [Dependency] private SharedDropshipSystem _dropship = default!;
+    [Dependency] private RadioSystem _radio = default!;
+    [Dependency] private SquadSystem _squad = default!;
+    [Dependency] private TTSSystem _tts = default!; // Stories-TTS
 
     private static readonly EntProtoId<ARESLogTypeComponent> LogCat = "ARESTabAnnouncementLogs";
     private static readonly ProtoId<AnnouncementPresetPrototype> PresetMarineOverwatch = "MarineOverwatch";
@@ -102,6 +100,9 @@ public sealed class MarineAnnounceSystem : SharedMarineAnnounceSystem
         ref MarineCommunicationsDesignatePrimaryLZMsg args)
     {
         var user = args.Actor;
+        if (!computer.Comp.CanDesignateLZ)
+            return;
+
         if (!TryGetEntity(args.LZ, out var lz))
         {
             Log.Warning($"{ToPrettyString(user)} tried to designate invalid entity {args.LZ} as primary LZ!");
@@ -128,19 +129,17 @@ public sealed class MarineAnnounceSystem : SharedMarineAnnounceSystem
         computer.Comp.Operation = _distressSignal.OperationName ?? string.Empty;
         computer.Comp.LandingZones.Clear();
 
-        foreach (var (id, metaData) in _dropship.GetPrimaryLZCandidates())
+        if (computer.Comp.CanDesignateLZ)
         {
-            computer.Comp.LandingZones.Add(new LandingZone(GetNetEntity(id), metaData.EntityName));
+            foreach (var (id, metaData) in _dropship.GetPrimaryLZCandidates())
+            {
+                computer.Comp.LandingZones.Add(new LandingZone(GetNetEntity(id), metaData.EntityName));
+            }
         }
 
         computer.Comp.LandingZones.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.Ordinal));
+        computer.Comp.DistressBeaconEnabled = computer.Comp.CanTransmitDistress && _alertLevel.IsRedOrDeltaAlert();
         Dirty(computer);
-
-        var distressBeaconEnabled = computer.Comp.CanTransmitDistress && _alertLevel.IsRedOrDeltaAlert();
-        var state = new MarineCommunicationsComputerBuiState(
-            computer.Comp.Planet, computer.Comp.Operation,
-            new List<LandingZone>(computer.Comp.LandingZones), distressBeaconEnabled);
-        _ui.SetUiState(computer.Owner, MarineCommunicationsComputerUI.Key, state);
     }
 
     public override void AnnounceToMarines(
@@ -148,7 +147,8 @@ public sealed class MarineAnnounceSystem : SharedMarineAnnounceSystem
         string wrappedMessage,
         SoundSpecifier? sound = null,
         Filter? filter = null,
-        bool excludeSurvivors = true)
+        bool excludeSurvivors = true,
+        RMCAnnouncementOverlay? overlay = null)
     {
         filter = GetMarineFilter(filter, excludeSurvivors);
 
@@ -170,6 +170,8 @@ public sealed class MarineAnnounceSystem : SharedMarineAnnounceSystem
             },
             Sound = CreateSoundOptions(sound ?? DefaultAnnouncementSound),
         }, filter);
+
+        _announcementOverlay.Show(overlay, filter);
     }
 
     // Stories-TTS-Start
@@ -268,9 +270,10 @@ public sealed class MarineAnnounceSystem : SharedMarineAnnounceSystem
         EntityUid? source,
         string message,
         SoundSpecifier? sound = null,
-        LocId? announcement = null)
+        LocId? announcement = null,
+        RMCAnnouncementOverlay? overlay = null)
     {
-        AnnounceARESStaging(source, message, sound, announcement, true);
+        AnnounceARESStaging(source, message, sound, announcement, true, overlay);
     }
 
     public void AnnounceARESStaging(
@@ -278,13 +281,14 @@ public sealed class MarineAnnounceSystem : SharedMarineAnnounceSystem
         string message,
         SoundSpecifier? sound = null,
         LocId? announcement = null,
-        bool playTTS = true)
+        bool playTTS = true,
+        RMCAnnouncementOverlay? overlay = null)
     {
-        base.AnnounceARESStaging(source, message, sound, announcement);
+        base.AnnounceARESStaging(source, message, sound, announcement, overlay);
 
         var wrappedMessage = FormatARESStaging(announcement, message);
 
-        AnnounceToMarines(message, wrappedMessage, sound);
+        AnnounceToMarines(message, wrappedMessage, sound, overlay: overlay);
         if (source != null)
             _adminLogs.Add(LogType.RMCMarineAnnounce, $"{ToPrettyString(source.Value):player} ARES announced message: {wrappedMessage}");
 
@@ -306,12 +310,17 @@ public sealed class MarineAnnounceSystem : SharedMarineAnnounceSystem
         AnnounceToFilter(message, filter, sound ?? DefaultSquadSound);
     }
 
-    public override void AnnounceSquad(string message, EntityUid squad, SoundSpecifier? sound = null)
+    public override void AnnounceSquad(
+        string message,
+        EntityUid squad,
+        SoundSpecifier? sound = null,
+        RMCAnnouncementOverlay? overlay = null)
     {
-        base.AnnounceSquad(message, squad, sound);
+        base.AnnounceSquad(message, squad, sound, overlay);
 
         var filter = Filter.Empty().AddWhereAttachedEntity(e => _squad.IsInSquad(e, squad));
         AnnounceToFilter(message, filter, sound ?? DefaultSquadSound);
+        _announcementOverlay.Show(overlay, filter);
     }
 
     public override void AnnounceSingle(string message, EntityUid receiver, SoundSpecifier? sound = null)

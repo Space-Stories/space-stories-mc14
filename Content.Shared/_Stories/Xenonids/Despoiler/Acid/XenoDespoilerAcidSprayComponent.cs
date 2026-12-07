@@ -4,7 +4,7 @@ using Robust.Shared.GameStates;
 namespace Content.Shared._Stories.Xenonids.Despoiler;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-public sealed partial class XenoDespoilerAcidSprayComponent : Component
+public sealed partial class StoriesXenoDespoilerAcidSprayComponent : Component
 {
     [DataField]
     public DamageSpecifier Damage = new();

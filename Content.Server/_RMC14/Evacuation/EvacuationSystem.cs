@@ -11,13 +11,13 @@ using Robust.Shared.Random;
 
 namespace Content.Server._RMC14.Evacuation;
 
-public sealed class EvacuationSystem : SharedEvacuationSystem
+public sealed partial class EvacuationSystem : SharedEvacuationSystem
 {
-    [Dependency] private readonly SharedCrashLandSystem _crashLand = default!;
-    [Dependency] private readonly DropshipSystem _dropship = default!; // Stories-ShuttleDoorLock
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ShuttleSystem _shuttle = default!;
+    [Dependency] private SharedCrashLandSystem _crashLand = default!;
+    [Dependency] private DropshipSystem _dropship = default!; // Stories-ShuttleDoorLock
+    [Dependency] private EntityLookupSystem _entityLookup = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ShuttleSystem _shuttle = default!;
 
     private EntityQuery<EvacuationDoorComponent> _evacuationDoorQuery;
 

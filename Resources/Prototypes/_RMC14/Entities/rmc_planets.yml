@@ -562,6 +562,7 @@
       - RMCSurvivorCivilianUnique: -1
       - RMCSurvivorHybrisaTMCCMiner: -1
       - CMSurvivorTrijentChaplain: 1
+      - CMSurvivorTrijentRoughneck: 1
       - RMCSurvivorHybrisaFireProtectionSpecialist: 1
       CMSurvivorCorporate:
       - CMSurvivorICB: 1
@@ -589,6 +590,7 @@
       # Stories-CLFSurvivor-End
       spp_spetsnaz_trijent:
       - RMCSyntheticColony: 1 # Stories-SynthSurvivor
+      - RMCSurvivorCommandingOfficer: 1
       - CMSurvivorDoctor: 1
       - CMSurvivorEngineer: 1
       - CMSurvivorSecurity: 2
@@ -613,6 +615,8 @@
         RMCSyntheticColony:
         - RMCSurvivorSPPSpetsnazTrijentSynth: 1
         # Stories-SynthSurvivor-End
+        RMCSurvivorCommandingOfficer:
+        - RMCSurvivorSPPSpetsnazTrjientCommander: 1
         CMSurvivorDoctor:
         - RMCSurvivorSPPSpetsnazTrijentMedic: 1
         CMSurvivorEngineer:
@@ -731,7 +735,7 @@
       CMSurvivor:
       - CMSurvivorBeachBum: -1
       - RMCSurvivorHybrisaTMCCMiner: -1
-      - RMCSurvivorNewVaraderoChaplain: -1
+      - RMCSurvivorNewVaraderoRadioOperator: -1
       CMSurvivorCorporate:
       - RMCSurvivorNewVaraderoResearchDirector: 1
       - RMCSurvivorNewVaraderoUNRepresentative: 1

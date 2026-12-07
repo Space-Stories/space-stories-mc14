@@ -1550,6 +1550,19 @@
     zLevel: 2
     avoidBioscan: true
     noTunnel: true
+    unweedable: false
+    excludeFromTacticalMap: true
+
+- type: entity
+  parent: RMCAreaAlmayerEngineering
+  id: RMCAreaAlmayerEngineeringAirmix
+  components:
+  - type: Sprite
+    state: selfdestruct
+  - type: Area
+    avoidBioscan: false
+    noTunnel: true
+    unweedable: false
 
 - type: entity
   parent: RMCAreaAlmayer

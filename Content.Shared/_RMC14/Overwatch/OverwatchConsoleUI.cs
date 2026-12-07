@@ -19,6 +19,16 @@ public enum OverwatchLocation
 }
 
 [Serializable, NetSerializable]
+public enum OverwatchDirection
+{
+    Reset = 0, // Used for resetting eye offset and zoom back to default
+    North = 1,
+    South = 2,
+    East  = 3,
+    West  = 4
+}
+
+[Serializable, NetSerializable]
 public enum OverwatchConsoleUI
 {
     Key,
@@ -158,7 +168,20 @@ public sealed class OverwatchConsoleOrbitalCommentBuiMsg(int index, string comme
 }
 
 [Serializable, NetSerializable]
+public sealed class OverwatchCameraAdjustOffsetMsg(NetEntity actor, OverwatchDirection direction) : BoundUserInterfaceMessage
+{
+    public readonly NetEntity Actor = actor;
+    public readonly OverwatchDirection Direction = direction;
+}
+
+[Serializable, NetSerializable]
 public sealed class OverwatchConsoleSendMessageBuiMsg(string message) : BoundUserInterfaceMessage
+{
+    public readonly string Message = message;
+}
+
+[Serializable, NetSerializable]
+public sealed class OverwatchConsoleSendLeaderMessageBuiMsg(string message) : BoundUserInterfaceMessage
 {
     public readonly string Message = message;
 }
@@ -167,12 +190,6 @@ public sealed class OverwatchConsoleSendMessageBuiMsg(string message) : BoundUse
 public sealed class OverwatchConsoleSendMessageResultBuiMsg(bool sent) : BoundUserInterfaceMessage
 {
     public readonly bool Sent = sent;
-}
-
-[Serializable, NetSerializable]
-public sealed class OverwatchConsoleSendLeaderMessageBuiMsg(string message) : BoundUserInterfaceMessage
-{
-    public readonly string Message = message;
 }
 
 [Serializable, NetSerializable]
