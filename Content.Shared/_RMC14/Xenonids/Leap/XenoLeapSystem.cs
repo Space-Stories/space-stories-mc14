@@ -15,6 +15,7 @@ using Content.Shared._RMC14.Xenonids.Parasite;
 using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared._RMC14.Xenonids.Rest;
 using Content.Shared.ActionBlocker;
+using Content.Shared.Climbing.Systems;
 using Content.Shared.Coordinates;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
@@ -54,6 +55,7 @@ public sealed class XenoLeapSystem : EntitySystem
     [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly BlindableSystem _blindable = default!;
+    [Dependency] private readonly ClimbSystem _climb = default!;
     [Dependency] private readonly SharedBroadphaseSystem _broadphase = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly EntityLookupSystem _entityLookup = default!; // Stories-RavagerLeapDestroy
@@ -738,6 +740,9 @@ public sealed class XenoLeapSystem : EntitySystem
                 _physics.SetCollisionMask(leaping, fixture.Key, fixture.Value, fixture.Value.CollisionMask | collisionGroup);
             }
         }
+
+        // Если после прыжка ксенос оказался на столе, раме и т.п., он остаётся "сверху"
+        _climb.SyncClimbingState(leaping);
 
         RemCompDeferred<XenoLeapingComponent>(leaping);
     }
