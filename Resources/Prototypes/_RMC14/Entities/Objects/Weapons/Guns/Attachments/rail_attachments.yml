@@ -470,7 +470,7 @@
       accuracyAddMult: -0.05
   - type: RMCLoreExaminable
     content: rmc-lore-examinable-b8-smart-scope
-
+    
 - type: entity
   parent: RMCAttachmentScopeBase
   id: RMCM96SIntegratedScope
@@ -518,12 +518,14 @@
       offset: 14
       allowMovement: false
       doAfter: 0
-    - name: 2x
-      zoom: 1
-      offset: 14
-      allowMovement: true
-      doAfter: 0
 
+ #zoom x2# "ненужная функция"
+ # - name: 2x
+ #    zoom: 1
+ #     offset: 14
+ #     allowMovement: true
+ #     doAfter: 0
+      
 - type: entity
   parent: RMCM96SIntegratedScope
   id: RMCXM43E1IntegratedScope
