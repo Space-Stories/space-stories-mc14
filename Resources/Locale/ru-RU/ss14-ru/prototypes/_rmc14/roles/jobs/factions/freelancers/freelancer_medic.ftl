@@ -1,6 +1,16 @@
 ent-RMCRandomHumanoidFreelancerMedicHostile = роль призрака медика фрилансера
     .desc = { "" }
     .suffix = Спавнер, Игрок, Враждебный
+ent-RMCRandomHumanoidFreelancerMedicShotgunnerHostile = { ent-RMCRandomHumanoidFreelancerMedicHostile }
+    .desc = { ent-RMCRandomHumanoidFreelancerMedicHostile.desc }
+    .suffix = Spawner, Player, Hostile, Shotgunner
 ent-RMCRandomHumanoidFreelancerMedicFriendly = роль призрака медика фрилансера
     .desc = { "" }
     .suffix = Спавнер, Игрок, Дружелюбный
+ent-RMCRandomHumanoidFreelancerMedicShotgunnerFriendly = freelancer ghost role medic
+    .desc = { ent-RMCRandomHumanoidFreelancerMedicFriendly.desc }
+    .suffix = Spawner, Player, Friendly, Shotgunner
+ent-RMCSurvivorPresetFreelancerMedicShotgunner = freelancer medic shotgunner preset
+    .desc = { ent-RMCSurvivorPresetFreelancerOutfitsNoJumpsuit.desc }
+ent-RMCSurvivorPresetFreelancerMedic = freelancer medic preset
+    .desc = { ent-RMCSurvivorPresetFreelancerOutfitsNoJumpsuit.desc }

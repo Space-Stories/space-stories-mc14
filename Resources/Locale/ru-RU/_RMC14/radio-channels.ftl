@@ -22,6 +22,7 @@ chat-radio-marine-survivor = КМП США
 chat-radio-colony = Колония
 chat-radio-WY = Вестон-Ямада
 chat-radio-CMB = БКМ
+chat-radio-AEGIS = AEGIS Ops
 chat-radio-provost = Провост
 
 chat-radio-spp-command = СПН Командование

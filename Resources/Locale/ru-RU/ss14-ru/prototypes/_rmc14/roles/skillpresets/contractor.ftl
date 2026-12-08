@@ -1,0 +1,10 @@
+ent-RMCSkillPresetContractorStandard = Contractor Standard
+    .desc = { "" }
+ent-RMCSkillPresetContractorLeader = Contractor Leader
+    .desc = { ent-RMCSkillPresetContractorStandard.desc }
+ent-RMCSkillPresetContractorMedic = Contractor Medic
+    .desc = { ent-RMCSkillPresetContractorStandard.desc }
+ent-RMCSkillPresetContractorEngineer = Contractor Engineer
+    .desc = { ent-RMCSkillPresetContractorStandard.desc }
+ent-RMCSkillPresetContractorMachinegunner = Contractor Machinegunner
+    .desc = { ent-RMCSkillPresetContractorStandard.desc }

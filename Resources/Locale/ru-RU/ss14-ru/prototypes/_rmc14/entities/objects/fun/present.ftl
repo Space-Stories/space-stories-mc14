@@ -1,0 +1,15 @@
+ent-RMCMarinePresent = standard-issue UNMC present
+    .desc = One, standard issue UNMC Present. Opening it might bring joy, or disappointment.
+ent-RMCFoamCrossbowCase = crossbow kit
+    .desc = Contains the equipment needed for having fun with a crossbow.
+ent-RMCFoodPackageWSToken = Weapons Specialist's token
+    .desc = A rare, gleaming token awarded by UNMC High Command to only the most elite of the elite. It feels surprisingly light in your hand.
+    .suffix = Food
+ent-RMCFoodWSToken = Weapons Specialist's chocolate token
+    .desc = A milk chocolate token made with only the finest ingredients. What, did you expect an actual token?
+ent-RMCToyHammerSafe = { ent-ToyHammer }
+    .desc = { ent-ToyHammer.desc }
+    .suffix = RMC, Safe
+ent-RMCKatanaToy = toy katana
+    .desc = Woefully underpowered in D20.
+    .suffix = { ent-RMCKatana.suffix }

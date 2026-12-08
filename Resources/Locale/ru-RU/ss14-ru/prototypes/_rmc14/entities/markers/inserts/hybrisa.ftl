@@ -1,6 +1,12 @@
 ent-RMCMapInsertHybrisaBase = { ent-RMCMapInsertBase }
     .desc = { ent-RMCMapInsertBase.desc }
     .suffix = Вставка Гибриса
+ent-RMCMapInsertHybrisaRecordsBureauComplex = Records Bureau Complex
+    .desc = { ent-RMCMapInsertHybrisaBase.desc }
+    .suffix = Insert Hybrisa
+ent-RMCMapInsertHybrisaFireStation = Fire Station
+    .desc = { ent-RMCMapInsertHybrisaBase.desc }
+    .suffix = Insert Hybrisa
 ent-RMCMapInsertHybrisaCLFSpaceport = КОФ космический порт
     .desc = { ent-RMCMapInsertHybrisaBase.desc }
     .suffix = Вставка Гибриса

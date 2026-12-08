@@ -1,0 +1,14 @@
+ent-RMCTacticalMapChannelUNMC = UNMC
+    .desc = { "" }
+ent-RMCTacticalMapChannelSquad = squad
+    .desc = { "" }
+ent-RMCTacticalMapChannelHive = hive
+    .desc = { "" }
+ent-RMCTacticalMapChannelWeYa = WeYa
+    .desc = { "" }
+ent-RMCTacticalMapChannelSPP = SPP
+    .desc = { "" }
+ent-RMCTacticalMapChannelSquadSPP = SPP squad
+    .desc = { "" }
+ent-RMCTacticalMapLiveFeed = { "" }
+    .desc = { "" }

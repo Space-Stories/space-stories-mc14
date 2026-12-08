@@ -8,3 +8,5 @@ ent-RMCSkillPresetSurvivorSPPSpecialist = Выживший специалист 
     .desc = { ent-RMCSkillPresetSurvivorSPPPrivate.desc }
 ent-RMCSkillPresetSurvivorSPPLeader = Выживший командир СПН
     .desc = { ent-RMCSkillPresetSurvivorSPPPrivate.desc }
+ent-RMCSkillPresetSurvivorSPPCommander = Survivor SPP Commander
+    .desc = { ent-RMCSkillPresetSurvivorSPPLeader.desc }

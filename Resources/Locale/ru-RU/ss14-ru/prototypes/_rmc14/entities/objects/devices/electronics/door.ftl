@@ -1,8 +1,15 @@
+ent-RMCBaseDoorElectronics = { ent-CMBaseElectronics }
+    .desc = { ent-CMBaseElectronics.desc }
+    .suffix = { ent-CMBaseElectronics.suffix }
 ent-RMCDoorElectronics = плата шлюза КМП
     .desc = Плата для настройки морпеховских и колониальных допусков шлюза.
+    .suffix = { ent-RMCBaseDoorElectronics.suffix }
 ent-RMCDoorElectronicsSPP = плата шлюза СНП
     .desc = Плата для настройки допусков СНП на шлюзе.
+    .suffix = { ent-RMCBaseDoorElectronics.suffix }
 ent-RMCDoorElectronicsWeYa = плата шлюза Weyland-Yutani
     .desc = Плата для настройки корпоративных допусков шлюза.
+    .suffix = { ent-RMCBaseDoorElectronics.suffix }
 ent-RMCDoorElectronicsTSEPA = плата шлюза ИТСПД
     .desc = Плата для настройки допусков ИТСПД на шлюзе.
+    .suffix = { ent-RMCBaseDoorElectronics.suffix }

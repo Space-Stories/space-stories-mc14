@@ -151,6 +151,7 @@ rmc-intel-tech-nuclear-device-description = Купить ядерное устр
 ## Tech Tree Announcements
 rmc-intel-tech-announcement-special-assets-author = СПЕЦИАЛЬНЫЕ СРЕДСТВА АЛМАЙЕРА РАЗРЕШЕНЫ
 rmc-intel-tech-announcement-defcon-author = УРОВЕНЬ DEFCON АЛМАЙЕРА ПОВЫШЕН
+rmc-intel-tech-announcement-arc-author = M540-B ARC ACQUIRED
 rmc-intel-tech-announcement-arc = Развертывание ARC разрешено для этой операции.
 rmc-intel-tech-announcement-requisition-budget = Для этой операции разрешен дополнительный бюджет снабжения.
 rmc-intel-tech-announcement-dropship-budget = Для этой операции разрешены дополнительные очки фабрикатора десантного корабля.
@@ -162,8 +163,10 @@ rmc-intel-tech-announcement-tier-3 = УРОВЕНЬ ОЦЕНКИ УГРОЗЫ П
 rmc-intel-tech-announcement-wake-troops = Дополнительные войска выводятся из криосна.
 rmc-intel-tech-announcement-wake-specialist = Дополнительный специалист выводится из криосна.
 rmc-intel-tech-announcement-tier-4 = УРОВЕНЬ ОЦЕНКИ УГРОЗЫ ПОВЫШЕН ДО 4. Средства УРОВНЯ 4 разрешены для реагирования на ситуацию.
+rmc-intel-tech-announcement-nuclear-device-author = NUCLEAR ARSENAL ACQUIRED
 rmc-intel-tech-announcement-nuclear-device = Развертывание ядерного боеприпаса разрешено. Он будет доставлен в отдел снабжения через ASRS.
 
+# RMC Intel Detector
 rmc-intel-detector-not-on = Сначала включите детектор данных.
 rmc-intel-detector-has-intel = Детектор данных обнаружил у вас разведданные.
 rmc-intel-detector-no-intel = Детектор данных не реагирует.

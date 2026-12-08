@@ -16,4 +16,7 @@ ent-CMIDCardSilver = серебряный идентификационный г�
     .desc = Голо-знак с серебряным напылением, демонстрирующий честь и преданность.
 ent-CMIDCardLanyard = идентификационный голо-знак
     .desc = Грубый голо-шнурок. Дешевая вещь.
+ent-RMCIDCardK9Dogtag = military dog dog tag
+    .desc = A military dog's dog tag.
+    .suffix = PVE
 

@@ -10,3 +10,7 @@ ent-RMCTankFlamerFL3 = тяжёлый баллон FW3
     .desc = Тяжёлый баллон большой ёмкости, используемый тяжёлой установкой-инсинератором Flammenwerfer 3. На нём нанесён синий термостойкий логотип Вестон-Ямада.
 ent-RMCTankFlamerFL3Whiteout = тяжёлый баллон FW3 (EX)
     .desc = Тяжёлый топливный баллон со сверхгустым нафталиновым топливом типа EX — липкой горючей жидкостью, которая горит настолько жарко, что проплавляет большинство огнеупорных материалов. Используется тяжёлой установкой-инсинератором Flammenwerfer 3. На нём нанесён синий термостойкий логотип Вестон-Ямада. Обращайтесь с осторожностью.
+ent-RMCWeaponFL3FlamerColony = Flammenwerfer 3 Heavy DE-cineration Unit
+    .desc = A civilian modification of the heavy incineration unit produced by the Weston Corporation and later by Weston-Yamada Corporation. Normally, these would be found on frontier colonies, for burning down forests and foliage. In this case, this seems to be a reclaimed model used by the local firefighters.
+ent-RMCTankFlamerFL3Colony = modified FW3 heavy incinerator tank
+    .desc = A heavy, high capacity tank utilized by the Flammenwerfer 3 Heavy Incineration Unit. Someone has done the due diligence of somehow scrubbing out the heat-resistant WeYa logo, and removing the complement propellant gas tank- massively reducing its internal capacity for most use-cases. No telling what's inside now...

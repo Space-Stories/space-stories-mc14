@@ -1,3 +1,9 @@
+ent-RMCSkillPresetWeYaCommando = Commando Standard
+    .desc = { "" }
+ent-RMCSkillPresetWeYaCommandoGunner = Commando Gunner
+    .desc = { ent-RMCSkillPresetWeYaCommando.desc }
+ent-RMCSkillPresetWeYaCommandoLeader = Commando Leader
+    .desc = { ent-RMCSkillPresetWeYaCommando.desc }
 ent-RMCSkillPresetSurvivorWeYaPMCStandard = Выживший ЧВК
     .desc = { ent-RMCSkillPresetSurvivor.desc }
 ent-RMCSkillPresetSurvivorWeYaPMCMedic = Выживший ЧВК Медик

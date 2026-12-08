@@ -1,0 +1,14 @@
+ent-RMCWeaponRifleCR16 = CR16 rifle
+    .desc = The Combat Rifle, Model 16 — an old but reliable design that still finds use across the colonies by security forces and rebels alike. Chambered in 5.56x45mm.
+    .suffix = Filled
+ent-RMCWeaponRifleCR16A5 = CR16A5 Rifle
+    .desc = A modernised version of the Combat Rifle, Model 16. Chambered in 5.56x45mm.
+    .suffix = Filled
+ent-RMCMagazineRifleCR16 = CR16 magazine (5.56x45mm)
+    .desc = A twenty-round magazine of 5.56x45mm cartridges, machined to fit CR16-pattern rifles.
+ent-RMCMagazineRifleCR16Ext = CR16 extended magazine (5.56x45mm)
+    .desc = A thirty-round extended magazine of 5.56x45mm cartridges, machined to fit CR16-pattern rifles.
+ent-RMCCartridgeRifleCR16 = cartridge (5.56x45)
+    .desc = A 5.56x45 rifle cartridge
+ent-BulletRifle556x45mm = { ent-BulletRifle10x24mm }
+    .desc = { ent-BulletRifle10x24mm.desc }

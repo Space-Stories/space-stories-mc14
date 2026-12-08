@@ -15,6 +15,8 @@ rmc-ui-options-post-death-chat-mute-confirmation-text = Отключение э�
   Продолжая, вы подтверждаете, что можете увидеть потенциально неприятные реакции после смерти, и соглашаетесь не злиться на других игроков из-за внутриигровых взаимодействий персонажей.
 rmc-ui-options-post-death-chat-mute-confirmation-accept = Я понимаю, отключить
 rmc-ui-options-post-death-chat-mute-confirmation-deny = Оставить заглушение включённым
+rmc-ui-options-tacmap-xeno-click-watch = Tactical map: watch a xeno by clicking their blip
+rmc-ui-options-tacmap-ghost-click-teleport = Tactical map: teleport as a ghost by clicking the map
 
 rmc-ui-voicelines = Голосовые реплики
 rmc-ui-options-tab-voicelines = Голосовые реплики
@@ -102,16 +104,23 @@ rmc-ui-patreon = Boosty
 
 rmc-other-credits-tab = Другое
 
+rmc-ui-chat-preview = Show typed messages as a centred preview in the middle of the screen
 rmc-ui-auto-punctuate = Автоматически расставляйте знаки препинания в символьных сообщениях
 rmc-ui-auto-eject-magazines = Автоматическое извлечение магазинов из оружия
+rmc-ui-options-repeating-food-doafter = Automatically repeat eating and drinking
 rmc-ui-damage-yourself = Возможность наносить себе повреждения с помощью оружия ближнего боя
 rmc-ui-hive-leader-tackle-xenos = Толкать других ксеноморфов в качестве лидера улья.
 rmc-ui-show-new-player-icons = Отображайте значки новых игроков в качестве ролей наставника или руководителя отдела.
 rmc-ui-larva-queue-victim-priority = Получать приоритет на становление личинкой, когда вы висите в гнезде
+rmc-ui-unrest-on-move = Automatically unrest as xeno when you try to move
 rmc-ui-xeno-night-vision-default = Ночное видение ксеноморфов по умолчанию
 rmc-ui-xeno-night-vision-default-off = Выключено
 rmc-ui-xeno-night-vision-default-half = Полумрак
 rmc-ui-xeno-night-vision-default-full = Включено
+rmc-ui-akimbo-mode = Akimbo firing mode
+rmc-ui-akimbo-mode-both = Fire both
+rmc-ui-akimbo-mode-alternate = Alternate hands
+rmc-ui-akimbo-mode-keep = Keep active hand
 rmc-night-vision-mode-verb = Установить ночное зрение: { $mode }
 
 rmc-area-info = { $area }{ $restrictions }
@@ -154,10 +163,12 @@ rmc-ui-options-announcements-layout-scale = Масштаб
 rmc-ui-options-announcements-layout-scale-input = Значение масштаба
 rmc-ui-options-announcements-layout-body-scale = Масштаб основного текста
 rmc-ui-options-announcements-layout-title-scale = Масштаб заголовка
+rmc-ui-options-announcements-layout-show = Show announcement
 rmc-ui-options-announcements-layout-show-title = Показывать заголовок
 rmc-ui-options-announcements-layout-show-portrait = Показывать портрет
 rmc-ui-options-announcements-layout-body-color = Цвет основного текста (HEX)
 rmc-ui-options-announcements-layout-title-color = Цвет заголовка (HEX)
+rmc-ui-options-announcements-layout-speaker-color = Speaker name color hex
 rmc-ui-options-announcements-layout-sprite-box-color = Цвет фона портрета (HEX)
 rmc-ui-options-announcements-layout-sprite-box-border-color = Цвет рамки портрета (HEX)
 rmc-ui-options-announcements-layout-crt-glow-color = Цвет свечения ЭЛТ (HEX)
@@ -174,6 +185,13 @@ rmc-ui-options-announcements-layout-preview-line-1 = Предпросмотр: {
 rmc-ui-options-announcements-layout-preview-line-2 = Перетащите, чтобы изменить положение. Масштаб задаётся отдельно.
 rmc-ui-options-announcements-layout-preview-speaker = Диктор
 rmc-ui-options-announcements-layout-no-presets = Нет доступных для редактирования шаблонов объявлений.
+rmc-ui-options-night-vision-color = Night vision visor color
+rmc-ui-options-night-vision-color-green = Green
+rmc-ui-options-night-vision-color-orange = Orange
+rmc-ui-options-night-vision-color-white = White
+rmc-ui-options-night-vision-color-yellow = Yellow
+rmc-ui-options-night-vision-color-red = Red
+rmc-ui-options-night-vision-color-blue = Blue
 
 # Dialog input
 rmc-dialog-input-placeholder-default = Введите текст

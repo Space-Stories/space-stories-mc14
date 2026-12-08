@@ -1,5 +1,8 @@
 ent-RMCWeaponMar50LMG = легкий пулемет MAR-50
     .desc = Дешевый, надежный LMG под патрон 7,62x39 мм. Часто встречается в руках преступников с небольшим достатком.
+ent-RMCWeaponMar50LMGTactical = { ent-RMCWeaponMar50LMG }
+    .desc = A cheap, reliable LMG chambered in 7.62x39mm. Commonly found in the hands of slightly better funded criminals. This one has been equipped with an after-market ammo-counter.
+    .suffix = Tactical
 ent-RMCCartridgeRifle762x39mm = патрон (7.62x39 мм)
     .desc = Патрон калибра 7,62x39 мм. Устанавливается в магазины калибра 7,62x39 мм.
 ent-RMCBulletRifle762x39mm = { ent-RMCBaseBullet }

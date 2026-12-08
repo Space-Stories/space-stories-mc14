@@ -6,13 +6,13 @@ rmc-dual-tube-verb = Переключить трубчатый магазин
 
 rmc-dual-tube-examine-tube = Активен [bold]{ $second ->
     [true] второй
-   *[false] первый
+    *[false] первый
 }[/bold] магазин. В другом магазине [color=cyan]{ $count }[/color] { $count ->
     [one] патрон
     [few] патрона
-   *[other] патронов
+    *[other] патронов
 }.
 rmc-dual-tube-examine-chamber-swap = Используйте клавишу [color=cyan]смены режима огня[/color], чтобы переключить смену патронов в патроннике. Смена патрона [bold]{ $active ->
     [true] включена
-   *[false] выключена
+    *[false] выключена
 }[/bold].

@@ -10,3 +10,6 @@ ent-RMCEmergencySurgicalCabinet = шкаф аварийного хирургич
 ent-RMCEmergencySurgicalCabinetFilled = { ent-RMCEmergencySurgicalCabinet }
     .desc = { ent-RMCEmergencySurgicalCabinet.desc }
     .suffix = Заполняется при угоне
+ent-RMCWallClosetFireSafety = fire-safety closet
+    .desc = It's a storage unit for fire-fighting supplies.
+    .suffix = Empty

@@ -12,6 +12,8 @@ emplacement-mount-need-hands-free = Чтобы взяться за рукоят�
 emplacement-mount-too-far = Вы слишком далеко от рукоятей, чтобы управлять { $mount }!
 emplacement-mount-rotate-fail = Так повернуть не получится!
 
+emplacement-no-construction-area = You can't place this here!
+
 mountable-weapon-no-free-hands = Вам нужны обе руки свободными для работы с оружием.
 
 emplacement-mount-RMCSmartGunMounted-name = тренога M56D

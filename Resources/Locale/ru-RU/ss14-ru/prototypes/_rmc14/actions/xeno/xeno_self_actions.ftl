@@ -84,6 +84,10 @@ ent-ActionXenoGenerateEggs = Генерировать Яйца (50)
     .desc = Генерировать яйцо каждые 30 секунд, которое попадает в ваше хранилище. [color=cyan]Потребляет 15 плазмы каждые 2 секунды[/color].
 ent-RMCGuidebookActionXenoGenerateEggs = { ent-CMGuidebookActionXenoBase }
     .desc = { ent-CMGuidebookActionXenoBase.desc }
+ent-ActionXenoStoreAcid = Store Acid (150)
+    .desc = Store acid for your spit abilities. For each stored acid you lose 5 armor, and can have up to 5 charges at once. When your spit abilities are used, they cause all your spit abilities to go on cooldown. Without any stored acid, their cooldown is 11s, otherwise it's 1s. Stored acid will additionally go on cooldown for 4s. You can't use this during your spit's windups.
+ent-RMCActionXenoDespoilerCatalyze = Catalyze
+    .desc = Spend 1 Hypertension stack to empower your next active ability. If not used in the next 10 seconds you lose empower.
 ent-ActionXenoPsychicWhisper = Психический шёпот
     .desc = Прошептать психическое сообщение ближайшему разуму.
 ent-ActionXenoPsychicRadiance = Психическое излучение (100)

@@ -1,0 +1,14 @@
+ent-RMCWeaponPistolM1911C = M1911C service pistol
+    .desc = A variant of the legendary M1911 pistol in use by UNMC command elements. Based off the modernized M48A4, it has been modified to more closely resemble a classic M1911 in shape, while retaining modern technology features like a discreet ammo counter. Chambered in .45 ACP.
+ent-RMCMagazinePistolM1911HI = M1911 high-impact magazine (.45)
+    .desc = A magazine for the legendary M1911 pistol. Holds eight concussive rounds that can briefly knock people down.
+ent-RMCCartridgePistol45ACPHI = cartridge (.45 ACP HI)
+    .desc = { ent-CMCartridgePistol45ACP.desc }
+ent-RMCBulletPistol45ACPHI = bullet (.45 ACP HI)
+    .desc = { ent-CMBulletBase.desc }
+ent-RMCMagazinePistolM1911HIAP = M1911 high-impact armor-piercing magazine (.45)
+    .desc = A magazine for the legendary M1911 pistol. Holds eight concussive armor-piercing rounds that can briefly knock people down.
+ent-RMCCartridgePistol45ACPHIAP = cartridge (.45 ACP HIAP)
+    .desc = { ent-CMCartridgePistol45ACP.desc }
+ent-RMCBulletPistol45ACPHIAP = bullet (.45 ACP HIAP)
+    .desc = { ent-CMBulletBase.desc }

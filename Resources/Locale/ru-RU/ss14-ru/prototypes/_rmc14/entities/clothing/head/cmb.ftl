@@ -1,5 +1,10 @@
 ent-RMCArmorHelmetM10CMB = шлем M11R БКМ для подавления бунтов
     .desc = Вариант шлема БКМ стандартной модели M10. Передняя пластина усилена. Этот шлем более плотно прилегает к телу.
+ent-RMCArmorHelmetM10CMBEngineer = { ent-RMCArmorHelmetM10CMB }
+    .desc = { ent-RMCArmorHelmetM10CMB.desc }
+    .suffix = Engineer
+ent-RMCArmorHelmetM10CMBSWAT = M11R-S pattern CMB riot helmet
+    .desc = { ent-RMCArmorHelmetM10CMB.desc }
 ent-RMCArmorHelmetM10CMBVisorSWAT = { ent-RMCArmorHelmetM10CMB }
     .desc = { ent-RMCArmorHelmetM10CMB.desc }
 ent-CMHeadBeretCMB = берет отряда подавления беспорядков БКМ

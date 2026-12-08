@@ -48,3 +48,7 @@ rmc-job-prefix-bureau-observer = НПРС
 rmc-ghost-name-icb = Связной Бюро межзвездной торговли (Дружелюбный)
 rmc-job-name-icb = Связной Бюро межзвездной торговли
 rmc-job-prefix-icb = СБМТ
+
+rmc-ghost-name-bureau-marksman = CMB Marksman (Friendly)
+rmc-job-name-bureau-marksman = CMB Marksman
+rmc-job-prefix-bureau-marksman = CMB MARK.

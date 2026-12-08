@@ -201,12 +201,13 @@ rmc-xeno-destrain-success = Мы сбрасываем специализацию
 rmc-xeno-destrain-cooldown = Нам не хватает сил сбросить специализацию. Мы сможем сбросить её через { $minutes } { $minutes ->
     [one] минуту
     [few] минуты
-   *[other] минут
+    *[other] минут
 }.
 
 rmc-xeno-witch-name = Ведьма
 rmc-xeno-witch-description = Вы сварите самое злобное и жуткое зелье! Командуйте армией проклятых детей, чтобы сварить из носителей ваш лучший напиток!
 rmc-xeno-witch-popup = Муахахахаха!
+
 rmc-xeno-bloodqueen-name = Кровавая королева
 rmc-xeno-bloodqueen-description = Вы теряете:
   - Ваши королевские феромоны заменяются сильными феромонами.
@@ -221,3 +222,22 @@ rmc-xeno-bloodqueen-description = Вы теряете:
   - Бойня: потрошит несколько мёртвых тел в области. Даёт по одной зарывшейся личинке за каждое тело.
   - Кровопускание: высасывает кровь из схваченной, раненой, живой цели, нанося урон и давая вашему улью очки эволюции.
 rmc-xeno-bloodqueen-popup = Не время сидеть сложа руки; улей жаждет крови.
+
+rmc-xeno-christmasqueen-name = Christmas
+rmc-xeno-christmasqueen-description = Become a beacon of festive cheer and grant gifts of children to all the talls who have been good this year.
+rmc-xeno-christmasqueen-popup = My star upon the tree, lay your gifts, for there is hugs to spread in the morning.
+
+rmc-xeno-dissolver-name = Dissolver
+rmc-xeno-dissolver-description = You lose:
+    - Some health.
+    - Some slash damage.
+    - Your corrosive tail stab, spray acid, and charge acid abilities.
+    You gain:
+    - Lots of armor.
+    - More plasma regen.
+    - 3 new spit abilities that share a cooldown and can be re-aimed during their windups
+        - Corrosive spit pierces through enemies and covers them with acid. Can even go over your own allies and hit lying down targets.
+        - Acid Blob splits into multiple projectiles once reaching its destination, and upgrades your weak acid effect on targets, stunning them.
+        - Enzymatic Breath shoots out 5 spit in a thin cone that slow enemies, and root slowed enemies.
+    - You can store acid, which reduces your armor but also your ability cooldowns. Some abilities gain additional effects with higher stored acid.
+rmc-xeno-dissolver-popup = Your acid burns as much as my fury, let your acid blot out the sun, let them choke on their own misery.

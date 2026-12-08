@@ -16,6 +16,12 @@ ui-options-function-cm-holster-tertiary = Снять с хранения тре�
 ui-options-function-cm-holster-quaternary = Снять с хранения четвертичный
 ui-options-function-rmc-pick-up-dropped-items = Подобрать упавший предмет
 ui-options-function-rmc-interact-with-other-hand = Взаимодействие с другой рукой
+ui-options-function-rmc-overwatch-camera-adjustment = Overwatch Camera Adjustment
+ui-options-function-rmc-camera-adjust-north = Adjust north
+ui-options-function-rmc-camera-adjust-west = Adjust west
+ui-options-function-rmc-camera-adjust-south = Adjust south
+ui-options-function-rmc-camera-adjust-east = Adjust east
+ui-options-function-rmc-camera-reset = Reset camera
 ui-options-function-rmc-pushup = Отжаться
 ui-options-function-rmc-pushup-routine = Начать серию отжиманий
 ui-options-function-rmc-rest = Отдыхать
@@ -35,6 +41,8 @@ ui-options-function-rmc-quick-equip-inventory = Быстро экипирова�
 rmc-keybind-auto-eject-enabled = Автоматическое извлечение магазина включено.
 rmc-keybind-auto-eject-disabled = Автоматическое извлечение магазина выключено.
 ui-options-function-rmc-weak-pushup = Отжаться с колен
+ui-options-function-rmc-open-language-menu = Open language menu
+ui-options-function-rmc-cycle-language = Cycle language
 
 ui-options-header-rmc-xeno = Ксеноморфы
 
@@ -104,6 +112,13 @@ ui-options-description-rmc-xeno-tail-stab = Использовать досту�
 ui-options-description-rmc-xeno-hide = Переключить действие «Скрыться».
 ui-options-description-rmc-xeno-evolve = Открыть меню эволюции и штаммов.
 ui-options-description-rmc-xeno-purchase-strain = Открыть меню эволюции и штаммов.
+
+ui-options-header-rmc-vehicle = Vehicle
+
+ui-options-function-rmc-vehicle-horn = Sound horn
+ui-options-function-rmc-vehicle-overcharge = Overcharge
+ui-options-function-rmc-vehicle-spotlight = Toggle spotlight
+ui-options-function-rmc-vehicle-safety = Toggle safety mode
 
 ui-options-function-smart-equip-uniform = Быстрая экипировка в униформу
 ui-options-function-smart-equip-armor = Быстрая экипировка в броню

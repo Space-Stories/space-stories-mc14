@@ -8,5 +8,7 @@ ent-RMCEncryptionKeyDukes = герцогский ключ шифрования
     .desc = { ent-CMEncryptionKey.desc }
 ent-RMCEncryptionKeyERT = ключ шифрования ОБР
     .desc = { ent-CMEncryptionKey.desc }
+ent-RMCEncryptionKeyContractor = contractor encryption key
+    .desc = { ent-CMEncryptionKey.desc }
 ent-RMCEncryptionKeyFreelancer = ключ шифрования фрилансера
     .desc = { ent-CMEncryptionKey.desc }

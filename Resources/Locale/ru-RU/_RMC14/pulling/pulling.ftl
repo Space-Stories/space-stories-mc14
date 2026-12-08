@@ -8,6 +8,7 @@ rmc-pull-infect-self = Вы пытаетесь вытащить { $pulled }, н�
 rmc-pull-infect-others = { $puller } пытается вытащить { $pulled }, но на него прыгают и заражают в процессе!
 
 rmc-prevent-pull-alive = Нельзя тянуть { $target }, пока { SUBJECT($target) } { CONJUGATE-BE($target) } живым!
+rmc-xeno-pull-cant-override = You cannot take this prey from another sister so soon unless you are a Hive Leader or the Queen.
 
 rmc-pull-aggressive-self = Вы агрессивно схватили { $pulled }!
 rmc-pull-aggressive-others = { $puller } агрессивно схватил { $pulled }!

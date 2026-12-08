@@ -109,6 +109,8 @@ rmc-job-name-pmc-whiteout-gunner = Боевой юнит с пулеметом �
 
 rmc-job-prefix-pmc-whiteout = БМ
 
+rmc-job-prefix-pmc-commando = CDO
+
 rmc-ghost-name-weya-commando-leader = Командир отряда коммандо Ве-Я (Дружественный)
 rmc-job-name-weya-commando-leader = Командир отряда коммандо
 

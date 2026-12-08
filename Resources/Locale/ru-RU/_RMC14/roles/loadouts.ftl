@@ -17,6 +17,7 @@ rmc-loadout-group-foods-sweets = Еда (сладости)
 rmc-loadout-group-foods-packaged = Еда (в упаковке)
 rmc-loadout-group-foods-healthy = Еда (здоровая)
 rmc-loadout-group-role-specific = Для определённых ролей
+rmc-loadout-group-flight-jackets = Flight Jackets
 rmc-loadout-group-pins = Значки
 rmc-loadout-group-synth = Поколения синтетиков
 rmc-loadout-group-watches = Часы
@@ -35,3 +36,5 @@ rmc-loadout-group-synthetic-headwear = Головные уборы синтет�
 rmc-loadout-group-synthetic-suits = Костюмы синтетиков
 
 loadout-group-points-insufficient = Недостаточно очков!
+
+rmc-loadout-item-cost = { $cost }P | { $name }

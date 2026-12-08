@@ -20,6 +20,8 @@ ent-ActionXenoTailStabBoiler = Разъедающий удар хвостом
     .desc = Совершает атаку в выбранном направлении. В случае промаха перезарядка ускоряется. [color=red]Также впрыскивает в цель разбавленную молекулярную кислоту или нейротоксин, нанося урон или оглушая на некоторое время. Эффект зависит от текущего типа газа.[/color]
 ent-ActionXenoTailStabSentinel = Каталитический удар хвостом
     .desc = Бьёт по выбранному врагу или баррикаде. При промахе перезарядка быстрее. Наносит дополнительный урон ожогом, если у цели есть стаки паратоксина, а если их не меньше 10, вы получаете большой прирост скорости и брони. Уменьшает стаки паратоксина вдвое.
+ent-ActionXenoTailStabDespoiler = Finishing Tail Stab
+    .desc = Strikes the targeted enemy or barricade. The cooldown is faster if you miss. You deal extra armor-piercing damage to targets covered in acid. The stronger the acid the more damage and armor-piercing.
 ent-RMCGuidebookActionXenoTailStabSentinel = { ent-CMGuidebookActionXenoBase }
     .desc = { ent-CMGuidebookActionXenoBase.desc }
 ent-ActionXenoTailStabLance = Удар копьем по хвосту
@@ -234,6 +236,18 @@ ent-ActionXenoMassacre = Бойня (300)
     .desc = Потрошит мёртвых врагов в области. Даёт по одной зарывшейся личинке за каждого потрошённого врага.
 ent-ActionXenoDrainingBite = Истощающий укус
     .desc = Истощает врага, оглушая его и удаляя полезные химикаты из его организма, сильнее с каждым стаком паратоксина. Уменьшает стаки паратоксина на 1/3.
+ent-ActionXenoSpitDissolverCorrosive = Corrosive Spit (45)
+    .desc = Launches a strong projectile after a 0.6s that pierces through one enemy or ally and covers them with acid. You can change targets during the windup. Loses damage for each mob pierced, and hits downed targets even when not aimed. At 4 stored acid, pierces though an additional mob, loses less damage per pierce, and extra armor piercing. At 5 stored acid, pierces though another additional mob, loses much less damage per pierce, and even more armor piercing.
+ent-ActionXenoSpitDissolverAcidBlob = Acid Blob (65)
+    .desc = Launches a projectile after a 0.8s windup that explodes forward into smaller projectiles on reaching its target or on collision. You can change targets during the windup. Strengthens weak acid on enemies and stuns them.
+ent-ActionXenoSpitDissolverEnzymaticBreath = Enzymatic Breath (55)
+    .desc = Launches 5 weak projectiles after a 1s windup that cover enemies with acid and slows them down, or roots if they are already slow. You can change targets during the windup. Windup is reduced by 0.1s per stored acid.
+ent-RMCActionXenoDespoilerAcidBarrage = Acid Barrage (100)
+    .desc = Activate and hold to charge up spit, then release to fire in the direction aimed. The longer you hold, the more projectiles spat. Being empowered adds even more projectiles to the volley. You can move while charging. [color=red]This cannot hit anyone within a 3.5 tile range![/color]
+ent-RMCActionXenoDespoilerCausticEmbrace = Caustic Embrace (100)
+    .desc = Leap toward a destination with an acid splash when unempowered. Empowered instead lets you strike a chosen target up to 5 tiles away for high damage and covering them in strong, armor-weakening acid.
+ent-RMCActionXenoDespoilerOozingWounds = Oozing Wounds (100)
+    .desc = Creates a ring of acid spray around you, that has a chance of leaving behind lingering acid. The radius grows under when you're under 70% health, and even more under 30%. The empowered version stuns and covers foes in acid.
 ent-ActionXenoDeployAcidMine = Установка кислотной мины (40)
     .desc = Выбирает плитку, на которой активируется кислотная мина в области 3x3. Любое существо, оказавшееся в этой зоне, будет поражено кислотой.
 ent-ActionXenoCleave = Раскол

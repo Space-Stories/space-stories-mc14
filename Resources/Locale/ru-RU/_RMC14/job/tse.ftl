@@ -13,3 +13,7 @@ rmc-job-prefix-tsepa-inspector = Инс. ИТСПД
 rmc-job-name-tsepa-synth = синтетик поддержки ИТСПД
 rmc-job-description-tsepa-synth = Оказывать поддержку и помощь персоналу ИТСПД.
 rmc-job-prefix-tsepa-synth = Синт.
+
+rmc-job-name-tsepa-marksman = TSEPA Marksman
+rmc-job-description-tsepa-marksman = Look out for hostiles. Lay down accurate fire, if needed.
+rmc-job-prefix-tsepa-marksman = TSEPA MARK.

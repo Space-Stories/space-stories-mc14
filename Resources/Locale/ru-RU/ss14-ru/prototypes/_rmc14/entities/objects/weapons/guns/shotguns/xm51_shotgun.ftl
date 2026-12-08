@@ -1,2 +1,4 @@
 ent-RMCWeaponShotgunXM51 = разрывное ружьё XM51
     .desc = Экспериментальная модель дробовика, проходящая тестовые испытания в КМП США. Основанный на оригинальной гражданской версии и версии CMB, XM51 представляет собой помповый дробовик с магазинной перезарядкой. В нем используются специальные патроны 16-го калибра, которые эффективны для пробивания стен и дверей. Пользователям рекомендуется не применять оружие против мягких или бронированных целей из-за низкой эффективности снарядов.
+ent-RMCWeaponShotgunXM51CMB = Model 2077 Pointman Tactical
+    .desc = Designed on the M51 platform by AEGIS Armaments for the Colony Marshal Bureau as a breaching and crowd control weapon, the Model 2077 is a mag-fed, pump-action shotgun. It utilizes special 16-gauge breaching rounds which are effective at breaching walls and doors, additionally designed to shoot rubber buckshot.

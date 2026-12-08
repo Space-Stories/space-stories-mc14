@@ -1,0 +1,12 @@
+ent-RMCFoodBakingBase = { ent-FoodBase }
+    .desc = Used in various recipes.
+ent-RMCFoodDough = dough
+    .desc = A piece of dough.
+ent-RMCFoodDoughSlice = dough slice
+    .desc = A slice of dough. Can be cooked into a bun.
+ent-RMCFoodDoughFlat = flat dough
+    .desc = A flattened dough.
+ent-RMCFoodFlatbread = flatbread
+    .desc = Bland but filling.
+ent-RMCFoodBreadBun = bun
+    .desc = A hamburger bun. Round and convenient to hold.

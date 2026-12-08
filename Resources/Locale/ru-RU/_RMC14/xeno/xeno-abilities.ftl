@@ -74,6 +74,8 @@ rmc-xeno-evolution-failed-early-weeds = Улей еще не настолько 
 rmc-xeno-evolution-failed-bad-location = Мы не можем развиваться здесь.
 rmc-xeno-evolution-failed-marines-dropped = Небесные верзилы уже высадились, мы больше не можем принять эту форму.
 rmc-xeno-evolution-failed-queen-exists = В улье уже есть Королева!
+rmc-xeno-evolution-failed-queen-requirement-minutes = We have not yet proven ourselves worthy to lead the hive. Anyone will be able to answer the call in { $minutes } minutes and { $seconds } seconds if no one else does.
+rmc-xeno-evolution-failed-queen-requirement-seconds = We have not yet proven ourselves worthy to lead the hive. Anyone will be able to answer the call in { $seconds } seconds if no one else does.
 rmc-xeno-evolution-failed-not-enough-points = Нам нужно больше материала эволюции.
 rmc-xeno-evolution-start-self = Мы начинаем скручиваться и деформироваться.
 rmc-xeno-evolution-start-others = { $xeno } начинает крутиться и извиваться.
@@ -174,6 +176,7 @@ cm-pheromones-warding = Охрана
 cm-pheromones-frenzy = Буйство
 cm-xeno-pheromones-start = Вы начинаете излучать феромоны { $pheromones }
 cm-xeno-pheromones-stop = Вы прекращаете испускать феромоны
+rmc-xeno-pheromones-already = We are already emitting { $pheromones } pheromones!
 
 # Regurgitate
 cm-xeno-none-devoured = Вы никого не сожрали!
@@ -519,7 +522,7 @@ rmc-xeno-blood-drain-down = Нам нужно удерживать { CAPITALIZE(
 rmc-xeno-paratoxin-slashes-apply = { $number ->
     [one] Наш следующий удар
     [few] Наши следующие { $number } удара
-   *[other] Наши следующие { $number } ударов
+    *[other] Наши следующие { $number } ударов
 } наложат паратоксин!
 rmc-xeno-paratoxin-slashes-expire = Мы ждали слишком долго, наши удары больше не накладывают паратоксин!
 

@@ -24,3 +24,5 @@ ent-RMCSkillPresetSurvivorParamedic = Выживший парамедик
     .desc = { ent-RMCSkillPresetSurvivor.desc }
 ent-RMCSkillPresetSurvivorFireProtectionSpecialist = Выживший специалист по пожарной безопасности
     .desc = { ent-RMCSkillPresetSurvivor.desc }
+ent-RMCSkillPresetPoliceSniper = Police Sniper
+    .desc = { "" }

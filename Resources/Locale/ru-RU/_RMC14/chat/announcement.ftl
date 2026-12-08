@@ -1,6 +1,8 @@
 rmc-announcement-author = Командования
 rmc-announcement-author-shipside = Командования Корабля
 rmc-announcement-author-highcommand = Верховного Командования КМП США
+rmc-announcement-author-spp = SPP Command
+rmc-announcement-author-pmc = PMC Command
 rmc-announcement-author-queen-mother = Императрицы
 rmc-announcement-speaker-ares = A.R.E.S.
 
@@ -25,7 +27,10 @@ rmc-announcement-preset-name-red-alert = Красный уровень трев�
 rmc-announcement-preset-name-delta-alert = Уровень тревоги «Дельта»
 
 rmc-announcement-title-command = >> КОМАНДОВАНИЕ <<
+rmc-announcement-title-command-spp = >> SPP COMMAND <<
+rmc-announcement-title-command-pmc = >> PMC COMMAND <<
 rmc-announcement-title-overwatch = >> НАБЛЮДЕНИЕ <<
+rmc-announcement-title-overwatch-squad = >> { $squad } OVERWATCH <<
 rmc-announcement-title-alpha-overwatch = >> НАБЛЮДЕНИЕ «АЛЬФА» <<
 rmc-announcement-title-bravo-overwatch = >> НАБЛЮДЕНИЕ «БРАВО» <<
 rmc-announcement-title-charlie-overwatch = >> НАБЛЮДЕНИЕ «ЧАРЛИ» <<
@@ -43,6 +48,8 @@ rmc-announcement-title-alert-level-blue = УРОВЕНЬ ТРЕВОГИ: СИН�
 rmc-announcement-title-alert-level-red = УРОВЕНЬ ТРЕВОГИ: КРАСНЫЙ
 rmc-announcement-title-alert-level-delta = УРОВЕНЬ ТРЕВОГИ: ДЕЛЬТА
 rmc-announcement-title-red-alert = КРАСНАЯ ТРЕВОГА
+rmc-announcement-speaker-line = — { $name }, { $job }
+rmc-announcement-speaker-line-no-job = — { $name }
 
 rmc-announcement-first-deployment-message = [font="CozetteBold"]{ $operation }[/font]
     { $time }
@@ -81,6 +88,8 @@ rmc-announcement-ares-message = [color=#CECECE][font size=14][bold]ARES v3.2 П�
 rmc-announcement-ares-lz-designated = Издан приказ командования:
 
     { $name } назначена основной зоной высадки.
+
+rmc-announcement-lz-designated-overlay = { $name } has been designated as the primary landing zone.
 
 rmc-announcement-ares-online = [color=#CECECE][font size=14][bold]ARES в сети[/bold][/font][/color][color=red][font size=14][bold]
 
