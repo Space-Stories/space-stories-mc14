@@ -31,9 +31,9 @@ public sealed partial class RMCERTSystem
             EnabledOnly = true,
             Source = RMCERTRequestSource.Console,
         });
-        var allowed = new List<ProtoId<RMCERTCallPrototype>>();
+        var allowed = new List<EntProtoId<RMCERTCallComponent>>();
         foreach (var call in calls)
-            allowed.Add(new ProtoId<RMCERTCallPrototype>(call.Id));
+            allowed.Add(new EntProtoId<RMCERTCallComponent>(call.Id));
 
         return CreateRequest(new RMCERTCreateRequestArgs
         {

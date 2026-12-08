@@ -41,7 +41,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Xenonids.Construction.Tunnel;
 
-public sealed class XenoTunnelSystem : EntitySystem
+public sealed partial class XenoTunnelSystem : EntitySystem
 {
     private const string TunnelPrototypeId = "XenoTunnel";
 
@@ -64,9 +64,9 @@ public sealed class XenoTunnelSystem : EntitySystem
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private readonly SharedXenoConstructionSystem _xenoConstruct = default!;
     [Dependency] private readonly XenoPlasmaSystem _xenoPlasma = default!;
     [Dependency] private readonly SharedXenoWeedsSystem _xenoWeeds = default!;
-    [Dependency] private readonly SharedXenoConstructionSystem _xenoConstruct = default!;
 
     private readonly List<string> _greekLetters = new()
     {
@@ -138,7 +138,7 @@ public sealed class XenoTunnelSystem : EntitySystem
         if (_timing.ApplyingState)
             return;
 
-        EnsureComp<TunnelUIUserComponent>(args.Actor);
+        _tacticalMap.OpenViewer(args.Actor, args.Actor);
     }
 
     private void OnTunnelUIClosed(Entity<XenoTunnelComponent> tunnel, ref BoundUIClosedEvent args)
@@ -146,7 +146,7 @@ public sealed class XenoTunnelSystem : EntitySystem
         if (_timing.ApplyingState)
             return;
 
-        RemCompDeferred<TunnelUIUserComponent>(args.Actor);
+        _tacticalMap.CloseViewer(args.Actor, args.Actor);
     }
 
     private void OnExamine(Entity<XenoTunnelComponent> xenoTunnel, ref ExaminedEvent args)
@@ -217,7 +217,7 @@ public sealed class XenoTunnelSystem : EntitySystem
         if (tunnels.ContainsKey(name))
             return false;
 
-        var newTunnel = Spawn(TunnelPrototypeId, buildLocation);
+        var newTunnel = SpawnAttachedTo(TunnelPrototypeId, buildLocation);
         tunnelEnt = newTunnel;
 
         _hive.SetHive(newTunnel, associatedHiveEnt);
@@ -805,7 +805,7 @@ public sealed class XenoTunnelSystem : EntitySystem
                 TryComp(waterGridId, out MapGridComponent? waterGridComp))
             {
                 var waterTile = _map.GetTileRef(waterGridId, waterGridComp, coords);
-                var waterAnchored = _map.GetAnchoredEntitiesEnumerator(waterGridId, waterGridComp, waterTile.GridIndices);
+                var waterAnchored = _map.GetAnchoredEntities(waterGridId, waterGridComp, waterTile.GridIndices);
                 while (waterAnchored.MoveNext(out var uid))
                 {
                     if (_rmcWaterQuery.HasComp(uid))
@@ -875,12 +875,6 @@ public sealed class XenoTunnelSystem : EntitySystem
 
     private void OpenDestinationUI(Entity<XenoTunnelComponent> tunnel, EntityUid enteringEntity)
     {
-        if (_tacticalMap.TryGetTacticalMap(out var map) &&
-            TryComp(enteringEntity, out TacticalMapUserComponent? userComp))
-        {
-            _tacticalMap.UpdateUserData((enteringEntity, userComp), map);
-        }
-
         _ui.OpenUi(tunnel.Owner, SelectDestinationTunnelUI.Key, enteringEntity);
     }
 }

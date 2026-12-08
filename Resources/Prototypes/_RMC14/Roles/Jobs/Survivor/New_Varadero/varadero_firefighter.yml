@@ -19,9 +19,7 @@
   - !type:AddComponentSpecial
     components:
     - type: AssignSquad
-      whitelist:
-        tags:
-        - RMCSquadMarineVaradero
+      squad: SquadMarineVaradero
     - type: Skills
     # Stories-Survivors-Start
       skills:
@@ -42,10 +40,10 @@
       prefix: rmc-job-prefix-survivor-varadero-firefighter
     - type: TacticalMapIcon
       icon:
-        sprite: /Textures/_RMC14/Interface/map_blips.rsi
+        sprite: /Textures/_RMC14/Interface/map_blips/UNMC/medical.rsi
         state: nurse
       background:
-        sprite: /Textures/_RMC14/Interface/map_blips.rsi
+        sprite: /Textures/_RMC14/Interface/map_blips/UNMC/backgrounds.rsi
         state: background_unmc
     - type: IntelRescueSurvivorObjective
     - type: RMCAllowSuitStorage
@@ -81,7 +79,7 @@
     uniform: RMCJumpsuitMarineNVMedic
     back: RMCSatchelLightpack5Slot
     pocket1: RMCPouchSurvivalFill
-    id: CMIDCardColonistDoctor
+    id: RMCDogtagNV
   storage:
     back:
     - RMCJacketWindbreakerFirstResponder

@@ -66,6 +66,11 @@
           Empty: { state: "cell_missing" }
   - type: BlockXenoConstruction
   - type: RMCMesonsNonviewable
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-generator
+    whitelist:
+      components:
+      - Xeno
 
 - type: entity
   parent: RMCGeneratorFusion
@@ -97,12 +102,11 @@
           SeventyFive: { state: "on-75" }
           Hundred: { state: "on-100" }
           Empty: { state: "cell_missing" }
-  - type: MarineMapTracked
-  - type: XenoMapTracked
   - type: TacticalMapTracked
+    factions: [UNMC, RMCXeno]
   - type: TacticalMapIcon
     icon:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_RMC14/Interface/map_blips/Other/objects.rsi
       state: generator
 
 - type: entity
@@ -112,12 +116,10 @@
   components:
   - type: RemoveComponents
     components:
-    - type: MarineMapTracked
-    - type: XenoMapTracked
     - type: TacticalMapTracked
     - type: TacticalMapIcon
       icon:
-        sprite: /Textures/_RMC14/Interface/map_blips.rsi
+        sprite: /Textures/_RMC14/Interface/map_blips/Other/objects.rsi
         state: generator
 
 - type: entity
@@ -159,8 +161,9 @@
 
 - type: entity
   abstract: true
-  id: RMCPortableGeneratorBase # TODO RMC14 - Functionality
-  parent: [ BaseMachine, SmallConstructibleMachine, StructureWheeled]
+  id: RMCPortableGeneratorBase
+  suffix: RMC
+  parent: [ BaseMachine, RMCConstructibleMachine ]
   components:
     - type: GuideHelp
       guides:
@@ -184,6 +187,29 @@
     - type: Sprite
       sprite: _RMC14/Structures/Power/generators.rsi
       noRot: true
+    - type: InteractionOutline
+    - type: Corrodible
+      isCorrodible: true
+    - type: RMCPortableGenerator
+    - type: UserInterface
+      interfaces:
+        enum.RMCPortableGeneratorUiKey.Key:
+          type: RMCPortableGeneratorBui
+    - type: ActivatableUI
+      key: enum.RMCPortableGeneratorUiKey.Key
+    - type: ActivatableUIBlacklist
+      blacklist:
+        components:
+        - Xeno
+    - type: AmbientSound
+      range: 5
+      volume: 0
+      sound:
+        path: /Audio/Ambience/Objects/engine_hum.ogg
+      enabled: false
+    - type: Damageable
+      damageContainer: StructuralMarine
+      damageModifierSet: null
     - type: Destructible
       thresholds:
         - trigger:
@@ -214,6 +240,15 @@
       state: portgen0
     - type: Machine
       board: RMCPortableGeneratorPacmanMachineCircuitBoard
+    - type: RMCPortableGenerator
+      watts: 5000
+      explosionIntensity: 50
+      explosionSlope: 5
+      explosionMaxIntensity: 10
+    - type: MaterialStorage
+      storageLimit: 100000
+      materialWhiteList:
+      - CMPhoron
 
 - type: entity
   parent: RMCPortableGeneratorBase
@@ -225,3 +260,15 @@
       state: portgen1
     - type: Machine
       board: RMCPortableGeneratorSuperPacmanMachineCircuitboard
+    - type: RMCPortableGenerator
+      watts: 15000
+      timePerSheet: 120
+      explosionIntensity: 80
+      explosionSlope: 3
+      explosionMaxIntensity: 15
+      fuelName: uranium
+      material: RMCUranium
+    - type: MaterialStorage
+      storageLimit: 100000
+      materialWhiteList:
+      - RMCUranium

@@ -34,6 +34,13 @@
     - [color=#FFD700]Защита IFF отсутствует[/color]: союзники в радиусе разлёта шрапнели также могут пострадать.
     - Основное применение: [italic]Поражение рассредоточенных противников и разрушение укреплений.[/italic]
 
+    <Box HorizontalAlignment="Left"> <GuideEntityEmbed Entity="RMCMortarShellFrag"/> </Box>
+
+    - Detonates on impact, combining an explosion with a dense, 360-degree burst of [color=#FFD700]high-velocity shrapnel[/color].
+    - The shrapnel travels up to [bold]8 tiles[/bold] and is especially effective against personnel and fortifications, including walls, doors, barricades, and Xenonid structures.
+    - [color=#FFD700]No IFF protection[/color]: friendlies within the shrapnel radius can be hit.
+    - Primary use: [italic]Damaging dispersed enemies and destroying fortifications.[/italic]
+
     <Box HorizontalAlignment="Left"> <GuideEntityEmbed Entity="RMCMortarShellIncendiary"/> </Box>
 
     - При ударе создаёт [color=#00FF00]большую область интенсивного зелёного огня[/color].

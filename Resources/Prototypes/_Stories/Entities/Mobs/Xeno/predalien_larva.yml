@@ -87,7 +87,7 @@
     size: Small
   - type: TacticalMapIcon
     icon:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_Stories/Interface/map_blips.rsi
       state: predalien_larva
   - type: Tag
     tags:

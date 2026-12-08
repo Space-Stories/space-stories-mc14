@@ -48,10 +48,10 @@
           components:
             - OrdnanceCasing
   - type: ActivatableUI
-    key: enum.Content.Shared._Stories.Ordnance.Simulator.DemolitionsSimulatorUiKey.Key
+    key: enum.DemolitionsSimulatorUiKey.Key
   - type: UserInterface
     interfaces:
-      enum.Content.Shared._Stories.Ordnance.Simulator.DemolitionsSimulatorUiKey.Key:
+      enum.DemolitionsSimulatorUiKey.Key:
         type: DemolitionsSimulatorBoundUserInterface
   - type: InteractedBlacklist
     blacklist:

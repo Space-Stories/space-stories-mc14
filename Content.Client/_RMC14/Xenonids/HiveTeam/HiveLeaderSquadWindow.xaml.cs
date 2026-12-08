@@ -87,7 +87,7 @@ public sealed partial class HiveLeaderSquadWindow : DefaultWindow
             });
         }
 
-        MembersSlot.DisposeAllChildren();
+        MembersSlot.RemoveAllChildren();
         if (entry.Members.Count == 0)
         {
             MembersSlot.AddChild(new Label

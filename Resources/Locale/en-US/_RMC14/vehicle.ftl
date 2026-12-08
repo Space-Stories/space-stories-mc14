@@ -149,3 +149,12 @@ rmc-hardpoint-category-tank-armor = Armor
 rmc-hardpoint-category-tank-support = Support
 rmc-hardpoint-category-tank-treads = Treads
 rmc-hardpoint-category-tank-general = General
+
+rmc-vehicle-xeno-halt-others = {CAPITALIZE(THE($mob))} digs its claws into the ground, anchoring itself in place and halting {THE($vehicle)} in its tracks!
+rmc-vehicle-xeno-halt-self = You dig your claws into the ground, stopping {THE($vehicle)} in its tracks!
+rmc-vehicle-xeno-slow-others = {CAPITALIZE(THE($mob))} digs its claws into the ground, slowing {THE($vehicle)}'s movement!
+rmc-vehicle-xeno-slow-self = You dig your claws into the ground, slowing {THE($vehicle)}'s movement!
+rmc-vehicle-xeno-fortified-push-others = {CAPITALIZE(THE($vehicle))} rams fortified {$mob}, pushing it away!
+rmc-vehicle-xeno-fortified-push-self = You can't stop {THE($vehicle)} from pushing you when it rams you!
+rmc-vehicle-mob-ram-others = {CAPITALIZE(THE($vehicle))} rams {THE($mob)}!
+rmc-vehicle-mob-ram-self = {CAPITALIZE(THE($vehicle))} rams you! Get out of the way!

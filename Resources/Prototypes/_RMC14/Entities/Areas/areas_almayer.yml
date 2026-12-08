@@ -308,7 +308,9 @@
     state: selfdestruct
   - type: Area
     alwaysPowered: true
+    avoidBioscan: false
     noTunnel: true
+    unweedable: false
 
 - type: entity
   # Stories-ZLevels-End
@@ -1550,6 +1552,8 @@
     zLevel: 2
     avoidBioscan: true
     noTunnel: true
+    unweedable: false
+    excludeFromTacticalMap: true
 
 - type: entity
   parent: RMCAreaAlmayer

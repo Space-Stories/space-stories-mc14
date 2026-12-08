@@ -105,7 +105,7 @@ public sealed partial class HiveTeamPanelControl : BoxContainer
             LeaderSlot.AddChild(addLeaderBtn);
         }
 
-        MembersGrid.DisposeAllChildren();
+        MembersGrid.RemoveAllChildren();
         if (entry != null)
         {
             foreach (var memberNet in entry.Members)

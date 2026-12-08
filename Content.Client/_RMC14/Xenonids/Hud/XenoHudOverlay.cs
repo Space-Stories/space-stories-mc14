@@ -3,17 +3,22 @@ using Content.Client._RMC14.Medical.HUD;
 using Content.Client._RMC14.NightVision;
 using Content.Shared._RMC14.Mobs;
 using Content.Shared._RMC14.Shields;
+using Content.Shared._RMC14.Slow;
 using Content.Shared._RMC14.Stealth;
+using Content.Shared._RMC14.Synth;
 using Content.Shared._RMC14.Xenonids;
+using RmcHypertensionComponent = Content.Shared._RMC14.Xenonids.Despoiler.Hypertension.XenoDespoilerHypertensionComponent;
 using Content.Shared._RMC14.Xenonids.Energy;
+using Content.Shared._RMC14.Xenonids.Finesse;
 using Content.Shared._RMC14.Xenonids.HiveTeam;
 using Content.Shared._RMC14.Xenonids.Maturing;
 using Content.Shared._RMC14.Xenonids.Parasite;
+using Content.Shared._RMC14.Xenonids.Paratoxin;
 using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared._RMC14.Xenonids.Projectile.Spit.Stacks;
-using Content.Shared._Stories.Xenonids.Despoiler;
 using Content.Shared._RMC14.Xenonids.Rank;
 using Content.Shared.Damage;
+using Content.Shared.FixedPoint;
 using Content.Shared.Ghost;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -27,23 +32,18 @@ using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using Content.Shared._RMC14.Xenonids.Finesse;
 using static Robust.Shared.Utility.SpriteSpecifier;
-using Content.Shared._RMC14.Slow;
-using Content.Shared._RMC14.Synth;
-using Content.Shared.FixedPoint;
-using Content.Shared._RMC14.Xenonids.Paratoxin;
 
 namespace Content.Client._RMC14.Xenonids.Hud;
 
-public sealed class XenoHudOverlay : Overlay
+public sealed partial class XenoHudOverlay : Overlay
 {
-    [Dependency] private readonly IEntityManager _entity = default!;
-    [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IResourceCache _resourceCache = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IEntityManager _entity = default!;
+    [Dependency] private IOverlayManager _overlay = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IResourceCache _resourceCache = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly ContainerSystem _container;
     private readonly CMHealthIconsSystem _healthIcons;
@@ -64,8 +64,8 @@ public sealed class XenoHudOverlay : Overlay
     private readonly EntityQuery<XenoShieldComponent> _xenoShieldQuery;
     private readonly EntityQuery<EntityActiveInvisibleComponent> _invisQuery;
     private readonly EntityQuery<XenoComponent> _xenoQuery;
-    private readonly EntityQuery<XenoDespoilerHypertensionComponent> _hyperQuery; // Stories-Despoiler
     private readonly EntityQuery<HiveTeamMemberComponent> _hiveTeamMemberQuery;
+    private readonly EntityQuery<RmcHypertensionComponent> _hyperQuery;
 
     private readonly ShaderInstance _shader;
 
@@ -76,8 +76,10 @@ public sealed class XenoHudOverlay : Overlay
     private readonly ResPath _rsiPath = new("/Textures/_RMC14/Interface/xeno_hud.rsi");
     private readonly ResPath _rsiPathSlow = new("/Textures/_RMC14/Effects/xeno_stomp.rsi");
     private readonly ResPath _rsiPathFreeze = new("/Textures/_RMC14/Effects/xeno_freeze.rsi");
-    private readonly ResPath _rsiPathHypertension = new("/Textures/_Stories/Interface/Alerts/hypertension.rsi"); // Stories-Despoiler
     private readonly ResPath _rsiPathParatoxin = new("/Textures/_RMC14/Interface/paratoxin_hud.rsi");
+    private readonly ResPath _rsiPathHypertension = new("/Textures/_RMC14/Interface/Alerts/hypertension.rsi");
+
+    private readonly int _maxDisplayRank = 9;
 
     public XenoHudOverlay()
     {
@@ -102,8 +104,8 @@ public sealed class XenoHudOverlay : Overlay
         _xenoShieldQuery = _entity.GetEntityQuery<XenoShieldComponent>();
         _invisQuery = _entity.GetEntityQuery<EntityActiveInvisibleComponent>();
         _xenoQuery = _entity.GetEntityQuery<XenoComponent>();
-        _hyperQuery = _entity.GetEntityQuery<XenoDespoilerHypertensionComponent>(); // Stories-Despoiler
         _hiveTeamMemberQuery = _entity.GetEntityQuery<HiveTeamMemberComponent>();
+        _hyperQuery = _entity.GetEntityQuery<RmcHypertensionComponent>();
 
         _shader = _prototype.Index<ShaderPrototype>("unshaded").Instance();
         ZIndex = 1;
@@ -229,7 +231,7 @@ public sealed class XenoHudOverlay : Overlay
             UpdatePlasma((uid, xeno, sprite), handle);
             UpdateShields((uid, xeno, sprite), handle);
             UpdateEnergy((uid, xeno, sprite), handle);
-            UpdateHypertension((uid, xeno, sprite), handle); // Stories-Despoiler
+            UpdateHypertension((uid, xeno, sprite), handle);
         }
     }
 
@@ -321,7 +323,7 @@ public sealed class XenoHudOverlay : Overlay
         var ranks = _entity.EntityQueryEnumerator<XenoRankComponent, XenoComponent, SpriteComponent, TransformComponent>();
         while (ranks.MoveNext(out var uid, out var comp, out var xeno, out var sprite, out var xform))
         {
-            if (comp.Rank < 2 || comp.Rank > 9 || _xenoMaturingQuery.HasComp(uid))
+            if (comp.Rank < 2 || _xenoMaturingQuery.HasComp(uid))
                 continue;
 
             if (xform.MapID != args.MapId)
@@ -344,7 +346,9 @@ public sealed class XenoHudOverlay : Overlay
             var matrix = Matrix3x2.Multiply(rotationMatrix, scaledWorld);
             handle.SetTransform(matrix);
 
-            var icon = new Rsi(_rsiPath, $"hudxenoupgrade{comp.Rank}");
+            var displayRank = Math.Min(comp.Rank, _maxDisplayRank);
+
+            var icon = new Rsi(_rsiPath, $"hudxenoupgrade{displayRank}");
             var texture = _sprite.GetFrame(icon, _timing.CurTime);
 
             var texW = (float)texture.Width / EyeManager.PixelsPerMeter;
@@ -695,7 +699,6 @@ public sealed class XenoHudOverlay : Overlay
         handle.DrawTexture(texture, position);
     }
 
-    // Stories-Despoiler-Start
     private void UpdateHypertension(Entity<XenoComponent, SpriteComponent> ent, DrawingHandleWorld handle)
     {
         var (uid, xeno, sprite) = ent;
@@ -703,16 +706,15 @@ public sealed class XenoHudOverlay : Overlay
             return;
 
         var level = Math.Clamp(hyper.Stacks, 0, hyper.MaxStacks);
-        var icon = new Rsi(_rsiPathHypertension, $"level_{level}");
+        var icon = new Rsi(_rsiPathHypertension, $"hypertension_{level}");
         var texture = _sprite.GetFrame(icon, _timing.CurTime);
 
         var bounds = sprite.Bounds;
-        var yOffset = (bounds.Height + sprite.Offset.Y) / 2f - (float) texture.Height / EyeManager.PixelsPerMeter * bounds.Height + xeno.HudOffset.Y;
-        var xOffset = (bounds.Width + sprite.Offset.X) / 2f - (float) texture.Width / EyeManager.PixelsPerMeter * bounds.Width + xeno.HudOffset.X + (float) texture.Width / EyeManager.PixelsPerMeter;
+        var yOffset = (bounds.Height + sprite.Offset.Y) / 2f - (float) texture.Height / EyeManager.PixelsPerMeter * bounds.Height + xeno.HudOffset.Y - 0.25f;
+        var xOffset = (bounds.Width + sprite.Offset.X) / 2f - (float) texture.Width / EyeManager.PixelsPerMeter * bounds.Width + xeno.HudOffset.X + (float) texture.Width / EyeManager.PixelsPerMeter + 0.15f;
 
         handle.DrawTexture(texture, new Vector2(xOffset, yOffset));
     }
-    // Stories-Despoiler-End
 
     private void UpdateShields(Entity<XenoComponent, SpriteComponent> ent, DrawingHandleWorld handle)
     {

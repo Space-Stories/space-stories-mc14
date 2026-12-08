@@ -347,9 +347,6 @@
       - id: RMCHelmetGarbRainCover
         name: M10 helmet rain cover
         amount: 10
-      - id: RMCPoncho
-        name: UNMC poncho
-        amount: 10
       # Space-Stories-Start
       - id: RMCPonchoUrban
         amount: 10

@@ -43,7 +43,7 @@ public sealed class TypewriterAnimation : IAnnouncementAnimation
 
     public AnnouncementAnimationStatus Update(AnnouncementAnimationContext context, float deltaTime)
     {
-        var printSpeed = MathF.Max(MinTickInterval, _config.PrintSpeed);
+        var printSpeed = MathF.Max(MinTickInterval, (float) _config.PrintSpeed.TotalSeconds);
 
         _timer += deltaTime;
         if (_timer < printSpeed)

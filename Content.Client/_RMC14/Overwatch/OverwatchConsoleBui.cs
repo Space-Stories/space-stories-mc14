@@ -22,10 +22,10 @@ using static Robust.Client.UserInterface.Controls.BoxContainer;
 namespace Content.Client._RMC14.Overwatch;
 
 [UsedImplicitly]
-public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
+public sealed partial class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
 {
-    [Dependency] private readonly ILocalizationManager _localization = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private ILocalizationManager _localization = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     private const string GreenColor = "#229132";
     private const string RedColor = "#A42625";
@@ -172,7 +172,7 @@ public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
 
             if (_squadViews.TryGetValue(squad.Id, out var monitor))
             {
-                monitor.RolesContainer.DisposeAllChildren();
+                monitor.RolesContainer.RemoveAllChildren();
             }
             else
             {
@@ -270,6 +270,35 @@ public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
                         // Stories-ZLevels-End
                         SendMessage(msg);
                     };
+
+                monitor.OffsetUpButton.Text = "^";
+                monitor.OffsetUpButton.OnPressed += _ =>
+                {
+                    _overwatchConsole.RequestCameraOffset(OverwatchDirection.North);
+                };
+
+                monitor.OffsetLeftButton.Text = "<";
+                monitor.OffsetLeftButton.OnPressed += _ =>
+                {
+                    _overwatchConsole.RequestCameraOffset(OverwatchDirection.West);
+                };
+
+                monitor.OffsetRightButton.Text = ">";
+                monitor.OffsetRightButton.OnPressed += _ =>
+                {
+                    _overwatchConsole.RequestCameraOffset(OverwatchDirection.East);
+                };
+
+                monitor.OffsetDownButton.Text = "v";
+                monitor.OffsetDownButton.OnPressed += _ =>
+                {
+                    _overwatchConsole.RequestCameraOffset(OverwatchDirection.South);
+                };
+
+                monitor.ResetOffsetButton.OnPressed += _ =>
+                {
+                    _overwatchConsole.RequestCameraOffset(OverwatchDirection.Reset);
+                };
 
                 monitor.MessageSquadButton.OnPressed += _ =>
                 {
@@ -597,12 +626,7 @@ public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
                         squadRows.TryFirstOrNull(r => r.Key != id && r.Value.RoleId == roleId, out var first))
                     {
                         var position = first.Value.Value.Name.Panel.GetPositionInParent() + 1;
-                        row.Name.Panel.SetPositionInParent(position);
-                        row.Role.Panel.SetPositionInParent(position);
-                        row.State.Panel.SetPositionInParent(position);
-                        row.Location.Panel.SetPositionInParent(position);
-                        row.Distance.Panel.SetPositionInParent(position);
-                        row.Buttons.Container.SetPositionInParent(position);
+                        row.SetPosition(position);
                     }
                 }
 
@@ -617,7 +641,6 @@ public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
                     row.Buttons.Container.SetPositionFirst();
                 }
                 // Stories-OverwatchLeaderSorting-End
-
                 var hasCamera = entry.IsCamera ||
                                 entry.Marine is { Camera: var cameraId } && cameraId != default;
                 if (!hasCamera)
@@ -678,6 +701,9 @@ public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
                 row.Buttons.Hide.Visible = showActions;
                 row.Buttons.Promote.Visible = showActions;
             }
+
+            if (squad.Leader is { } leaderId && squadRows.TryGetValue(leaderId, out var leaderRow))
+                leaderRow.SetPosition(0);
 
             var rolesList = new List<(string Role, HashSet<OverwatchMarine> Deployed, HashSet<OverwatchMarine> Alive, HashSet<OverwatchMarine> All, bool DisplayName, int Priority)>();
             foreach (var (id, (deployed, alive, all)) in roles)
@@ -1080,8 +1106,7 @@ public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
         BoxContainer loads,
         Thickness margin)
     {
-        longitudes.DisposeAllChildren();
-
+        longitudes.RemoveAllChildren();
         var panel = CreatePanel(SavedLocationRowHeight);
         panel.AddChild(new Label
         {
@@ -1090,7 +1115,7 @@ public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
         });
         longitudes.AddChild(panel);
 
-        latitudes.DisposeAllChildren();
+        latitudes.RemoveAllChildren();
         panel = CreatePanel(SavedLocationRowHeight);
         panel.AddChild(new Label
         {
@@ -1100,7 +1125,7 @@ public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
         latitudes.AddChild(panel);
 
         // Stories-ZLevels-Start
-        zLevels.DisposeAllChildren();
+        zLevels.RemoveAllChildren();
         panel = CreatePanel(SavedLocationRowHeight);
         panel.AddChild(new Label
         {
@@ -1110,7 +1135,7 @@ public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
         zLevels.AddChild(panel);
         // Stories-ZLevels-End
 
-        comments.DisposeAllChildren();
+        comments.RemoveAllChildren();
         panel = CreatePanel(SavedLocationRowHeight);
         panel.AddChild(new Label
         {
@@ -1119,7 +1144,7 @@ public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
         });
         comments.AddChild(panel);
 
-        loads.DisposeAllChildren();
+        loads.RemoveAllChildren();
         panel = CreatePanel(SavedLocationRowHeight);
         panel.AddChild(new Label
         {
@@ -1183,7 +1208,6 @@ public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
                 SubmitSavedLocationComment(index, args.Text, commentEdit, onComment);
             comment.OnFocusExit += args =>
                 SubmitSavedLocationComment(index, args.Text, commentEdit, onComment);
-
             panel = CreatePanel(SavedLocationRowHeight);
             panel.AddChild(comment);
             comments.AddChild(panel);
@@ -1286,6 +1310,19 @@ public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
             RefreshState(s);
     }
 
+    private sealed class SavedLocationTableState(
+        OverwatchSavedLocation?[] locations,
+        Dictionary<int, SavedLocationCommentEdit> comments)
+    {
+        public OverwatchSavedLocation?[] Locations = locations;
+        public readonly Dictionary<int, SavedLocationCommentEdit> Comments = comments;
+    }
+
+    private sealed class SavedLocationCommentEdit(LineEdit control, string lastSubmitted)
+    {
+        public readonly LineEdit Control = control;
+        public string LastSubmitted = lastSubmitted;
+    }
     protected override void Dispose(bool disposing)
     {
         if (disposing)
@@ -1319,21 +1356,6 @@ public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
 
         return new List<OverwatchMarine>();
     }
-
-    private sealed class SavedLocationTableState(
-        OverwatchSavedLocation?[] locations,
-        Dictionary<int, SavedLocationCommentEdit> comments)
-    {
-        public OverwatchSavedLocation?[] Locations = locations;
-        public readonly Dictionary<int, SavedLocationCommentEdit> Comments = comments;
-    }
-
-    private sealed class SavedLocationCommentEdit(LineEdit control, string lastSubmitted)
-    {
-        public readonly LineEdit Control = control;
-        public string LastSubmitted = lastSubmitted;
-    }
-
     private readonly record struct OverwatchRow(
         ProtoId<JobPrototype>? RoleId,
         (PanelContainer Panel, Button Button, RichTextLabel Label) Name,
@@ -1341,6 +1363,16 @@ public sealed class OverwatchConsoleBui : RMCPopOutBui<OverwatchConsoleWindow>
         (PanelContainer Panel, RichTextLabel Label) State,
         (PanelContainer Panel, RichTextLabel Label) Location,
         (PanelContainer Panel, Label Label) Distance,
-        (BoxContainer Container, Button Hide, Button Promote) Buttons
-    );
+        (BoxContainer Container, Button Hide, Button Promote) Buttons)
+    {
+        public void SetPosition(int position)
+        {
+            Name.Panel.SetPositionInParent(position);
+            Role.Panel.SetPositionInParent(position);
+            State.Panel.SetPositionInParent(position);
+            Location.Panel.SetPositionInParent(position);
+            Distance.Panel.SetPositionInParent(position);
+            Buttons.Container.SetPositionInParent(position);
+        }
+    }
 }

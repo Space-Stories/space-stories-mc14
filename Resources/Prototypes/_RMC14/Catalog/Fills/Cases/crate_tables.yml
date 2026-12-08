@@ -92,9 +92,9 @@
         amount: 2
     - !type:AllSelector # Type 71
       children:
-      - id: RMCWeaponRifleType71
-      - id: RMCMagazineRifleType71AP
-      - id: RMCMagazineRifleType71
+      - id: RMCWeaponRifleKP71
+      - id: RMCMagazineRifleKP71AP
+      - id: RMCMagazineRifleKP71
         amount: 2
     - !type:AllSelector # MAR-50
       weight: 0.45597116

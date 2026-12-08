@@ -8,7 +8,7 @@ using Robust.Client.Placement;
 
 namespace Content.Client._RMC14.Sprite;
 
-public sealed class RMCSpriteVisualizerSystem : VisualizerSystem<SpriteSetRenderOrderComponent>
+public sealed partial class RMCSpriteVisualizerSystem : VisualizerSystem<SpriteSetRenderOrderComponent>
 {
     // Stories-LightOffset-Start
     [Dependency] private readonly IEyeManager _eye = default!;
