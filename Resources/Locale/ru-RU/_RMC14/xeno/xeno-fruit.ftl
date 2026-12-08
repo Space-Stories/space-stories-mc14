@@ -108,8 +108,8 @@ rmc-xeno-fruit-cooldown = Уменьшает время перезарядки �
 rmc-xeno-fruit-speed = Увеличивает нашу скорость на [bold]{ $amount }[/bold] в течение { $time } секунд.
 rmc-xeno-fruit-regen-plasma = Восстанавливает [bold]{ $amount }[/bold] плазмы в секунду в течение { $time } секунд.
 
-rmc-alerts-fruit-haste-name = Fruit Cooldown Reduction
-rmc-alerts-fruit-haste-desc = Slashes give you an ongoing cooldown reduction up to a % max.
+rmc-alerts-fruit-haste-name = Фрукт ускорения перезарядки
+rmc-alerts-fruit-haste-desc = Удары когтями дают ускорение перезарядки вплоть до % максимума.
 
-rmc-alerts-fruit-speed-name = Fruit Speed
-rmc-alerts-fruit-speed-desc = Speed is boosted.
+rmc-alerts-fruit-speed-name = Фрукт ускорения
+rmc-alerts-fruit-speed-desc = Ваша скорость повышена.

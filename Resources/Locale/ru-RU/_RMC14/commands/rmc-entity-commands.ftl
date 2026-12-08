@@ -4,8 +4,8 @@ cmd-fixpower-help = Использование: fixpower
 cmd-nukemap-desc = Убивает и уничтожает всё на карте!
 cmd-nukemap-help = nukemap <ID_карты>
 
-cmd-shakemap-desc = Shakes the camera of all players on a provided map.
-cmd-shakemap-help = shakemap [mapID] [number of shakes] [shake strength]
+cmd-shakemap-desc = Трясёт камеру всех игроков на указанной карте.
+cmd-shakemap-help = shakemap [mapID] [количество трясок] [сила тряски]
 
 cmd-unlockvehicle-desc = Добавляет транспорт в подъёмник транспорта
 cmd-unlockvehicle-help = unlockvehicle <entity>

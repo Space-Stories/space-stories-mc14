@@ -1,6 +1,6 @@
-rmc-ghost-bar-description = Join the dead in the afterlife.
-rmc-ghost-bar-rules = All normal rules apply unless an administrator tells you otherwise.
-                      You [bold]DO[/bold] remember all of your previous lives and anything you learned as a ghost.
+rmc-ghost-bar-description = Присоединяйтесь к мёртвым в загробной жизни.
+rmc-ghost-bar-rules = Действуют все обычные правила, если администратор не скажет иначе.
+                      Вы [bold]ПОМНИТЕ[/bold] все свои прошлые жизни и всё, что узнали, будучи призраком.
 
-rmc-ghost-bar-name = [GHOST BAR]
-rmc-ghost-bar-name-recruit = [GHOST BAR] Recruit
+rmc-ghost-bar-name = [БАР ПРИЗРАКОВ]
+rmc-ghost-bar-name-recruit = [БАР ПРИЗРАКОВ] Рекрут

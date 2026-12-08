@@ -13,12 +13,12 @@ rmc-xeno-construction-remote-construct = Мы направляем нашу пл
 rmc-xeno-construction-remote-open-door = Мы фокусируем наше соединение с смолой и дистанционно открываем дверь смолы.
 rmc-xeno-construction-remote-close-door = Мы фокусируем наше соединение со смолой и дистанционно закрываем дверь смолы.
 
-rmc-xeno-remote-structure-removal-title = Remote Structure Removal
-rmc-xeno-remote-structure-removal-start-confirm = Do you want to start removing { $structure }?
-rmc-xeno-remote-structure-removal-cancel-confirm = Do you want to cancel the removal of { $structure }?
-rmc-xeno-remote-structure-removal-started = You start remotely removing { $structure }.
-rmc-xeno-remote-structure-removal-cancelled = You cancel the remote removal of { $structure }.
-rmc-xeno-remote-structure-removal-state-changed = That structure's removal state has changed. Please try again.
+rmc-xeno-remote-structure-removal-title = Дистанционный снос постройки
+rmc-xeno-remote-structure-removal-start-confirm = Вы хотите начать снос { $structure }?
+rmc-xeno-remote-structure-removal-cancel-confirm = Вы хотите отменить снос { $structure }?
+rmc-xeno-remote-structure-removal-started = Вы начинаете дистанционно сносить { $structure }.
+rmc-xeno-remote-structure-removal-cancelled = Вы отменяете дистанционный снос { $structure }.
+rmc-xeno-remote-structure-removal-state-changed = Состояние сноса этой постройки изменилось. Попробуйте ещё раз.
 
 rmc-xeno-construction-no-map = Здесь нет твердой почвы.
 rmc-xeno-construction-no-map-resin-hole = Здесь нет твердой почвы.

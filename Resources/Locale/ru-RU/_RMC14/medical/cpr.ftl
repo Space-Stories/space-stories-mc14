@@ -5,7 +5,7 @@ cm-cpr-self-perform = Вы делаете искусственное дыхан�
 cm-cpr-other-perform = { $performer } выполняет искусственное дыхание на { $target }
 cm-cpr-self-perform-fail-received-too-recently = Вам не удалось выполнить искусственное дыхание на { $target }. Неправильный ритм. Выполняйте медленнее.
 cm-cpr-other-perform-fail = { $performer } не удалось сделать искусственное дыхание на { $target }
-rmc-cpr-self-cancel-no-hands = You need a hand free to do CPR!
+rmc-cpr-self-cancel-no-hands = Для проведения СЛР вам нужна свободная рука!
 
 rmc-cpr-dummy-verb-pickup = Поднять
 rmc-cpr-dummy-verb-reset = Сбросить счетчик сердечно-легочной реанимации

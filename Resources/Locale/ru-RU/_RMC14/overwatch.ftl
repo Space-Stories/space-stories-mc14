@@ -115,7 +115,7 @@ rmc-overwatch-console-choose-marine-transfer = Выберите морпеха �
 rmc-overwatch-console-pain-kicked-out = Боль вытолкнула тебя из консоли!
 
 # Camera offset
-rmc-overwatch-console-offset-calibration = Camera Offset
+rmc-overwatch-console-offset-calibration = Сдвиг камеры
 
 # Squad message announcements
 rmc-overwatch-console-announce-message = [color=#3C70FF][bold]Наблюдение:[/bold] { $operatorName } передает: [font size=16][bold]{ $message }[/bold][/font][/color]

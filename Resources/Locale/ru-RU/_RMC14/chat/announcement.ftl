@@ -1,8 +1,8 @@
 rmc-announcement-author = Командования
 rmc-announcement-author-shipside = Командования Корабля
 rmc-announcement-author-highcommand = Верховного Командования КМП США
-rmc-announcement-author-spp = SPP Command
-rmc-announcement-author-pmc = PMC Command
+rmc-announcement-author-spp = Командования СПН
+rmc-announcement-author-pmc = Командования ЧВК
 rmc-announcement-author-queen-mother = Императрицы
 rmc-announcement-speaker-ares = A.R.E.S.
 
@@ -27,10 +27,10 @@ rmc-announcement-preset-name-red-alert = Красный уровень трев�
 rmc-announcement-preset-name-delta-alert = Уровень тревоги «Дельта»
 
 rmc-announcement-title-command = >> КОМАНДОВАНИЕ <<
-rmc-announcement-title-command-spp = >> SPP COMMAND <<
-rmc-announcement-title-command-pmc = >> PMC COMMAND <<
+rmc-announcement-title-command-spp = >> КОМАНДОВАНИЕ СПН <<
+rmc-announcement-title-command-pmc = >> КОМАНДОВАНИЕ ЧВК <<
 rmc-announcement-title-overwatch = >> НАБЛЮДЕНИЕ <<
-rmc-announcement-title-overwatch-squad = >> { $squad } OVERWATCH <<
+rmc-announcement-title-overwatch-squad = >> НАБЛЮДЕНИЕ { $squad } <<
 rmc-announcement-title-alpha-overwatch = >> НАБЛЮДЕНИЕ «АЛЬФА» <<
 rmc-announcement-title-bravo-overwatch = >> НАБЛЮДЕНИЕ «БРАВО» <<
 rmc-announcement-title-charlie-overwatch = >> НАБЛЮДЕНИЕ «ЧАРЛИ» <<
@@ -57,7 +57,7 @@ rmc-announcement-first-deployment-message = [font="CozetteBold"]{ $operation }[/
     { $assignment }
 rmc-announcement-first-deployment-time = { $time } Ч, { $numericDate }
 rmc-announcement-first-deployment-operation = ОПЕРАЦИЯ { $name }
-rmc-announcement-first-deployment-assignment-combat = 2-я рота «Падающие соколы»
+rmc-announcement-first-deployment-assignment-combat = 2-я рота «Пикирующие соколы»
 rmc-announcement-first-deployment-assignment-flight-crew = Лётный состав, { $warship }
 rmc-announcement-first-deployment-assignment-security = Военная полиция, { $warship }
 rmc-announcement-first-deployment-assignment-engineering = Инженерный отдел, { $warship }
@@ -89,7 +89,7 @@ rmc-announcement-ares-lz-designated = Издан приказ командова
 
     { $name } назначена основной зоной высадки.
 
-rmc-announcement-lz-designated-overlay = { $name } has been designated as the primary landing zone.
+rmc-announcement-lz-designated-overlay = { $name } назначена основной зоной высадки.
 
 rmc-announcement-ares-online = [color=#CECECE][font size=14][bold]ARES в сети[/bold][/font][/color][color=red][font size=14][bold]
 

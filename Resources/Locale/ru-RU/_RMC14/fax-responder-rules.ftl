@@ -1,8 +1,8 @@
-rmc-fax-responder-rules-title = Fax Responder
-rmc-fax-responder-rules-heading = Before you begin
-rmc-fax-responder-rules-text = Please read the [bold]Fax Responders[/bold] rules in the guidebook before responding to any faxes.
+rmc-fax-responder-rules-title = Оператор факса
+rmc-fax-responder-rules-heading = Прежде чем начать
+rmc-fax-responder-rules-text = Пожалуйста, прочитайте правила [bold]операторов факса[/bold] в руководстве, прежде чем отвечать на какие-либо факсы.
 
-    Your job is to answer faxes sent to your fax machine. You are answering on behalf of the RMC14 admin team and are therefore held to the highest standards. [bold]Failure to adhere to expectations or failing to follow these guidelines may result in no longer being allowed to play the role, or in extreme scenarios, a direct server ban.[/bold] Non-staff players of this role are not able to authorize ERTs through their faxes.
-rmc-fax-responder-rules-guidebook = Read the rules
-rmc-fax-responder-rules-accept = I understand
-rmc-fax-responder-rules-accept-wait = Please read ({ $time })
+    Ваша задача — отвечать на факсы, отправленные на вашу факс-машину. Вы отвечаете от имени команды администраторов RMC14, и поэтому к вам предъявляются самые высокие требования. [bold]Несоблюдение ожиданий или этих рекомендаций может привести к запрету на игру за эту роль, а в крайних случаях — к прямому бану на сервере.[/bold] Игроки этой роли, не являющиеся персоналом, не могут через свои факсы одобрять ОБР.
+rmc-fax-responder-rules-guidebook = Прочитать правила
+rmc-fax-responder-rules-accept = Я понял(а)
+rmc-fax-responder-rules-accept-wait = Пожалуйста, прочитайте ({ $time })

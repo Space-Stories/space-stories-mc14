@@ -223,21 +223,21 @@ rmc-xeno-bloodqueen-description = Вы теряете:
   - Кровопускание: высасывает кровь из схваченной, раненой, живой цели, нанося урон и давая вашему улью очки эволюции.
 rmc-xeno-bloodqueen-popup = Не время сидеть сложа руки; улей жаждет крови.
 
-rmc-xeno-christmasqueen-name = Christmas
-rmc-xeno-christmasqueen-description = Become a beacon of festive cheer and grant gifts of children to all the talls who have been good this year.
-rmc-xeno-christmasqueen-popup = My star upon the tree, lay your gifts, for there is hugs to spread in the morning.
+rmc-xeno-christmasqueen-name = Рождество
+rmc-xeno-christmasqueen-description = Станьте маяком праздничного веселья и дарите подарки в виде ваших лицехватов всем носителям, которые хорошо себя вели в этом году.
+rmc-xeno-christmasqueen-popup = Моя звезда на ёлке, разложи свои подарки, ибо утром нужно дарить объятия.
 
-rmc-xeno-dissolver-name = Dissolver
-rmc-xeno-dissolver-description = You lose:
-    - Some health.
-    - Some slash damage.
-    - Your corrosive tail stab, spray acid, and charge acid abilities.
-    You gain:
-    - Lots of armor.
-    - More plasma regen.
-    - 3 new spit abilities that share a cooldown and can be re-aimed during their windups
-        - Corrosive spit pierces through enemies and covers them with acid. Can even go over your own allies and hit lying down targets.
-        - Acid Blob splits into multiple projectiles once reaching its destination, and upgrades your weak acid effect on targets, stunning them.
-        - Enzymatic Breath shoots out 5 spit in a thin cone that slow enemies, and root slowed enemies.
-    - You can store acid, which reduces your armor but also your ability cooldowns. Some abilities gain additional effects with higher stored acid.
-rmc-xeno-dissolver-popup = Your acid burns as much as my fury, let your acid blot out the sun, let them choke on their own misery.
+rmc-xeno-dissolver-name = Растворитель
+rmc-xeno-dissolver-description = Вы теряете:
+    - Часть здоровья.
+    - Часть урона когтями.
+    - Свой разъедающий удар хвостом, разбрызгивание кислоты и усиление кислотных плевков.
+    Вы получаете:
+    - Много брони.
+    - Ускоренную регенерацию плазмы.
+    - 3 новые способности плевания, обладающие общей перезарядкой, и которые можно перенаводить во время подготовки
+        - Разъедающий плевок пробивает врагов и покрывает их кислотой. Может пролетать над вашими союзниками и попадать по лежащим целям.
+        - Кислотный сгусток при достижении цели разделяется на несколько снарядов и усиливает ваш эффект слабой кислоты на целях, оглушая их.
+        - Ферментативное дыхание выпускает 5 плевков узким конусом, которые замедляют врагов, а замедленных — обездвиживают.
+    - Вы можете запасать кислоту, что снижает вашу броню и ускоряет перезарядку способностей. Некоторые способности получают дополнительные эффекты при большем запасе кислоты.
+rmc-xeno-dissolver-popup = Твоя кислота жжёт так же, как моя ярость. Пусть твоя кислота затмит солнце, пусть они захлебнутся в собственных страданиях.

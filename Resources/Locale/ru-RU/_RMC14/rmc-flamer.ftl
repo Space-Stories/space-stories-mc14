@@ -8,9 +8,9 @@ rmc-flamer-too-close = Вы слишком близко к цели!
 rmc-flamer-empty = У вас больше нет топлива!
 rmc-broiler-switch-tank = Теперь используется баллон в слоте { $n }.
 rmc-broiler-action-examine = [bold]Нажмите клавишу [color=cyan]уникального действия[/color] (по умолчанию Пробел), чтобы переключиться на другой баллон.[/bold]
-rmc-flamer-intense-activate = You switch the flamethrower to intense mode.
-rmc-flamer-intense-deactivate = You switch the flamethrower to standard mode.
-rmc-flamer-intense-action-examine = [bold]Press your [color=cyan]unique action[/color] keybind (Spacebar by default) to switch between firing modes.[/bold]
+rmc-flamer-intense-activate = Вы переключаете огнемёт в интенсивный режим.
+rmc-flamer-intense-deactivate = Вы переключаете огнемёт в стандартный режим.
+rmc-flamer-intense-action-examine = [bold]Нажмите клавишу [color=cyan]уникального действия[/color] (по умолчанию пробел), чтобы переключаться между режимами стрельбы.[/bold]
 
 rmc-flamer-tank-examine = Изучить свойства баллона
 rmc-flamer-tank-examine-short = Свойства баллона

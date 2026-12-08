@@ -1,8 +1,8 @@
-rmc-job-name-xeno-despoiler = Despoiler
+rmc-job-name-xeno-despoiler = Деспойлер
 
-rmc-despoiler-no-hypertension = Not enough Hypertension stacks.
-rmc-despoiler-catalyze-active = The next ability is empowered!
-rmc-despoiler-barrage-armed = Barrage armed: hold LMB to charge, release to fire.
-rmc-despoiler-pounce-out-of-range = Too far away.
-rmc-despoiler-pounce-blocked = Something blocks the leap!
-rmc-despoiler-caustic-no-target = Need a target!
+rmc-despoiler-no-hypertension = Недостаточно стаков Гипертонии.
+rmc-despoiler-catalyze-active = Следующая способность будет усилена!
+rmc-despoiler-barrage-armed = Подготовка залпа: удерживайте ЛКМ для его зарядки, отпустите для выстрела.
+rmc-despoiler-pounce-out-of-range = Слишком далеко.
+rmc-despoiler-pounce-blocked = Что-то блокирует прыжок!
+rmc-despoiler-caustic-no-target = Нужна цель!

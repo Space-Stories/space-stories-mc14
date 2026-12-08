@@ -1,41 +1,45 @@
 # Manage Hive Options
-rmc-hivemanagement-banish = Banish Xenonid (500)
-rmc-hivemanagement-readmit = Readmit Xenonid (100)
+rmc-hivemanagement-banish = Изгнать ксеноморфа (500)
+rmc-hivemanagement-readmit = Вернуть ксеноморфа (100)
 
 # Banish System
-rmc-banish-title = Banishment
-rmc-banish-confirm = Enter a reason for banishing { $name }:
-rmc-banish-no-valid-targets = There are no xenonids that can be banished.
-rmc-banish-rules = Banishment Rules:
-    You can banish any xenonid that does not follow the xenonid roleplay, expectations or refuses to follow orders after multiple attempts to command them.
-    Abuse of banishment may result in admin action.
+rmc-banish-title = Изгнание
+rmc-banish-confirm = Введите причину изгнания { $name }:
+rmc-banish-no-valid-targets = Нет ксеноморфов, которых можно изгнать.
+rmc-banish-rules = Правила изгнания:
+    Вы можете изгнать любого ксеноморфа, который не соблюдает отыгрыш ксеноморфа, или неоднократно отказывается подчиняться приказам.
+    Злоупотребление изгнанием может привести к вмешательству администрации.
 
 # Banish Errors
-rmc-banish-error-not-enough-playtime = You need at least { $requiredHours } hours of Queen playtime to banish xenonids.
-rmc-banish-already-banished = This xenonid is already banished!
-rmc-banish-different-hive = This xenonid doesn't belong to your hive!
-rmc-banish-not-xeno = Target is not a xenonid.
-rmc-banish-crit = You cannot banish a xenonid that is in critical condition.
-rmc-banish-no-reason = You must provide a reason for the banishment.
-rmc-banish-player-changed = This xenonid is no longer controlled by the same mind.
-rmc-banish-cannot-join = You are banished from { $hive } and can only return through the larva queue.
+rmc-banish-error-not-enough-playtime = Вам нужно не менее { $requiredHours } часов игры за Королеву, чтобы изгонять ксеноморфов.
+rmc-banish-already-banished = Этот ксеноморф уже изгнан!
+rmc-banish-different-hive = Этот ксеноморф не принадлежит вашему улью!
+rmc-banish-not-xeno = Цель не является ксеноморфом.
+rmc-banish-crit = Вы не можете изгнать ксеноморфа в критическом состоянии.
+rmc-banish-no-reason = Вы должны указать причину изгнания.
+rmc-banish-player-changed = Этот ксеноморф больше не управляется тем же разумом.
+rmc-banish-cannot-join = Вы изгнаны из { $hive } и можете вернуться только через очередь личинок.
 
 # Readmit System
-rmc-readmit-title = Readmission
-rmc-readmit-confirm = Are you sure you want to readmit { $name } to the hive?
-rmc-readmit-no-valid-targets = There are no banished xenonids to readmit.
-rmc-readmit-option-wait = { $name } (wait { $minutes } min)
-rmc-readmit-wait = You must wait { $minutes } more minutes before readmitting this xenonid.
-rmc-readmit-not-banished = This xenonid is not banished.
-rmc-readmit-dead = You cannot readmit a dead xenonid.
-rmc-readmit-different-hive = This xenonid wasn't banished from your hive!
-rmc-readmit-admin-verb = Readmit to hive
+rmc-readmit-title = Возвращение
+rmc-readmit-confirm = Вы уверены, что хотите вернуть { $name } в улей?
+rmc-readmit-no-valid-targets = Нет изгнанных ксеноморфов, которых можно вернуть.
+rmc-readmit-option-wait = { $name } (ждать ещё { $minutes } мин)
+rmc-readmit-wait = Вы должны подождать ещё { $minutes } { $minutes ->
+    [one] минуту
+    [few] минуты
+   *[other] минут
+}, прежде чем сможете вернуть этого ксеноморфа.
+rmc-readmit-not-banished = Этот ксеноморф не изгнан.
+rmc-readmit-dead = Вы не можете вернуть мёртвого ксеноморфа.
+rmc-readmit-different-hive = Этот ксеноморф был изгнан не из вашего улья!
+rmc-readmit-admin-verb = Вернуть в улей
 
 # Evolution Prevention
-rmc-xeno-evolution-failed-banished = We are banished and cannot reach the hivemind.
+rmc-xeno-evolution-failed-banished = Мы изгнаны и не можем общаться с ульем.
 
 # Announcements
-rmc-banish-announcement = { $name } has been banished from the hive. Reason: { $reason }
-rmc-banish-notification = You have been banished from the hive! Reason: { $reason }
-rmc-readmit-announcement = { $name } has been readmitted to the hive.
-rmc-readmit-notification = You have been readmitted to the hive!
+rmc-banish-announcement = { $name } изгнан из улья. Причина: { $reason }
+rmc-banish-notification = Вы изгнаны из улья! Причина: { $reason }
+rmc-readmit-announcement = { $name } возвращён в улей.
+rmc-readmit-notification = Вы возвращены в улей!

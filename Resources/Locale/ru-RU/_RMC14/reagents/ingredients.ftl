@@ -4,8 +4,8 @@ reagent-desc-rmc-cherry-jelly = Сладкое желе из вишни.
 reagent-name-rmc-peanut-butter = арахисовая паста
 reagent-desc-rmc-peanut-butter = Нежная паста из арахиса.
 
-reagent-name-rmc-chocolate-syrup = chocolate syrup
-reagent-desc-rmc-chocolate-syrup = Nectar of the gods.
+reagent-name-rmc-chocolate-syrup = шоколадный сироп
+reagent-desc-rmc-chocolate-syrup = Нектар богов.
 
 reagent-name-rmc-batter = тесто
 reagent-desc-rmc-batter = Смесь муки и других ингредиентов, таких как соль, яйцо и молоко.

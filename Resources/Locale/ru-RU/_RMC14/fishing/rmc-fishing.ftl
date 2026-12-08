@@ -25,7 +25,6 @@ rmc-fishing-spear-fail = Вам не удалось ничего поймать!
 rmc-fishing-spear-success-hand = Вы быстро вытаскиваете { $item } свободной рукой!
 rmc-fishing-spear-success-water = Вы быстро протыкаете воду, и { $item } всплывает на поверхность!
 
-rmc-fishing-spear-fail-xeno = We fail to catch anything!
-rmc-fishing-spear-success-hand-xeno = We quickly pull out { THE($item) } with our tail!
-rmc-fishing-spear-success-water-xeno = We quickly strike the water and { THE($item) } drifts to the surface!
-
+rmc-fishing-spear-fail-xeno = Мы ничего не поймали!
+rmc-fishing-spear-success-hand-xeno = Мы быстро вытаскиваем { $item } хвостом!
+rmc-fishing-spear-success-water-xeno = Мы быстро бьём по воде, и { $item } всплывает на поверхность!

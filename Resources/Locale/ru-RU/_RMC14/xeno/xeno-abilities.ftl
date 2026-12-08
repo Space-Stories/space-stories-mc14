@@ -74,8 +74,20 @@ rmc-xeno-evolution-failed-early-weeds = Улей еще не настолько 
 rmc-xeno-evolution-failed-bad-location = Мы не можем развиваться здесь.
 rmc-xeno-evolution-failed-marines-dropped = Небесные верзилы уже высадились, мы больше не можем принять эту форму.
 rmc-xeno-evolution-failed-queen-exists = В улье уже есть Королева!
-rmc-xeno-evolution-failed-queen-requirement-minutes = We have not yet proven ourselves worthy to lead the hive. Anyone will be able to answer the call in { $minutes } minutes and { $seconds } seconds if no one else does.
-rmc-xeno-evolution-failed-queen-requirement-seconds = We have not yet proven ourselves worthy to lead the hive. Anyone will be able to answer the call in { $seconds } seconds if no one else does.
+rmc-xeno-evolution-failed-queen-requirement-minutes = Мы ещё не доказали, что достойны вести улей. Любой сможет откликнуться на зов через { $minutes } { $minutes ->
+    [one] минуту
+    [few] минуты
+   *[other] минут
+} и { $seconds } { $seconds ->
+    [one] секунду
+    [few] секунды
+   *[other] секунд
+}, если никто другой этого не сделает.
+rmc-xeno-evolution-failed-queen-requirement-seconds = Мы ещё не доказали, что достойны вести улей. Любой сможет откликнуться на зов через { $seconds } { $seconds ->
+    [one] секунду
+    [few] секунды
+   *[other] секунд
+}, если никто другой этого не сделает.
 rmc-xeno-evolution-failed-not-enough-points = Нам нужно больше материала эволюции.
 rmc-xeno-evolution-start-self = Мы начинаем скручиваться и деформироваться.
 rmc-xeno-evolution-start-others = { $xeno } начинает крутиться и извиваться.
