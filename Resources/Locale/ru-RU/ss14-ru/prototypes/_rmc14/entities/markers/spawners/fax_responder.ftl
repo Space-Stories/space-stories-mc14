@@ -1,4 +1,4 @@
-ent-RMCSpawnPointFaxResponderWeYa = We-Ya fax responder spawn point
+ent-RMCSpawnPointFaxResponderWeYa = точка появления оператор факса Ве-Я
     .desc = { ent-MarkerBase.desc }
-ent-RMCSpawnPointFaxResponderFreePress = Free Press fax responder spawn point
+ent-RMCSpawnPointFaxResponderFreePress = точка появления оператор факса Свободная пресса
     .desc = { ent-MarkerBase.desc }

@@ -1,4 +1,4 @@
-ent-RMCEncryptionKeyWeYaResponder = We-Ya responder radio encryption key
+ent-RMCEncryptionKeyWeYaResponder = ключ шифрования оператора Ве-Я
     .desc = { ent-CMEncryptionKey.desc }
-ent-RMCEncryptionKeyFreePressResponder = Free Press responder radio encryption key
+ent-RMCEncryptionKeyFreePressResponder = ключ шифрования оператора Свободной прессы
     .desc = { ent-CMEncryptionKey.desc }

@@ -1,7 +1,7 @@
-ent-RMCXenoSpitterBase = Spitter
-    .desc = A gross, oozing alien of some kind.
+ent-RMCXenoSpitterBase = Плеватель
+    .desc = Какой-то мерзкий, сочащийся пришелец.
 ent-CMXenoSpitter = { ent-RMCXenoSpitterBase }
     .desc = { ent-RMCXenoSpitterBase.desc }
 ent-RMCXenoSpitterDissolver = { ent-RMCXenoSpitterBase }
     .desc = { ent-RMCXenoSpitterBase.desc }
-    .suffix = Dissolver
+    .suffix = Растворитель

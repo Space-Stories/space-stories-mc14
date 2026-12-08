@@ -25,6 +25,3 @@ ent-RMCColonyLiberationFrontCup = кружка КОФ
 ent-RMCPaperCup = бумажный стаканчик
     .desc = Бумажный стаканчик с водой.
     .suffix = RMC
-ent-RMCHalcyonCup = Кружка Хальцион Динамикс
-    .desc = Добротно сделанная, брутальная кружка с логотипом корпорации Хальцион Динамикс. Создана для тех, кто стремится к неустанному прогрессу и промышленности.
-    .suffix = { ent-RMCCoffeeCup.suffix }

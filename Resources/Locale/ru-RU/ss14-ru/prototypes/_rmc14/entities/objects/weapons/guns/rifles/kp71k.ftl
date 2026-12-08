@@ -1,2 +1,2 @@
-ent-RMCWeaponRifleKP71K = KP-71K Uragan assault carbine
-    .desc = A carbine variant of the KP-71 assault rifle, developed as a personal defense weapon for use by armored vehicle crews and support units. While the shortened barrel results in reduced muzzle velocity and effective range, it has nonetheless earned a favorable reputation among its users, particularly in close-quarters environments.
+ent-RMCWeaponRifleKP71K = штурмовой карабин KP-71K "Uragan"
+    .desc = Карабинный вариант автомата KP-71, разработанный как оружие самообороны для экипажей бронетехники и подразделений поддержки. Хотя укороченный ствол снижает начальную скорость пули и эффективную дальность, он всё же заслужил хорошую репутацию среди пользователей, особенно в условиях ближайшего боя.

@@ -15,4 +15,4 @@ ent-RMCTablePartGambling = детали игрового стола
 ent-RMCTablePartAlmayer = детали серого стола
     .desc = { ent-RMCTablePartBase.desc }
 ent-RMCTablePartWoodFancyBlack = { ent-RMCTablePartWoodFancy }
-    .desc = A kit for a nicely crafted dark stained mahogany wood surface resting on four legs. Some assembly required.
+    .desc = Набор для изготовления изящного стола из тёмно-коричневой поверхности красного дерева и четырёх ножек. Требуется некоторая сборка.

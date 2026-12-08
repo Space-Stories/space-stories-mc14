@@ -1,5 +1,5 @@
-ent-RMCWeaponRifleKP71M = KP-71M Uragan-1 assault carbine
-    .desc = The Uragan-1 is a modernised variant of the KP-71K carbine. While it retains many of its' original parts, a large number of improvements have been made, such as revised furniture and an updated cycling mechanism, alongside provisions for the mounting of modern optical equipment, such as smart scopes. Due to the comparatively expensive cost of the modernisation package and the presence of less standardized components in the design, it has mostly been relegated for use in elite units within the Armed Forces. This specific rifle seems to have been modified heavily to suit the needs of its' user.
+ent-RMCWeaponRifleKP71M = штурмовой карабин KP-71M «Uragan-1»
+    .desc = «Uragan-1» — модернизированный вариант карабина KP-71K. Сохранив многие оригинальные детали, он получил множество улучшений: переработанную фурнитуру и обновлённый механизм перезарядки, а также возможность установки современного оптического оборудования, например смарт-прицелов. Из-за сравнительно высокой стоимости модернизационного пакета и наличия в конструкции менее стандартизированных компонентов его в основном передали для использования в элитных подразделениях Вооружённых сил. Похоже, эта конкретная винтовка была сильно модифицирована под нужды своего владельца.
 ent-RMCWeaponRifleKP71MFilled = { ent-RMCWeaponRifleKP71M }
     .desc = { ent-RMCWeaponRifleKP71M.desc }
-    .suffix = Filled
+    .suffix = Заполненный

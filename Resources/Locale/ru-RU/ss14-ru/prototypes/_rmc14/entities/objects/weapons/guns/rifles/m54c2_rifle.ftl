@@ -5,4 +5,4 @@ ent-RMCWeaponRifleM54C2Whiteout = { ent-RMCWeaponRifleM54C2 }
     .suffix = Белая мгла
 ent-RMCWeaponRifleM54C2Commando = { ent-RMCWeaponRifleM54C2 }
     .desc = { ent-RMCWeaponRifleM54C2.desc }
-    .suffix = Commando
+    .suffix = Коммандос

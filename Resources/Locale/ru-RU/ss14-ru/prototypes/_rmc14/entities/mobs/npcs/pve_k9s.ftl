@@ -1,8 +1,8 @@
-ent-RMCMobK9Unit = military dog
-    .desc = A trained dog of war.
+ent-RMCMobK9Unit = боевая собака
+    .desc = Обученная собака войны.
     .suffix = PVE
 ent-RMCMobK9UnitHands = { ent-RMCMobK9Unit }
     .desc = { ent-RMCMobK9Unit.desc }
-    .suffix = PVE, One Hand
-ent-ActionTogglePanting = Tongue Out
-    .desc = Start or stop sticking your tongue out.
+    .suffix = PVE, Одна рука
+ent-ActionTogglePanting = Высунуть язык
+    .desc = Начать или прекратить высовывать язык.

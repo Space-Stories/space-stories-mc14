@@ -1,9 +1,9 @@
 ent-WeaponRifleMAR40 = боевая винтовка MAR-40
-    .desc = Дешевая, надежная штурмовая винтовка под патрон 7,62x39 мм. Обычно встречается в руках преступников или наемников, а также в руках SPP или CLF.
+    .desc = Дешёвый, надёжный автомат под патрон 7,62x39 мм. Часто встречается в руках преступников или наёмников, а также у СПН или КОФ. 
     .suffix = Заполненный
 ent-WeaponRifleMAR40Tactical = { ent-WeaponRifleMAR40 }
-    .desc = A cheap, reliable assault rifle chambered in 7.62x39mm. Commonly found in the hands of criminals or mercenaries, or in the hands of the SPP or CLF. This one has been equipped with an after-market ammo-counter.
-    .suffix = Tactical
+    .desc = Дешёвый, надёжный автомат под патрон 7,62x39 мм. Часто встречается в руках преступников или наёмников, а также у СПН или КОФ. Этот экземпляр оснащён счётчиком патронов из вторичного рынка.
+    .suffix = Тактический
 ent-RMCMagazineRifleMAR40 = магазин MAR (7,62x39 мм)
     .desc = Магазин 7,62x39 мм для огнестрельного оружия серии MAR.
 ent-RMCMagazineRifleMAR40Ext = удлиненный магазин MAR (7,62x39 мм)

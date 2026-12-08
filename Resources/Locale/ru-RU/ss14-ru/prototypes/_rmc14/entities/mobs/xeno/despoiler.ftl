@@ -1,2 +1,2 @@
-ent-RMCXenoDespoiler = Despoiler
-    .desc = An emaciated acidic terror, barely alive and constantly leaking acid.
+ent-RMCXenoDespoiler = Деспойлер
+    .desc = Исхудавший кислотный ужас, едва живой и постоянно сочащийся кислотой.

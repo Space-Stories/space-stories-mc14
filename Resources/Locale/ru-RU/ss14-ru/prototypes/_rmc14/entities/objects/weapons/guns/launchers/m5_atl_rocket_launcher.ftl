@@ -21,6 +21,6 @@ ent-RMCProjectileRocket84mmWhitePhosphorus = 84-мм ракета с белым 
     .desc = { ent-RMCBaseProjectileRocket84mm.desc }
 ent-RMCSmokeWhitePhosphorus = { ent-Smoke }
     .desc = { ent-Smoke.desc }
-    .suffix = White Phosphorus
+    .suffix = Белый фосфор
 ent-RMCSmokeWhitePhosphorusNoSpread = { ent-Smoke }
     .desc = { ent-Smoke.desc }

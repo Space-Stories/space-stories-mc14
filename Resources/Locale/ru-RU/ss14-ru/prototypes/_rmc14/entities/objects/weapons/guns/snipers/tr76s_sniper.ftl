@@ -1,4 +1,4 @@
-ent-RMCSniperRifleTR76S = TR76S police marksman rifle
-    .desc = A heavy sniper rifle produced for law enforcement agencies, such as the CMB and TSEPA. Features an integrated scope, as well as IFF capabilities and a 14-round magazine.
-ent-RMCMagazineSniperTR76 = TR76S marksman magazine (10x28mm)
-    .desc = A magazine of sniper rifle ammo for the TR76S Police Marksman Rifle.
+ent-RMCSniperRifleTR76S = полицейская снайперская винтовка TR76S
+    .desc = Тяжёлая снайперская винтовка, производимая для правоохранительных органов, таких как БКМ и ИТСПД. Оснащена встроенным прицелом, а также системой «свой-чужой» и магазином на 14 патронов.
+ent-RMCMagazineSniperTR76 = магазин снайперской винтовки TR76S (10x28 мм)
+    .desc = Магазин снайперских патронов для полицейской снайперской винтовки TR76S.

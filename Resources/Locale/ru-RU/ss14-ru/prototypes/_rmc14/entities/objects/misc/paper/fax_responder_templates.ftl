@@ -1,4 +1,4 @@
-ent-RMCPaperFaxTemplateWeYa = We-Ya fax reply template
+ent-RMCPaperFaxTemplateWeYa = шаблон ответа по факсу Ве-Я
     .desc = { ent-CMPaper.desc }
-ent-RMCPaperFaxTemplateFreePress = Free Press fax reply template
+ent-RMCPaperFaxTemplateFreePress = шаблон ответа по факсу Свободной прессы
     .desc = { ent-CMPaper.desc }
