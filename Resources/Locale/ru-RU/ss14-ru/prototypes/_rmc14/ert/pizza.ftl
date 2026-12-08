@@ -1,2 +1,2 @@
-ent-RMCERTCallPizza = Pizza Galaxy Delivery Shuttle
+ent-RMCERTCallPizza = Шаттл доставки "Пицца Галакси"
     .desc = { "" }

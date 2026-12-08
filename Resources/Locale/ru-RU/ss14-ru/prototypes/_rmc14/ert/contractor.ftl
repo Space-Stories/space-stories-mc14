@@ -1,4 +1,4 @@
-ent-RMCERTCallContractors = Military Contractors
+ent-RMCERTCallContractors = Военные подрядчики
     .desc = { "" }
-ent-RMCERTCallContractorsCovert = Covert Military Contractors
+ent-RMCERTCallContractorsCovert = Военные подрядчики под прикрытием
     .desc = { "" }

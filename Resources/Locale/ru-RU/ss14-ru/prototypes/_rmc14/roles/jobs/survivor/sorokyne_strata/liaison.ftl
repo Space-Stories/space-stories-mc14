@@ -1,10 +1,5 @@
-ent-RMCSpawnPointSurvivorHalcyonLiaison = halcyon liaison spawn point
+ent-RMCSpawnPointSurvivorHalcyonLiaison = точка появления связной Хальцион
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCGearSurvivorPresetHalcyonLiaison = halcyon liaison preset
-    .desc = { ent-RMCSurvivorPresetCivilian.desc }
-ent-RMCSpawnPointSurvivorHalcyonDynamicsLiaison = точка появления связист "Halcyon Dynamics"
-    .desc = { ent-CMSpawnPointJobBase.desc }
-    .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCGearSurvivorPresetHalcyonDynamicsLiaison = предустановка связист "Halcyon Dynamics"
+ent-RMCGearSurvivorPresetHalcyonLiaison = пресет связной Хальцион
     .desc = { ent-RMCSurvivorPresetCivilian.desc }

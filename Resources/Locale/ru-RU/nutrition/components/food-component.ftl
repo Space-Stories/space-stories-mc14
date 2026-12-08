@@ -35,11 +35,11 @@ food-system-force-feed-success-user = Вы успешно накормили { $
 
 # Organs
 
-organ-start-self = You shouldn't eat that!
-organ-nom-self = You think you're going to be sick...
+organ-start-self = Вам не следует это есть!
+organ-nom-self = Кажется, вас сейчас стошнит...
 
-food-system-force-feed-organ-user = You try to feed { THE($target) } the { THE($food) }...
-food-system-force-feed-organ-victim = { CAPITALIZE(THE($user)) } is trying to feed you { THE($food) }!
+food-system-force-feed-organ-user = Вы пытаетесь скормить { $target } { $food }...
+food-system-force-feed-organ-victim = { CAPITALIZE($user) } пытается скормить вам { $food }!
 
-food-system-force-feed-organ-success-user = You forced { THE($target) } to eat { THE($food) }.
-food-system-force-feed-organ-success-victim = { CAPITALIZE(THE($user)) } forced you to eat { THE($food) }!
+food-system-force-feed-organ-success-user = Вы заставили { $target } съесть { $food }.
+food-system-force-feed-organ-success-victim = { CAPITALIZE($user) } заставил вас съесть { $food }!

@@ -1,4 +1,4 @@
-ent-RMCERTCallFreelancersFriendly = Friendly Freelancers
+ent-RMCERTCallFreelancersFriendly = Дружественные фрилансеры
     .desc = { "" }
-ent-RMCERTCallFreelancersHostile = Hostile Freelancers
+ent-RMCERTCallFreelancersHostile = Враждебные фрилансеры
     .desc = { "" }

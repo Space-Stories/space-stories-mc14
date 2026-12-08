@@ -1,4 +1,4 @@
-ent-RMCERTCallSPPFriendly = SPP Response Squad
+ent-RMCERTCallSPPFriendly = Отряд реагирования СПН
     .desc = { "" }
-ent-RMCERTCallSPPHostile = SPP Hostile Response Squad
+ent-RMCERTCallSPPHostile = Враждебный отряд реагирования СПН
     .desc = { "" }

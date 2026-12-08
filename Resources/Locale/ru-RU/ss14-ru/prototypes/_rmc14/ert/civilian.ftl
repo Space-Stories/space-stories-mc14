@@ -1,2 +1,2 @@
-ent-RMCERTCallZombies = Zombie Mob
+ent-RMCERTCallZombies = Толпа зомби
     .desc = { "" }

@@ -1,2 +1,2 @@
-ent-RMCERTCallTSE = TSE Royal Marines
+ent-RMCERTCallTSE = Королевская морская пехота ИТС
     .desc = { "" }

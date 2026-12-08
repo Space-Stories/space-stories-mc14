@@ -1,2 +1,2 @@
-ent-RMCERTCallCLF = CLF Cell
+ent-RMCERTCallCLF = Ячейка КОФ
     .desc = { "" }

@@ -1,8 +1,8 @@
-ent-RMCSkillPresetWeYaCommando = Commando Standard
+ent-RMCSkillPresetWeYaCommando = Коммандо Стандарт
     .desc = { "" }
-ent-RMCSkillPresetWeYaCommandoGunner = Commando Gunner
+ent-RMCSkillPresetWeYaCommandoGunner = Коммандо Пулемётчик
     .desc = { ent-RMCSkillPresetWeYaCommando.desc }
-ent-RMCSkillPresetWeYaCommandoLeader = Commando Leader
+ent-RMCSkillPresetWeYaCommandoLeader = Коммандо Командир отряда
     .desc = { ent-RMCSkillPresetWeYaCommando.desc }
 ent-RMCSkillPresetSurvivorWeYaPMCStandard = Выживший ЧВК
     .desc = { ent-RMCSkillPresetSurvivor.desc }

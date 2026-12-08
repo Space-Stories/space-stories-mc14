@@ -1,6 +1,6 @@
-ent-RMCERTCallXenos = Xenonid Response
+ent-RMCERTCallXenos = Ответ ксеноморфов
     .desc = { "" }
-ent-RMCERTCallFeralXenos = Feral Xenonid Response
+ent-RMCERTCallFeralXenos = Ответ диких ксеноморфов
     .desc = { "" }
 ent-RMCAutoAssignMainHive = { "" }
     .desc = { "" }

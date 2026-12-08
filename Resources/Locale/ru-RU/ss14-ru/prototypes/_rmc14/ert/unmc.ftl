@@ -1,2 +1,2 @@
-ent-RMCERTCallCBRN = UNMC CBRN Response Team
+ent-RMCERTCallCBRN = Группа реагирования РХБЗ КМП США
     .desc = { "" }

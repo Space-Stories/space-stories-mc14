@@ -1,5 +1,5 @@
-ent-RMCGhostBarBase = ghost bar spawn point
+ent-RMCGhostBarBase = точка появдения бар призраков
     .desc = { ent-MarkerBase.desc }
 ent-RMCGhostBarSpawnerRecruit = { ent-RMCGhostBarBase }
     .desc = { ent-RMCGhostBarBase.desc }
-    .suffix = recruit
+    .suffix = Рекрут

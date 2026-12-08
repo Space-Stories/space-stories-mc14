@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidBureauMarksman = bureau ghost role marksman
+ent-RMCRandomHumanoidBureauMarksman = роль призрак снайпер БКМ
     .desc = { "" }
-    .suffix = Spawner, Player, Friendly
+    .suffix = Спавнер, Игрок, Дружественный

@@ -1,6 +1,6 @@
-ent-RMCERTCallCMB = Colony Marshals Investigation Team
+ent-RMCERTCallCMB = Следственная группа колониальных маршалов
     .desc = { "" }
-ent-RMCERTCallCMBBlackMarket = Colony Marshals Ledger Investigation Team
+ent-RMCERTCallCMBBlackMarket = Следственная группа маршалов по финпреступлениям
     .desc = { "" }
-ent-RMCERTCallCMBRiot = CMB Riot Control Unit
+ent-RMCERTCallCMBRiot = Отряд подавления беспорядков БКМ
     .desc = { "" }

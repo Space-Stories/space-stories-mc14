@@ -84,10 +84,10 @@ ent-ActionXenoGenerateEggs = Генерировать Яйца (50)
     .desc = Генерировать яйцо каждые 30 секунд, которое попадает в ваше хранилище. [color=cyan]Потребляет 15 плазмы каждые 2 секунды[/color].
 ent-RMCGuidebookActionXenoGenerateEggs = { ent-CMGuidebookActionXenoBase }
     .desc = { ent-CMGuidebookActionXenoBase.desc }
-ent-ActionXenoStoreAcid = Store Acid (150)
-    .desc = Store acid for your spit abilities. For each stored acid you lose 5 armor, and can have up to 5 charges at once. When your spit abilities are used, they cause all your spit abilities to go on cooldown. Without any stored acid, their cooldown is 11s, otherwise it's 1s. Stored acid will additionally go on cooldown for 4s. You can't use this during your spit's windups.
-ent-RMCActionXenoDespoilerCatalyze = Catalyze
-    .desc = Spend 1 Hypertension stack to empower your next active ability. If not used in the next 10 seconds you lose empower.
+ent-ActionXenoStoreAcid = Запасти кислоту (150)
+    .desc = Запасите кислоту для ваших способностей плевания. За каждую запасённую кислоту вы теряете 5 брони, и можете иметь до 5 зарядов одновременно. Когда ваши способности плевания используются, все они уходят на перезарядку. Без запасённой кислоты их перезарядка составляет 11 сек, с ней — 1 сек. Запасённая кислота дополнительно уходит на перезарядку на 4 сек. Вы не можете использовать это во время подготовки плевка.
+ent-RMCActionXenoDespoilerCatalyze = Катализировать
+    .desc = Потратьте 1 стак Гипертонии, чтобы усилить следующую активную способность. Если не использовать её в течение следующих 10 секунд, то усиление пропадёт.
 ent-ActionXenoPsychicWhisper = Психический шёпот
     .desc = Прошептать психическое сообщение ближайшему разуму.
 ent-ActionXenoPsychicRadiance = Психическое излучение (100)

@@ -1,6 +1,6 @@
-ent-RMCSkillPresetFreelancerRifleman = Freelancer Rifleman
+ent-RMCSkillPresetFreelancerRifleman = Фрилансер Стрелок
     .desc = { "" }
-ent-RMCSkillPresetFreelancerLeader = Freelancer Leader
+ent-RMCSkillPresetFreelancerLeader = Фрилансер Командир отряда
     .desc = { ent-RMCSkillPresetFreelancerRifleman.desc }
-ent-RMCSkillPresetFreelancerMedic = Freelancer Medic
+ent-RMCSkillPresetFreelancerMedic = Фрилансер Медик
     .desc = { ent-RMCSkillPresetFreelancerRifleman.desc }

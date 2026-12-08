@@ -1,2 +1,2 @@
-ent-RMCERTCallProvost = Provost Enforcers
+ent-RMCERTCallProvost = Силовики провост
     .desc = { "" }
