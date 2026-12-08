@@ -657,7 +657,7 @@ namespace Content.Client.Lobby.UI
         /// </summary>
         public void RefreshTraits()
         {
-            TraitsList.DisposeAllChildren();
+            TraitsList.RemoveAllChildren();
 
             var traits = _prototypeManager.EnumeratePrototypes<TraitPrototype>().OrderBy(t => Loc.GetString(t.Name)).ToList();
             TabContainer.SetTabTitle(3, Loc.GetString("humanoid-profile-editor-traits-tab"));
@@ -842,7 +842,7 @@ namespace Content.Client.Lobby.UI
 
         public void RefreshAntags()
         {
-            AntagList.DisposeAllChildren();
+            AntagList.RemoveAllChildren();
             var items = new[]
             {
                 ("humanoid-profile-editor-antag-preference-yes-button", 0),
@@ -1046,7 +1046,7 @@ namespace Content.Client.Lobby.UI
         /// </summary>
         public void RefreshJobs()
         {
-            JobList.DisposeAllChildren();
+            JobList.RemoveAllChildren();
             _jobCategories.Clear();
             _jobPriorities.Clear();
             _rankPriorities.Clear();
@@ -1212,13 +1212,27 @@ namespace Content.Client.Lobby.UI
                             Profile?.Loadouts.TryGetValue(LoadoutSystem.GetJobPrototype(job.ID), out loadout);
                             loadout = loadout?.Clone();
 
+                            // RMC14
                             if (loadout == null)
                             {
                                 loadout = new RoleLoadout(roleLoadoutProto.ID);
                                 loadout.SetDefault(Profile, _playerManager.LocalSession, _prototypeManager);
                             }
+                            else
+                            {
+                                // Recalculate points from playtime and existing selections.
+                                if (Profile != null && _playerManager.LocalSession != null)
+                                {
+                                    loadout.EnsureValid(Profile, _playerManager.LocalSession, collection);
+                                }
+                                else
+                                {
+                                    _sawmill.Warning("Skipping RoleLoadout.EnsureValid because Profile or LocalSession is null");
+                                }
+                            }
 
                             OpenLoadout(job, loadout, roleLoadoutProto);
+                            // End RMC14
                         };
                     }
 

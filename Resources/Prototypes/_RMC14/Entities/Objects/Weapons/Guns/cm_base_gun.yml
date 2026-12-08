@@ -5,7 +5,7 @@
   components:
   - type: UsableWhileDevoured
     canUnequip: true
-  - type: GunUnskilledPenalty
+  - type: GunSkilledScatter
   - type: GunIFF
     enabled: false
   - type: RMCWeaponDamageFalloff
@@ -57,6 +57,11 @@
   - type: RMCFireGroup # Stories-GunBalance
     group: Base
     delay: 4
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-rifle
+    whitelist:
+      components:
+      - Xeno
 
 - type: entity
   parent: BaseBullet

@@ -12,6 +12,7 @@ using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._RMC14.Marines.Squads;
 using Content.Shared._RMC14.Announce;
 using Content.Shared._RMC14.Overwatch;
+using Content.Shared._RMC14.Stun;
 using Content.Shared._RMC14.Survivor;
 using Content.Shared._RMC14.TacticalMap;
 using Content.Shared._RMC14.UserInterface;
@@ -19,14 +20,22 @@ using Content.Shared._RMC14.AlertLevel;
 using Content.Shared._RMC14.Weapons.Ranged.IFF;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared.Access.Systems;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
+using Content.Shared.Bed.Sleep;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Ghost;
+using Content.Shared.Interaction;
+using Content.Shared.Inventory;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.NPC.Prototypes;
 using Content.Shared.Popups;
+using Content.Shared.Power.EntitySystems;
 using Content.Shared.Radio;
 using Robust.Shared.Audio;
 using Robust.Shared.Configuration;
+using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -36,23 +45,30 @@ using Robust.Shared.Maths;
 
 namespace Content.Shared._RMC14.Marines.Announce;
 
-public abstract class SharedMarineAnnounceSystem : EntitySystem
+public abstract partial class SharedMarineAnnounceSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly ARESCoreSystem _core = default!;
-    [Dependency] private readonly DialogSystem _dialog = default!;
-    [Dependency] private readonly SharedIdCardSystem _idCard = default!;
-    [Dependency] private readonly SharedMarineControlComputerSystem _marineControlComputer = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedRankSystem _rankSystem = default!;
-    [Dependency] private readonly SharedCMChatSystem _rmcChat = default!; // Stories-Chat
-    [Dependency] private readonly RMCUserInterfaceSystem _rmcUi = default!;
-    [Dependency] private readonly SkillsSystem _skills = default!;
-    [Dependency] private readonly SquadSystem _squad = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private ARESCoreSystem _core = default!;
+    [Dependency] private DialogSystem _dialog = default!;
+    [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedMarineControlComputerSystem _marineControlComputer = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedPowerReceiverSystem _powerReceiver = default!;
+    [Dependency] private SharedRankSystem _rankSystem = default!;
+    [Dependency] private SharedRMCChatSystem _rmcChat = default!; // Stories-Chat
+    [Dependency] private RMCUserInterfaceSystem _rmcUi = default!;
+    [Dependency] private SkillsSystem _skills = default!;
+    [Dependency] private SquadSystem _squad = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     public static readonly SoundSpecifier DefaultAnnouncementSound =
         new SoundPathSpecifier("/Audio/_RMC14/Announcements/Marine/notice2.ogg", AudioParams.Default.WithVolume(-2f));
@@ -64,6 +80,7 @@ public abstract class SharedMarineAnnounceSystem : EntitySystem
     public int CharacterLimit = 1000;
 
     private static readonly EntProtoId<ARESLogTypeComponent> LogCat = "ARESTabAnnouncementLogs";
+    private static readonly ProtoId<NpcFactionPrototype> MarineFaction = "UNMC";
 
     public override void Initialize()
     {
@@ -126,8 +143,8 @@ public abstract class SharedMarineAnnounceSystem : EntitySystem
         _dialog.OpenConfirmation(
             ent,
             user.Value,
-            Loc.GetString("rmc-echo-squad-confirm-title"),
-            Loc.GetString("rmc-echo-squad-confirm-message", ("purpose", args.Message)),
+            Loc.GetString("rmc-announcement-echo-confirm-title"),
+            Loc.GetString("rmc-announcement-echo-confirm-message", ("message", args.Message)),
             ev
         );
     }
@@ -191,8 +208,12 @@ public abstract class SharedMarineAnnounceSystem : EntitySystem
         Entity<MarineCommunicationsComputerComponent> ent,
         ref MarineCommunicationsAnnouncementDialogEvent args)
     {
-        if (GetEntity(args.User) is not { Valid: true } user)
+        if (GetEntity(args.User) is not { Valid: true } user ||
+            !(_ui.IsUiOpen(ent.Owner, MarineCommunicationsComputerUI.Key, user) ||
+              _ui.IsUiOpen(ent.Owner, GroundsideOperationsConsoleUi.Key, user)))
+        {
             return;
+        }
 
         TryAnnounce(ent, user, args.Message, false);
     }
@@ -203,22 +224,32 @@ public abstract class SharedMarineAnnounceSystem : EntitySystem
         string message,
         bool closeCommunicationsUi)
     {
-        message = message.Trim();
+        message = message[..Math.Clamp(CharacterLimit, 0, message.Length)].Trim();
         if (message.Length == 0 || !CanAnnounce(ent, actor))
             return;
-
-        if (message.Length > CharacterLimit)
-            message = message[..CharacterLimit].Trim();
 
         // Stories-Chat-Start
         message = Regex.Replace(message, @"\[/?.*?\]", "");
         message = _rmcChat.SanitizeMessageReplaceWords(actor, message);
+        if (message.Length == 0)
+            return;
         // Stories-Chat-End
 
         if (closeCommunicationsUi)
             _ui.CloseUi(ent.Owner, MarineCommunicationsComputerUI.Key);
-        AnnounceSigned(actor, message, name: ent.Comp.AnnounceName,
-            options: new SignedAnnouncementOptions { SendOverlay = ent.Comp.SendAnnouncementOverlay });
+
+        var filter = GetAnnouncementFilter(ent.Comp.AnnounceFactions);
+        var author = ent.Comp.AnnounceAuthor is { } authorId ? Loc.GetString(authorId) : null;
+        AnnounceSigned(
+            actor,
+            message,
+            author: author,
+            name: ent.Comp.AnnounceName,
+            options: new SignedAnnouncementOptions
+            {
+                Filter = filter,
+                SendOverlay = ent.Comp.AnnouncementOverlay != null,
+            });
 
         ent.Comp.LastAnnouncement = _timing.CurTime;
         Dirty(ent);
@@ -226,6 +257,15 @@ public abstract class SharedMarineAnnounceSystem : EntitySystem
 
     private bool CanAnnounce(Entity<MarineCommunicationsComputerComponent> ent, EntityUid actor)
     {
+        if (_net.IsServer &&
+            (!_powerReceiver.IsPowered(ent.Owner) ||
+             !_actionBlocker.CanInteract(actor, ent.Owner) ||
+             !_interaction.InRangeUnobstructed(actor, ent.Owner) ||
+             !_access.IsAllowed(actor, ent.Owner)))
+        {
+            return false;
+        }
+
         if (!_skills.HasSkill(actor, ent.Comp.AnnounceSkill, ent.Comp.AnnounceSkillLevel))
         {
             _popup.PopupClient(Loc.GetString("rmc-skills-no-training", ("target", ent)), actor, PopupType.MediumCaution);
@@ -272,14 +312,14 @@ public abstract class SharedMarineAnnounceSystem : EntitySystem
             return;
 
         var ev = new EchoSquadReasonEvent(GetNetEntity(args.Actor));
-        _dialog.OpenInput(ent, args.Actor, Loc.GetString("rmc-goc-echo-purpose"), ev);
+        _dialog.OpenInput(ent, args.Actor, Loc.GetString("rmc-announcement-echo-reason-title"), ev);
     }
 
     private void OnMarineCommunicationsOverwatchMsg(Entity<MarineCommunicationsComputerComponent> ent, ref MarineCommunicationsOverwatchMsg args)
     {
         if (!_skills.HasSkill(args.Actor, ent.Comp.OverwatchSkill, ent.Comp.OverwatchSkillLevel))
         {
-            _popup.PopupClient(Loc.GetString("rmc-goc-overwatch-untrained"), args.Actor, PopupType.LargeCaution);
+            _popup.PopupClient(Loc.GetString("rmc-announcement-overwatch-untrained"), args.Actor, PopupType.LargeCaution);
             return;
         }
 
@@ -336,6 +376,57 @@ public abstract class SharedMarineAnnounceSystem : EntitySystem
             OnMarineCommunicationsMedalMsg((ent.Owner, communications), ref args);
     }
 
+    public Filter GetAnnouncementFilter(List<ProtoId<NpcFactionPrototype>>? factions = null)
+    {
+        factions ??= new List<ProtoId<NpcFactionPrototype>> { MarineFaction };
+        return Filter.Empty().AddWhereAttachedEntity(e => CanReceiveAnnouncement(e, factions));
+    }
+
+    public Filter GetShipFilter(MapId map)
+    {
+        return Filter.Empty().AddWhereAttachedEntity(e =>
+            HasComp<GhostComponent>(e) || HasComp<MarineComponent>(e) && _transform.GetMapId(e) == map);
+    }
+
+    private bool CanReceiveAnnouncement(EntityUid uid, List<ProtoId<NpcFactionPrototype>> factions)
+    {
+        if (HasComp<GhostComponent>(uid))
+            return true;
+
+        if (!HasComp<MarineComponent>(uid) ||
+            !_mobState.IsAlive(uid) ||
+            HasComp<RMCUnconsciousComponent>(uid) ||
+            HasComp<SleepingComponent>(uid))
+        {
+            return false;
+        }
+
+        if (factions.Contains(MarineFaction) && HasComp<AlmayerComponent>(Transform(uid).MapUid))
+            return true;
+
+        return IsWearingHeadset(uid, factions);
+    }
+
+    private bool IsWearingHeadset(EntityUid uid, List<ProtoId<NpcFactionPrototype>> factions)
+    {
+        if (!_inventory.TryGetContainerSlotEnumerator(uid, out var slots, SlotFlags.EARS))
+            return false;
+
+        while (slots.NextItem(out var item))
+        {
+            if (!TryComp(item, out ReceiveAnnouncementsComponent? receive))
+                continue;
+
+            foreach (var faction in receive.Factions)
+            {
+                if (factions.Contains(faction))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
     public virtual void AnnounceRadio(
         EntityUid sender,
         string message,
@@ -347,7 +438,8 @@ public abstract class SharedMarineAnnounceSystem : EntitySystem
         EntityUid? source,
         string message,
         SoundSpecifier? sound = null,
-        LocId? announcement = null)
+        LocId? announcement = null,
+        RMCAnnouncementOverlay? overlay = null)
     {
         // Stories-Ares-Start
         if (_net.IsServer)
@@ -376,7 +468,8 @@ public abstract class SharedMarineAnnounceSystem : EntitySystem
     public virtual void AnnounceSquad(
         string message,
         EntityUid squad,
-        SoundSpecifier? sound = null)
+        SoundSpecifier? sound = null,
+        RMCAnnouncementOverlay? overlay = null)
     {
     }
 
@@ -414,7 +507,8 @@ public abstract class SharedMarineAnnounceSystem : EntitySystem
         string wrappedMessage,
         SoundSpecifier? sound = null,
         Filter? filter = null,
-        bool excludeSurvivors = true)
+        bool excludeSurvivors = true,
+        RMCAnnouncementOverlay? overlay = null)
     {
     }
 
@@ -422,11 +516,12 @@ public abstract class SharedMarineAnnounceSystem : EntitySystem
         string message,
         SoundSpecifier? sound = null,
         Filter? filter = null,
-        bool excludeSurvivors = true)
+        bool excludeSurvivors = true,
+        RMCAnnouncementOverlay? overlay = null)
     {
-        AnnounceToMarines(message, message, sound, filter, excludeSurvivors);
+        AnnounceToMarines(message, message, sound, filter, excludeSurvivors, overlay);
     }
-    // Stories-Chat-Start
+    // Stories-Chat-End
 
     /// <summary>
     /// Dispatches an unsigned announcement to Marines.
@@ -451,6 +546,28 @@ public abstract class SharedMarineAnnounceSystem : EntitySystem
     /// <param name="name">The name to sign the message with, defaults to the name of <see cref="author"/>.</param>
     /// <param name="sound">GlobalSound for announcement.</param>
     /// <param name="filter">Who should be able to see and hear the announcement.</param>
+    public void AnnounceSigned(
+        EntityUid sender,
+        string message,
+        string? author = null,
+        string? name = null,
+        SoundSpecifier? sound = null,
+        Filter? filter = null,
+        EntProtoId<RMCAnnouncementPresetComponent>? overlay = null)
+    {
+        AnnounceSigned(
+            sender,
+            message,
+            author,
+            name,
+            new SignedAnnouncementOptions
+            {
+                Sound = sound,
+                Filter = filter,
+                SendOverlay = overlay != null,
+            });
+    }
+
     public virtual void AnnounceSigned(
         EntityUid sender,
         string message,
@@ -469,11 +586,14 @@ public abstract class SharedMarineAnnounceSystem : EntitySystem
         DispatchSignedAnnouncement(sender, message, wrappedMessage, author, name, options);
         _adminLog.Add(LogType.RMCMarineAnnounce, $"{ToPrettyString(sender):source} marine announced message: {message}");
 
-        if (_idCard.TryFindIdCard(sender, out var idCard) && TryComp(idCard, out ItemIFFComponent? idCardIFF))
-            foreach (var faction in idCardIFF.Factions)
+        if (_idCard.TryFindIdCard(sender, out var idCard) &&
+            TryComp(idCard, out ItemIFFComponent? idCardIff))
+        {
+            foreach (var faction in idCardIff.Factions)
             {
                 _core.CreateARESLog(faction, LogCat, $"{Name(sender)} sent an announcement: {message}");
             }
+        }
     }
 
     protected virtual void DispatchSignedAnnouncement(

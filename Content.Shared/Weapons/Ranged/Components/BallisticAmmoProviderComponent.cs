@@ -8,7 +8,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Weapons.Ranged.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(fieldDeltas: true), Access(typeof(SharedGunSystem), typeof(CMGunSystem))] // Stories-RMCAmmoEject
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(raiseAfterAutoHandleState: true, fieldDeltas: true), Access(typeof(SharedGunSystem), typeof(CMGunSystem))] // Stories-RMCAmmoEject
 public sealed partial class BallisticAmmoProviderComponent : Component
 {
     [DataField]

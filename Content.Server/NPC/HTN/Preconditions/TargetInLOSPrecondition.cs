@@ -11,9 +11,9 @@ namespace Content.Server.NPC.HTN.Preconditions;
 
 public sealed partial class TargetInLOSPrecondition : HTNPrecondition
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    private MobStateSystem _mobState = default!;
-    private GunIFFSystem _gunIFF = default!;
+    [Dependency] private IEntityManager _entManager = default!;
+    private MobStateSystem _mobState = default!; //RMC
+    private GunIFFSystem _gunIFF = default!; //RMC
     private InteractionSystem _interaction = default!;
 
     [DataField("targetKey")]

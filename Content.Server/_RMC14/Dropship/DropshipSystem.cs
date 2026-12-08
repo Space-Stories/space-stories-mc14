@@ -10,6 +10,7 @@ using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Server.Shuttles.Systems;
 using Content.Shared._RMC14.AlertLevel;
+using Content.Shared._RMC14.Announce;
 using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.Atmos;
 using Content.Shared._RMC14.CameraShake; // Stories-DropshipLaunchEffects
@@ -54,31 +55,31 @@ namespace Content.Server._RMC14.Dropship;
 
 public sealed partial class DropshipSystem : SharedDropshipSystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly RMCAlertLevelSystem _alertLevel = default!;
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly RMCCameraShakeSystem _cameraShake = default!; // Stories-DropshipLaunchEffects
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly DoorSystem _door = default!;
-    [Dependency] private readonly DockingSystem _docking = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly MarineAnnounceSystem _marineAnnounce = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly PhysicsSystem _physics = default!;
-    [Dependency] private readonly PointLightSystem _pointLight = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ShuttleSystem _shuttle = default!;
-    [Dependency] private readonly SkillsSystem _skills = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedXenoAnnounceSystem _xenoAnnounce = default!;
-    [Dependency] private readonly SharedRMCFlammableSystem _rmcFlammable = default!;
-    [Dependency] private readonly SharedRMCExplosionSystem _rmcExplosion = default!;
-    [Dependency] private readonly RMCPvsSystem _rmcPvs = default!;
-    [Dependency] private readonly AreaSystem _area = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private RMCAlertLevelSystem _alertLevel = default!;
+    [Dependency] private AppearanceSystem _appearance = default!;
+    [Dependency] private RMCCameraShakeSystem _cameraShake = default!; // Stories-DropshipLaunchEffects
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private ContainerSystem _container = default!;
+    [Dependency] private DoorSystem _door = default!;
+    [Dependency] private DockingSystem _docking = default!;
+    [Dependency] private EntityLookupSystem _entityLookup = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private MarineAnnounceSystem _marineAnnounce = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] private PhysicsSystem _physics = default!;
+    [Dependency] private PointLightSystem _pointLight = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private ShuttleSystem _shuttle = default!;
+    [Dependency] private SkillsSystem _skills = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private SharedXenoAnnounceSystem _xenoAnnounce = default!;
+    [Dependency] private SharedRMCFlammableSystem _rmcFlammable = default!;
+    [Dependency] private SharedRMCExplosionSystem _rmcExplosion = default!;
+    [Dependency] private RMCPvsSystem _rmcPvs = default!;
+    [Dependency] private AreaSystem _area = default!;
 
     private EntityQuery<DockingComponent> _dockingQuery;
     private EntityQuery<DoorComponent> _doorQuery;
@@ -635,7 +636,6 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
             return false;
         }
         // Stories-DropshipLockout-End
-
         if (user != null &&
             !CanPlayerLaunchToDestination(computer, destination, out var playerRouteReason))
         {
@@ -849,8 +849,12 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                 Audio.PlayPvs(dropship.LocalHijackSound, dropshipId.Value);
 
                 var marineText = Loc.GetString("rmc-announcement-dropship-hijack");
-                _marineAnnounce.AnnounceARESStaging(dropshipId.Value, marineText, dropship.MarineHijackSound, new LocId("rmc-announcement-dropship-message"));
-                _marineAnnounce.AnnounceAlertLevel(_alertLevel.EnsureAlertAnnouncementPreset(RMCAlertLevels.Red), marineText);
+                _marineAnnounce.AnnounceARESStaging(
+                    dropshipId.Value,
+                    marineText,
+                    dropship.MarineHijackSound,
+                    new LocId("rmc-announcement-dropship-message"),
+                    new RMCAnnouncementOverlay(_alertLevel.GetOverlay(RMCAlertLevels.Red), marineText));
 
                 var generalQuartersText = Loc.GetString("rmc-announcement-general-quarters");
                 Timer.Spawn(TimeSpan.FromSeconds(10), () =>
@@ -1743,8 +1747,10 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                 Dirty(uid, dropship);
 
                 var crashAnnouncement = Loc.GetString("rmc-announcement-emergency-dropship-crash");
-                _marineAnnounce.AnnounceToMarines(crashAnnouncement, dropship.CrashWarningSound);
-                _marineAnnounce.AnnounceAlertLevel(_alertLevel.EnsureAlertAnnouncementPreset(RMCAlertLevels.Delta), crashAnnouncement);
+                _marineAnnounce.AnnounceToMarines(
+                    crashAnnouncement,
+                    dropship.CrashWarningSound,
+                    overlay: new RMCAnnouncementOverlay(_alertLevel.GetOverlay(RMCAlertLevels.Delta), crashAnnouncement));
                 continue;
             }
 

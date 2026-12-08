@@ -20,6 +20,7 @@ using Content.Server.Shuttles.Events;
 using Content.Server.Station.Systems;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
+using Content.Shared.ActionBlocker;
 using Content.Shared._RMC14.AlertLevel;
 using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.CCVar;
@@ -53,6 +54,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Enums;
+using Robust.Shared.Localization;
 using Robust.Shared.Map;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
@@ -69,42 +71,45 @@ namespace Content.Server._RMC14.ERT;
 /// </summary>
 public sealed partial class RMCERTSystem : EntitySystem
 {
-    [Dependency] private readonly AccessReaderSystem _access = default!;
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly RMCAlertLevelSystem _alertLevel = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly DialogSystem _dialog = default!;
-    [Dependency] private readonly DropshipSystem _dropship = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly GhostSystem _ghost = default!;
-    [Dependency] private readonly GhostRoleSystem _ghostRoles = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedAccessSystem _idAccess = default!;
-    [Dependency] private readonly SharedIdCardSystem _idCards = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
-    [Dependency] private readonly MapSystem _map = default!;
-    [Dependency] private readonly MarineAnnounceSystem _marineAnnounce = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly RandomHumanoidSystem _randomHumanoid = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly SharedBuckleSystem _buckle = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly WarshipSystem _warship = default!;
-    [Dependency] private readonly SharedZLevelsSystem _zLevels = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private IAdminManager _adminManager = default!;
+    [Dependency] private RMCAlertLevelSystem _alertLevel = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private DialogSystem _dialog = default!;
+    [Dependency] private DropshipSystem _dropship = default!;
+    [Dependency] private EntityLookupSystem _entityLookup = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private GhostSystem _ghost = default!;
+    [Dependency] private GhostRoleSystem _ghostRoles = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedAccessSystem _idAccess = default!;
+    [Dependency] private SharedIdCardSystem _idCards = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MapLoaderSystem _mapLoader = default!;
+    [Dependency] private MapSystem _map = default!;
+    [Dependency] private MarineAnnounceSystem _marineAnnounce = default!;
+    [Dependency] private ILocalizationManager _loc = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private RandomHumanoidSystem _randomHumanoid = default!;
+    [Dependency] private StationSystem _station = default!;
+    [Dependency] private SharedBuckleSystem _buckle = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private WarshipSystem _warship = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!; // Stories-ZLevels
 
+    private readonly Dictionary<EntProtoId<RMCERTCallComponent>, RMCERTCall> _calls = new();
     private readonly Dictionary<Guid, RMCERTRequest> _requests = new();
     private readonly Dictionary<EntityUid, TimeSpan> _sourceCooldowns = new();
     private readonly HashSet<ICommonSession> _queuedPendingAdminNotifications = [];
@@ -180,10 +185,10 @@ public sealed partial class RMCERTSystem : EntitySystem
             if (request.State != RMCERTRequestState.Recruiting)
                 continue;
 
-            if (request.SelectedCall is not { } callId || !_prototypes.TryIndex(callId, out var call))
+            if (request.SelectedCall is not { } callId || !_calls.TryGetValue(callId, out var call))
                 continue;
 
-            if (!call.AutoLaunch)
+            if (!call.Comp.AutoLaunch)
                 continue;
 
             if (_timing.CurTime < request.NextAutoLaunchAttempt)
@@ -205,7 +210,7 @@ public sealed partial class RMCERTSystem : EntitySystem
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs ev)
     {
-        if (ev.WasModified<RMCERTCallPrototype>() || ev.WasModified<EntityPrototype>())
+        if (ev.WasModified<EntityPrototype>())
             ValidatePrototypes();
     }
 }

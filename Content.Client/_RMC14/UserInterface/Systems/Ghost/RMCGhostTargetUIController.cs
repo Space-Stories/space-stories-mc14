@@ -7,12 +7,12 @@ using ClientGhostSystem = Content.Client.Ghost.GhostSystem;
 
 namespace Content.Client._RMC14.UserInterface.Systems.Ghost;
 
-public sealed class RMCGhostTargetUIController :
+public sealed partial class RMCGhostTargetUIController :
     UIController,
     IOnSystemChanged<ClientGhostSystem>,
     IOnSystemChanged<RMCGhostTargetSystem>
 {
-    [Dependency] private readonly IEntityNetworkManager _net = default!;
+    [Dependency] private IEntityNetworkManager _net = default!;
 
     private readonly RMCGhostTargetRequestState _requests = new();
     private RMCGhostTargetWindow? _window;
@@ -78,6 +78,11 @@ public sealed class RMCGhostTargetUIController :
         RequestWarps();
     }
 
+    private void OnGhostnadoClicked()
+    {
+        _net.SendSystemNetworkMessage(new GhostnadoRequestEvent());
+    }
+
     private void OnWindowClosed()
     {
         _requests.Reset();
@@ -109,20 +114,22 @@ public sealed class RMCGhostTargetUIController :
             return;
 
         _window.WarpClicked -= OnWarpClicked;
+        _window.OnGhostnadoClicked -= OnGhostnadoClicked;
         _window.OnRefreshClicked -= OnRefreshClicked;
         _window.OnClose -= OnWindowClosed;
         _window.Close();
-        _window.Orphan();
+        _window.Dispose();
         _window = null;
     }
 
     private RMCGhostTargetWindow EnsureWindow()
     {
-        if (_window is { Disposed: false })
+        if (_window != null)
             return _window;
 
         _window = new RMCGhostTargetWindow();
         _window.WarpClicked += OnWarpClicked;
+        _window.OnGhostnadoClicked += OnGhostnadoClicked;
         _window.OnRefreshClicked += OnRefreshClicked;
         _window.OnClose += OnWindowClosed;
         return _window;

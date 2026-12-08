@@ -6,7 +6,7 @@ using Robust.Shared.IoC;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
-using Vector4 = Robust.Shared.Maths.Vector4;
+using Vector4 = System.Numerics.Vector4;
 
 namespace Content.Client._RMC14.Announce;
 

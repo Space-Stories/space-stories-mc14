@@ -5,6 +5,10 @@
   name: tank
   description: A heavy armored tank built for battlefield dominance.
   components:
+  - type: VehicleSafety
+    icon:
+      sprite: _RMC14/Interface/map_blips_large.rsi
+      state: tank
   - type: VehicleLock
     access:
     - CMAccessCrewman
@@ -24,10 +28,11 @@
     turnInPlaceMaxSpeed: 0.5
     pushCooldown: 1
     canPushVehicles: true
-    blockingMobBypassNudgeLimit: 2
     xenoBlockMinimumSize: Immobile
     canXenosPush: false
     weightClass: Medium
+  - type: VehicleRam
+    blockedCooldown: 1.14
   # Stories-RideSurfaceFix-Start
   # - type: VehicleRideSurface
   #   bounds:
@@ -176,6 +181,11 @@
     - offset: 0,2
       radius: 1
       interiorCoords: 0.5,-1
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-tank
+    whitelist:
+      components:
+      - Xeno
 
 - type: entity
   parent: VehicleTankBase
@@ -206,8 +216,8 @@
     - offset: 0,2
       radius: 1
       interiorCoords: 0.5,-1
-  - type: MarineMapTracked
   - type: TacticalMapTracked
+    factions: [UNMC]
   - type: TacticalMapIcon
     icon:
       sprite: /Textures/_RMC14/Interface/map_blips_large.rsi

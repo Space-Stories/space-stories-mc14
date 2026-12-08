@@ -5,20 +5,20 @@ using Robust.Shared.Map;
 
 namespace Content.Shared._RMC14.ParaDrop;
 
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class SkyFallingComponent : Component
 {
     /// <summary>
     ///     The remaining duration of the animation.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public float RemainingTime = 1.5f;
 
     /// <summary>
     ///     The original scale of the entity so it can be restored
     /// </summary>
     [DataField]
-    public Vector2 OriginalScale;
+    public Vector2? OriginalScale;
 
     /// <summary>
     ///     Scale that the animation should bring entities to.

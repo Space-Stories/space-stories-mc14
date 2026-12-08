@@ -2,25 +2,23 @@ using Content.Server.Chat.Systems;
 using Content.Server._Stories.TTS; // Stories-TTS
 using Content.Shared._RMC14.Chat;
 using Content.Shared._RMC14.Megaphone;
-using Content.Shared._Stories.TTS; // Stories-TTS
-using Content.Shared.Ghost; // Stories-TTS
+using Content.Shared._Stories.TTS;
+using Content.Shared.Ghost;
 using Content.Shared.Speech;
 using Robust.Server.Console;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using static Content.Server.Chat.Systems.ChatSystem; // Stories-TTS
+using static Content.Server.Chat.Systems.ChatSystem;
 
 namespace Content.Server._RMC14.Megaphone;
 
-public sealed class RMCServerMegaphoneSystem : EntitySystem
+public sealed partial class RMCServerMegaphoneSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IServerConsoleHost _console = default!;
-    // Stories-TTS-Start
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly ISharedPlayerManager _playerManager = default!;
-    // Stories-TTS-End
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IServerConsoleHost _console = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private ISharedPlayerManager _playerManager = default!;
 
     public override void Initialize()
     {
@@ -28,8 +26,8 @@ public sealed class RMCServerMegaphoneSystem : EntitySystem
         // Stories-TTS-Start
         SubscribeLocalEvent<RMCMegaphoneUserComponent, EntitySpokeEvent>(OnEntitySpoke, after: new[] { typeof(TTSSystem) });
         SubscribeLocalEvent<RMCMegaphoneUserComponent, GetTTSPlaybackModifiersEvent>(OnGetTTSPlaybackModifiers);
-        SubscribeLocalEvent<ExpandICChatRecipientsEvent>(OnExpandRecipients);
         // Stories-TTS-End
+        SubscribeLocalEvent<ExpandICChatRecipientsEvent>(OnExpandRecipients);
     }
 
     private void OnMegaphoneInput(Entity<ActorComponent> ent, ref MegaphoneInputEvent ev)
@@ -43,15 +41,15 @@ public sealed class RMCServerMegaphoneSystem : EntitySystem
         var user = GetEntity(ev.Actor);
         EnsureComp<RMCSpeechBubbleSpecificStyleComponent>(user);
         var userComp = EnsureComp<RMCMegaphoneUserComponent>(user);
-        // Stories-TTS-Start
         userComp.VoiceRangeMultiplier = ev.VoiceRangeMultiplier;
+        // Stories-TTS-Start
         userComp.TTSVolumeMultiplier = ev.TTSVolumeMultiplier;
         userComp.TTSRangeMultiplier = ev.TTSRangeMultiplier;
         userComp.TTSReferenceDistance = ev.TTSReferenceDistance;
         userComp.TTSRolloffFactor = ev.TTSRolloffFactor;
         userComp.AudioEffects = ev.AudioEffects;
-        Dirty(user, userComp);
         // Stories-TTS-End
+        Dirty(user, userComp);
 
         if (TryComp<SpeechComponent>(user, out var speech))
         {
@@ -96,8 +94,6 @@ public sealed class RMCServerMegaphoneSystem : EntitySystem
         args.AddAudioEffect(ent.Comp.AudioEffects);
     }
     // Stories-TTS-End
-
-    // Stories-TTS-Start
     private void OnExpandRecipients(ExpandICChatRecipientsEvent ev)
     {
         if (!TryComp<RMCMegaphoneUserComponent>(ev.Source, out var megaphoneUser))
@@ -128,5 +124,4 @@ public sealed class RMCServerMegaphoneSystem : EntitySystem
                 ev.Recipients.TryAdd(player, new ICChatRecipientData(distance, observer));
         }
     }
-    // Stories-TTS-End
 }

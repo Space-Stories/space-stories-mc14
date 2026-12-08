@@ -8,6 +8,8 @@ using Content.Shared._RMC14.Dropship.AttachmentPoint;
 using Content.Shared._RMC14.Dropship.ElectronicSystem;
 using Content.Shared._RMC14.Dropship.Utility.Components;
 using Content.Shared._RMC14.Dropship.Utility.Systems;
+using Content.Shared._RMC14.PayloadDeployment.Components;
+using Content.Shared._RMC14.PayloadDeployment.Systems;
 using Content.Shared._RMC14.Explosion;
 using Content.Shared._RMC14.Explosion.Implosion;
 using Content.Shared._RMC14.Item.Deploy;
@@ -68,43 +70,42 @@ namespace Content.Shared._RMC14.Dropship.Weapon;
 
 public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stories-ZLevels
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly AreaSystem _area = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedDoorSystem _door = default!;
-    [Dependency] private readonly SharedDropshipSystem _dropship = default!;
-    [Dependency] private readonly SharedRMCEquipmentDeployerSystem _equipmentDeployer = default!;
-    [Dependency] private readonly DropshipUtilitySystem _dropshipUtility = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly NameModifierSystem _name = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedOnCollideSystem _onCollide = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedPointLightSystem _pointLight = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly PowerLoaderSystem _powerloader = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedRMCCameraSystem _rmcCamera = default!;
-    [Dependency] private readonly SharedRMCFlammableSystem _rmcFlammable = default!;
-    [Dependency] private readonly SharedRMCExplosionSystem _rmcExplosion = default!;
-    [Dependency] private readonly RMCImplosionSystem _rmcImplosion = default!;
-    [Dependency] private readonly SharedRMCOrbitalDeployerSystem _rmcOrbitalDeployable = default!;
-    [Dependency] private readonly RMCPlanetSystem _rmcPlanet = default!; // Stories-ZLevels
-    [Dependency] private readonly RMCUserInterfaceSystem _rmcUi = default!;
-    [Dependency] private readonly SkillsSystem _skills = default!;
-    [Dependency] private readonly SquadSystem _squad = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly TagSystem _tagSystem = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private AreaSystem _area = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedDoorSystem _door = default!;
+    [Dependency] private SharedDropshipSystem _dropship = default!;
+    [Dependency] private DropshipUtilitySystem _dropshipUtility = default!;
+    [Dependency] private EntityLookupSystem _entityLookup = default!;
+    [Dependency] private SharedRMCEquipmentDeployerSystem _equipmentDeployer = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private NameModifierSystem _name = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedOnCollideSystem _onCollide = default!;
+    [Dependency] private SharedRMCOrbitalDeploySystem _orbitalDeploy = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedPointLightSystem _pointLight = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private PowerLoaderSystem _powerloader = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedRMCCameraSystem _rmcCamera = default!;
+    [Dependency] private SharedRMCExplosionSystem _rmcExplosion = default!;
+    [Dependency] private SharedRMCFlammableSystem _rmcFlammable = default!;
+    [Dependency] private RMCImplosionSystem _rmcImplosion = default!;
+    [Dependency] private RMCPlanetSystem _rmcPlanet = default!; // Stories-ZLevels
+    [Dependency] private RMCUserInterfaceSystem _rmcUi = default!;
+    [Dependency] private SkillsSystem _skills = default!;
+    [Dependency] private SquadSystem _squad = default!;
+    [Dependency] private TagSystem _tagSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     private EntityQuery<RMCWallExplosionDeletableComponent> _wallDeletableQuery;
 
@@ -398,11 +399,8 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
         TryRemoveTarget(ent.Owner, ent.Comp);
     }
 
-    public bool TryRemoveTarget(EntityUid dropshipTarget, DropshipTargetComponent? targetComponent = null)
+    public bool TryRemoveTarget(EntityUid dropshipTarget, DropshipTargetComponent targetComponent)
     {
-        if (!Resolve(dropshipTarget, ref targetComponent, false))
-            return false;
-
         var netUid = GetNetEntity(dropshipTarget);
         var terminals = EntityQueryEnumerator<DropshipTerminalWeaponsComponent>();
         while (terminals.MoveNext(out var uid, out var terminal))
@@ -415,7 +413,9 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
                     _net.IsServer &&
                     targetComponent.Eyes.TryGetValue(uid, out var oldEye))
                 {
-                    var proxy = Spawn(null, Transform(dropshipTarget).Coordinates);
+                    var proxy = SpawnAttachedTo(null, Transform(dropshipTarget).Coordinates);
+
+                    EnsureComp<DropshipLingeringTargetComponent>(proxy);
 
                     // Stories-CasTargetsFix-Start
                     EnsureComp<DropshipLingeringTargetComponent>(proxy);
@@ -434,6 +434,8 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
                         Dirty(oldEye, eyeTarget);
                     }
 
+                    // the eye is parented to the target, so move it or it gets deleted with the target
+                    _transform.SetParent(oldEye, proxy);
                     targetComponent.Eyes.Remove(uid);
 
                     Dirty(proxy, proxyTarget);
@@ -466,11 +468,10 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
             Dirty(uid, terminal);
         }
 
-        if (_net.IsServer && TryComp(dropshipTarget, out MetaDataComponent? metaData) && metaData.EntityPrototype is { } prototype)
+        if (_net.IsServer && TryComp(dropshipTarget, out MetaDataComponent? metaData) && metaData.EntityPrototype != null)
         {
             RemComp<RMCCameraComponent>(dropshipTarget);
             RemComp<EyeComponent>(dropshipTarget);
-            _rmcCamera.RefreshCameras(prototype);
         }
 
         if (targetComponent.OriginalName != null)
@@ -728,7 +729,7 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
             return;
         }
 
-        var coordinates = _transform.GetMoverCoordinates(target).SnapToGrid(EntityManager, _mapManager);
+        var coordinates = _transform.GetMoverCoordinates(target).SnapToGrid(EntityManager);
         if (!CasDebug && !_area.CanCAS(coordinates))
         {
             var msg = Loc.GetString("rmc-laser-designator-not-cas");
@@ -854,7 +855,7 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
 
         var time = _timing.CurTime;
 
-        var spawnTarget = _transform.GetMoverCoordinates(active).SnapToGrid(EntityManager, _mapManager);
+        var spawnTarget = _transform.GetMoverCoordinates(active).SnapToGrid(EntityManager);
         if (ammo.Explosion != null && HasNonDeletableWallOnTile(spawnTarget))
             spawnTarget = FindAlternateLandingTile(spawnTarget, spawnTarget, 3);
 
@@ -1338,7 +1339,7 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
             }
         }
 
-        _rmcOrbitalDeployable.TryDeploy(deployer, target, args.Actor, deployer.Comp);
+        _orbitalDeploy.TryDeployFromDeployer(deployer, Transform(deployer).ParentUid, target, args.Actor, deployer.Comp);
 
         RefreshWeaponsUI(ent);
     }
@@ -1526,7 +1527,7 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
 
     public void UpdateSignalFlareVisuals(EntityUid ent)
     {
-        var coordinates = _transform.GetMoverCoordinates(ent).SnapToGrid(EntityManager, _mapManager);
+        var coordinates = _transform.GetMoverCoordinates(ent).SnapToGrid(EntityManager);
 
         if (!IsFlareLit(ent))
             return;
@@ -1616,7 +1617,7 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
 
                 if (flight.MarkerWarning)
                 {
-                    flight.WarningMarker = Spawn(DropshipTargetMarker, flight.Target);
+                    flight.WarningMarker = SpawnAttachedTo(DropshipTargetMarker, flight.Target);
                     var despawn = EnsureComp<TimedDespawnComponent>(flight.WarningMarker.Value);
                     despawn.Lifetime = (float)(flight.MarkerAt - _timing.CurTime).TotalSeconds;
                 }
@@ -1628,7 +1629,7 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
             if (!flight.SpawnedMarker)
             {
                 flight.SpawnedMarker = true;
-                flight.Marker = Spawn(DropshipTargetMarker, flight.Target);
+                flight.Marker = SpawnAttachedTo(DropshipTargetMarker, flight.Target);
                 Dirty(uid, flight);
 
                 _audio.PlayPvs(flight.SoundMarker, flight.Marker.Value);
@@ -1667,7 +1668,7 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
 
                 var landing = flight.Target.Offset(spread);
 
-                var targetMap = _transform.ToMapCoordinates(landing.SnapToGrid(EntityManager, _mapManager));
+                var targetMap = _transform.ToMapCoordinates(landing.SnapToGrid(EntityManager));
 
                 foreach (var effect in flight.ImpactEffects)
                 {
@@ -1806,7 +1807,7 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
             return false;
 
         var tile = _map.LocalToTile(gridUid, grid, impactCoords);
-        var anchored = _map.GetAnchoredEntitiesEnumerator(gridUid, grid, tile);
+        var anchored = _map.GetAnchoredEntities(gridUid, grid, tile);
 
         var foundWall = false;
         while (anchored.MoveNext(out var uid))
@@ -1823,7 +1824,7 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
 
     private EntityCoordinates FindAlternateLandingTile(EntityCoordinates desired, EntityCoordinates original, int maxRadius = 3)
     {
-        var origin = desired.SnapToGrid(EntityManager, _mapManager);
+        var origin = desired.SnapToGrid(EntityManager);
         var maximumX = original.Position.X + maxRadius;
         var maximumY = original.Position.Y + maxRadius;
         var minimumX = original.Position.X - maxRadius;
@@ -1870,7 +1871,7 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
             return false;
 
         var tile = _map.LocalToTile(gridUid, grid, impactCoords);
-        var anchored = _map.GetAnchoredEntitiesEnumerator(gridUid, grid, tile);
+        var anchored = _map.GetAnchoredEntities(gridUid, grid, tile);
 
         while (anchored.MoveNext(out var uid))
         {
@@ -1918,7 +1919,7 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem // Stori
             if (_net.IsClient)
                 return null;
 
-            eye = Spawn(null, target.Owner.ToCoordinates());
+            eye = SpawnAttachedTo(null, target.Owner.ToCoordinates());
             target.Comp.Eyes[terminal] = eye;
             Dirty(target);
 

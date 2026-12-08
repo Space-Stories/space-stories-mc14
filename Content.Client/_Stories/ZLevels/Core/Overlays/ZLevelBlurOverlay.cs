@@ -19,7 +19,7 @@ public sealed partial class ZLevelBlurOverlay : Overlay
 
     // Cached ambient color to avoid per-frame TryGetComponent
     private EntityUid? _lastAmbientMapUid;
-    private Robust.Shared.Maths.Vector3 _cachedAmbientColor = new(1, 1, 1);
+    private System.Numerics.Vector3 _cachedAmbientColor = new(1, 1, 1);
 
     public override bool RequestScreenTexture => true;
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
@@ -67,11 +67,11 @@ public sealed partial class ZLevelBlurOverlay : Overlay
         if (args.MapUid != _lastAmbientMapUid)
         {
             _lastAmbientMapUid = args.MapUid;
-            _cachedAmbientColor = new Robust.Shared.Maths.Vector3(1, 1, 1);
+            _cachedAmbientColor = new System.Numerics.Vector3(1, 1, 1);
 
             if (_entity.TryGetComponent<MapLightComponent>(args.MapUid, out var mapLight))
             {
-                _cachedAmbientColor = new Robust.Shared.Maths.Vector3(
+                _cachedAmbientColor = new System.Numerics.Vector3(
                     mapLight.AmbientLightColor.R,
                     mapLight.AmbientLightColor.G,
                     mapLight.AmbientLightColor.B);

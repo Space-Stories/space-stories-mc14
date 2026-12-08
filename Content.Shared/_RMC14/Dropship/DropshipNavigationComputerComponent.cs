@@ -66,6 +66,11 @@ public sealed partial class DropshipNavigationComputerComponent : Component
     public EntProtoId<IFFFactionComponent> Faction = "FactionMarine";
 
     /// <summary>
+    /// Whether this console can control a shuttle remotely instead of from onboard.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool RemoteControl = false;
+    /// <summary>
     /// Duration after forced shutdown before this console can launch again.
     /// </summary>
     [DataField, AutoNetworkedField]
@@ -198,4 +203,10 @@ public sealed partial class DropshipNavigationComputerComponent : Component
 
     [AutoNetworkedField]
     public DropshipNavigationAutopilotStatus? Autopilot;
+
+    /// <summary>
+    /// Whether remote control controls should be shown.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool ShowRemoteControlControls = true;
 }

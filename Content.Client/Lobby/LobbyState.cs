@@ -1,6 +1,7 @@
 using Content.Client._RMC14.LinkAccount;
 using Content.Client._RMC14.Lobby;
 using Content.Client._Stories.Sponsors;
+using Content.Shared._RMC14.CCVar;
 using Content.Client.Audio;
 using Content.Client.GameTicking.Managers;
 using Content.Client.LateJoin;
@@ -21,21 +22,21 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Lobby
 {
-    public sealed class LobbyState : State
+    public sealed partial class LobbyState : State
     {
-        [Dependency] private readonly IBaseClient _baseClient = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IClientConsoleHost _consoleHost = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IResourceCache _resourceCache = default!;
-        [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly IVoteManager _voteManager = default!;
-        [Dependency] private readonly ClientsidePlaytimeTrackingManager _playtimeTracking = default!;
-        [Dependency] private readonly SponsorsManager _sponsorsManager = default!; // Stories-Sponsors
+        [Dependency] private IBaseClient _baseClient = default!;
+        [Dependency] private IConfigurationManager _cfg = default!;
+        [Dependency] private IClientConsoleHost _consoleHost = default!;
+        [Dependency] private IEntityManager _entityManager = default!;
+        [Dependency] private IResourceCache _resourceCache = default!;
+        [Dependency] private IUserInterfaceManager _userInterfaceManager = default!;
+        [Dependency] private IGameTiming _gameTiming = default!;
+        [Dependency] private IVoteManager _voteManager = default!;
+        [Dependency] private ClientsidePlaytimeTrackingManager _playtimeTracking = default!;
+        [Dependency] private SponsorsManager _sponsorsManager = default!; // Stories-Sponsors
 
         // RMC14
-        [Dependency] private readonly LinkAccountManager _linkAccount = default!;
+        [Dependency] private LinkAccountManager _linkAccount = default!;
 
         private ClientGameTicker _gameTicker = default!;
         private ContentAudioSystem _contentAudioSystem = default!;
@@ -85,6 +86,14 @@ namespace Content.Client.Lobby
             _gameTicker.LobbyStatusUpdated += LobbyStatusUpdated;
             _gameTicker.LobbyLateJoinStatusUpdated += LobbyLateJoinStatusUpdated;
 
+            // RMC14
+            Lobby.JoinFaxResponderButton.OnPressed += _ =>
+                _userInterfaceManager.GetUIController<RMCLobbyUIController>().OpenJoinFaxResponderWindow();
+            Lobby.JoinXenoButton.OnPressed += _ =>
+                _userInterfaceManager.GetUIController<RMCLobbyUIController>().OpenJoinXenoWindow();
+            Lobby.JoinXenoButton.AddStyleClass("OpenRight");
+            _cfg.OnValueChanged(RMCCVars.RMCFaxRespondersEnabled, OnFaxRespondersEnabledChanged);
+
             Lobby.JoinXenoButton.Visible = false; // Stories-Hunter
         }
 
@@ -96,6 +105,7 @@ namespace Content.Client.Lobby
             _gameTicker.LobbyStatusUpdated -= LobbyStatusUpdated;
             _gameTicker.LobbyLateJoinStatusUpdated -= LobbyLateJoinStatusUpdated;
             _contentAudioSystem.LobbySoundtrackChanged -= UpdateLobbySoundtrackInfo;
+            _cfg.UnsubValueChanged(RMCCVars.RMCFaxRespondersEnabled, OnFaxRespondersEnabledChanged); // RMC14
 
             _voteManager.ClearPopupContainer();
 
@@ -194,6 +204,15 @@ namespace Content.Client.Lobby
             UpdateLobbyUi();
         }
 
+        // RMC14
+        private void OnFaxRespondersEnabledChanged(bool enabled)
+        {
+            if (Lobby == null)
+                return;
+
+            Lobby.JoinFaxResponderButton.Visible = enabled && _gameTicker.IsGameStarted;
+        }
+
         private void LobbyLateJoinStatusUpdated()
         {
             Lobby!.ReadyButton.Disabled = _gameTicker.DisallowedLateJoin;
@@ -227,6 +246,7 @@ namespace Content.Client.Lobby
 
                 Lobby!.ObserveButton.Disabled = false;
 
+                Lobby.JoinFaxResponderButton.Visible = _cfg.GetCVar(RMCCVars.RMCFaxRespondersEnabled); // RMC14
                 Lobby.JoinXenoButton.Visible = false;
             }
             else
@@ -244,6 +264,7 @@ namespace Content.Client.Lobby
 
                 // RMC14
                 Lobby.ReadyButton.RemoveStyleClass("OpenLeft");
+                Lobby.JoinFaxResponderButton.Visible = false;
                 Lobby.JoinXenoButton.Visible = false;
             }
 

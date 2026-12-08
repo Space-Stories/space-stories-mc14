@@ -120,11 +120,11 @@
     head: CMHeadCapSPPBeret
     ears: RMCHeadsetSPPCommand
     ears2: RMCM5CameraGear
-    jumpsuit: CMJumpsuitSPP
+    jumpsuit: RMCJumpsuitSPPWebbing
     outerClothing: RMCArmorSPPRifleman
     gloves: RMCHandsVeteranSPP
     shoes: RMCBootsSPPFilled
-    suitstorage: RMCWeaponRifleType71
+    suitstorage: RMCWeaponRifleKP71
     id: RMCIDSPP
     belt: RMCBeltHolsterRevolverZHNK72Fill
     back: RMCSatchelSPPRifleman
@@ -133,11 +133,12 @@
   storage:
     back:
     - RMCBoxZiptie
-    - RMCMagazineRifleType71AP
-    - RMCMagazineRifleType71AP
     - RMCGrenadeType6
     - RMCGrenadeType6
     - RMCGrenadeType8
+    jumpsuit:
+    - RMCMagazineRifleKP71AP
+    - RMCMagazineRifleKP71AP
 
 - type: playTimeTracker
   id: CMJobSPPLeader

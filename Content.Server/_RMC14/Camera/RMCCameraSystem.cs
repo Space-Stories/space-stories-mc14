@@ -4,12 +4,12 @@ using Robust.Shared.Player;
 
 namespace Content.Server._RMC14.Camera;
 
-public sealed class RMCCameraSystem : SharedRMCCameraSystem
+public sealed partial class RMCCameraSystem : SharedRMCCameraSystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly ViewSubscriberSystem _viewSubscriber = default!;
-    [Dependency] private readonly Content.Server._Stories.ZLevels.Core.ZLevelsSystem _zLevels = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private ViewSubscriberSystem _viewSubscriber = default!;
+    [Dependency] private Content.Server._Stories.ZLevels.Core.ZLevelsSystem _zLevels = default!;
 
     private EntityQuery<ActorComponent> _actorQuery;
 

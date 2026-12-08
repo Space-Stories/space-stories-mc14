@@ -1,6 +1,8 @@
 rmc-announcement-author = Command
 rmc-announcement-author-shipside = Command Ship
 rmc-announcement-author-highcommand = UNMC High Command
+rmc-announcement-author-spp = SPP Command
+rmc-announcement-author-pmc = PMC Command
 rmc-announcement-author-queen-mother = The Queen Mother
 rmc-announcement-speaker-ares = A.R.E.S.
 
@@ -25,7 +27,10 @@ rmc-announcement-preset-name-red-alert = Red Alert
 rmc-announcement-preset-name-delta-alert = Delta Alert
 
 rmc-announcement-title-command = >> COMMAND <<
+rmc-announcement-title-command-spp = >> SPP COMMAND <<
+rmc-announcement-title-command-pmc = >> PMC COMMAND <<
 rmc-announcement-title-overwatch = >> OVERWATCH <<
+rmc-announcement-title-overwatch-squad = >> {$squad} OVERWATCH <<
 rmc-announcement-title-alpha-overwatch = >> ALPHA OVERWATCH <<
 rmc-announcement-title-bravo-overwatch = >> BRAVO OVERWATCH <<
 rmc-announcement-title-charlie-overwatch = >> CHARLIE OVERWATCH <<
@@ -43,6 +48,8 @@ rmc-announcement-title-alert-level-blue = ALERT LEVEL: BLUE
 rmc-announcement-title-alert-level-red = ALERT LEVEL: RED
 rmc-announcement-title-alert-level-delta = ALERT LEVEL: DELTA
 rmc-announcement-title-red-alert = RED ALERT
+rmc-announcement-speaker-line = — {$name}, {$job}
+rmc-announcement-speaker-line-no-job = — {$name}
 
 rmc-announcement-first-deployment-message = [font="CozetteBold"]{$operation}[/font]
     {$time}
@@ -81,6 +88,8 @@ rmc-announcement-ares-message = [color=#CECECE][font size=16][bold]ARES v3.2 Ope
 rmc-announcement-ares-lz-designated = Command Order Issued:
 
     {$name} has been designated as the primary landing zone.
+
+rmc-announcement-lz-designated-overlay = {$name} has been designated as the primary landing zone.
 
 rmc-announcement-ares-online = [color=#CECECE][font size=16][bold]ARES Online[/bold][/font][/color][color=red][font size=16][bold]
 

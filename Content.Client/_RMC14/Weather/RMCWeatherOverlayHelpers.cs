@@ -33,21 +33,19 @@ public static class RMCWeatherOverlayHelpers
     {
         context = default;
         var overlay = RMCWeatherScreenOverlay.None;
+        // Stories-ZLevels-Start
         var zLevels = entity.System<Content.Shared._Stories.ZLevels.Core.EntitySystems.SharedZLevelsSystem>();
         var mapEnt = entity.System<SharedMapSystem>().GetMapOrInvalid(mapId);
 
         var query = entity.EntityQueryEnumerator<RMCWeatherCycleComponent, TransformComponent>();
         while (query.MoveNext(out _, out var cycle, out var xform))
         {
-            // Stories-ZLevels-Start
             if (cycle.State != RMCWeatherCycleState.Running ||
                 cycle.CurrentScreenOverlay == RMCWeatherScreenOverlay.None ||
                 xform.MapUid is not { } cycleMapUid)
-            // Stories-ZLevels-End
             {
                 continue;
             }
-            // Stories-ZLevels-Start
 
             if (xform.MapID != mapId && !IsSameMapOrZNetwork(zLevels, mapEnt, cycleMapUid))
                 continue;
@@ -66,6 +64,7 @@ public static class RMCWeatherOverlayHelpers
         return true;
     }
 
+    // Stories-ZLevels-Start
     private static bool IsSameMapOrZNetwork(Content.Shared._Stories.ZLevels.Core.EntitySystems.SharedZLevelsSystem zLevels, EntityUid map1, EntityUid map2)
     {
         if (map1 == map2)
@@ -79,6 +78,7 @@ public static class RMCWeatherOverlayHelpers
 
         return false;
     }
+    // Stories-ZLevels-End
 
     public static RMCWeatherScreenOverlay GetCurrentMapOverlay(IEntityManager entity, MapId mapId)
     {

@@ -36,9 +36,10 @@ public sealed class XenoAnnounceSystem : SharedXenoAnnounceSystem
         SoundSpecifier? sound = null,
         PopupType? popup = null,
         bool needsQueen = false,
+        RMCAnnouncementOverlay? overlay = null,
         bool includeGhosts = true)
     {
-        base.Announce(source, filter, message, wrapped, sound, popup, needsQueen, includeGhosts);
+        base.Announce(source, filter, message, wrapped, sound, popup, needsQueen, overlay, includeGhosts);
 
         if (needsQueen)
         {

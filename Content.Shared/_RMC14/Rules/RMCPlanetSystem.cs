@@ -20,15 +20,15 @@ namespace Content.Shared._RMC14.Rules;
 
 public sealed partial class RMCPlanetSystem : EntitySystem // Stories-ZLevels
 {
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedRMCPowerSystem _rmcPower = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private MapLoaderSystem _mapLoader = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedRMCPowerSystem _rmcPower = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private int _coordinateVariance;
     private float _hijackSongGain;
@@ -173,6 +173,22 @@ public sealed partial class RMCPlanetSystem : EntitySystem // Stories-ZLevels
         return false;
     }
 
+    public bool TryPlanetToCoordinates(Vector2i coordinates, MapId mapId, out MapCoordinates mapCoordinates)
+    {
+        var planets = EntityQueryEnumerator<RMCPlanetComponent, TransformComponent>();
+        while (planets.MoveNext(out _, out var planet, out var xform))
+        {
+            if (xform.MapID != mapId)
+                continue;
+
+            mapCoordinates = new MapCoordinates(coordinates - planet.Offset, mapId);
+            return true;
+        }
+
+        mapCoordinates = default;
+        return false;
+    }
+
     public bool TryPlanetToCoordinates(Vector2i coordinates, out MapCoordinates mapCoordinates)
     {
         return TryPlanetToCoordinates(coordinates, 0, out mapCoordinates); // Stories-ZLevels
@@ -184,7 +200,7 @@ public sealed partial class RMCPlanetSystem : EntitySystem // Stories-ZLevels
         var allPlanets = ImmutableArray.CreateBuilder<EntProtoId<RMCPlanetMapPrototypeComponent>>(); // Stories-PlanetPoolFix
         foreach (var entity in _prototypes.EnumeratePrototypes<EntityPrototype>())
         {
-            if (!entity.TryGetComponent(out RMCPlanetMapPrototypeComponent? planetMapPrototype, _compFactory))
+            if (!entity.TryComp(out RMCPlanetMapPrototypeComponent? planetMapPrototype, _compFactory))
                 continue;
 
             // Stories-PlanetPoolFix-Start
@@ -248,13 +264,9 @@ public sealed partial class RMCPlanetSystem : EntitySystem // Stories-ZLevels
         if (!_mapLoader.TryLoadMap(path, out var map, out _, options))
             return null;
 
-        foreach (var entity in EntityManager.AllEntities<RMCPlanetComponent>())
+        foreach (var entity in EntityManager.AllEntities<RMCPlanetComponent>().ToArray())
         {
             RemComp<RMCPlanetComponent>(entity);
-        }
-
-        foreach (var entity in EntityManager.AllEntities<TacticalMapComponent>())
-        {
             RemComp<TacticalMapComponent>(entity);
         }
 

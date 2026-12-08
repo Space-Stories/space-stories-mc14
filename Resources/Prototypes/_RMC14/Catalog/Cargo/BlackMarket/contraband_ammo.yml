@@ -94,13 +94,13 @@
         blackMarket: true
         blackMarketCost: 9
         blackMarketHeat: 1
-        crate: RMCMagazineRifleM16
+        crate: RMCMagazineRifleCR16
       - cost: 0
         unit: true
         blackMarket: true
         blackMarketCost: 100
         blackMarketHeat: 5
-        crate: RMCBoxMagazineRifleM16
+        crate: RMCBoxMagazineRifleCR16
 
       - cost: 0
         unit: true

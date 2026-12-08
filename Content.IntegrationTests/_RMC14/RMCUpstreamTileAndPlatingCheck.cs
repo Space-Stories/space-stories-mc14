@@ -80,14 +80,12 @@ public sealed class RMCUpstreamTileAndPlatingCheck
                         {
                             var tileErrorsBefore = new HashSet<string>();
                             var tileErrorsAfter = new HashSet<string>();
-                            sMapLoaderSystem.TryLoadGeneric(new ResPath(file), out var map, out var grids, mapLoadOpts);
-                            // Stories-IntegrationTestsOOM-Start
+                            if (!sMapLoaderSystem.TryLoadGeneric(new ResPath(file), out var loaded, mapLoadOpts))
+                                continue;
+
                             try
                             {
-                            // Stories-IntegrationTestsOOM-End
-                                if (grids == null)
-                                    continue;
-                                foreach (var grid in grids)
+                                foreach (var grid in loaded.Grids)
                                 {
                                     var allTiles = sMapSystem.GetAllTiles(grid, grid.Comp);
                                     foreach (var tile in allTiles)
@@ -97,7 +95,6 @@ public sealed class RMCUpstreamTileAndPlatingCheck
                                             tileErrorsBefore.Add(tile.GridIndices.ToString());
                                             continue;
                                         }
-
                                         sTileSystem.PryTile(tile);
                                         if (!sMapSystem.TryGetTile(grid, tile.GridIndices, out var priedTile))
                                             continue;
@@ -108,47 +105,33 @@ public sealed class RMCUpstreamTileAndPlatingCheck
                                         }
                                     }
                                 }
-
-                                if (tileErrorsBefore.Count == 0 && tileErrorsAfter.Count == 0)
-                                    continue;
-
-                                var msg = $"For {file} found:";
-                                if (tileErrorsBefore.Count > 0)
-                                {
-                                    msg +=
-                                        ("\nUpstream Plating was used (use [self gridtile tiletype:FromProtoId \"Plating\" replacetile:FromProtoId \"CMFloorPlating\"] over the grid to fix this issue.)");
-                                }
-
-                                if (tileErrorsAfter.Count > 0)
-                                {
-                                    msg +=
-                                        ($"\nupstream tiles or improperly parented tiles at \n{string.Join("\n", tileErrorsAfter)}\n");
-                                }
-
-                                Assert.Fail(msg);
-                            // Stories-IntegrationTestsOOM-Start
                             }
                             finally
                             {
-                                if (grids != null)
+                                foreach (var root in loaded.RootNodes)
                                 {
-                                    foreach (var grid in grids)
-                                    {
-                                        if (!server.EntMan.Deleted(grid))
-                                            server.EntMan.DeleteEntity(grid);
-                                    }
-                                }
-
-                                if (map != null)
-                                {
-                                    foreach (var loadedMap in map)
-                                    {
-                                        if (!server.EntMan.Deleted(loadedMap))
-                                            server.EntMan.DeleteEntity(loadedMap);
-                                    }
+                                    if (server.EntMan.EntityExists(root))
+                                        server.EntMan.DeleteEntity(root);
                                 }
                             }
-                            // Stories-IntegrationTestsOOM-End
+
+                            if (tileErrorsBefore.Count == 0 && tileErrorsAfter.Count == 0)
+                                continue;
+
+                            var msg = $"For {file} found:";
+                            if (tileErrorsBefore.Count > 0)
+                            {
+                                msg +=
+                                    ("\nUpstream Plating was used (use [self gridtile tiletype:FromProtoId \"Plating\" replacetile:FromProtoId \"CMFloorPlating\"] over the grid to fix this issue.)");
+                            }
+
+                            if (tileErrorsAfter.Count > 0)
+                            {
+                                msg +=
+                                    ($"\nupstream tiles or improperly parented tiles at \n{string.Join("\n", tileErrorsAfter)}\n");
+                            }
+
+                            Assert.Fail(msg);
                         }
                     }
                 );
