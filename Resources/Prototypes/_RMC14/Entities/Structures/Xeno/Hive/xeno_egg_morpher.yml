@@ -61,9 +61,11 @@
       enum.XenoParasiteGhostUI.Key:
         type: XenoParasiteGhostBui
         requireInputValidation: false
-  - type: RMCAlternateSprite
-    normalSprite: _RMC14/Structures/Xenos/hive_structures.rsi
-    alternateSprite: _RMC14/Structures/Xenos/hive_structures_old.rsi
+  # Stories-Parity-Start
+  # - type: RMCAlternateSprite
+  #   normalSprite: _RMC14/Structures/Xenos/hive_structures.rsi
+  #   alternateSprite: _RMC14/Structures/Xenos/hive_structures_old.rsi
+  # Stories-Parity-End
   - type: TacticalMapTracked
     factions: [RMCXeno]
   - type: TacticalMapIcon
