@@ -34,7 +34,6 @@ ent-RMCGunRackKP71EmptyPVE = оружейная стойка KP-71
 ent-RMCGunRackKP71FilledPVE = { ent-RMCGunRackKP71EmptyPVE }
     .desc = { ent-RMCGunRackKP71EmptyPVE.desc }
     .suffix = KP-71, Заполненная, PVE
-
 ent-RMCGunRackL90A1Empty = оружейная стойка L90A1
     .desc = Большая, прочная стойка, предназначенная для хранения винтовок L90A1 — запертых, заряженных, готовых к стрельбе в любой момент. Официально законодательство не рекомендует такую ​​практику, но это не мешает многим оружейным складам хранить свои винтовки в таком состоянии.
     .suffix = L90A1, Пустой
