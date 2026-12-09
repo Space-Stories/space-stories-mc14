@@ -28,3 +28,4 @@ rmc-fishing-spear-success-water = Вы быстро протыкаете вод�
 rmc-fishing-spear-fail-xeno = Мы ничего не поймали!
 rmc-fishing-spear-success-hand-xeno = Мы быстро вытаскиваем { $item } хвостом!
 rmc-fishing-spear-success-water-xeno = Мы быстро бьём по воде, и { $item } всплывает на поверхность!
+

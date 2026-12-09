@@ -21,7 +21,7 @@ rmc-payload-deployment-manifest-summary = { $manifest }: { $payload } сущно
 rmc-payload-deployment-result-success = Успешно подготовлено { $manifests ->
     [one] один манифест развёртывания
     [few] { $manifests } манифеста развёртывания
-   *[other] { $manifests } манифестов развёртывания
+    *[other] { $manifests } манифестов развёртывания
 }.
 rmc-payload-deployment-result-invalid-payload = { $manifest } содержит недопустимую или недоступную сущность груза.
 rmc-payload-deployment-result-invalid-prototype = { $manifest } содержит недопустимый прототип для этого типа доставки.
@@ -38,6 +38,7 @@ rmc-payload-deployment-cancel = Отмена
 rmc-payload-deployment-cross-map-title = Добавить груз с другой карты
 rmc-payload-deployment-cross-map-text = Одна или несколько выбранных ближайших сущностей записаны на другой карте, отличной от вашего текущего местоположения. Всё равно добавить их?
 rmc-payload-deployment-add-anyway = Всё равно добавить
+
 rmc-payload-deployment-payload-sources = Источники груза
 rmc-payload-deployment-nearby-tab = Рядом
 rmc-payload-deployment-player-tab = Под управлением игроков
@@ -66,7 +67,7 @@ rmc-payload-deployment-landing-radius = Радиус зоны посадки
 rmc-payload-deployment-landing-tiles = { $tiles ->
     [one] 1 клетка
     [few] { $tiles } клетки
-   *[other] { $tiles } клеток
+    *[other] { $tiles } клеток
 }
 rmc-payload-deployment-ignore-paradrop-restrictions = Игнорировать ограничения зоны десантирования
 rmc-payload-deployment-ignore-paradrop-restrictions-tooltip = Разрешает зоны с крышей или ограниченные зоны, но по-прежнему отклоняет космос и физически заблокированные клетки.

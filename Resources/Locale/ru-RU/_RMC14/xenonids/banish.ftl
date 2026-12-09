@@ -28,7 +28,7 @@ rmc-readmit-option-wait = { $name } (ждать ещё { $minutes } мин)
 rmc-readmit-wait = Вы должны подождать ещё { $minutes } { $minutes ->
     [one] минуту
     [few] минуты
-   *[other] минут
+    *[other] минут
 }, прежде чем сможете вернуть этого ксеноморфа.
 rmc-readmit-not-banished = Этот ксеноморф не изгнан.
 rmc-readmit-dead = Вы не можете вернуть мёртвого ксеноморфа.

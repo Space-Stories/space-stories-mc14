@@ -77,16 +77,16 @@ rmc-xeno-evolution-failed-queen-exists = В улье уже есть Корол�
 rmc-xeno-evolution-failed-queen-requirement-minutes = Мы ещё не доказали, что достойны вести улей. Любой сможет откликнуться на зов через { $minutes } { $minutes ->
     [one] минуту
     [few] минуты
-   *[other] минут
+    *[other] минут
 } и { $seconds } { $seconds ->
     [one] секунду
     [few] секунды
-   *[other] секунд
+    *[other] секунд
 }, если никто другой этого не сделает.
 rmc-xeno-evolution-failed-queen-requirement-seconds = Мы ещё не доказали, что достойны вести улей. Любой сможет откликнуться на зов через { $seconds } { $seconds ->
     [one] секунду
     [few] секунды
-   *[other] секунд
+    *[other] секунд
 }, если никто другой этого не сделает.
 rmc-xeno-evolution-failed-not-enough-points = Нам нужно больше материала эволюции.
 rmc-xeno-evolution-start-self = Мы начинаем скручиваться и деформироваться.
