@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseAction
   id: ActionXenocultHivemind
-  name: xenocult-action-hivemind-name
-  description: xenocult-action-hivemind-description
+  name: Speak to the Hive
+  description: Send a telepathic message to your hive.
   components:
   - type: Action
     icon:
@@ -14,8 +14,8 @@
 - type: entity
   parent: BaseAction
   id: ActionXenocultObtainEquipment
-  name: xenocult-action-equipment-name
-  description: xenocult-action-equipment-description
+  name: Reveal the Cult
+  description: Don the cult's robes and reveal your allegiance. This cannot be undone.
   components:
   - type: Action
     icon:
@@ -27,8 +27,8 @@
 - type: entity
   parent: BaseAction
   id: ActionXenocultConvert
-  name: xenocult-action-convert-name
-  description: xenocult-action-convert-description
+  name: Convert
+  description: Attempt to convert a nearby unshielded humanoid. The ritual takes five seconds and is interrupted by movement or damage.
   components:
   - type: Action
     icon:
@@ -44,8 +44,8 @@
 - type: entity
   parent: BaseAction
   id: ActionXenocultPsychicStun
-  name: xenocult-action-psychic-stun-name
-  description: xenocult-action-psychic-stun-description
+  name: Psychic Stun
+  description: Stun a visible humanoid with a psychic pulse.
   components:
   - type: Action
     useDelay: 40
@@ -62,8 +62,8 @@
 - type: entity
   parent: BaseAction
   id: ActionXenocultToggleSlashing
-  name: xenocult-action-toggle-slashing-name
-  description: xenocult-action-toggle-slashing-description
+  name: Toggle Restricted Slashing
+  description: Allow or forbid the hive's xenomorphs from attacking cult members.
   components:
   - type: Action
     icon:

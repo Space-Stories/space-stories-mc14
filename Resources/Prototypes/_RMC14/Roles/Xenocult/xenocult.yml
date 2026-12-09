@@ -38,7 +38,7 @@
 - type: entity
   parent: BaseMindRoleAntag
   id: MindRoleXenocultLeader
-  name: xenocult-role-leader
+  name: Xenocult Leader
   components:
   - type: MindRole
     antagPrototype: XenocultLeader
@@ -48,7 +48,7 @@
 - type: entity
   parent: BaseMindRoleAntag
   id: MindRoleXenocultist
-  name: xenocult-role-member
+  name: Xenocultist
   components:
   - type: MindRole
     antagPrototype: Xenocultist

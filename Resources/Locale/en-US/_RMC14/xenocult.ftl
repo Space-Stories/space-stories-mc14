@@ -1,5 +1,3 @@
-xenocult-role-leader = Xenocult Leader
-xenocult-role-member = Xenocultist
 xenocult-round-end-name = Xenocult
 role-subtype-xenocult-leader = Xenocult Leader
 role-subtype-xenocultist = Xenocultist
@@ -9,16 +7,18 @@ roles-antag-xenocult-leader-objective = Lead the cult, obey the Queen, and help 
 roles-antag-xenocultist-name = Xenocultist
 roles-antag-xenocultist-objective = Help the hive, obey the cult leader and Queen, and undermine the station.
 
-xenocult-action-hivemind-name = Speak to the Hive
-xenocult-action-hivemind-description = Send a telepathic message to your hive.
-xenocult-action-equipment-name = Reveal the Cult
-xenocult-action-equipment-description = Don the cult's robes and reveal your allegiance. This cannot be undone.
-xenocult-action-convert-name = Convert
-xenocult-action-convert-description = Attempt to convert a nearby unshielded humanoid. The ritual takes five seconds and is interrupted by movement or damage.
-xenocult-action-psychic-stun-name = Psychic Stun
-xenocult-action-psychic-stun-description = Stun a visible humanoid with a psychic pulse.
-xenocult-action-toggle-slashing-name = Toggle Restricted Slashing
-xenocult-action-toggle-slashing-description = Allow or forbid the hive's xenomorphs from attacking cult members.
+ent-MindRoleXenocultLeader = Xenocult Leader
+ent-MindRoleXenocultist = Xenocultist
+ent-ActionXenocultHivemind = Speak to the Hive
+    .desc = Send a telepathic message to your hive.
+ent-ActionXenocultObtainEquipment = Reveal the Cult
+    .desc = Don the cult's robes and reveal your allegiance. This cannot be undone.
+ent-ActionXenocultConvert = Convert
+    .desc = Attempt to convert a nearby unshielded humanoid. The ritual takes five seconds and is interrupted by movement or damage.
+ent-ActionXenocultPsychicStun = Psychic Stun
+    .desc = Stun a visible humanoid with a psychic pulse.
+ent-ActionXenocultToggleSlashing = Toggle Restricted Slashing
+    .desc = Allow or forbid the hive's xenomorphs from attacking cult members.
 
 xenocult-hivemind-prompt = What do you send to the hive?
 xenocult-hivemind-message = [color=#a0c84b][bold]{ $speaker } (Hivemind):[/bold] { $message }[/color]
