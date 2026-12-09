@@ -9,4 +9,4 @@ ent-RMCRandomHumanoidContractorCovertHeavyHAR = { ent-RMCRandomHumanoidContracto
     .suffix = Спавнер, Игрок, Дружественный, Под прикрытием, M54CE2
 ent-RMCRandomHumanoidContractorCovertHeavyM60 = { ent-RMCRandomHumanoidContractorCovertHeavy }
     .desc = { ent-RMCRandomHumanoidContractorCovertHeavy.desc }
-    .suffix = Спавнер, Игрок, FrieДружественныйndly, Под прикрытием, M60
+    .suffix = Спавнер, Игрок, Дружественный, Под прикрытием, M60

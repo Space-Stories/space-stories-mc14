@@ -1,2 +1,2 @@
-ent-RMCCryoCell = cryo cell
-    .desc = A donation from the old A.W. project, using cryogenic technology. It slowly heals whoever is inside the tube.
+ent-RMCCryoCell = криокапсула
+    .desc = Пожертвование со старого проекта A.W., использующее криогенные технологии. Постепенно лечит того, кто находится внутри капсулы.

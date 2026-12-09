@@ -1,5 +1,5 @@
-ent-RMCPlanter = бетонный сажатель
-    .desc = Декоративная бетонная плантация.
-ent-RMCPlanterAlt = concrete planter
-    .desc = A decorative concrete planter.
-    .suffix = Alt
+ent-RMCPlanter = бетонная клумба
+    .desc = Декоративная бетонная клумба.
+ent-RMCPlanterAlt = бетонная клумба
+    .desc = Декоративная бетонная клумба.
+    .suffix = Альт.
