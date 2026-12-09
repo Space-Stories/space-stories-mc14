@@ -1,0 +1,76 @@
+- type: antag
+  id: XenocultLeader
+  name: roles-antag-xenocult-leader-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-xenocult-leader-objective
+  isCM: true
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 108000 # 30 hours
+  - !type:TotalJobsTimeRequirement
+    group: CMJobsXeno
+    time: 72000 # 20 hours
+  - !type:DepartmentTimeRequirement
+    department: CMSquad
+    time: 54000 # 15 hours
+  - !type:DepartmentTimeRequirement
+    department: CMCommand
+    time: 18000 # 5 hours
+
+- type: antag
+  id: Xenocultist
+  name: roles-antag-xenocultist-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-xenocultist-objective
+  isCM: true
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 108000 # 30 hours
+  - !type:TotalJobsTimeRequirement
+    group: CMJobsXeno
+    time: 54000 # 15 hours
+  - !type:DepartmentTimeRequirement
+    department: CMSquad
+    time: 36000 # 10 hours
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleXenocultLeader
+  name: xenocult-role-leader
+  components:
+  - type: MindRole
+    antagPrototype: XenocultLeader
+    roleType: TeamAntagonist
+    subtype: role-subtype-xenocult-leader
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleXenocultist
+  name: xenocult-role-member
+  components:
+  - type: MindRole
+    antagPrototype: Xenocultist
+    roleType: TeamAntagonist
+    subtype: role-subtype-xenocultist
+
+- type: entity
+  parent: ClothingOuterRobesCult
+  id: ClothingOuterArmorXenocult
+  name: xenocult robes
+  description: Robes worn by those who have pledged themselves to the hive.
+  components:
+  - type: SelfUnremovableClothing
+  - type: Unremoveable
+    deleteOnDrop: false
+
+- type: entity
+  parent: ClothingHeadHatHoodCulthood
+  id: ClothingHeadHatXenocultHood
+  name: xenocult hood
+  description: A hood that hides the identity of a servant of the hive.
+  components:
+  - type: SelfUnremovableClothing
+  - type: Unremoveable
+    deleteOnDrop: false

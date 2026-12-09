@@ -1,0 +1,73 @@
+- type: entity
+  parent: BaseAction
+  id: ActionXenocultHivemind
+  name: xenocult-action-hivemind-name
+  description: xenocult-action-hivemind-description
+  components:
+  - type: Action
+    icon:
+      sprite: _Stories/Actions/xenocult_actions.rsi
+      state: speak_in_hivemind
+  - type: InstantAction
+    event: !type:XenocultHivemindActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenocultObtainEquipment
+  name: xenocult-action-equipment-name
+  description: xenocult-action-equipment-description
+  components:
+  - type: Action
+    icon:
+      sprite: _Stories/Actions/xenocult_actions.rsi
+      state: obtain_equipment
+  - type: InstantAction
+    event: !type:XenocultObtainEquipmentActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenocultConvert
+  name: xenocult-action-convert-name
+  description: xenocult-action-convert-description
+  components:
+  - type: Action
+    icon:
+      sprite: _Stories/Actions/xenocult_actions.rsi
+      state: convert
+  - type: TargetAction
+    range: 2
+    checkCanAccess: false
+    deselectOnMiss: false
+  - type: EntityTargetAction
+    event: !type:XenocultConvertActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenocultPsychicStun
+  name: xenocult-action-psychic-stun-name
+  description: xenocult-action-psychic-stun-description
+  components:
+  - type: Action
+    useDelay: 40
+    icon:
+      sprite: _Stories/Actions/xenocult_actions.rsi
+      state: psychic_stun
+  - type: TargetAction
+    range: 6
+    checkCanAccess: false
+    deselectOnMiss: false
+  - type: EntityTargetAction
+    event: !type:XenocultPsychicStunActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenocultToggleSlashing
+  name: xenocult-action-toggle-slashing-name
+  description: xenocult-action-toggle-slashing-description
+  components:
+  - type: Action
+    icon:
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: xeno_lead
+  - type: InstantAction
+    event: !type:XenocultToggleSlashingActionEvent

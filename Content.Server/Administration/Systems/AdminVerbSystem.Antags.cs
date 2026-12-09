@@ -1,12 +1,18 @@
 using Content.Server.Antag;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules.Components;
+// Stories-Xenocult-Start
+using Content.Server._RMC14.Xenocult;
+// Stories-Xenocult-End
 using Content.Server.Zombies;
 using Content.Shared.Administration;
 using Content.Server.Clothing.Systems;
 using Content.Shared.Database;
 using Content.Shared.Humanoid;
 using Content.Shared.Mind.Components;
+// Stories-Xenocult-Start
+using Content.Shared.Popups;
+// Stories-Xenocult-End
 using Content.Shared.Roles;
 using Content.Shared.Verbs;
 using Robust.Shared.Player;
@@ -21,6 +27,9 @@ public sealed partial class AdminVerbSystem
     [Dependency] private ZombieSystem _zombie = default!;
     [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private OutfitSystem _outfit = default!;
+    // Stories-Xenocult-Start
+    [Dependency] private XenocultSystem _xenocult = default!;
+    // Stories-Xenocult-End
 
     private static readonly EntProtoId DefaultTraitorRule = "Traitor";
     private static readonly EntProtoId DefaultInitialInfectedRule = "Zombie";
@@ -176,5 +185,37 @@ public sealed partial class AdminVerbSystem
 
         if (HasComp<HumanoidAppearanceComponent>(args.Target)) // only humanoids can be cloned
             args.Verbs.Add(paradox);
+
+        // Stories-Xenocult-Start
+        var cultLeaderName = Loc.GetString("admin-verb-text-make-xenocult-leader");
+        args.Verbs.Add(new Verb
+        {
+            Text = cultLeaderName,
+            Category = VerbCategory.Antag,
+            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/Interface/Misc/job_icons.rsi"), "InitialInfected"),
+            Act = () =>
+            {
+                if (!_xenocult.TryAssign(args.Target, true))
+                    _popupSystem.PopupEntity(Loc.GetString("xenocult-admin-assignment-failed"), args.User, PopupType.MediumCaution);
+            },
+            Impact = LogImpact.High,
+            Message = cultLeaderName,
+        });
+
+        var cultistName = Loc.GetString("admin-verb-text-make-xenocultist");
+        args.Verbs.Add(new Verb
+        {
+            Text = cultistName,
+            Category = VerbCategory.Antag,
+            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/Interface/Misc/job_icons.rsi"), "InitialInfected"),
+            Act = () =>
+            {
+                if (!_xenocult.TryAssign(args.Target, false))
+                    _popupSystem.PopupEntity(Loc.GetString("xenocult-admin-assignment-failed"), args.User, PopupType.MediumCaution);
+            },
+            Impact = LogImpact.High,
+            Message = cultistName,
+        });
+        // Stories-Xenocult-End
     }
 }
