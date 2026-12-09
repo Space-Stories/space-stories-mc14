@@ -9,6 +9,10 @@ roles-antag-xenocultist-objective = Помогайте улью, подчиня�
 
 ent-MindRoleXenocultLeader = Лидер ксенокульта
 ent-MindRoleXenocultist = Ксенокультист
+ent-ClothingOuterArmorXenocult = Роба ксенокультиста
+    .desc = Одеяние тех, кто поклялся служить улью.
+ent-ClothingOuterArmorXenocultLeader = Роба лидера ксенокульта
+    .desc = Усиленное одеяние лидера ксенокульта.
 ent-ActionXenocultHivemind = Связь с ульем
     .desc = Отправить телепатическое сообщение своему улью.
 ent-ActionXenocultObtainEquipment = Раскрыть культ

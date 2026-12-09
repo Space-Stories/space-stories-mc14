@@ -9,6 +9,10 @@ roles-antag-xenocultist-objective = Help the hive, obey the cult leader and Quee
 
 ent-MindRoleXenocultLeader = Xenocult Leader
 ent-MindRoleXenocultist = Xenocultist
+ent-ClothingOuterArmorXenocult = Xenocultist robes
+    .desc = Robes worn by those who have pledged themselves to the hive.
+ent-ClothingOuterArmorXenocultLeader = Xenocult leader robes
+    .desc = Reinforced robes worn by the leader of the Xenocult.
 ent-ActionXenocultHivemind = Speak to the Hive
     .desc = Send a telepathic message to your hive.
 ent-ActionXenocultObtainEquipment = Reveal the Cult

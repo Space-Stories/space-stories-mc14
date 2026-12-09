@@ -55,15 +55,35 @@
     roleType: TeamAntagonist
     subtype: role-subtype-xenocultist
 
+# Stories-Xenocult-Start
 - type: entity
-  parent: ClothingOuterRobesCult
+  parent: RMCClothingPriestRobes
   id: ClothingOuterArmorXenocult
   name: xenocult robes
   description: Robes worn by those who have pledged themselves to the hive.
   components:
+  - type: CMArmor
+    melee: 10
+    bullet: 10
+    bio: 10
   - type: SelfUnremovableClothing
   - type: Unremoveable
     deleteOnDrop: false
+
+- type: entity
+  parent: ClothingOuterArmorXenocult
+  id: ClothingOuterArmorXenocultLeader
+  name: xenocult leader robes
+  description: Reinforced robes worn by the leader of the xenocult.
+  components:
+  - type: CMArmor
+    melee: 15
+    bullet: 20
+    bio: 20
+  - type: ClothingSpeedModifier
+    walkModifier: 0.91
+    sprintModifier: 0.91
+# Stories-Xenocult-End
 
 - type: entity
   parent: ClothingHeadHatHoodCulthood

@@ -41,6 +41,9 @@ public sealed class XenocultSystem : EntitySystem
     private static readonly EntProtoId ConvertAction = "ActionXenocultConvert";
     private static readonly EntProtoId PsychicStunAction = "ActionXenocultPsychicStun";
     private static readonly EntProtoId ToggleSlashingAction = "ActionXenocultToggleSlashing";
+    // Stories-Xenocult-Start
+    private static readonly EntProtoId CultLeaderRobe = "ClothingOuterArmorXenocultLeader";
+    // Stories-Xenocult-End
     private static readonly EntProtoId CultRobe = "ClothingOuterArmorXenocult";
     private static readonly EntProtoId CultHood = "ClothingHeadHatXenocultHood";
     private static readonly EntProtoId LeaderRole = "MindRoleXenocultLeader";
@@ -228,7 +231,10 @@ public sealed class XenocultSystem : EntitySystem
         if (args.Handled || ent.Comp.IsRevealed)
             return;
 
-        var robe = Spawn(CultRobe, Transform(ent).Coordinates);
+        // Stories-Xenocult-Start
+        var robePrototype = ent.Comp.IsLeader ? CultLeaderRobe : CultRobe;
+        var robe = Spawn(robePrototype, Transform(ent).Coordinates);
+        // Stories-Xenocult-End
         var hood = Spawn(CultHood, Transform(ent).Coordinates);
         EnsureComp<SelfUnremovableClothingComponent>(robe);
         EnsureComp<SelfUnremovableClothingComponent>(hood);
