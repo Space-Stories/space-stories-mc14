@@ -37,4 +37,4 @@ rmc-loadout-group-synthetic-suits = Костюмы синтетиков
 
 loadout-group-points-insufficient = Недостаточно очков!
 
-rmc-loadout-item-cost = { $cost }Оч | { $name }
+rmc-loadout-item-cost = { $cost } Очк. | { $name }

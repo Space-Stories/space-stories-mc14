@@ -42,7 +42,7 @@ ui-tactical-map-layer-show-tooltip = Показать этот слой
 
 ui-tactical-map-label-mode-heading = МЕТКИ
 ui-tactical-map-labels-mode-area = Зоны
-ui-tactical-map-labels-mode-tactical = Тактический
+ui-tactical-map-labels-mode-tactical = Тактика
 ui-tactical-map-labels-mode-all = Все
 ui-tactical-map-blip-size-label = Размер точек: { $size }x
 
@@ -80,7 +80,7 @@ ui-tactical-map-create-mortar = Установить миномёт
 ui-tactical-map-remove-mortar = Убрать миномёт
 
 ui-tactical-map-context-coords = Клетка: { $x }, { $y }
-ui-tactical-map-context-tactical-label = Тактический: { $label }
+ui-tactical-map-context-tactical-label = Тактика: { $label }
 ui-tactical-map-context-area-label = Зоны: { $label }
 ui-tactical-map-context-linked-lz = Связанная зона высадки: { $lz }
 
