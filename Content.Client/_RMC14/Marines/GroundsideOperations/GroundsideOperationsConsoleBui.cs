@@ -13,9 +13,9 @@ using Robust.Shared.Utility;
 namespace Content.Client._RMC14.Marines.GroundsideOperations;
 
 [UsedImplicitly]
-public sealed class GroundsideOperationsConsoleBui(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
+public sealed partial class GroundsideOperationsConsoleBui(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private GroundsideOperationsLandingZoneWindow? _landingZoneWindow;
     private GroundsideOperationsConsoleWindow? _window;
@@ -43,8 +43,9 @@ public sealed class GroundsideOperationsConsoleBui(EntityUid owner, Enum uiKey) 
         _window.HighCommandButton.OnPressed += _ => SendPredictedMessage(new GroundsideOperationsHighCommandMsg());
         _window.RedAlertButton.OnPressed += _ => ConfirmRedAlert();
         _window.GeneralQuartersButton.OnPressed += _ => ConfirmGeneralQuarters();
+        _window.DistressButton.OnPressed += _ =>
+            SendPredictedMessage(new MarineCommunicationsDistressBeaconMsg());
         _window.EvacuationButton.OnPressed += _ => ConfirmEvacuation();
-        _window.DistressButton.OnPressed += _ => SendPredictedMessage(new MarineCommunicationsDistressBeaconMsg());
         Refresh();
     }
 
@@ -107,7 +108,7 @@ public sealed class GroundsideOperationsConsoleBui(EntityUid owner, Enum uiKey) 
         GroundsideOperationsLandingZoneWindow window,
         IReadOnlyList<LandingZone> landingZones)
     {
-        window.LandingZonesContainer.DisposeAllChildren();
+        window.LandingZonesContainer.RemoveAllChildren();
         foreach (var landingZone in landingZones)
         {
             var button = new RMCCrtActionButton
@@ -144,26 +145,6 @@ public sealed class GroundsideOperationsConsoleBui(EntityUid owner, Enum uiKey) 
         _window.OrbitalSafetyStatus.SetMarkupPermissive(Loc.GetString(groundside.OrbitalSafetyEngaged
             ? "rmc-goc-ob-safety-engaged"
             : "rmc-goc-ob-safety-disengaged"));
-
-        _window.AntiAirSystemStatus.SetMarkupPermissive(Loc.GetString(
-            !groundside.HasAntiAirConsole
-                ? "rmc-goc-anti-air-unavailable"
-                : groundside.AntiAirDisabled
-                    ? "rmc-goc-anti-air-disabled"
-                    : "rmc-goc-anti-air-operational"));
-
-        var hasAntiAirTarget = groundside.HasAntiAirConsole &&
-                               !string.IsNullOrWhiteSpace(groundside.AntiAirProtectedZone);
-        _window.AntiAirTargetingStatus.SetMarkupPermissive(hasAntiAirTarget
-            ? Loc.GetString(
-                "rmc-goc-anti-air-target-selected",
-                ("zone", FormattedMessage.EscapeText(groundside.AntiAirProtectedZone!)))
-            : Loc.GetString("rmc-goc-anti-air-target-none"));
-
-        var antiAirEngaged = hasAntiAirTarget && !groundside.AntiAirDisabled;
-        _window.AntiAirCannonStatus.SetMarkupPermissive(Loc.GetString(antiAirEngaged
-            ? "rmc-goc-anti-air-engaged"
-            : "rmc-goc-anti-air-disengaged"));
     }
 
     private void RefreshTimeSensitive()
@@ -227,10 +208,7 @@ public sealed class GroundsideOperationsConsoleBui(EntityUid owner, Enum uiKey) 
 
         _window.SetButtonState(_window.EchoButton, !communications.CanCreateEcho);
         _window.DistressButton.Visible = communications.CanTransmitDistress;
-        _window.SetButtonState(
-            _window.DistressButton,
-            groundside.AlertLevel < RMCAlertLevels.Red,
-            iconState: RMCCrtIcons.Warning);
+        _window.SetButtonState(_window.DistressButton, !communications.DistressBeaconEnabled);
 
         var groundAnnouncementLeft = Remaining(communications.LastAnnouncement, communications.Cooldown);
         SetCooldownButton(

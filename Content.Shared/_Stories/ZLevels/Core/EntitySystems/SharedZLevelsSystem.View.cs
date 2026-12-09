@@ -23,12 +23,14 @@ public abstract partial class SharedZLevelsSystem
             return false;
 
         // Try exact tile first
-        if (_mapManager.TryFindGridAt(mapComp.MapId, worldPos, out gridUid, out grid))
+        if (_map.TryFindGridAt(mapComp.MapId, worldPos, out gridUid, out grid))
             return true;
 
         // Fall back to broadphase bounds so we find the grid even if this particular tile is empty!
         var box = Box2.CenteredAround(worldPos, new Vector2(1f, 1f));
-        foreach (var candidate in _mapManager.FindGridsIntersecting(mapComp.MapId, box))
+        var candidates = new List<Entity<MapGridComponent>>();
+        _map.FindGridsIntersecting(mapComp.MapId, box, ref candidates);
+        foreach (var candidate in candidates)
         {
             gridUid = candidate.Owner;
             grid = candidate;

@@ -97,6 +97,11 @@
         Tiger: sniperbarrel_t
   - type: RMCGunChamber
     enabled: false
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-m96s
+    whitelist:
+      components:
+      - Xeno
 
 - type: entity
   parent: BaseItem

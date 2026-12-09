@@ -100,11 +100,11 @@ public abstract partial class SharedZLevelsSystem
             return true;
 
         if (mapA == MapId.Nullspace || mapB == MapId.Nullspace ||
-            !_mapManager.MapExists(mapA) || !_mapManager.MapExists(mapB))
+            !_map.MapExists(mapA) || !_map.MapExists(mapB))
             return false;
 
-        var mapUidA = _mapManager.GetMapEntityId(mapA);
-        var mapUidB = _mapManager.GetMapEntityId(mapB);
+        var mapUidA = _map.GetMapOrInvalid(mapA);
+        var mapUidB = _map.GetMapOrInvalid(mapB);
         return TryGetZLevelOffset(mapUidA, mapUidB, out offset);
     }
 
@@ -130,10 +130,10 @@ public abstract partial class SharedZLevelsSystem
             return true;
 
         if (mapA == MapId.Nullspace || mapB == MapId.Nullspace ||
-            !_mapManager.MapExists(mapA) || !_mapManager.MapExists(mapB))
+            !_map.MapExists(mapA) || !_map.MapExists(mapB))
             return false;
 
-        return AreInSameNetwork(_mapManager.GetMapEntityId(mapA), _mapManager.GetMapEntityId(mapB));
+        return AreInSameNetwork(_map.GetMapOrInvalid(mapA), _map.GetMapOrInvalid(mapB));
     }
 
     /// <summary>

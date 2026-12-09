@@ -18,20 +18,20 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Sentry.Laptop;
 
-public abstract class SharedSentryLaptopSystem : EntitySystem
+public abstract partial class SharedSentryLaptopSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly AreaSystem _area = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] private readonly SharedDeviceLinkSystem _deviceLink = default!;
+    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly GunIFFSystem _iff = default!;
+    [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly RMCUserInterfaceSystem _rmcUI = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedSentryTargetingSystem _sentryTargeting = default!;
-    [Dependency] private readonly GunIFFSystem _iff = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly AreaSystem _area = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedDeviceLinkSystem _deviceLink = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
 
     private const float UpdateInterval = 1.0f;
 

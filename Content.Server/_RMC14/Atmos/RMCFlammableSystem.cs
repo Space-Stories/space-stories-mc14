@@ -12,14 +12,14 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._RMC14.Atmos;
 
-public sealed class RMCFlammableSystem : SharedRMCFlammableSystem
+public sealed partial class RMCFlammableSystem : SharedRMCFlammableSystem
 {
-    [Dependency] private readonly FlammableSystem _flammable = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private FlammableSystem _flammable = default!;
     // Stories-Ordnance-Start
-    [Dependency] private readonly SharedOnCollideSystem _onCollide = default!;
-    [Dependency] private readonly SharedPointLightSystem _pointLight = default!;
-    [Dependency] private readonly SharedRMCSpriteSystem _rmcSprite = default!;
+    [Dependency] private SharedOnCollideSystem _onCollide = default!;
+    [Dependency] private SharedPointLightSystem _pointLight = default!;
+    [Dependency] private SharedRMCSpriteSystem _rmcSprite = default!;
     // Stories-Ordnance-End
 
     public override bool Ignite(Entity<FlammableComponent?> flammable, int intensity, int duration, int? maxStacks, bool igniteDamage = true, DamageSpecifier? tileDamage = null)

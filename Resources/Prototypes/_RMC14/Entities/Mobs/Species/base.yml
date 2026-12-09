@@ -1,4 +1,4 @@
-- type: entity
+﻿- type: entity
   save: false
   parent: BaseMobSpecies
   id: RMCBaseMobSpeciesOrganic
@@ -72,6 +72,7 @@
         Bloodloss: -1
     damageBleedModifiers: CMBloodlossHuman
   - type: Woundable
+  - type: RMCBloodSplatterer
   - type: StatusEffects
     allowed:
     - Stun
@@ -306,12 +307,11 @@
   - type: Spottable
   - type: ActiveInputMover
   - type: DropItemsOnRest
+  - type: DropHeldOnDeadAttacked
+    whitelist:
+      components:
+      - Xeno
   - type: UserBlockShootingInsideContainers
-  - type: TacticalMapTracked
-    trackDead: true
-  - type: TacticalMapUser
-    actionId: RMCActionOpenTacticalMapMarine
-    marines: true
   - type: EmoteCooldown
   - type: FiremanCarriable
     # Stories-SynthHeavyGrab-Start
@@ -332,7 +332,6 @@
       components:
       - CanBeSupplyDropped
   - type: NewPlayerLabel
-  - type: MarineMapTracked
   - type: RMCSetPose
   - type: Evasion
   - type: CanBeFirePatted

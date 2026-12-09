@@ -24,7 +24,7 @@
     - CMXenoSentinel
     - CMXenoSpitter
     - CMXenoWarrior
-    - STXenoDespoiler
+    - RMCXenoDespoiler
 
 - type: entity
   id: CMJobsXenoDrones
@@ -53,4 +53,4 @@
     - CMXenoCrusher
     - CMXenoPraetorian
     - CMXenoRavager
-    - STXenoDespoiler
+    - RMCXenoDespoiler

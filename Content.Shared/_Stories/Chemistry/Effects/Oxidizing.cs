@@ -10,6 +10,8 @@ namespace Content.Shared._RMC14.Chemistry.Effects;
 [DataDefinition]
 public sealed partial class Oxidizing : RMCChemicalEffect, IExplosionModifierEffect
 {
+    public override string Abbreviation => "OXD";
+
     private static readonly ProtoId<DamageTypePrototype> HeatType = "Heat";
 
     protected override string ReagentEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)

@@ -632,6 +632,10 @@
         points: 15
       - id: RMCMagazinePistolHandcannonHIAP
         points: 20
+      - id: RMCMagazinePistolM1911HI
+        points: 15
+      - id: RMCMagazinePistolM1911HIAP
+        points: 20
     - name: Shotgun Ammunition
       entries:
       - id: RMCBoxShotgunBuckshot
@@ -1237,7 +1241,7 @@
       - CMChiefEngineer
       choices: { CMCombatHelmet: 1 }
       entries:
-      - id: RMCArmorHelmetM10SO
+      - id: RMCArmorHelmetM10CELO
       - id: CMArmorHelmetM10Tech
     - name: Mask
       jobs:
@@ -1274,8 +1278,11 @@
       - CMQuartermaster
       takeAll: CMStandard
       entries:
-      - id: RMCOuterClothingExternalWebbing
+      - id: CMHandsInsulated
+      - id: CMJumpsuitQM
+      - id: CMSatchelMarineTech
       - id: RMCQuartermasterJacket
+      - id: RMCOuterClothingExternalWebbing
     - name: Gloves
       jobs:
       - CMQuartermaster
@@ -1287,9 +1294,12 @@
       - CMQuartermaster
       choices: { CMHelmet: 1 }
       entries:
+      - id: RMCHeadCapQuartermaster
+        recommended: true
       - id: RMCHeadBeretQuartermaster
         recommended: true
       - id: CMHeadCapCargo
+        name: Cargo Cap
     - name: Personal Sidearm
       jobs:
       - CMQuartermaster
@@ -1310,7 +1320,7 @@
       takeAll: CMStandard
       entries:
       - id: RMCArmorM3SO
-      - id: RMCArmorHelmetM10SO
+      - id: RMCArmorHelmetM10CELO
       - id: CMBootsBlackFilled
     - name: Patches
       jobs:

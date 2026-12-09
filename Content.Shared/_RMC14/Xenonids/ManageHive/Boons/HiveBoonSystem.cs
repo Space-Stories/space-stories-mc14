@@ -1,4 +1,4 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 using System.Linq;
 using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.Atmos;
@@ -11,6 +11,7 @@ using Content.Shared._RMC14.GameTicking;
 using Content.Shared._RMC14.Map;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Marines.Announce;
+using Content.Shared._RMC14.PlayTimeTracking;
 using Content.Shared._RMC14.Repairable;
 using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Xenonids.Announce;
@@ -27,9 +28,8 @@ using Content.Shared.FixedPoint;
 using Content.Shared.GameTicking;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Popups;
-using Content.Shared.Roles;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
@@ -42,11 +42,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Xenonids.ManageHive.Boons;
 
-public sealed class HiveBoonSystem : EntitySystem
+public sealed partial class HiveBoonSystem : EntitySystem
 {
     [Dependency] private readonly SharedActionsSystem _action = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly AreaSystem _area = default!;
+    [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly IComponentFactory _compFactory = default!;
     [Dependency] private readonly IConfigurationManager _config = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
@@ -57,7 +58,6 @@ public sealed class HiveBoonSystem : EntitySystem
     [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly ISharedPlaytimeManager _playtime = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly IPrototypeManager _prototype = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
@@ -65,6 +65,7 @@ public sealed class HiveBoonSystem : EntitySystem
     [Dependency] private readonly SharedRMCGameTickerSystem _rmcGameTicker = default!;
     [Dependency] private readonly RMCMapSystem _rmcMap = default!;
     [Dependency] private readonly RMCPlanetSystem _rmcPlanet = default!;
+    [Dependency] private readonly SharedRMCPlayTimeManager _rmcPlaytime = default!;
     [Dependency] private readonly ISerializationManager _serialization = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedXenoAnnounceSystem _xenoAnnounce = default!;
@@ -93,9 +94,7 @@ public sealed class HiveBoonSystem : EntitySystem
 
     private EntityQuery<ExcludedFromKingVoteComponent> _excludedFromKingVoteQuery;
 
-    private readonly HashSet<ProtoId<PlayTimeTrackerPrototype>> _xenoJobs = new();
     private readonly HashSet<EntityUid> _fortifiedStructureHives = new();
-
     public override void Initialize()
     {
         _excludedFromKingVoteQuery = GetEntityQuery<ExcludedFromKingVoteComponent>();
@@ -557,13 +556,6 @@ public sealed class HiveBoonSystem : EntitySystem
 
     private void StartKingVote(Entity<HiveKingCocoonComponent> cocoon)
     {
-        _xenoJobs.Clear();
-        foreach (var prototype in _prototype.EnumeratePrototypes<PlayTimeTrackerPrototype>())
-        {
-            if (prototype.IsXeno)
-                _xenoJobs.Add(prototype.ID);
-        }
-
         var options = new List<DialogOption>();
         var canVoteList = new List<EntityUid>();
         var netCocoon = GetNetEntity(cocoon);
@@ -612,27 +604,16 @@ public sealed class HiveBoonSystem : EntitySystem
         }
 
         canVote = true;
-        IReadOnlyDictionary<string, TimeSpan> playTimes;
+
         try
         {
-            playTimes = _playtime.GetPlayTimes(xeno.Comp.PlayerSession);
+            if (_rmcPlaytime.GetTotalXenoPlaytime(xeno.Comp.PlayerSession) < _kingVoteCandidateTimeRequired)
+                return;
         }
         catch
         {
             return;
         }
-
-        var totalTime = TimeSpan.Zero;
-        foreach (var (jobId, jobTime) in playTimes)
-        {
-            if (!_xenoJobs.Contains(jobId))
-                continue;
-
-            totalTime += jobTime;
-        }
-
-        if (totalTime < _kingVoteCandidateTimeRequired)
-            return;
 
         canBeKing = true;
     }
@@ -704,7 +685,7 @@ public sealed class HiveBoonSystem : EntitySystem
     public void TryActivateBoon(Entity<ManageHiveComponent> manage, EntProtoId<HiveBoonDefinitionComponent> boon)
     {
         if (!_prototype.TryIndex(boon, out var boonProto) ||
-            !boonProto.TryGetComponent(out HiveBoonDefinitionComponent? boonComp, _compFactory))
+            !boonProto.TryComp(out HiveBoonDefinitionComponent? boonComp, _compFactory))
         {
             return;
         }
@@ -866,7 +847,7 @@ public sealed class HiveBoonSystem : EntitySystem
     private bool TryGetUnlockAt(Entity<HiveBoonsComponent> boons, EntProtoId<HiveBoonDefinitionComponent> boonId, out TimeSpan unlockAt)
     {
         if (!_prototype.TryIndex(boonId, out var boon) ||
-            !boon.TryGetComponent(out HiveBoonDefinitionComponent? boonComp, _compFactory))
+            !boon.TryComp(out HiveBoonDefinitionComponent? boonComp, _compFactory))
         {
             unlockAt = TimeSpan.Zero;
             return false;
@@ -895,7 +876,7 @@ public sealed class HiveBoonSystem : EntitySystem
         var boons = ImmutableArray.CreateBuilder<(EntityPrototype Prototype, HiveBoonDefinitionComponent Component)>();
         foreach (var prototype in _prototype.EnumeratePrototypes<EntityPrototype>())
         {
-            if (!prototype.TryGetComponent(out HiveBoonDefinitionComponent? comp, _compFactory))
+            if (!prototype.TryComp(out HiveBoonDefinitionComponent? comp, _compFactory))
                 continue;
 
             boons.Add((prototype, comp));
@@ -1225,6 +1206,8 @@ public sealed class HiveBoonSystem : EntitySystem
             var king = SpawnAtPosition(cocoonComp.Spawn, cocoonId.ToCoordinates());
             _hive.SetSameHive(cocoonId, king);
             EnsureComp<HiveConstructionSuppressAnnouncementsComponent>(cocoonId);
+            // Audio
+            _audio.PlayGlobal(cocoonComp.KingMusic, Filter.Broadcast(), true);
             QueueDel(cocoonId);
 
             foreach (var (user, _) in votes)

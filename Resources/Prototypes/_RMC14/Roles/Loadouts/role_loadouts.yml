@@ -52,6 +52,7 @@
   points: 7
   groups:
   - MarineLeatherBackpack
+  - FlightCrewPilotRMC
   - HeadwearRMC
   - EyewearRMC
   - MasksRMC
@@ -76,6 +77,7 @@
   points: 7
   groups:
   - MarineLeatherBackpack
+  - FlightCrewPilotRMC
   - HeadwearRMC
   - EyewearRMC
   - MasksRMC
@@ -761,6 +763,7 @@
   points: 7
   groups:
   - ExecutiveSecurityGuardBackpack
+  - BodyguardRoleSpecificRMC
   - HeadwearRMC
   - EyewearRMC
   - MasksRMC
@@ -834,16 +837,16 @@
   points: 7
   groups:
   - STSynthSpecializationRMC # Stories-SynthSpecialization
+  - SynthGenRMC
+  - SynthUniformRMC
+  - SynthUniformAccessoriesRMC
+  - SynthOuterwearRMC
   - SynthBackpackRMC
-  - SynthHeadwearRMC
-  - SynthGlassesRMC
-  - SynthMasksRMC
+  - HeadwearRMC
+  - MasksRMC
   - HelmetGarbsRMC
   - AccessoriesRMC
   - WatchesSynthRMC
-  - SynthUniformRMC
-  - SynthUniformAccessoriesRMC
-  - SynthSuitsRMC
   - PaperworkRMC
   - RecreationalRMC
   # - PlushiesRMC
@@ -924,6 +927,7 @@
   id: JobRMCSyntheticColony
   points: 7
   groups:
+  - SynthGenRMC
   - EyewearRMC
   - MasksRMC
   - PaperworkRMC

@@ -47,7 +47,6 @@
                 <crt:RMCCrtActionButton Name="LaunchAlarmButton" Access="Public" IconState="bullhorn"
                     MinHeight="28" IconSize="14" ContentMargin="7 3" TextFontSize="10" />
             </BoxContainer>
-
             <BoxContainer Name="AutopilotContainer" Access="Public" Orientation="Vertical"
                 SeparationOverride="4" Visible="False">
                 <crt:RMCCrtSeparator MinHeight="1" Margin="0 3" />

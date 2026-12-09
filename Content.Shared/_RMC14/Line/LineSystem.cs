@@ -26,18 +26,17 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Line;
 
-public sealed class LineSystem : EntitySystem
+public sealed partial class LineSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDirectionalAttackBlockSystem _directionalBlock = default!;
-    [Dependency] private readonly SharedEntityStorageSystem _entityStorage = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedZLevelsSystem _zLevels = default!; // Stories-ZLevels
+    [Dependency] private SharedDirectionalAttackBlockSystem _directionalBlock = default!;
+    [Dependency] private SharedEntityStorageSystem _entityStorage = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!; // Stories-ZLevels
 
     private static readonly ProtoId<TagPrototype> StructureTag = "Structure";
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
@@ -105,8 +104,8 @@ public sealed class LineSystem : EntitySystem
                 }
                 else
                 {
-                    var startMapUid = _mapManager.GetMapEntityId(startMapCoords.MapId);
-                    var endMapUid = _mapManager.GetMapEntityId(endMapCoords.MapId);
+                    var startMapUid = _mapSystem.GetMapOrInvalid(startMapCoords.MapId);
+                    var endMapUid = _mapSystem.GetMapOrInvalid(endMapCoords.MapId);
                     if (_zLevels.TryGetZLevelOffset(startMapUid, endMapUid, out var zOff))
                     {
                         if (zOff < 0 && _zLevels.IsTileTransparentOrEmpty(startMapUid, worldPos))
@@ -132,7 +131,7 @@ public sealed class LineSystem : EntitySystem
                 }
                 else
                 {
-                    var startMapUid = _mapManager.GetMapEntityId(startMapCoords.MapId);
+                    var startMapUid = _mapSystem.GetMapOrInvalid(startMapCoords.MapId);
                     if (!_zLevels.HasOpaqueAbove(worldPos, startMapUid) && _zLevels.TryMapUp(startMapUid, out var mapAbove))
                     {
                         hasTransitioned = true;
@@ -149,7 +148,7 @@ public sealed class LineSystem : EntitySystem
                 }
                 else
                 {
-                    var startMapUid = _mapManager.GetMapEntityId(startMapCoords.MapId);
+                    var startMapUid = _mapSystem.GetMapOrInvalid(startMapCoords.MapId);
                     if (_zLevels.IsTileTransparentOrEmpty(startMapUid, worldPos))
                     {
                         if (_zLevels.TryMapDown(startMapUid, out var mapBelow))
@@ -163,16 +162,16 @@ public sealed class LineSystem : EntitySystem
             }
 
             EntityUid? currentGridUid = null;
-            if (_mapManager.TryFindGridAt(currentMapId, worldPos, out var foundGridUid, out _))
+            if (_mapSystem.TryFindGridAt(currentMapId, worldPos, out var foundGridUid, out _))
             {
                 currentGridUid = foundGridUid;
             }
             else
             {
-                currentGridUid = _mapManager.GetMapEntityId(currentMapId);
+                currentGridUid = _mapSystem.GetMapOrInvalid(currentMapId);
             }
 
-            var center = _transform.ToCoordinates(currentGridUid.Value, new MapCoordinates(worldPos, currentMapId)).SnapToGrid(EntityManager, _mapManager);
+            var center = _transform.ToCoordinates(currentGridUid.Value, new MapCoordinates(worldPos, currentMapId)).SnapToGrid(EntityManager);
             if (center == lastCoords)
                 continue;
 
@@ -187,7 +186,7 @@ public sealed class LineSystem : EntitySystem
                         if (xo == 0 && yo == 0)
                             continue;
 
-                        var point = _transform.ToCoordinates(currentGridUid ?? _mapManager.GetMapEntityId(currentMapId), new MapCoordinates(worldPos + new Vector2(xo, yo), currentMapId)).SnapToGrid(EntityManager, _mapManager);
+                        var point = _transform.ToCoordinates(currentGridUid ?? _mapSystem.GetMapOrInvalid(currentMapId), new MapCoordinates(worldPos + new Vector2(xo, yo), currentMapId)).SnapToGrid(EntityManager);
                         coords.Add(point);
                     }
                 }
@@ -283,7 +282,7 @@ public sealed class LineSystem : EntitySystem
         }
 
         var indices = _mapSystem.TileIndicesFor(grid.Value, grid, coords);
-        var anchored = _mapSystem.GetAnchoredEntitiesEnumerator(grid.Value, grid, indices);
+        var anchored = _mapSystem.GetAnchoredEntities(grid.Value, grid, indices);
         while (anchored.MoveNext(out var uid))
         {
             if (_barricadeQuery.HasComp(uid))

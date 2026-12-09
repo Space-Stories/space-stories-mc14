@@ -44,7 +44,7 @@
         blackMarketHeat: 5
         crate: RMCCrateBlackMarketM16
         icon:
-          entity: WeaponRifleM16
+          entity: RMCWeaponRifleCR16
 
       - cost: 0
         blackMarket: true

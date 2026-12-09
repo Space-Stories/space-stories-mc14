@@ -94,6 +94,8 @@
         points: 10
       - id: RMCLaserDesignator
         points: 15
+      - id: RMCGlassesMedicalHUDGlassesOld
+        points: 15
     - name: Оптика Для Шлема
       entries:
       - id: RMCVisorMedical

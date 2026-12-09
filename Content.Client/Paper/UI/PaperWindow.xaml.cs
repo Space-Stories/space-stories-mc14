@@ -23,8 +23,8 @@ namespace Content.Client.Paper.UI
     {
         private PaperComponent.PaperBoundUserInterfaceState _currentState = default!;
         private string _currentRawText = string.Empty;
-        [Dependency] private readonly IInputManager _inputManager = default!;
-        [Dependency] private readonly IResourceCache _resCache = default!;
+        [Dependency] private IInputManager _inputManager = default!;
+        [Dependency] private IResourceCache _resCache = default!;
 
         public Color DefaultTextColor = new(25, 25, 25);
 
@@ -322,6 +322,12 @@ namespace Content.Client.Paper.UI
             var fm = new FormattedMessage();
             fm.AddMarkupPermissive(displayText);
             // Stories-PaperCheckFont-End
+
+            // size= on [bold], [mono] etc. would let players draw text at any size, [head] is the way to make text bigger
+            foreach (var node in fm.Nodes)
+            {
+                node.Attributes.Remove("size");
+            }
             WrittenTextLabel.SetMessage(fm, _allowedTags, DefaultTextColor);
             PaperContent.Margin = _originalContentMargin;
 
