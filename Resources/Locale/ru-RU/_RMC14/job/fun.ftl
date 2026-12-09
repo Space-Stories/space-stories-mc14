@@ -1,3 +1,3 @@
-rmc-job-name-santa = Santa
-rmc-job-description-santa = Jump down that chimney and deliver those presents, operation: merry x-mas is a go!
-rmc-name-santa-1 = Santa
+rmc-job-name-santa = Санта
+rmc-job-description-santa = Прыгай в этот дымоход и доставляй подарки, операция «Весёлое Рождество» начинается!
+rmc-name-santa-1 = Санта

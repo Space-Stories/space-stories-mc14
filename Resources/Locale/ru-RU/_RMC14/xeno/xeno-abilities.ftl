@@ -188,7 +188,7 @@ cm-pheromones-warding = Охрана
 cm-pheromones-frenzy = Буйство
 cm-xeno-pheromones-start = Вы начинаете излучать феромоны { $pheromones }
 cm-xeno-pheromones-stop = Вы прекращаете испускать феромоны
-rmc-xeno-pheromones-already = We are already emitting { $pheromones } pheromones!
+rmc-xeno-pheromones-already = Мы уже выделяем феромоны { $pheromones }!
 
 # Regurgitate
 cm-xeno-none-devoured = Вы никого не сожрали!

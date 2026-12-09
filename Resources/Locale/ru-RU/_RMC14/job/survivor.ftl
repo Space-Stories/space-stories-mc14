@@ -167,8 +167,8 @@ rmc-job-prefix-survivor-varadero-synth = КМП США СИН
 
 rmc-job-name-surivor-beach-bum = Пляжный бродяга
 
-rmc-job-name-survivor-varadero-radio-operator = Radio Operator
-rmc-job-prefix-survivor-varadero-radio-operator = UNMC RO
+rmc-job-name-survivor-varadero-radio-operator = Оператор радиосвязи
+rmc-job-prefix-survivor-varadero-radio-operator = КМП США ОПРС
 
 rmc-job-name-survivor-varadero-un-asst-rep = Помощник представителя США
 rmc-job-prefix-survivor-varadero-un-asst-rep = США ПОМ ПРЕД
@@ -284,7 +284,7 @@ rmc-job-prefix-fire-protection-specialist = СППБ
 
 rmc-job-name-survivor-soro-miner = Комбинат Цзюйтоу — Шахтёр
 
-rmc-job-name-survivor-halcyon-liaison = Halcyon — Corporate Liaison
+rmc-job-name-survivor-halcyon-liaison = Хальцион — Корпоративный Связной
 
 # Sorokyne SPP special forces insert survs
 
@@ -324,7 +324,7 @@ rmc-job-prefix-soro-spetsnaz-synth = B/SRU SYN
 
 # Trijent survs
 
-rmc-job-name-survivor-trijent-roughneck = Roughneck
+rmc-job-name-survivor-trijent-roughneck = Головорез
 
 rmc-job-name-survivor-trijent-chaplain = Капеллан Дамбы Триджент
 
@@ -371,7 +371,7 @@ rmc-job-prefix-trijent-spetsnaz-operator = D/SRU OPR
 
 rmc-job-prefix-trijent-spetsnaz-synth = D/SRU SYN
 
-rmc-job-name-trijent-spetsnaz-commander = Spetsnaz Commander
+rmc-job-name-trijent-spetsnaz-commander = Командир спецназа
 rmc-job-prefix-trijent-spetsnaz-commander = D/SRU CDR
 
 # Fiorina Science Annex Survs
@@ -598,7 +598,7 @@ rmc-job-greeting-shivas-panic-room-engineer = Вы — инженер в кол�
 
   Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
 
-rmc-job-name-survivor-corpse-colonial-division-manager = Colonial Division Manager
+rmc-job-name-survivor-corpse-colonial-division-manager = Менеджер колониального подразделения
 
 # Tyrargo Rift survs
 

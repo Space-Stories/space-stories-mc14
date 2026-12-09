@@ -7,11 +7,11 @@ rmc-ghost-role-information-bureau-marshal-description = Получите инс�
 rmc-ghost-role-information-bureau-observer-description = Наблюдайте и документируйте обращение с разумными существами на борту корабля ВКСШ. Убедитесь, что права разумных существ соблюдаются, и оказывайте медицинскую помощь при необходимости.
 rmc-ghost-role-information-icb-description = Надзирайте за торговыми операциями, следите за соблюдением правил и расследуйте потенциальную контрабанду или деятельность черного рынка. Вы должны сотрудничать с заместителями БКМ и обеспечивать соблюдение межзвездных торговых законов.
 
-rmc-ghost-name-bureau-marshal = Маршал Бюро (Дружелюбный)
+rmc-ghost-name-bureau-marshal = Маршал Бюро (Дружественный)
 rmc-job-name-bureau-marshal = Маршал Бюро
 rmc-job-prefix-bureau-marshal = Мар БКМ
 
-rmc-ghost-name-bureau-deputy = Заместитель Бюро (Дружелюбный)
+rmc-ghost-name-bureau-deputy = Заместитель Бюро (Дружественный)
 rmc-job-name-bureau-deputy = Заместитель Бюро
 rmc-job-prefix-bureau-deputy = Зам БКМ
 
@@ -41,14 +41,14 @@ rmc-job-prefix-bureau-riot-control-medical-technician = МТ БКМ
 rmc-job-name-bureau-riot-control-breaching-technician = Техник-взломщик БКМ
 rmc-job-prefix-bureau-riot-control-breaching-technician = ТВЗ БКМ
 
-rmc-ghost-name-bureau-observer = Наблюдатель за правами разумных существ (Дружелюбный)
+rmc-ghost-name-bureau-observer = Наблюдатель за правами разумных существ (Дружественный)
 rmc-job-name-bureau-observer = Наблюдатель за правами разумных существ
 rmc-job-prefix-bureau-observer = НПРС
 
-rmc-ghost-name-icb = Связной Бюро межзвездной торговли (Дружелюбный)
+rmc-ghost-name-icb = Связной Бюро межзвездной торговли (Дружественный)
 rmc-job-name-icb = Связной Бюро межзвездной торговли
 rmc-job-prefix-icb = СБМТ
 
-rmc-ghost-name-bureau-marksman = CMB Marksman (Friendly)
-rmc-job-name-bureau-marksman = CMB Marksman
-rmc-job-prefix-bureau-marksman = CMB MARK.
+rmc-ghost-name-bureau-marksman = Снайпер БКМ (Дружественный)
+rmc-job-name-bureau-marksman = Снайпер БКМ
+rmc-job-prefix-bureau-marksman = СНАЙП БКМ
