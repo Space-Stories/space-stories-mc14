@@ -3,9 +3,9 @@ role-subtype-xenocult-leader = Xenocult Leader
 role-subtype-xenocultist = Xenocultist
 
 roles-antag-xenocult-leader-name = Xenocult Leader
-roles-antag-xenocult-leader-objective = Lead the cult, obey the Queen, and help the hive undermine the station.
+roles-antag-xenocult-leader-objective = Lead the cult, obey the Queen, and help the hive disrupt Marine operations on the colony.
 roles-antag-xenocultist-name = Xenocultist
-roles-antag-xenocultist-objective = Help the hive, obey the cult leader and Queen, and undermine the station.
+roles-antag-xenocultist-objective = Help the hive, obey the cult leader and Queen, and disrupt Marine operations on the colony.
 
 ent-MindRoleXenocultLeader = Xenocult Leader
 ent-MindRoleXenocultist = Xenocultist
@@ -18,7 +18,7 @@ ent-ActionXenocultConvert = Convert
 ent-ActionXenocultPsychicStun = Psychic Stun
     .desc = Stun a visible humanoid with a psychic pulse.
 ent-ActionXenocultToggleSlashing = Toggle Restricted Slashing
-    .desc = Allow or forbid the hive's xenomorphs from attacking cult members.
+    .desc = Forbid or allow your hive's xenomorphs to slash cult members.
 
 xenocult-hivemind-prompt = What do you send to the hive?
 xenocult-hivemind-message = [color=#a0c84b][bold]{ $speaker } (Hivemind):[/bold] { $message }[/color]
@@ -35,8 +35,8 @@ xenocult-slashing-off = The hive may slash its cult servants again.
 xenocult-slashing-blocked = The hive forbids you from attacking its servants!
 xenocult-admin-assignment-failed = No living Queen's hive is available for this assignment, or this player is already a cult member.
 
-xenocult-leader-briefing = You lead the Xenocult. Serve the Queen, grow the hive, convert suitable station personnel, and undermine the station without exposing the cult before you are ready.
-xenocult-member-briefing = You are a Xenocultist. Help the hive, obey its leader and Queen, and work to undermine the station. Your telepathic channel is Hivemind.
+xenocult-leader-briefing = You lead the Xenocult. Serve the Queen, strengthen the hive, convert suitable colonists, and disrupt Marine operations on the colony without exposing the cult before you are ready.
+xenocult-member-briefing = You are a Xenocultist. Help the hive, obey its leader and Queen, and disrupt Marine operations on the colony. Your telepathic channel is Hivemind.
 
 admin-verb-text-make-xenocult-leader = Make Xenocult Leader
 admin-verb-text-make-xenocultist = Make Xenocultist

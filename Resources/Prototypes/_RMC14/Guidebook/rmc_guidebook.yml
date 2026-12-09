@@ -16,6 +16,7 @@
   - RMCGuideXenonidRoles
   - RMCGuideXenonidStructures
   - RMCGuideXenonidMap
+  - RMCGuideXenocult
   - RMCGuideFood
   - RMCChemicals
 
@@ -496,12 +497,20 @@
   name: rmc-guide-entry-xenonid-map-icons
   text: "/ServerInfo/Guidebook/_RMC14/Guides/Xenonid/RMCGuideXenonidMapIcons.xml"
 
+# Xenocult
+- type: guideEntry
+  parent: RMC
+  id: RMCGuideXenocult
+  priority: 7
+  name: rmc-guide-entry-xenocult
+  text: "/ServerInfo/Guidebook/_RMC14/Guides/RMCGuideXenocult.xml"
+
 # Cooking
 - type: guideEntry
   parent: RMC
   id: RMCGuideFood
   name: rmc-guide-entry-cooking-recipes
-  priority: 7
+  priority: 8
   text: "/ServerInfo/Guidebook/_RMC14/Guides/RMCGuideFood.xml"
   children:
   - RMCGuideDrinks
@@ -521,7 +530,7 @@
   id: RMCChemicals
   name: guide-entry-chemicals
   text: "/ServerInfo/Guidebook/_RMC14/Chemicals/RMCChemicals.xml"
-  priority: 8
+  priority: 9
   children:
   #  - RMCElements
   - RMCMedicine
