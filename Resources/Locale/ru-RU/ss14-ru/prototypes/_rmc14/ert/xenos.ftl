@@ -1,7 +1,3 @@
-ent-RMCERTCallXenos = Ответ ксеноморфов
-    .desc = { "" }
-ent-RMCERTCallFeralXenos = Ответ диких ксеноморфов
-    .desc = { "" }
 ent-RMCAutoAssignMainHive = { "" }
     .desc = { "" }
 ent-RMCXenoRavagerERTMainHive = { ent-CMXenoRavager }
