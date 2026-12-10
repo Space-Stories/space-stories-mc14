@@ -86,7 +86,7 @@
 # Stories-Xenocult-End
 
 - type: entity
-  parent: ClothingHeadHatHoodCulthood
+  parent: ClothingHeadHatHoodChaplainHood
   id: ClothingHeadHatXenocultHood
   name: xenocult hood
   description: A hood that hides the identity of a servant of the hive.
