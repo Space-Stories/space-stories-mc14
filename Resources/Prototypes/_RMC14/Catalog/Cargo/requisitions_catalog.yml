@@ -6,7 +6,7 @@
     speechVerb: Robotic
   - type: RequisitionsComputer
     categories:
-    - name: Боеприпасы # Stories-Translate
+    - name: rmc-requisitions-category-ammo
       entries:
       - cost: 2000
         crate: RMCCrateBoxBulletsSMG
@@ -86,7 +86,7 @@
         crate: RMCCrateMagazineM2C
       - cost: 6000
         crate: RMCCrateMagazineAmmoSurplus
-    - name: Обвесы # Stories-Translate
+    - name: rmc-requisitions-category-attachments
       entries:
       - cost: 3000
         crate: RMCCrateAttachmentSmartScope
@@ -130,7 +130,7 @@
         crate: RMCCrateAttachmentShotgunStock
       - cost: 3000
         crate: RMCCrateAttachmentSmgStock
-    - name: Одежда # Stories-Translate
+    - name: rmc-requisitions-category-clothing
       entries:
       - cost: 2000
         crate: RMCCrateClothingLargePouches
@@ -154,7 +154,7 @@
         crate: RMCCrateClothingDropPouchBlack
       - cost: 3000
         crate: RMCCrateClothingOfficerOutfit
-    - name: Инженерия # Stories-Translate
+    - name: rmc-requisitions-category-engineering
       entries:
       - cost: 2000
         crate: RMCCrateEmptySandbags
@@ -188,7 +188,7 @@
         crate: RMCCrateFlashlights
       - cost: 1000
         crate: RMCCrateHighCapacityPowerCell
-    - name: Взрывчатка # Stories-Translate
+    - name: rmc-requisitions-category-explosives
       entries:
       - cost: 3000
         crate: RMCCrateGrenadesHighExplosive
@@ -235,7 +235,7 @@
         crate: RMCCrateM6HBruteRockets
       - cost: 4000
         crate: RMCCrateExplosivesSurplus
-    - name: Еда # Stories-Translate
+    - name: rmc-requisitions-category-food
       entries:
       - cost: 1000
         crate: RMCCrateFoodDonuts
@@ -245,7 +245,7 @@
         crate: RMCCrateFoodPizza
       - cost: 1000
         crate: RMCCrateFoodIngredients
-    - name: Снаряжение # Stories-Translate
+    - name: rmc-requisitions-category-gear
       entries:
       - cost: 2000
         crate: RMCCrateGearBinoculars
@@ -259,14 +259,14 @@
         crate: RMCCrateGearFulton
       - cost: 4000
         crate: RMCCrateGearParachute
-    - name: Медицина # Stories-Translate
+    - name: rmc-requisitions-category-medical
       entries:
       - cost: 2500
         crate: RMCCrateMedicalSurgery
       - cost: 3500
         crate: RMCCrateFieldDoctor
         entities:
-        - CMIV # TODO RMC14 Make IV fit in crate.
+        - RMCIVStand # TODO RMC14 Make IV fit in crate.
       - cost: 700
         crate: RMCCrateMedicalBodyBag
       - cost: 1500
@@ -277,7 +277,7 @@
         crate: RMCCrateMedicalFilled
       - cost: 1500
         crate: RMCCrateMedicalPill
-    - name: Мортира # Stories-Translate
+    - name: rmc-requisitions-category-mortar
       entries:
       - cost: 6000
         crate: RMCCrateMortarKit
@@ -289,17 +289,17 @@
         crate: RMCCrateMortarShellFlare
 #    - name: Операции # Stories-Translate
 #      entries: []
-    - name: Резервуары для реагентов # Stories-Translate
+    - name: rmc-requisitions-category-reagent-tanks
       entries:
       - cost: 2000
         crate: RMCTankReagentFuel
-    - name: Исследование # Stories-Translate
+    - name: rmc-requisitions-category-research
       entries:
       - cost: 3000
         crate: RMCCrateResearchPhoron
       - cost: 2000
         crate: RMCCrateResearchPlastic
-    - name: Ограниченное оборудование # Stories-Translate
+    - name: rmc-requisitions-category-restricted-equipment
       entries:
       - cost: 2000
         crate: RMCCrateRestrictedEquipmentArmorM4
@@ -307,7 +307,7 @@
         crate: RMCCrateRestrictedEquipmentArmorB12
       - cost: 2000
         crate: RMCCrateRestrictedEquipmentIntelSupportKit
-    - name: Supplies
+    - name: rmc-requisitions-category-supplies
       entries:
       - cost: 2000
         crate: RMCCrateSupplyInternals
@@ -319,7 +319,7 @@
         crate: RMCCrateSupplyJanitor
       - cost: 2000
         crate: RMCCrateSuppliesCrayons
-    - name: Боеприпасы для техники # Stories-Translate
+    - name: rmc-requisitions-category-vehicle-ammo
       entries:
       - cost: 3000
         crate: RMCCrateVehicleAmmoLTBCannon
@@ -347,7 +347,7 @@
         crate: RMCCrateVehicleAmmoFlareLauncher
       - cost: 2000
         crate: RMCCrateVehicleAmmoRotaryCannon
-    - name: Оружие # Stories-Translate
+    - name: rmc-requisitions-category-weapons
       entries:
       - cost: 4000
         crate: RMCCrateM54CE2
@@ -369,7 +369,7 @@
         crate: RMCCrateML66D
       - cost: 6000
         crate: RMCCrateM2C
-    - name: Боеприпасы специалиста по оружию # Stories-Translate
+    - name: rmc-requisitions-category-weapons-specialist-ammo
       entries:
       - cost: 4000
         crate: RMCCrateMagazineM96SMixed
