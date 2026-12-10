@@ -13,6 +13,6 @@
       - MindRoleXenocultLeader
     - prefRoles: [ Xenocultist ]
       min: 1
-      max: 13
+      max: 3
       mindRoles:
       - MindRoleXenocultist
