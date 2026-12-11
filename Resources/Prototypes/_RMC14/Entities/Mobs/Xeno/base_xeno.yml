@@ -259,7 +259,9 @@
   - type: Pullable
   - type: Speech
     speechVerb: Xeno
-    allowedEmotes: [ "Growl", "Hiss", "XenoRoar", "XenoHelp", "XenoTailSwipe" ]
+    # Stories-XenoThank-Start
+    allowedEmotes: [ "Growl", "Hiss", "XenoRoar", "XenoHelp", "XenoThank", "XenoTailSwipe" ]
+    # Stories-XenoThank-End
   - type: GhostOnMove
     mustBeDead: true
   - type: WhitelistPickup

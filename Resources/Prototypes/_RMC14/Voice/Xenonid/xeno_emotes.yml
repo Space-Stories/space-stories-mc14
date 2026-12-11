@@ -61,3 +61,27 @@
     - needshelp
     - need help
     - needs help
+
+# Stories-XenoThank-Start
+- type: emote
+  id: XenoThank
+  name: rmc-emote-name-xeno-thank
+  category: Vocal
+  whitelist:
+    components:
+    - Xeno
+  blacklist:
+    components:
+    - BorgChassis
+  available: false
+  icon: { sprite: _RMC14/Actions/xeno_emotes.rsi, state: thank }
+  chatMessages: ["rmc-emote-xeno-thank"]
+  chatTriggers:
+    - thank
+    - thanks
+    - thankyou
+    - thank you
+    - thx
+    - спасибо
+    - благодарю
+# Stories-XenoThank-End

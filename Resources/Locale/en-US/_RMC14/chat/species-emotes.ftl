@@ -36,10 +36,16 @@ rmc-emote-r-rattle = rattles {POSS-ADJ($entity)} tail.
 rmc-emote-name-xeno-roar = Roar
 rmc-emote-name-xeno-tail-swipe = Tail Swipe
 rmc-emote-name-xeno-help = Call for Help
+# Stories-XenoThank-Start
+rmc-emote-name-xeno-thank = Thank
+# Stories-XenoThank-End
 
 rmc-emote-xeno-roar = рычит!
 rmc-emote-xeno-tail-swipe = ударяет хвостом {POSS-ADJ($entity)}.
 rmc-emote-xeno-help = нужна помощь!
+# Stories-XenoThank-Start
+rmc-emote-xeno-thank = thanks!
+# Stories-XenoThank-End
 
 rmc-emote-name-peep = Писк
 rmc-emote-name-anger = Злобно щебечет

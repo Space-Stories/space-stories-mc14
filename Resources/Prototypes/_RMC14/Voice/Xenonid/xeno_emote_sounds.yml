@@ -12,6 +12,10 @@
       collection: XenoRoar
     XenoHelp:
       collection: XenoHelp
+    # Stories-XenoThank-Start
+    XenoThank:
+      collection: XenoThank
+    # Stories-XenoThank-End
     XenoTailSwipe:
       collection: XenoTailSwipe
 
@@ -59,3 +63,10 @@
   - /Audio/_RMC14/Xeno/alien_help1.ogg
   - /Audio/_RMC14/Xeno/alien_help2.ogg
   - /Audio/_RMC14/Xeno/alien_help3.ogg
+
+# Stories-XenoThank-Start
+- type: soundCollection
+  id: XenoThank
+  files:
+  - /Audio/_RMC14/Voice/Xeno/alien_talk3.ogg
+# Stories-XenoThank-End
