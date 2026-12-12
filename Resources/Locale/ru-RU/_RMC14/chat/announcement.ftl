@@ -51,11 +51,11 @@ rmc-announcement-title-red-alert = КРАСНАЯ ТРЕВОГА
 rmc-announcement-speaker-line = — { $name }, { $job }
 rmc-announcement-speaker-line-no-job = — { $name }
 
-rmc-announcement-first-deployment-message = [font="CozetteBold"]{ $operation }[/font]
+rmc-announcement-first-deployment-message =
     { $time }
     { $planet }
     { $assignment }
-rmc-announcement-first-deployment-time = { $time } Ч, { $numericDate }
+rmc-announcement-first-deployment-time = { $time } Ч, { $date }
 rmc-announcement-first-deployment-operation = ОПЕРАЦИЯ { $name }
 rmc-announcement-first-deployment-assignment-combat = 2-я рота «Пикирующие соколы»
 rmc-announcement-first-deployment-assignment-flight-crew = Лётный состав, { $warship }
