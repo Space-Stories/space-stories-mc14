@@ -51,4 +51,4 @@ rmc-cryo-cell-popup-incompatible = Обнаружена несовместима
 rmc-cryo-cell-popup-healed = Внешние раны пациента залечены.
 rmc-cryo-cell-popup-dead = Пациент мёртв!
 rmc-cryo-cell-popup-warning = Пациенту требуется дефибрилляция!
-rmc-cryo-cell-popup-revive-now = Пациент в критическим состоянии! ТРЕБУЕТСЯ НЕМЕДЛЕННАЯ ДЕФИБРИЛЛЯЦИЯ!!!
+rmc-cryo-cell-popup-revive-now = Пациент в критическом состоянии! ТРЕБУЕТСЯ НЕМЕДЛЕННАЯ ДЕФИБРИЛЛЯЦИЯ!!!

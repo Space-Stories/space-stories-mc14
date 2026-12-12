@@ -109,7 +109,7 @@ rmc-xeno-fruit-speed = Увеличивает нашу скорость на [bo
 rmc-xeno-fruit-regen-plasma = Восстанавливает [bold]{ $amount }[/bold] плазмы в секунду в течение { $time } секунд.
 
 rmc-alerts-fruit-haste-name = Фрукт ускорения перезарядки
-rmc-alerts-fruit-haste-desc = Удары когтями дают ускорение перезарядки вплоть до % максимума.
+rmc-alerts-fruit-haste-desc = Удары когтями дают ускорение перезарядки вплоть до определённого максимального процента.
 
 rmc-alerts-fruit-speed-name = Фрукт ускорения
 rmc-alerts-fruit-speed-desc = Ваша скорость повышена.
