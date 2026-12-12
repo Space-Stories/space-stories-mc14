@@ -376,7 +376,10 @@
   - type: RMCArmorModifier
     meleeArmorModifier: 5
   - type: RMCObstacleSlamCauserImmune
+  # Stories-MobCollision-Start
   - type: MobCollision
+    fixtureId: rmc_mob_collision
+  # Stories-MobCollision-End
   - type: RMCMobCollision
   - type: RMCRest
   - type: RMCPushup

@@ -5,10 +5,18 @@
   spawnMenuRoleName: CMB Communications Officer (Fax Responder)
   description: rmc-job-description-cmb-responder
   playTimeTracker: CMJobCMBResponder
+  # Stories-FaxResponder-Start
+  setPreference: false
+  requirements:
+  - !type:RoleTimeRequirement
+    role: CMJobChiefMP
+    time: 270000 # 75 hours
+  # Stories-FaxResponder-End
   ranks:
     RMCRankCMBDeputy: []
   startingGear: RMCGearCMBResponder
-  icon: "CMJobIconEmpty"
+  # icon: "CMJobIconEmpty" # Stories-FaxResponder
+  icon: "RMCJobIconBureauDeputy" # Stories-FaxResponder
   joinNotifyCrew: false
   supervisors: cm-job-supervisors-staff
   accessGroups:
@@ -35,8 +43,8 @@
         RMCSkillPowerLoader: 1
         RMCSkillSurgery: 1
         RMCSkillVehicles: 2
-  hasIcon: false
-  hidden: true
+  # hasIcon: false # Stories-FaxResponder
+  # hidden: true # Stories-FaxResponder
 
 - type: startingGear
   id: RMCGearCMBResponder
@@ -72,5 +80,3 @@
 
 - type: playTimeTracker
   id: CMJobCMBResponder
-
-

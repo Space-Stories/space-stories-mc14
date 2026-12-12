@@ -19,3 +19,27 @@
   - type: Sprite
     sprite: _RMC14/Markers/landmarks.rsi
     state: marine_spawn
+
+# Stories-FaxResponder-Start
+- type: entity
+  id: STSpawnPointFaxResponderProvost
+  name: Provost fax responder spawn point
+  parent: MarkerBase
+  components:
+  - type: FaxResponderSpawnPoint
+    job: CMProvostResponder
+  - type: Sprite
+    sprite: _RMC14/Markers/landmarks.rsi
+    state: marine_spawn
+
+- type: entity
+  id: STSpawnPointFaxResponderCMB
+  name: CMB fax responder spawn point
+  parent: MarkerBase
+  components:
+  - type: FaxResponderSpawnPoint
+    job: CMCMBResponder
+  - type: Sprite
+    sprite: _RMC14/Markers/landmarks.rsi
+    state: marine_spawn
+# Stories-FaxResponder-End

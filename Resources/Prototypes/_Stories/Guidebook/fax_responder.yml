@@ -1,0 +1,23 @@
+- type: guideEntry
+  id: STRulesFaxResponder
+  parent: RMC
+  name: rmc-guide-entry-rules-fax-responder
+  priority: 4
+  text: "/ServerInfo/Guidebook/_Stories/Rules/STFaxResponder.xml"
+  children:
+  - STRulesFaxResponderWeYa
+  - STRulesFaxResponderFreePress
+
+- type: guideEntry
+  id: STRulesFaxResponderWeYa
+  parent: RMC
+  name: rmc-guide-entry-rules-fax-responder-weya
+  priority: 1
+  text: "/ServerInfo/Guidebook/_Stories/Rules/FaxResponder/STFaxResponderWeYa.xml"
+
+- type: guideEntry
+  id: STRulesFaxResponderFreePress
+  parent: RMC
+  name: rmc-guide-entry-rules-fax-responder-free-press
+  priority: 2
+  text: "/ServerInfo/Guidebook/_Stories/Rules/FaxResponder/STFaxResponderFreePress.xml"

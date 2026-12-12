@@ -4,10 +4,12 @@
   name: rmc-job-name-free-press-responder
   description: rmc-job-description-free-press-responder
   playTimeTracker: CMJobFreePressResponder
+  # Stories-FaxResponder-Start
   requirements:
   - !type:RoleTimeRequirement
-    role: CMJobLiaison
-    time: 270000 # 75 hours
+    role: CMJobCorrespondent
+    time: 90000 # 25 hours
+  # Stories-FaxResponder-End
   setPreference: false
   ranks:
     RMCRankCivilian: []
