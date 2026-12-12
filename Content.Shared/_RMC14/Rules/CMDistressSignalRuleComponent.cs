@@ -347,9 +347,11 @@ public sealed partial class CMDistressSignalRuleComponent : Component
     [DataField]
     public ResPath Thunderdome = new("/Maps/_RMC14/thunderdome.yml");
 
+    // Stories-AdminFax-Start
     public List<string> AuxiliaryMaps = new() {
-        "/Maps/_RMC14/admin_fax.yml"
+        "/Maps/_Stories/admin_fax.yml"
     };
+    // Stories-AdminFax-End
 
     [DataField]
     public ProtoId<JobPrototype> XenoSurvivorCorpseJob = "CMSurvivorHost";

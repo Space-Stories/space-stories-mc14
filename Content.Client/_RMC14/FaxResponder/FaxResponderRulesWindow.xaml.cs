@@ -16,7 +16,9 @@ public sealed partial class FaxResponderRulesWindow : FancyWindow
 {
     [Dependency] private IUserInterfaceManager _ui = default!;
 
-    private static readonly ProtoId<GuideEntryPrototype> RulesGuide = "RMCRulesFaxResponder";
+    // Stories-FaxResponder-Start
+    private static readonly ProtoId<GuideEntryPrototype> RulesGuide = "STRulesFaxResponder";
+    // Stories-FaxResponder-End
     private const float AcceptDelay = 10f;
 
     private float _remainingTime = AcceptDelay;
