@@ -81,7 +81,6 @@
   - type: MarineControlComputer
   - type: OverwatchConsole
     canMessageSquad: true
-    canOrbitalBombardment: false # Stories-InterfaceSecurity
   - type: SupplyDropComputer
   - type: TacticalMapComputer
     canDraw: true
