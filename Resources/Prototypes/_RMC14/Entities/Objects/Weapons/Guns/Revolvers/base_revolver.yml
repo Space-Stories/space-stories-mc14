@@ -17,7 +17,6 @@
     - suitStorage
     - belt
   - type: Wieldable
-  - type: Akimbo # Stories-Balance
   - type: GunClickToFire
   - type: Gun
     selectedMode: SemiAuto

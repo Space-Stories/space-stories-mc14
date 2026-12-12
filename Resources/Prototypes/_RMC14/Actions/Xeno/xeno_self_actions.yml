@@ -568,7 +568,7 @@
   - type: Action
     itemIconStyle: NoItem
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
+      sprite: _Stories/Actions/xeno_actions.rsi
       state: store_acid_0
     useDelay: 5
   - type: InstantAction
@@ -585,7 +585,7 @@
   components:
   - type: Action
     icon:
-      sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler_ability_icons.rsi
+      sprite: _Stories/Actions/xeno_actions.rsi
       state: catalyze
     useDelay: 20
   - type: InstantAction
