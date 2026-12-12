@@ -69,8 +69,8 @@
     bio: 20
     explosionArmor: 30 # CLOTHING_ARMOR_HIGH
   - type: ClothingSpeedModifier # SLOWDOWN_ARMOR_VERY_LIGHT
-    walkModifier: 0.65 #stories_change
-    sprintModifier: 0.65 #stories_change
+    walkModifier: 0.65 #Stories_change
+    sprintModifier: 0.65 #Stories_change
   - type: PointLight
     enabled: false
     radius: 7 # Higher light range
