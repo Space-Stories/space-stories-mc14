@@ -24,7 +24,7 @@
     - name: Готовые Блюда
       entries:
       - id: CMMRE
-        name: готовая к употреблению еда КМП США
+        name: индивидуальный рацион питания КМП США
         amount: 15
       - id: CMMarinePreparedMealChicken
         amount: 15
@@ -44,8 +44,7 @@
       entries:
       - id: CMCanteen
         amount: 10
-      - id: CMMetalFlask
-        name: металлическая фляга (пустая)
+      - id: CMMetalFlask # Stories-name-fix
         amount: 10
       - id: CMMarineFlask
         amount: 5
