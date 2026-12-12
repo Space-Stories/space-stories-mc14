@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/06/2026 18:29:40
-  entityCount: 22503
+  entityCount: 22508
 maps:
 - 1
 grids:
@@ -181210,4 +181210,31 @@ entities:
       pos: -93.5,-55.5
     - type: XenoNestSurface
       weedable: 19736
+- proto: STHunterTeleportDestination
+  entities:
+  - uid: 22506
+    components:
+    - type: Transform
+      pos: -32.5,-81.5
+      parent: 1
+  - uid: 22507
+    components:
+    - type: Transform
+      pos: -57.5,-49.5
+      parent: 1
+  - uid: 22508
+    components:
+    - type: Transform
+      pos: -16.5,-15.5
+      parent: 1
+  - uid: 22509
+    components:
+    - type: Transform
+      pos: -32.5,44.5
+      parent: 1
+  - uid: 22510
+    components:
+    - type: Transform
+      pos: 27.5,56.5
+      parent: 1
 ...

@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/06/2026 18:26:23
-  entityCount: 19504
+  entityCount: 19508
 maps:
 - 1
 grids:
@@ -143759,4 +143759,26 @@ entities:
     - type: Transform
       parent: 1
       pos: 180.5,134.5
+- proto: STHunterTeleportDestination
+  entities:
+  - uid: 19505
+    components:
+    - type: Transform
+      pos: 97.5,155.5
+      parent: 1
+  - uid: 19506
+    components:
+    - type: Transform
+      pos: 63.5,120.5
+      parent: 1
+  - uid: 19507
+    components:
+    - type: Transform
+      pos: 124.5,95.5
+      parent: 1
+  - uid: 19508
+    components:
+    - type: Transform
+      pos: 97.5,40.5
+      parent: 1
 ...
