@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "By:Valkiria",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "onlight"
+    },
+    {
+      "name": "beaker0"
+    },
+    {
+      "name": "beaker1"
+    },
+    {
+      "name": "beaker2"
+    },
+    {
+      "name": "beaker3"
+    },
+    {
+      "name": "beaker4"
+    }
+  ]
+}
