@@ -69,7 +69,7 @@
     bio: 20
     explosionArmor: 30 # CLOTHING_ARMOR_HIGH
     # Stories-Balance-Start
-  - type: ClothingSpeedModifier # SLOWDOWN_ARMOR_VERY_LIGHT
+  - type: ClothingSpeedModifier # Stories-Armor-Balance
     walkModifier: 0.65
     sprintModifier: 0.65
     # Stories-Balance-End
