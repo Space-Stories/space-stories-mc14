@@ -294,6 +294,12 @@
   - type: StandingState
   - type: SlowOnPull
     slowdowns:
+      # Stories-Juggernaut-Start
+      - multiplier: 0.42
+        whitelist:
+          components:
+          - JuggernautArmorWorn
+      # Stories-Juggernaut-End
       - multiplier: 0.6
         whitelist:
           components:

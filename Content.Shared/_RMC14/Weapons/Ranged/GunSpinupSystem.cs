@@ -8,15 +8,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Weapons.Ranged;
 
-public sealed partial class GunSpinupSystem : EntitySystem
+public sealed class GunSpinupSystem : EntitySystem
 {
     private const float ClientWindupSafetyPadding = 0.05f;
     private const float ModifierRefreshEpsilon = 0.01f;
 
-    [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedGunSystem _gun = default!;
-    [Dependency] private INetManager _net = default!;
-    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private readonly SharedGunSystem _gun = default!;
+    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -143,7 +143,8 @@ public sealed partial class GunSpinupSystem : EntitySystem
             var isFiring = IsFiring(spin, now);
             var isSpinActive = IsSpinActive(spin, now);
 
-            if (spin.WasFiring && !isSpinActive && spin.StopSound != null)
+            // Server-only: Update() also runs client-side, PlayPvs isn't prediction-deduped like PlayPredicted (Stories-Juggernaut).
+            if (spin.WasFiring && !isSpinActive && spin.StopSound != null && _net.IsServer)
                 _audio.PlayPvs(spin.StopSound, uid);
 
             if (spin.WasFiring && !isSpinActive)
