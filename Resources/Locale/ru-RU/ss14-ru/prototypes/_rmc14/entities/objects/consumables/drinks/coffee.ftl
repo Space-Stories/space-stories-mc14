@@ -1,7 +1,7 @@
 ent-RMCDrinkCoffee = кофе
     .desc = Осторожно, напиток, которым вы собираетесь насладиться, очень горячий.
     .suffix = { ent-DrinkBottlePlasticBaseFull.suffix }
-ent-RMCDrinkCoffeeGrind = "Дейли Грайнд"
+ent-RMCDrinkCoffeeGrind = кофе "Дейли Грайнд"
     .desc = Проснись и пой! Пора пить "Дейли Грайнд"!
     .suffix = { ent-RMCDrinkCoffee.suffix }
 ent-RMCDrinkTea = чай "Дюк Пёрпл"
