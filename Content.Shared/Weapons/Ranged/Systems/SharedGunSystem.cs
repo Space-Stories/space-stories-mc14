@@ -9,7 +9,6 @@ using Content.Shared._RMC14.Vehicle;
 using Content.Shared._RMC14.Weapons.Ranged;
 using Content.Shared._RMC14.Weapons.Ranged.Flamer;
 using Content.Shared._RMC14.Weapons.Ranged.Prediction;
-using Content.Shared._Stories.Weapons.Guns;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Administration.Logs;
@@ -101,7 +100,6 @@ public abstract partial class SharedGunSystem : EntitySystem
     [Dependency] private SharedRMCFlamerSystem _flamer = default!;
     [Dependency] private VehicleWeaponsSystem _rmcVehicleWeapons = default!;
     [Dependency] private RMCSharedWeaponControllerSystem _rmcSharedWeaponController = default!;
-    [Dependency] private AkimboSystem _akimbo = default!; // Stories-Akimbo
 
     private const float InteractNextFire = 0.3f;
     private const double SafetyNextFire = 0.5;
@@ -202,13 +200,6 @@ public abstract partial class SharedGunSystem : EntitySystem
     }
     // Stories-GunBalance-End
 
-    // Stories-Akimbo-Start
-    public bool TryGetAkimboGuns(EntityUid gunUid, out Entity<AkimboComponent> akimboGun, out Entity<AkimboComponent> otherAkimboGun)
-    {
-        return _akimbo.TryGetAkimboGuns(gunUid, out akimboGun, out otherAkimboGun);
-    }
-    // Stories-Akimbo-End
-
     private void OnMapInit(Entity<GunComponent> gun, ref MapInitEvent args)
     {
 #if DEBUG
@@ -246,28 +237,10 @@ public abstract partial class SharedGunSystem : EntitySystem
         var user = args.SenderSession.AttachedEntity.Value;
         if (!CanStopGun(user, gunUid, gun))
         {
-            // Stories-Akimbo-Start
-            if (TryGetAkimboGuns(gunUid, out _, out var otherAkimbo) &&
-                TryComp<GunComponent>(otherAkimbo.Owner, out var otherGun) &&
-                TryGetGun(user, out _, out var userGun) &&
-                userGun == otherGun)
-            {
-                StopShooting(gunUid, gun);
-                StopShooting(otherAkimbo.Owner, otherGun);
-                return;
-            }
-            // Stories-Akimbo-End
             return;
         }
 
         StopShooting(gunUid, gun);
-        // Stories-Akimbo-Start
-        if (TryGetAkimboGuns(gunUid, out _, out var otherAkimboGun) &&
-            TryComp<GunComponent>(otherAkimboGun.Owner, out var otherGunComponent))
-        {
-            StopShooting(otherAkimboGun.Owner, otherGunComponent);
-        }
-        // Stories-Akimbo-End
     }
 
     // RMC14
@@ -338,10 +311,6 @@ public abstract partial class SharedGunSystem : EntitySystem
         {
             gunEntity = held;
             gunComp = gun;
-
-            // Stories-Akimbo-Start
-            (gunEntity, gunComp) = _akimbo.SelectAkimboGun(entity, held, gun);
-            // Stories-Akimbo-End
 
             return true;
         }
@@ -622,10 +591,6 @@ public abstract partial class SharedGunSystem : EntitySystem
 
         var shotEv = new GunShotEvent(user, ev.Ammo, fromCoordinates, toCoordinates.Value);
         RaiseLocalEvent(gunUid, ref shotEv);
-
-        // Stories-Akimbo-Start
-        _akimbo.ApplyAkimboShootDelay(gunUid, gun, user, curTime);
-        // Stories-Akimbo-End
 
         if (userImpulse && TryComp<PhysicsComponent>(user, out var userPhysics))
         {
@@ -992,13 +957,6 @@ public abstract partial class SharedGunSystem : EntitySystem
         tick = tick | (uint) GetNetEntity(component.Owner).Id;
         var random = new Xoroshiro64S(tick).NextFloat(-0.5f, 0.5f);
         var spread = component.CurrentAngle.Theta * random;
-
-        // Stories-Akimbo-Start
-        if (TryGetAkimboGuns(component.Owner, out var akimbo, out _))
-        {
-            spread *= akimbo.Comp.ScatterMultiplier;
-        }
-        // Stories-Akimbo-End
 
         var angle = new Angle(direction.Theta + spread);
         return angle;

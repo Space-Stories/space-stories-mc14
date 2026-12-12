@@ -153,8 +153,8 @@
   components:
   - type: Action
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: tail_attack_acid
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: tail_attack
 
 - type: entity
   parent: ActionXenoTailStabCorrosive
@@ -168,8 +168,8 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: Sprite
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: tail_attack_acid
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: tail_attack
 
 - type: entity
   id: ActionXenoTailStabLance
@@ -395,6 +395,9 @@
   description: Launches a damageless projectile that goes over allies and will slow the first enemy that it hits, then paralyze them if they have no armor. It'll also drain helpful substances from their body and apply 5 paratoxin stacks. [color=yellow]Paratoxin stacks do oxygen damage over time, and max out at 30 stacks.[/color]
   components:
   - type: Action
+    icon:
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: neurotoxin_spit
     useDelay: 1
 
 - type: entity
@@ -403,8 +406,8 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: Sprite
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: xeno_spit_neuro
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: neurotoxin_spit
 
 - type: entity
   id: ActionXenoScatteredSpit
@@ -647,8 +650,8 @@
   - type: Action
     itemIconStyle: NoItem
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: lurker_inject_neuro
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: para_slash
     useDelay: 10
   - type: InstantAction
     event: !type:XenoParatoxinSlashActionEvent
@@ -1785,8 +1788,8 @@
   - type: Action
     itemIconStyle: NoItem
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: headbite
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: draining_bite
     useDelay: 12
   - type: TargetAction
     range: 1.5
@@ -1804,8 +1807,8 @@
   - type: Action
     itemIconStyle: NoItem
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: shift_spit_xeno_acid
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: shift_spit_xeno_acid_normal
   - type: TargetAction
   - type: EntityTargetAction
   - type: WorldTargetAction
@@ -1821,8 +1824,8 @@
   - type: Action
     itemIconStyle: NoItem
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: prae_acid_ball
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: acid_glob
   - type: TargetAction
   - type: EntityTargetAction
   - type: WorldTargetAction
@@ -1842,8 +1845,8 @@
   - type: Action
     itemIconStyle: NoItem
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: acid_shotgun
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: breath
   - type: TargetAction
   - type: EntityTargetAction
   - type: WorldTargetAction
@@ -1863,8 +1866,8 @@
   components:
   - type: Action
     icon:
-      sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler_ability_icons.rsi
-      state: acid_barrage
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: volley
   - type: InstantAction
     event: !type:XenoDespoilerAcidBarrageActionEvent
   - type: XenoActionPlasma
@@ -1878,8 +1881,8 @@
   components:
   - type: Action
     icon:
-      sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler_ability_icons.rsi
-      state: caustic_embrace
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: embrace
     useDelay: 12
   - type: TargetAction
     checkCanAccess: false
@@ -1894,7 +1897,7 @@
   components:
   - type: Action
     icon:
-      sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler_ability_icons.rsi
+      sprite: _Stories/Actions/xeno_actions.rsi
       state: oozing_wounds
     useDelay: 25
   - type: InstantAction

@@ -11,7 +11,7 @@
   description: An emaciated acidic terror, barely alive and constantly leaking acid.
   components:
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler.rsi
+    sprite: _Stories/Mobs/Xenos/Despoiler/despoiler.rsi
     layers:
     - map: [ "enum.XenoVisualLayers.Base" ]
       state: alive
