@@ -1,0 +1,14 @@
+{
+"version": 1,
+"license": "CC-BY-SA-3.0",
+"copyright": "Created by:Kirigaya_01",
+"size": { "x": 64, "y": 32 },
+"states": [
+{ "name": "icon_empty" },
+{ "name": "icon_1" },
+{ "name": "icon_2" },
+{ "name": "icon_3" },
+{ "name": "icon_ready" },
+{ "name": "icon_ready_yellow" }
+]
+}

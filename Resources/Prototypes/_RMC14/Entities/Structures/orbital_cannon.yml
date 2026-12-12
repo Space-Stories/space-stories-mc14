@@ -50,6 +50,7 @@
     - RMCOrbitalCannonWarheadCluster
     - RMCOrbitalCannonWarheadIncendiary
     - RMCOrbitalCannonWarheadAegis
+    - STOrbitalCannonWarheadExplosive # Stories-OrbitalChemicalWarhead
 
 - type: entity
   id: RMCOrbitalCannonFuel
@@ -491,6 +492,7 @@
           RMCOrbitalCannonWarheadIncendiary: { visible: true, state: cannon_tray_incendiary }
           RMCOrbitalCannonWarheadCluster: { visible: true, state: cannon_tray_cluster }
           RMCOrbitalCannonWarheadAegis: { visible: true, state: cannon_tray_explosive } # We don't have aegis tray sprite
+          STOrbitalCannonWarheadExplosive: { visible: true, state: cannon_tray_explosive } # Stories-OrbitalChemicalWarhead
       enum.OrbitalCannonTrayVisuals.Fuel:
         fuel:
           0: { visible: false }

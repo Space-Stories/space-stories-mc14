@@ -1,0 +1,55 @@
+- type: entity
+  parent: RMCOrbitalCannonWarheadExplosive
+  id: STOrbitalCannonWarheadExplosive
+  name: custom chemical orbital warhead
+  description: A chemical orbital warhead for the UNMC Orbital Cannon. Its payload is determined by the reagents in its beakers.
+  components:
+  - type: Physics
+    bodyType: Static
+    canCollide: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49"
+        density: 155
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+  - type: Sprite
+    sprite: _Stories/Structures/ob_chemical_warhead.rsi
+    drawdepth: SmallObjects
+    layers:
+    - state: icon_empty
+      map: ["enum.DamageStateVisualLayers.Base"]
+  - type: OrdnanceCasing
+    additionalTriggerSlotIds:
+    - ordnance_trigger_slot_2
+    - ordnance_trigger_slot_3
+    - ordnance_trigger_slot_4
+    maxVolume: 1000
+    requiredAssemblyMode: "FourDualIgniter"
+    maxExplosionPower: 5200
+    baseFalloff: 135
+    minFalloff: 100
+    maxShards: 200
+    maxFireRadius: 22
+    maxFireIntensity: 60
+    maxFireDuration: 90
+    minFireRadius: 12
+    minFireIntensity: 15
+    minFireDuration: 15
+    allowStarShape: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.OrdnanceCasingVisuals.StateId:
+        enum.DamageStateVisualLayers.Base:
+          icon_empty: { state: icon_empty }
+          icon_1: { state: icon_1 }
+          icon_2: { state: icon_2 }
+          icon_3: { state: icon_3 }
+          icon_ready: { state: icon_ready }
+          icon_ready_yellow: { state: icon_ready_yellow }

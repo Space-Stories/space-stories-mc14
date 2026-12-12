@@ -20,6 +20,7 @@ using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.UserInterface;
 using Content.Shared._RMC14.Vehicle;
 using Content.Shared._RMC14.Xenonids;
+using Content.Shared._Stories.Ordnance; // Stories-OrbitalChemicalWarhead
 using Content.Shared.Administration.Logs;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
@@ -334,7 +335,16 @@ public sealed partial class OrbitalCannonSystem : EntitySystem
             }
         }
 
-        SpawnAttachedTo(ent.Comp.Explosion, coordinates);
+        // Stories-OrbitalChemicalWarhead-Start
+        if (HasComp<OrdnanceCasingComponent>(ent))
+        {
+            var impact = new OrbitalBombardmentImpactEvent(coordinates);
+            RaiseLocalEvent(ent.Owner, ref impact);
+            return;
+        }
+        // Stories-OrbitalChemicalWarhead-End
+
+        Spawn(ent.Comp.Explosion, coordinates);
     }
 
     private void OnFuelPowerLoaderInteract(Entity<OrbitalCannonFuelComponent> ent, ref PowerLoaderInteractEvent args)
