@@ -1,6 +1,6 @@
-ent-RMCEncryptionKeyBureau = ключ шифрования бюро
+ent-RMCEncryptionKeyBureau = ключ шифрования БКМ
     .desc = { ent-CMEncryptionKey.desc }
-ent-RMCEncryptionKeyBureauDamaged = поврежденный ключ шифрования бюро
+ent-RMCEncryptionKeyBureauDamaged = повреждённый ключ шифрования БКМ
     .desc = { ent-CMEncryptionKey.desc }
 ent-RMCEncryptionKeyMarineNV = ключ шифрования колониальных морпехов
     .desc = { ent-CMEncryptionKey.desc }

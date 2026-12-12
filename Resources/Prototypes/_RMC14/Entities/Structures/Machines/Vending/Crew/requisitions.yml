@@ -858,10 +858,10 @@
       - id: RMCPatchFallingFalcons
         amount: 15
       - id: RMCPatchFallingFalconsAlt
-        name: альтернативная нашивка "Падающие соколы" КМП США
+        name: альтернативная нашивка "Пикирующие соколы" КМП США
         amount: 15
       - id: RMCPatchFallingFalconsLarge
-        name: большая нашивка "Падающие соколы" КМП США
+        name: большая нашивка "Пикирующие соколы" КМП США
         amount: 15
       - id: RMCPatchUNMC
         name: нашивка КМП США
