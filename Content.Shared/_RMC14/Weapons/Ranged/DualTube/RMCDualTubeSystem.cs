@@ -121,7 +121,7 @@ public sealed partial class RMCDualTubeSystem : EntitySystem
 
         args.AddAction(ref ent.Comp.ChamberSwapAction, ent.Comp.ChamberSwapActionId);
         Dirty(ent);
-        _actions.SetToggled(ent.Comp.ChamberSwapAction, ent.Comp.ChamberSwap);
+        _actions.SetToggled(ent.Comp.ChamberSwapAction, ent.Comp.SecondTubeActive);
     }
 
     private void OnToggleChamberSwapAction(Entity<RMCDualTubeComponent> ent, ref RMCToggleChamberSwapActionEvent args)
@@ -129,8 +129,8 @@ public sealed partial class RMCDualTubeSystem : EntitySystem
         if (args.Handled)
             return;
 
-        args.Handled = true;
-        ToggleChamberSwap(ent, args.Performer);
+        if (TrySwapTube(ent, args.Performer))
+            args.Handled = true;
     }
 
     public void ToggleChamberSwap(Entity<RMCDualTubeComponent> ent, EntityUid user)
@@ -138,7 +138,6 @@ public sealed partial class RMCDualTubeSystem : EntitySystem
         ent.Comp.ChamberSwap = !ent.Comp.ChamberSwap;
         Dirty(ent);
 
-        _actions.SetToggled(ent.Comp.ChamberSwapAction, ent.Comp.ChamberSwap);
         _audio.PlayPredicted(ent.Comp.ChamberSwapSound, ent, user);
 
         var msg = ent.Comp.ChamberSwap
@@ -178,6 +177,8 @@ public sealed partial class RMCDualTubeSystem : EntitySystem
         _gun.SwapBallisticAmmo(tube, ent.Comp.Container, ent.Comp.Entities, ref ent.Comp.UnspawnedCount);
         ent.Comp.SecondTubeActive = !ent.Comp.SecondTubeActive;
         Dirty(ent);
+
+        _actions.SetToggled(ent.Comp.ChamberSwapAction, ent.Comp.SecondTubeActive);
 
         if (ent.Comp.ChamberSwap && pump != null)
             _pumpAction.SetPumped((ent, pump), ballistic.Count > 0);
