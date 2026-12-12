@@ -32,7 +32,13 @@
   - type: DamageOtherOnHit
     damage:
       types:
-        Slash: 30
+        Slash: 45 # 30
+  - type: ThrowingAngle
+    angle: 226
+  - type: MeleeThrowOnHit
+  - type: EmbeddableProjectile
+    minimumSpeed: 3
+  - type: STHarpoon
 
 - type: entity
   parent: STHunterBaseMeleeWeapon
@@ -352,3 +358,87 @@
       types:
         Slash: 25
     attackRate: 0.83
+
+- type: entity
+  parent: STHunterBaseItem
+  id: STWeaponShieldRiotHunter
+  name: clan shield
+  description: A large tribal shield made of a strange metal alloy. The face of the shield bears three skulls, two human, one alien.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Weapons/Melee/riot_shield.rsi
+    state: icon
+  - type: Item
+    size: Huge
+  - type: Clothing
+    slots:
+    - Back
+  - type: Blocking
+    passiveBlockModifier:
+      coefficients:
+        Blunt: 0.3
+        Slash: 0.3
+        Piercing: 0.5
+        Heat: 0.9
+    activeBlockModifier:
+      coefficients:
+          Blunt: 0.2
+          Slash: 0.2
+          Piercing: 0.3
+          Heat: 0.9
+    passiveBlockFraction: 0.15
+    activeBlockFraction: 0.30
+  - type: Damageable
+    damageContainer: Shield
+
+- type: entity
+  parent: STHunterBaseItem
+  id: STWeaponAncientShield
+  name: ancient shield
+  description: A large, ancient shield forged from an unknown golden alloy, gleaming with a luminous brilliance. Its worn surface and masterful craftsmanship hint at a forgotten purpose and a history lost to time.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Weapons/Melee/ancient_shield.rsi
+    state: icon
+  - type: Item
+    size: Huge
+  - type: Clothing
+    slots:
+    - Back
+  - type: Blocking
+    passiveBlockModifier:
+      coefficients:
+        Blunt: 0.3
+        Slash: 0.3
+        Piercing: 0.5
+        Heat: 0.9
+    activeBlockModifier:
+      coefficients:
+          Blunt: 0.2
+          Slash: 0.2
+          Piercing: 0.3
+          Heat: 0.9
+    passiveBlockFraction: 0.15
+    activeBlockFraction: 0.30
+  - type: Damageable
+    damageContainer: Shield
+
+- type: entity
+  parent: STWeaponAncientShield
+  id: STWeaponAncientShieldAlt
+  name: ancient shield
+  description: A large, ornately crafted shield forged from an unknown alloy. The colossal metal skull of a Xenomorph dominates the center, its jagged edges and hollow eyes giving it a fearsome presence. The masterful craftsmanship and weathered battle scars whisper of long-forgotten hunts and a legacy etched in blood.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Weapons/Melee/ancient_shield_alt.rsi
+    state: icon
+
+- type: entity
+  parent: STWeaponAncientShield
+  id: STWeaponAncientShieldTemple
+  name: ancient shield
+  description: A large, ancient shield forged from an unknown alloy. Its time-worn surface and masterful craftsmanship hint at a forgotten purpose and a history lost to time.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Weapons/Melee/ancient_shield_temple.rsi
+    state: icon

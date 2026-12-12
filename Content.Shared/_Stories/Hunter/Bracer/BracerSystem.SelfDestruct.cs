@@ -2,6 +2,7 @@ using Content.Shared._RMC14.Rules;
 using Content.Shared._Stories.Hunter.Bracer.Components;
 using Content.Shared.Database;
 using Content.Shared.Hands.Components;
+using Content.Shared.Mobs;
 using Content.Shared.NPC.Prototypes;
 using Robust.Shared.Prototypes;
 
@@ -15,6 +16,7 @@ public sealed partial class BracerSystem
     {
         SubscribeLocalEvent<HunterBracerComponent, RequestSelfDestructEvent>(OnRequestSelfDestruct);
         SubscribeLocalEvent<BracerSelfDestructingComponent, ComponentRemove>(OnSelfDestructComponentRemove);
+        SubscribeLocalEvent<HunterBracerComponent, MobStateChangedEvent>(OnHunterMobStateChanged);
     }
 
     private void OnRequestSelfDestruct(Entity<HunterBracerComponent> ent, ref RequestSelfDestructEvent args)
@@ -117,6 +119,20 @@ public sealed partial class BracerSystem
         if (_net.IsClient)
             return;
         _audio.Stop(ent.Comp.CountdownSoundStream);
+    }
+
+    private void OnHunterMobStateChanged(Entity<HunterBracerComponent> ent, ref MobStateChangedEvent args)
+    {
+        if (_net.IsClient)
+            return;
+
+        if (args.NewMobState != MobState.Dead)
+            return;
+
+        if (!ent.Comp.DeathExplosion)
+            return;
+
+        Explode(ent.Owner, ent.Comp);
     }
 
     private void UpdateSelfDestruct()

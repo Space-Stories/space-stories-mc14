@@ -177,3 +177,18 @@
     useDelay: 0.5
   - type: InstantAction
     event: !type:ToggleTranslatorEvent
+
+- type: entity
+  parent: STActionHunterBase
+  id: STActionToggleDualPlasmaCaster
+  name: Deploy Dual Plasma Cannons
+  description: Deploy or retract your dual plasma cannons. If they are dropped, they will retract back into your pack.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon:
+      sprite: _Stories/Actions/hunter_actions.rsi
+      state: plasma_caster
+    useDelay: 1.0
+  - type: InstantAction
+    event: !type:ToggleDualPlasmaCannonsEvent

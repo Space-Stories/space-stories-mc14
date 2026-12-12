@@ -33,6 +33,18 @@
     },
     {
       "name": "leaderhud"
+    },
+    {
+      "name": "enforcerhud_wl"
+    },
+    {
+      "name": "enforcerhud"
+    },
+    {
+      "name": "soldierhud_wl"
+    },
+    {
+      "name": "soldierhud"
     }
   ]
 }
