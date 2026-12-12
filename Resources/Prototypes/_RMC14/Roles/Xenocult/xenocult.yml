@@ -1,0 +1,96 @@
+- type: antag
+  id: XenocultLeader
+  name: roles-antag-xenocult-leader-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-xenocult-leader-objective
+  isCM: true
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 108000 # 30 hours
+  - !type:TotalJobsTimeRequirement
+    group: CMJobsXeno
+    time: 72000 # 20 hours
+  - !type:DepartmentTimeRequirement
+    department: CMSquad
+    time: 54000 # 15 hours
+  - !type:DepartmentTimeRequirement
+    department: CMCommand
+    time: 18000 # 5 hours
+
+- type: antag
+  id: Xenocultist
+  name: roles-antag-xenocultist-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-xenocultist-objective
+  isCM: true
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 108000 # 30 hours
+  - !type:TotalJobsTimeRequirement
+    group: CMJobsXeno
+    time: 54000 # 15 hours
+  - !type:DepartmentTimeRequirement
+    department: CMSquad
+    time: 36000 # 10 hours
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleXenocultLeader
+  name: Xenocult Leader
+  components:
+  - type: MindRole
+    antagPrototype: XenocultLeader
+    roleType: TeamAntagonist
+    subtype: role-subtype-xenocult-leader
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleXenocultist
+  name: Xenocultist
+  components:
+  - type: MindRole
+    antagPrototype: Xenocultist
+    roleType: TeamAntagonist
+    subtype: role-subtype-xenocultist
+
+# Stories-Xenocult-Start
+- type: entity
+  parent: RMCClothingPriestRobes
+  id: ClothingOuterArmorXenocult
+  name: xenocult robes
+  description: Robes worn by those who have pledged themselves to the hive.
+  components:
+  - type: CMArmor
+    melee: 10
+    bullet: 10
+    bio: 10
+  - type: SelfUnremovableClothing
+  - type: Unremoveable
+    deleteOnDrop: false
+
+- type: entity
+  parent: ClothingOuterArmorXenocult
+  id: ClothingOuterArmorXenocultLeader
+  name: xenocult leader robes
+  description: Reinforced robes worn by the leader of the xenocult.
+  components:
+  - type: CMArmor
+    melee: 15
+    bullet: 20
+    bio: 20
+  - type: ClothingSpeedModifier
+    walkModifier: 0.91
+    sprintModifier: 0.91
+# Stories-Xenocult-End
+
+- type: entity
+  parent: ClothingHeadHatHoodChaplainHood
+  id: ClothingHeadHatXenocultHood
+  name: xenocult hood
+  description: A hood that hides the identity of a servant of the hive.
+  components:
+  - type: SelfUnremovableClothing
+  - type: Unremoveable
+    deleteOnDrop: false

@@ -1,6 +1,9 @@
 using System.Linq;
 using System.Text.RegularExpressions;
 using Content.Server._RMC14.Admin;
+// Stories-Xenocult-Start
+using Content.Server._RMC14.Xenocult;
+// Stories-Xenocult-End
 using Content.Server._RMC14.Language.Systems;
 using Content.Server.Chat.Managers;
 using Content.Server.Radio.Components;
@@ -11,6 +14,10 @@ using Content.Shared._RMC14.Language.Components;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Mentor.ImaginaryFriend;
 using Content.Shared._RMC14.Xenonids;
+// Stories-Xenocult-Start
+using Content.Shared._RMC14.Xenocult;
+using Content.Shared._RMC14.Xenonids.Hive;
+// Stories-Xenocult-End
 using Content.Shared._Stories.Hunter.Bracer.Components;
 using Content.Shared._Stories.Hunter.Bracer;
 using Content.Shared._Stories.Hunter.Marking.Components;
@@ -31,6 +38,10 @@ namespace Content.Server._RMC14.Chat.Chat;
 public sealed partial class RMCChatSystem : SharedRMCChatSystem
 {
     [Dependency] private BracerSystem _bracer = default!; // Stories-Hunter
+    // Stories-Xenocult-Start
+    [Dependency] private SharedXenoHiveSystem _xenoHive = default!;
+    [Dependency] private XenocultSystem _xenocult = default!;
+    // Stories-Xenocult-End
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private LanguageSystem _language = default!;
@@ -65,6 +76,9 @@ public sealed partial class RMCChatSystem : SharedRMCChatSystem
         SubscribeLocalEvent<ImaginaryFriendComponent, ChatMessageAfterGetRecipientsEvent>(OnImaginaryFriendGetRecipients);
         SubscribeLocalEvent<RadioSpeakerComponent, ChatMessageAfterGetRecipientsEvent>(OnRadioSpeakerGetRecipients);
         SubscribeLocalEvent<HunterComponent, ChatMessageAfterGetRecipientsEvent>(OnHunterAfterGetRecipients); // Stories-Hunter
+        // Stories-Xenocult-Start
+        SubscribeLocalEvent<XenoComponent, ChatMessageAfterGetRecipientsEvent>(OnXenoAfterGetRecipients);
+        // Stories-Xenocult-End
     }
 
     private void OnLanguageGetRecipients(Entity<LanguageComponent> ent, ref ChatMessageAfterGetRecipientsEvent args)
@@ -93,6 +107,18 @@ public sealed partial class RMCChatSystem : SharedRMCChatSystem
                 continue;
             // Stories-Hunter-End
 
+            // Stories-Xenocult-Start
+            if (args.RadioChannel?.ID == SharedChatSystem.HivemindChannel.Id &&
+                speakerIsXeno &&
+                _xenoHive.GetHive(ent.Owner)?.Owner is { } sourceHive &&
+                TryComp<XenocultMemberComponent>(sessionEntity, out var cultist) &&
+                cultist.Hive == sourceHive &&
+                _xenocult.IsQueenAlive(sessionEntity))
+            {
+                continue;
+            }
+            // Stories-Xenocult-End
+
             // If it's an IC message (speech, whispering, emotes, etc.), check if `ent` and `sessionEntity`'s language components allow them to communicate.
             if ((args.Channel & ChatChannel.IC) != 0)
             {
@@ -111,6 +137,45 @@ public sealed partial class RMCChatSystem : SharedRMCChatSystem
             args.Recipients.Remove(session);
         }
     }
+
+    // Stories-Xenocult-Start
+    private void OnXenoAfterGetRecipients(Entity<XenoComponent> ent, ref ChatMessageAfterGetRecipientsEvent args)
+    {
+        _toRemove.Clear();
+        var hive = _xenoHive.GetHive(ent.Owner)?.Owner;
+
+        foreach (var (session, data) in args.Recipients)
+        {
+            if (data.Observer)
+                continue;
+
+            if (session.AttachedEntity is not { Valid: true } listener)
+            {
+                _toRemove.Add(session);
+                continue;
+            }
+
+            if (HasComp<XenoComponent>(listener) || HasComp<GhostComponent>(listener))
+                continue;
+
+            if (args.RadioChannel?.ID == SharedChatSystem.HivemindChannel.Id &&
+                hive is { } sourceHive &&
+                TryComp<XenocultMemberComponent>(listener, out var cultist) &&
+                cultist.Hive == sourceHive &&
+                _xenocult.IsQueenAlive(listener))
+            {
+                continue;
+            }
+
+            _toRemove.Add(session);
+        }
+
+        foreach (var session in _toRemove)
+        {
+            args.Recipients.Remove(session);
+        }
+    }
+    // Stories-Xenocult-End
 
     private void OnImaginaryFriendGetRecipients(Entity<ImaginaryFriendComponent> ent, ref ChatMessageAfterGetRecipientsEvent args)
     {

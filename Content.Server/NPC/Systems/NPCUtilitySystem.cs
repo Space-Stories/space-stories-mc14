@@ -19,6 +19,10 @@ using Content.Shared._RMC14.Xenonids.Construction.Nest;
 using Content.Shared._RMC14.Xenonids.Construction.ResinHole;
 using Content.Shared._RMC14.Xenonids.Egg;
 using Content.Shared._RMC14.Xenonids.Parasite;
+// Stories-Xenocult-Start
+using Content.Shared._RMC14.Xenocult;
+using Content.Shared._RMC14.Xenonids.Hive;
+// Stories-Xenocult-End
 using Content.Shared.Atmos.Components;
 using Content.Shared._RMC14.Sentry;
 using Content.Shared.Chemistry.EntitySystems;
@@ -73,6 +77,9 @@ public sealed partial class NPCUtilitySystem : EntitySystem
     [Dependency] private TurretTargetSettingsSystem _turretTargetSettings = default!;
     [Dependency] private RMCInteractionSystem _rmcInteraction = default!;
     [Dependency] private StandingStateSystem _standing = default!;
+    // Stories-Xenocult-Start
+    [Dependency] private SharedXenoHiveSystem _xenoHive = default!;
+    // Stories-Xenocult-End
 
     private EntityQuery<PuddleComponent> _puddleQuery;
     private EntityQuery<TransformComponent> _xformQuery;
@@ -434,6 +441,15 @@ public sealed partial class NPCUtilitySystem : EntitySystem
             }
             case TargetInfectableCon:
             {
+                // Stories-Xenocult-Start
+                if (TryComp<XenocultMemberComponent>(targetUid, out var cultist) &&
+                    cultist.Hive is { } cultHive &&
+                    _xenoHive.GetHive(owner)?.Owner == cultHive)
+                {
+                    return 0f;
+                }
+                // Stories-Xenocult-End
+
                 return TryComp<InfectableComponent>(targetUid, out var infectable)
                         && !infectable.BeingInfected
                         && !HasComp<VictimInfectedComponent>(targetUid) ? 1f : 0f;

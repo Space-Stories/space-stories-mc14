@@ -5,6 +5,9 @@ using Content.Shared._RMC14.Hands;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Mortar;
 using Content.Shared._RMC14.Vehicle;
+// Stories-Xenocult-Start
+using Content.Shared._RMC14.Xenocult;
+// Stories-Xenocult-End
 using Content.Shared._RMC14.Weapons.Melee;
 using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared._RMC14.Xenonids.Construction.Tunnel;
@@ -355,6 +358,9 @@ public sealed partial class XenoEggSystem : EntitySystem
         _transform.SetCoordinates(egg, GetCoordinates(args.Coordinates));
         _transform.SetLocalRotation(egg, 0);
 
+        // Stories-Xenocult-Start
+        _hive.SetSameHive(args.User, egg.Owner);
+        // Stories-Xenocult-End
         SetEggState(egg, XenoEggState.Growing);
         _transform.AnchorEntity(egg, Transform(egg));
         _audio.PlayPredicted(egg.Comp.PlantSound, egg, args.User);
@@ -474,8 +480,10 @@ public sealed partial class XenoEggSystem : EntitySystem
 
     private void OnXenoEggStepTriggerAttempt(Entity<XenoEggComponent> egg, ref StepTriggerAttemptEvent args)
     {
-        if (CanTrigger(args.Tripper))
+        // Stories-Xenocult-Start
+        if (CanTrigger(egg, args.Tripper))
             args.Continue = true;
+        // Stories-Xenocult-End
     }
 
     private void OnXenoEggStepTriggered(Entity<XenoEggComponent> egg, ref StepTriggeredOffEvent args)
@@ -511,13 +519,22 @@ public sealed partial class XenoEggSystem : EntitySystem
         args.Verbs.Add(parasiteVerb);
     }
 
-    private bool CanTrigger(EntityUid user)
+    // Stories-Xenocult-Start
+    private bool CanTrigger(Entity<XenoEggComponent> egg, EntityUid user)
     {
+        if (TryComp<XenocultMemberComponent>(user, out var cultist) &&
+            cultist.Hive is { } cultHive &&
+            _hive.GetHive(egg.Owner)?.Owner == cultHive)
+        {
+            return false;
+        }
+
         return TryComp<InfectableComponent>(user, out var infected)
                && !infected.BeingInfected
                && !_mobState.IsDead(user)
                && !HasComp<VictimInfectedComponent>(user);
     }
+    // Stories-Xenocult-End
 
     public bool Open(Entity<XenoEggComponent> egg, EntityUid? user, out EntityUid? spawned)
     {
@@ -710,11 +727,13 @@ public sealed partial class XenoEggSystem : EntitySystem
 
     private bool TryTrigger(Entity<XenoEggComponent> egg, EntityUid tripper)
     {
+        // Stories-Xenocult-Start
         if (egg.Comp.State != XenoEggState.Grown ||
-            !CanTrigger(tripper))
+            !CanTrigger(egg, tripper))
         {
             return false;
         }
+        // Stories-Xenocult-End
 
         if (!_interaction.InRangeUnobstructed(egg.Owner, tripper) ||
             !Open(egg, tripper, out var spawned) ||

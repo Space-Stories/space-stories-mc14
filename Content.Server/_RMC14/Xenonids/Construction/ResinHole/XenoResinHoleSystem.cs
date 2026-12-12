@@ -12,6 +12,9 @@ using Content.Shared._RMC14.Xenonids.Energy;
 using Content.Shared._RMC14.Xenonids.Parasite;
 using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared._RMC14.Xenonids.Weeds;
+// Stories-Xenocult-Start
+using Content.Shared._RMC14.Xenocult;
+// Stories-Xenocult-End
 using Content.Shared._RMC14.Vehicle;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Coordinates.Helpers;
@@ -346,6 +349,16 @@ public sealed partial class XenoResinHoleSystem : SharedXenoResinHoleSystem
     {
         if (resinHole.Comp.TrapPrototype is null)
             return;
+
+        // Stories-Xenocult-Start
+        if (TryComp<XenocultMemberComponent>(args.Tripper, out var cultist) &&
+            cultist.Hive is { } cultHive &&
+            _hive.GetHive(resinHole.Owner)?.Owner == cultHive)
+        {
+            args.Continue = false;
+            return;
+        }
+        // Stories-Xenocult-End
 
         if (_hive.FromSameHive(args.Tripper, resinHole.Owner))
         {
