@@ -145,7 +145,7 @@ rmc-new-to-job-smart-gun-operator = As a Smart Gun Operator your job is to provi
 
                                               -Head mounted sight: An eyepiece with flawless night vision capabilities, allowing for the concurrent use of binoculars unlike standard night vision visors, providing unmatched scouting potential.
 
-                                              -Smart gun: The centrepiece of your kit, a high-tech machine gun equipped with an integral motion detector and Identify Friend or Foe (IFF) technology, allowing you to fire from behind your teammates; note that ONLY fellow marines are protected, civilians and other third parties are not. It also has several smaller features, such as an on-demand armor piercing mode (the hotkey for switching ammo types is space by default) and an integrated magnetic harness. 
+                                              -Smart gun: The centrepiece of your kit, a high-tech machine gun equipped with an integral motion detector and Identify Friend or Foe (IFF) technology, allowing you to fire from behind your teammates; note that ONLY fellow marines are protected, civilians and other third parties are not. It also has several smaller features, such as an on-demand armor piercing mode (the hotkey for switching ammo types is space by default) and an integrated magnetic harness.
 
                                              You should remember that the battery in your weapon has finite charge, though changing it will only be necessary during the longest and most intense deployments.
 
@@ -167,7 +167,7 @@ rmc-new-to-job-weapons-specialist = As a weapon specialist, your job is to bring
 
                                              You have a multitude of special weapons to choose from, but due to their immense cost only one specialist can employ each specific kit in a given operation. You may choose between Demolitionist (Anti-Tank), Grenadier, Pyro, Scout, Sniper, and Anti-Materiel Rifle kits.  Some choices come with a support kit to be given to a rifleman that allows them to help you become even more lethal. (For further information on specialist equipment please consult the "Specialists” guidebook entry)
 
-                                             Because of your unique ordnance, ammunition conservation and communication with requisitions is essential to stay in the fight. Additionally, heightened situational awareness and careful positioning is vital due to your almost irreplaceable nature. 
+                                             Because of your unique ordnance, ammunition conservation and communication with requisitions is essential to stay in the fight. Additionally, heightened situational awareness and careful positioning is vital due to your almost irreplaceable nature.
 
                                              Hostile forces will do everything in their power to remove you from the field. Turn the tables on them and help your squad achieve victory. Good hunting, Lance Corporal.
 rmc-new-to-job-cc = В роли корреспондента ваша задача — держать общественность в курсе действий КМП США! Будь то видеосъемка и трансляции, печатная журналистика или любые другие средства.

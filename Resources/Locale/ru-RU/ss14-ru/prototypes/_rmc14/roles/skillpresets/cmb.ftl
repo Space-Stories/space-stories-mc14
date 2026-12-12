@@ -1,3 +1,13 @@
+ent-RMCSkillPresetCMBDeputy = БКМ Помощник
+    .desc = { "" }
+ent-RMCSkillPresetCMBMedic = БКМ Санитар
+    .desc = { ent-RMCSkillPresetCMBDeputy.desc }
+ent-RMCSkillPresetCMBEngineer = БКМ Техник-штурмовик
+    .desc = { ent-RMCSkillPresetCMBDeputy.desc }
+ent-RMCSkillPresetCMBSpecialist = БКМ Специалист
+    .desc = { ent-RMCSkillPresetCMBDeputy.desc }
+ent-RMCSkillPresetCMBMarshal = БКМ Маршал
+    .desc = { ent-RMCSkillPresetCMBDeputy.desc }
 ent-RMCSkillPresetSurvivorMarshalCO = Выживший командир заместителей маршала
     .desc = { ent-RMCSkillPresetSurvivor.desc }
 ent-RMCSkillPresetSurvivorMarshal = Выживший Заместитель Маршала

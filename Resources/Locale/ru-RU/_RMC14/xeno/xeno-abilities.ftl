@@ -74,6 +74,20 @@ rmc-xeno-evolution-failed-early-weeds = Улей еще не настолько 
 rmc-xeno-evolution-failed-bad-location = Мы не можем развиваться здесь.
 rmc-xeno-evolution-failed-marines-dropped = Небесные верзилы уже высадились, мы больше не можем принять эту форму.
 rmc-xeno-evolution-failed-queen-exists = В улье уже есть Королева!
+rmc-xeno-evolution-failed-queen-requirement-minutes = Мы ещё не доказали, что достойны вести улей. Любой сможет откликнуться на зов через { $minutes } { $minutes ->
+    [one] минуту
+    [few] минуты
+    *[other] минут
+} и { $seconds } { $seconds ->
+    [one] секунду
+    [few] секунды
+    *[other] секунд
+}, если никто другой этого не сделает.
+rmc-xeno-evolution-failed-queen-requirement-seconds = Мы ещё не доказали, что достойны вести улей. Любой сможет откликнуться на зов через { $seconds } { $seconds ->
+    [one] секунду
+    [few] секунды
+    *[other] секунд
+}, если никто другой этого не сделает.
 rmc-xeno-evolution-failed-not-enough-points = Нам нужно больше материала эволюции.
 rmc-xeno-evolution-start-self = Мы начинаем скручиваться и деформироваться.
 rmc-xeno-evolution-start-others = { $xeno } начинает крутиться и извиваться.
@@ -174,6 +188,7 @@ cm-pheromones-warding = Охрана
 cm-pheromones-frenzy = Буйство
 cm-xeno-pheromones-start = Вы начинаете излучать феромоны { $pheromones }
 cm-xeno-pheromones-stop = Вы прекращаете испускать феромоны
+rmc-xeno-pheromones-already = Мы уже выделяем феромоны { $pheromones }!
 
 # Regurgitate
 cm-xeno-none-devoured = Вы никого не сожрали!
@@ -519,7 +534,7 @@ rmc-xeno-blood-drain-down = Нам нужно удерживать { CAPITALIZE(
 rmc-xeno-paratoxin-slashes-apply = { $number ->
     [one] Наш следующий удар
     [few] Наши следующие { $number } удара
-   *[other] Наши следующие { $number } ударов
+    *[other] Наши следующие { $number } ударов
 } наложат паратоксин!
 rmc-xeno-paratoxin-slashes-expire = Мы ждали слишком долго, наши удары больше не накладывают паратоксин!
 

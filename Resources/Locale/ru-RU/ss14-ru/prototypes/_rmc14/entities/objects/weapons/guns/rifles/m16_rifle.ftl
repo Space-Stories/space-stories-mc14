@@ -8,7 +8,5 @@ ent-RMCMagazineRifleM16 = магазин для винтовки M16 (5,56x45 м
     .desc = { ent-CMMagazineRifleBase.desc }
 ent-RMCCartridgeRifleM16 = патрон (5,56x45)
     .desc = Патрон 5,56x45 мм для винтовки.
-ent-BulletRifle556x45mm = { ent-BulletRifle10x24mm }
-    .desc = { ent-BulletRifle10x24mm.desc }
 ent-BulletRifleM16 = пуля
     .desc = { ent-BaseBullet.desc }

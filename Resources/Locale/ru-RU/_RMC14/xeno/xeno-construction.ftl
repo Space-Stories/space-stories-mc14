@@ -13,6 +13,13 @@ rmc-xeno-construction-remote-construct = Мы направляем нашу пл
 rmc-xeno-construction-remote-open-door = Мы фокусируем наше соединение с смолой и дистанционно открываем дверь смолы.
 rmc-xeno-construction-remote-close-door = Мы фокусируем наше соединение со смолой и дистанционно закрываем дверь смолы.
 
+rmc-xeno-remote-structure-removal-title = Дистанционный снос постройки
+rmc-xeno-remote-structure-removal-start-confirm = Вы хотите начать снос { $structure }?
+rmc-xeno-remote-structure-removal-cancel-confirm = Вы хотите отменить снос { $structure }?
+rmc-xeno-remote-structure-removal-started = Вы начинаете дистанционно сносить { $structure }.
+rmc-xeno-remote-structure-removal-cancelled = Вы отменяете дистанционный снос { $structure }.
+rmc-xeno-remote-structure-removal-state-changed = Состояние сноса этой постройки изменилось. Попробуйте ещё раз.
+
 rmc-xeno-construction-no-map = Здесь нет твердой почвы.
 rmc-xeno-construction-no-map-resin-hole = Здесь нет твердой почвы.
 rmc-xeno-construction-must-have-weeds-resin-hole = Отверстия из смолы должны быть построены на сорняках.
@@ -101,12 +108,12 @@ rmc-xeno-egg-morpher-return-self = { CAPITALIZE($parasite) } заползает 
 rmc-xeno-construction-egg-morpher-examine-count = Внутри { $cur_paras }/{ $max_paras } { $cur_paras ->
     [one] лицехват
     [few] лицехвата
-   *[other] лицехватов
+    *[other] лицехватов
 }.
 rmc-xeno-construction-egg-morpher-examine-next-spawn = Новый лицехват вырастет через [bold]{ $time_left }[/bold] { $time_left ->
     [one] секунду
     [few] секунды
-   *[many] секунд
+    *[many] секунд
 }.
 
 rmc-xeno-construction-recovery-node-heal-target = Вы чувствуете, как вас окутывает теплая аура.

@@ -1,5 +1,3 @@
-ent-FactionRoyalMarines = { "" }
-    .desc = { "" }
 ent-RMCIDRoyalMarines = жетон королевской морской пехоты
     .desc = { ent-CMIDCardStandardDogtag.desc }
 ent-RMCIDRoyalMarinesHidden = { ent-RMCIDCardStandardDogtagHidden }

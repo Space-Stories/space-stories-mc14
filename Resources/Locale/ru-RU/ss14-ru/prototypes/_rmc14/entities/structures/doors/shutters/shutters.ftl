@@ -38,3 +38,5 @@ ent-RMCShutterHybrisaWindow = { ent-RMCShutterAlmayer }
 ent-RMCShutterHybrisaWindowOpen = { ent-RMCShutterHybrisaWindow }
     .desc = { ent-RMCShutterHybrisaWindow.desc }
     .suffix = Открытый
+ent-RMCShutterHybrisaRed = { ent-RMCShutterAlmayer }
+    .desc = { ent-RMCShutterAlmayer.desc }

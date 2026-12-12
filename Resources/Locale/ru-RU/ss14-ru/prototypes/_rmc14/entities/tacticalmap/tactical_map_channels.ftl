@@ -1,0 +1,14 @@
+ent-RMCTacticalMapChannelUNMC = КМП США
+    .desc = { "" }
+ent-RMCTacticalMapChannelSquad = отряд
+    .desc = { "" }
+ent-RMCTacticalMapChannelHive = улей
+    .desc = { "" }
+ent-RMCTacticalMapChannelWeYa = Ве-Я
+    .desc = { "" }
+ent-RMCTacticalMapChannelSPP = СПН
+    .desc = { "" }
+ent-RMCTacticalMapChannelSquadSPP = отряд СПН
+    .desc = { "" }
+ent-RMCTacticalMapLiveFeed = { "" }
+    .desc = { "" }

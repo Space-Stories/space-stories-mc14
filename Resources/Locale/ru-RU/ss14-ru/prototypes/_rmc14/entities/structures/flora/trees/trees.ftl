@@ -120,3 +120,6 @@ ent-RMCFloraTyrargoDeadTree05 = { ent-RMCFloraTyrargoDeadTree01 }
     .suffix = 5, Мертвый
 ent-RMCFloraTyrargoTreeStump01 = пень
     .desc = { ent-RMCFloraTyrargoDeadTree01.desc }
+ent-RMCFloraTreeChristmas = рождественская ёлка
+    .desc = Рождественская ёлка, украшенная огнями и игрушками. Под ней лежит подарок — может, там есть и для вас?
+    .suffix = Подарки RMC

@@ -129,8 +129,8 @@ rmc-intel-tech-unlock-tier-2-name = Открыть уровень 2
 rmc-intel-tech-unlock-tier-3-name = Открыть уровень 3
 rmc-intel-tech-unlock-tier-4-name = Открыть уровень 4
 rmc-intel-tech-unlock-tier-description = Переводит дерево на другой уровень.
-rmc-intel-tech-requisition-arc-name = Хамви ARC
-rmc-intel-tech-requisition-arc-description = Открывает хамви в конфигурации ARC для снабжения техники.
+rmc-intel-tech-requisition-arc-name = Хамви БРМ M540-B
+rmc-intel-tech-requisition-arc-description = Открывает Хамви в разведывательной конфигурации для снабжения техники.
 rmc-intel-tech-requisition-budget-name = Увеличение бюджета снабжения
 rmc-intel-tech-requisition-budget-description = Распределяет ресурсы в отдел снабжения.
 rmc-intel-tech-dropship-budget-name = Увеличение бюджета десантного корабля
@@ -151,7 +151,8 @@ rmc-intel-tech-nuclear-device-description = Купить ядерное устр
 ## Tech Tree Announcements
 rmc-intel-tech-announcement-special-assets-author = СПЕЦИАЛЬНЫЕ СРЕДСТВА АЛМАЙЕРА РАЗРЕШЕНЫ
 rmc-intel-tech-announcement-defcon-author = УРОВЕНЬ DEFCON АЛМАЙЕРА ПОВЫШЕН
-rmc-intel-tech-announcement-arc = Развертывание ARC разрешено для этой операции.
+rmc-intel-tech-announcement-arc-author = ПОЛУЧЕНА БРМ M540-B
+rmc-intel-tech-announcement-arc = Бронированная разведывательная машина M540-B была одобрена и будет доставлена в ангар для транспорта.
 rmc-intel-tech-announcement-requisition-budget = Для этой операции разрешен дополнительный бюджет снабжения.
 rmc-intel-tech-announcement-dropship-budget = Для этой операции разрешены дополнительные очки фабрикатора десантного корабля.
 rmc-intel-tech-announcement-tier-2 = УРОВЕНЬ ОЦЕНКИ УГРОЗЫ ПОВЫШЕН ДО 2. Средства УРОВНЯ 2 разрешены для реагирования на ситуацию.
@@ -162,8 +163,10 @@ rmc-intel-tech-announcement-tier-3 = УРОВЕНЬ ОЦЕНКИ УГРОЗЫ П
 rmc-intel-tech-announcement-wake-troops = Дополнительные войска выводятся из криосна.
 rmc-intel-tech-announcement-wake-specialist = Дополнительный специалист выводится из криосна.
 rmc-intel-tech-announcement-tier-4 = УРОВЕНЬ ОЦЕНКИ УГРОЗЫ ПОВЫШЕН ДО 4. Средства УРОВНЯ 4 разрешены для реагирования на ситуацию.
+rmc-intel-tech-announcement-nuclear-device-author = ПОЛУЧЕН ЯДЕРНЫЙ АРСЕНАЛ
 rmc-intel-tech-announcement-nuclear-device = Развертывание ядерного боеприпаса разрешено. Он будет доставлен в отдел снабжения через ASRS.
 
+# RMC Intel Detector
 rmc-intel-detector-not-on = Сначала включите детектор данных.
 rmc-intel-detector-has-intel = Детектор данных обнаружил у вас разведданные.
 rmc-intel-detector-no-intel = Детектор данных не реагирует.

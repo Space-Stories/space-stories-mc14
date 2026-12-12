@@ -14,3 +14,5 @@ ent-RMCTablePartGambling = детали игрового стола
     .desc = { ent-RMCTablePartBase.desc }
 ent-RMCTablePartAlmayer = детали серого стола
     .desc = { ent-RMCTablePartBase.desc }
+ent-RMCTablePartWoodFancyBlack = { ent-RMCTablePartWoodFancy }
+    .desc = Набор для изготовления изящного стола из тёмно-коричневой поверхности красного дерева и четырёх ножек. Требуется некоторая сборка.

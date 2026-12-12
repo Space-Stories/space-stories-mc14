@@ -22,6 +22,7 @@ rmc-xeno-egg-ghost-need-time = Вы стали призраком слишком
 rmc-xeno-egg-ghost-need-time-round = Вы не можете стать паразитом, пока не пройдет достаточно времени в раунде (осталось ещё { $seconds }).
 rmc-xeno-egg-ghost-bypass-time = Вы успешно заразили свою цель. Вы можете снова стать паразитом.
 rmc-xeno-egg-ghost-confirm = Вы уверены, что хотите стать лицехватом?
+rmc-xeno-egg-ghost-too-many = Улей не может прокормить ещё одного лицехвата.
 
 rmc-xeno-egg-throw-xeno = Если бросить яйцо, оно разобьется!
 rmc-xeno-egg-throw = Это плохая идея.

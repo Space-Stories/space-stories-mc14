@@ -167,8 +167,8 @@ rmc-job-prefix-survivor-varadero-synth = КМП США СИН
 
 rmc-job-name-surivor-beach-bum = Пляжный бродяга
 
-rmc-job-name-survivor-varadero-chaplain = Базовый капеллан
-rmc-job-prefix-survivor-varadero-chaplain = КМП США КАП
+rmc-job-name-survivor-varadero-radio-operator = Оператор радиосвязи
+rmc-job-prefix-survivor-varadero-radio-operator = КМП США ОПРС
 
 rmc-job-name-survivor-varadero-un-asst-rep = Помощник представителя США
 rmc-job-prefix-survivor-varadero-un-asst-rep = США ПОМ ПРЕД
@@ -284,7 +284,7 @@ rmc-job-prefix-fire-protection-specialist = СППБ
 
 rmc-job-name-survivor-soro-miner = Комбинат Цзюйтоу — Шахтёр
 
-rmc-job-name-survivor-halcyon-dynamics-liaison = Халькон Дайнемикс — Представитель корпорации
+rmc-job-name-survivor-halcyon-liaison = Хальцион — Корпоративный Связной
 
 # Sorokyne SPP special forces insert survs
 
@@ -323,6 +323,8 @@ rmc-job-name-spetsnaz-synth = Spetsnaz SRU Synthetic
 rmc-job-prefix-soro-spetsnaz-synth = B/SRU SYN
 
 # Trijent survs
+
+rmc-job-name-survivor-trijent-roughneck = Головорез
 
 rmc-job-name-survivor-trijent-chaplain = Капеллан Дамбы Триджент
 
@@ -368,6 +370,9 @@ rmc-job-prefix-trijent-spetsnaz-spec = D/SRU SPEC
 rmc-job-prefix-trijent-spetsnaz-operator = D/SRU OPR
 
 rmc-job-prefix-trijent-spetsnaz-synth = D/SRU SYN
+
+rmc-job-name-trijent-spetsnaz-commander = Командир спецназа
+rmc-job-prefix-trijent-spetsnaz-commander = D/SRU CDR
 
 # Fiorina Science Annex Survs
 
@@ -592,6 +597,8 @@ rmc-job-greeting-shivas-panic-room-engineer = Вы — инженер в кол�
   Вы — инженер, работающий на "Ифрите" на компанию "Вестон-Ямада". Вся эта вспышка превратилась в гигантский кошмар. Вы и весь остальной персонал компании бежали в оперативный бункер, пока не услышали стрельбу снаружи и не закрыли гермозатворы. У вас заканчиваются еда, вода и боеприпасы. Вы помните, что ксеноморфы, похоже, способны видеть в темноте: вы видели, как один из них схватил вашего коллегу, пытавшегося починить генераторы после отключения электричества. Пытаясь прорваться внутрь, так называемые "ксеноморфы" атаковали затворы, но безрезультатно. Скоро они попробуют снова. Вы должны выжить и найти способ связаться с "Вестон-Ямада".
 
   Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
+
+rmc-job-name-survivor-corpse-colonial-division-manager = Менеджер колониального подразделения
 
 # Tyrargo Rift survs
 

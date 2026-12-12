@@ -32,3 +32,14 @@ food-system-force-feed-success = { CAPITALIZE($user) } { CAPITALIZE($user) ->
     *[neuter] накормило
 } вам что-то! { $flavors }
 food-system-force-feed-success-user = Вы успешно накормили { $target }
+
+# Organs
+
+organ-start-self = Вам не следует это есть!
+organ-nom-self = Кажется, вас сейчас стошнит...
+
+food-system-force-feed-organ-user = Вы пытаетесь скормить { $target } { $food }...
+food-system-force-feed-organ-victim = { CAPITALIZE($user) } пытается скормить вам { $food }!
+
+food-system-force-feed-organ-success-user = Вы заставили { $target } съесть { $food }.
+food-system-force-feed-organ-success-victim = { CAPITALIZE($user) } заставил вас съесть { $food }!

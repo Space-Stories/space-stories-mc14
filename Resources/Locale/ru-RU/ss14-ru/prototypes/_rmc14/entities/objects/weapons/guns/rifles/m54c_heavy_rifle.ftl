@@ -1,5 +1,8 @@
 ent-RMCWeaponRifleM54CE2 = тяжёлая штурмовая винтовка M41AE2
     .desc = Мощное оружие поддержки для отделения, способное вести длительный подавляющий огонь с прикреплённой позиции. Несмотря на неустойчивость и меньшую точность, её можно использовать, отталкиваясь от двух рук.
+ent-RMCWeaponRifleM54CE2Tactical = { ent-RMCWeaponRifleM54CE2 }
+    .desc = { ent-RMCWeaponRifleM54CE2.desc }
+    .suffix = Тактический
 ent-CMMagazineRifleM54CE2 = магазин M41AE2 (10x24 мм)
     .desc = { ent-CMMagazineRifleM54C.desc }
 ent-CMMagazineRifleM54CE2HT = магазин M41AE2 HT (10x24мм)

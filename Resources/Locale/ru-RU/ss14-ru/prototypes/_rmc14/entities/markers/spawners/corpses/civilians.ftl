@@ -55,3 +55,6 @@ ent-RMCSpawnerCorpseCLF = спавнер трупов — Солдат КОФ
 ent-RMCSpawnerCorpseRussian = спавнер трупов — Русский
     .desc = { ent-RMCSpawnerCorpse.desc }
     .suffix = { ent-RMCSpawnerCorpse.suffix }
+ent-RMCSpawnerCorpseUnfortunateCivilian = спавнер трупов — Пожарный — незадачливый гражданский с пожарной станции
+    .desc = { ent-RMCSpawnerCorpse.desc }
+    .suffix = { ent-RMCSpawnerCorpse.suffix }

@@ -16,6 +16,14 @@ xeno-ui-enter-tunnel-verb = Войти в туннель
 
 xeno-ui-select-destination-tunnel-title = Выберите туннель назначения
 xeno-ui-select-destination-tunnel-submit-text = Выберите туннель
+xeno-ui-tunnel-section-tunnels = Туннели
+xeno-ui-tunnel-section-route = Маршрут
+xeno-ui-tunnel-none = В улье нет других туннелей.
+xeno-ui-tunnel-only-tunnels = Показывать только туннели
+xeno-ui-tunnel-current = Откуда: { $name }
+xeno-ui-tunnel-unknown = Неизвестно
+xeno-ui-tunnel-destination = Куда: { $name }
+xeno-ui-tunnel-no-destination = Выберите пункт назначения
 
 rmc-xeno-ui-burrowed-need-time = Вы недавно были призраком. Вы не можете стать закопавшейся личинкой, пока не пройдет 2,5 минуты (осталось { $seconds } секунд).
 

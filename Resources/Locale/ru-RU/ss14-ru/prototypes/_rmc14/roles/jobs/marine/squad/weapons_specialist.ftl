@@ -13,3 +13,5 @@ ent-CMSpawnPointWeaponsSpecialistCharlie = { ent-CMSpawnPointWeaponsSpecialist }
 ent-CMSpawnPointWeaponsSpecialistDelta = { ent-CMSpawnPointWeaponsSpecialist }
     .desc = { ent-CMSpawnPointWeaponsSpecialist.desc }
     .suffix = Дельта
+ent-RMCNewGhostWeaponsSpecialist = { "" }
+    .desc = { "" }
