@@ -4,50 +4,18 @@ rmc-announcement-author-highcommand = Верховного Командован�
 rmc-announcement-author-spp = Командования СПН
 rmc-announcement-author-pmc = Командования ЧВК
 rmc-announcement-author-queen-mother = Императрицы
-rmc-announcement-speaker-ares = A.R.E.S.
-
-rmc-announcement-preset-name-marine-command = Командование морпехов
-rmc-announcement-preset-name-marine-overwatch = Наблюдение за морпехами
-rmc-announcement-preset-name-alpha-overwatch = Наблюдение «Альфа»
-rmc-announcement-preset-name-bravo-overwatch = Наблюдение «Браво»
-rmc-announcement-preset-name-charlie-overwatch = Наблюдение «Чарли»
-rmc-announcement-preset-name-delta-overwatch = Наблюдение «Дельта»
-rmc-announcement-preset-name-echo-overwatch = Наблюдение «Эхо»
-rmc-announcement-preset-name-foxtrot-overwatch = Наблюдение «Фокстрот»
-rmc-announcement-preset-name-intel-overwatch = Наблюдение разведки
-rmc-announcement-preset-name-first-deployment = Первая высадка
-rmc-announcement-preset-name-xeno-queen = Королева ксеноморфов
-rmc-announcement-preset-name-ares = A.R.E.S.
-rmc-announcement-preset-name-critical = Критическое объявление
-rmc-announcement-preset-name-clf = КОФ
-rmc-announcement-preset-name-evacuation-alert = Эвакуационная тревога
-rmc-announcement-preset-name-green-alert = Зелёный уровень тревоги
-rmc-announcement-preset-name-blue-alert = Синий уровень тревоги
-rmc-announcement-preset-name-red-alert = Красный уровень тревоги
-rmc-announcement-preset-name-delta-alert = Уровень тревоги «Дельта»
 
 rmc-announcement-title-command = >> КОМАНДОВАНИЕ <<
 rmc-announcement-title-command-spp = >> КОМАНДОВАНИЕ СПН <<
 rmc-announcement-title-command-pmc = >> КОМАНДОВАНИЕ ЧВК <<
 rmc-announcement-title-overwatch = >> НАБЛЮДЕНИЕ <<
 rmc-announcement-title-overwatch-squad = >> НАБЛЮДЕНИЕ { $squad } <<
-rmc-announcement-title-alpha-overwatch = >> НАБЛЮДЕНИЕ «АЛЬФА» <<
-rmc-announcement-title-bravo-overwatch = >> НАБЛЮДЕНИЕ «БРАВО» <<
-rmc-announcement-title-charlie-overwatch = >> НАБЛЮДЕНИЕ «ЧАРЛИ» <<
-rmc-announcement-title-delta-overwatch = >> НАБЛЮДЕНИЕ «ДЕЛЬТА» <<
-rmc-announcement-title-echo-overwatch = >> НАБЛЮДЕНИЕ «ЭХО» <<
-rmc-announcement-title-foxtrot-overwatch = >> НАБЛЮДЕНИЕ «ФОКСТРОТ» <<
-rmc-announcement-title-intel-overwatch = >> НАБЛЮДЕНИЕ РАЗВЕДКИ <<
 rmc-announcement-title-queen = >> КОРОЛЕВА <<
-rmc-announcement-title-ares = >> A.R.E.S. <<
-rmc-announcement-title-critical = !! КРИТИЧЕСКОЕ !!
-rmc-announcement-title-clf = >> КОФ <<
 rmc-announcement-title-alert-level = УРОВЕНЬ ТРЕВОГИ
 rmc-announcement-title-alert-level-green = УРОВЕНЬ ТРЕВОГИ: ЗЕЛЁНЫЙ
 rmc-announcement-title-alert-level-blue = УРОВЕНЬ ТРЕВОГИ: СИНИЙ
 rmc-announcement-title-alert-level-red = УРОВЕНЬ ТРЕВОГИ: КРАСНЫЙ
 rmc-announcement-title-alert-level-delta = УРОВЕНЬ ТРЕВОГИ: ДЕЛЬТА
-rmc-announcement-title-red-alert = КРАСНАЯ ТРЕВОГА
 rmc-announcement-speaker-line = — { $name }, { $job }
 rmc-announcement-speaker-line-no-job = — { $name }
 
@@ -68,7 +36,7 @@ rmc-announcement-first-deployment-assignment-crew = Экипаж, { $warship }
 
 rmc-announcement-message = [font size=14][bold][color=#CECECE]Объявление { $author }[/color][/bold][/font][font size=14][color=red]
 
-    { $message }
+    { $message }[/color][/font]
 
 rmc-announcement-message-signed = [font size=14][bold][color=#CECECE]Объявление { $author }[/color][/bold][/font][font size=14][color=red]
 
@@ -79,7 +47,7 @@ rmc-announcement-message-signed = [font size=14][bold][color=#CECECE]Объяв�
 
 rmc-announcement-message-raw = [font size=14][bold][color=#CECECE]{ $author }[/color][/bold][/font][font size=14][color=red]
 
-    { $message }
+    { $message }[/color][/font]
 
 rmc-announcement-ares-message = [color=#CECECE][font size=14][bold]ARES v3.2 Приказ о порядке проведения операции[/bold][/font][/color][color=red][font size=14][bold]
 

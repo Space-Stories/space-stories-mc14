@@ -118,7 +118,7 @@ rmc-overwatch-console-pain-kicked-out = Боль вытолкнула тебя �
 rmc-overwatch-console-offset-calibration = Сдвиг камеры
 
 # Squad message announcements
-rmc-overwatch-console-announce-message = [color=#3C70FF][bold]Наблюдение:[/bold] { $operatorName } передает: [font size=16][bold]{ $message }[/bold][/font][/color]
+rmc-overwatch-console-announce-message = [color={ $color }][bold]Наблюдение:[/bold] { $operatorName } передает: [font size=16][bold]{ $message }[/bold][/font][/color]
 rmc-overwatch-console-announce-leader-message = [color=#3C70FF][bold]Наблюдение — командир отряда:[/bold] { $operatorName } передаёт: [font size=16][bold]{ $message }[/bold][/font][/color]
 rmc-overwatch-console-squad-message-sent = [bold][color=#6685F5]'{ $squadName }' получил сообщение от наблюдателя: '{ $message }'.[/color][/bold]
 rmc-overwatch-console-no-squad-leader = В выбранном отряде нет живого командира.

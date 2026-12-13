@@ -470,7 +470,8 @@ cmd-showangvel-desc = Show the angular velocity of all entities on the screen.
 cmd-showangvel-help = Usage: showangvel
 
 cmd-sggcell-desc = Перечисляет сущности в ячейке сетки привязки.
-cmd-sggcell-help = Использование: sggcell <gridID> <vector2i>\nЭтот vector2i параметр в форме x<int>,y<int>.
+cmd-sggcell-help = Использование: sggcell <gridID> <vector2i>
+    Укажите координаты через запятую в формате x,y.
 
 cmd-overrideplayername-desc = Изменяет имя, используемое при попытке подключения к серверу.
 cmd-overrideplayername-help = Использование: overrideplayername <name>

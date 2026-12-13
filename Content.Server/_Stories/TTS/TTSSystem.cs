@@ -442,7 +442,8 @@ public sealed partial class TTSSystem : EntitySystem
         bool isAnnounce = false,
         bool isRadio = false)
     {
-        if (text.Contains('\u200B')) return;
+        if (filter.Count == 0 || text.Contains('\u200B'))
+            return;
 
         if (!GetVoicePrototype(voiceId, out var protoVoice))
             return;
@@ -460,7 +461,9 @@ public sealed partial class TTSSystem : EntitySystem
             text,
             isRadio: isRadio,
             isAnnounce: isAnnounce);
-        RaiseNetworkEvent(ev, filter);
+        var recipients = filter.Clone().RemoveWhere(session => session.Channel is not { IsConnected: true });
+        if (recipients.Count > 0)
+            RaiseNetworkEvent(ev, recipients);
     }
 
     private TTSAudioEffect GetSpecificVoiceEffects(EntityUid uid)

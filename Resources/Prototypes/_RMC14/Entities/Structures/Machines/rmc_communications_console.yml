@@ -75,7 +75,7 @@
         type: DialogBui
   - type: GroundsideOperationsConsole
   - type: MarineCommunicationsComputer
-    # announcementOverlay: null # Stories-Announcements
+    announcementOverlay: RMCAnnouncementMarineCommand # Stories-Announcements
     canGiveMedals: true
     canInitiateEvac: true
   - type: MarineControlComputer

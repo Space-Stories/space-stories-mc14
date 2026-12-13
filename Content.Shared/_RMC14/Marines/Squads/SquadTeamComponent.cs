@@ -1,4 +1,3 @@
-using Content.Shared._RMC14.Announce;
 using Content.Shared._RMC14.Tracker.SquadLeader;
 using Content.Shared.Access;
 using Content.Shared.Radio;
@@ -66,9 +65,6 @@ public sealed partial class SquadTeamComponent : Component
 
     [DataField]
     public TimeSpan AnnouncementCooldown = TimeSpan.FromSeconds(8);
-
-    [DataField]
-    public ProtoId<AnnouncementPresetPrototype> OverwatchAnnouncementPreset = "MarineOverwatch";
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextAnnouncement;

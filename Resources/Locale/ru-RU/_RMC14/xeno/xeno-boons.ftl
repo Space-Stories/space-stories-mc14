@@ -121,5 +121,5 @@ rmc-boon-king-announcement-hatch-marine = [color=#CECECE][font size=16][bold]Б�
 
     ОБНАРУЖЕН ЭКСТРЕМАЛЬНЫЙ ПРИТОК ЭНЕРГИИ В { $area }.
 
-    СОБЛЮДАЙТЕ ОСТОРОЖНОСТЬ.
+    СОБЛЮДАЙТЕ ОСТОРОЖНОСТЬ.[/font][/color]
 rmc-boon-king-announcement-hatch-xeno = Да здравствует Король.

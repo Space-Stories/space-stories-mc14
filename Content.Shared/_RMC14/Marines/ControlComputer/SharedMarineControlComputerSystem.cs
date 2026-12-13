@@ -1,5 +1,4 @@
 ﻿using System.Linq;
-using System.Text.RegularExpressions;
 using Content.Shared._RMC14.AlertLevel;
 using Content.Shared._RMC14.ARES;
 using Content.Shared._RMC14.ARES.Logs;
@@ -358,32 +357,35 @@ public abstract partial class SharedMarineControlComputerSystem : EntitySystem
         if (GetEntity(args.User) is not { Valid: true } user)
             return;
 
+        // Stories-UIValidation-Start
+        if (!_ui.IsUiOpen(ent.Owner, MarineControlComputerUi.Key, user) &&
+            !_ui.IsUiOpen(ent.Owner, GroundsideOperationsConsoleUi.Key, user))
+        {
+            return;
+        }
+        // Stories-UIValidation-End
+
         if (!CanUseShipAnnouncementPopup(ent, user))
             return;
 
-        ent.Comp.LastShipAnnouncement = _timing.CurTime;
-        var map = _warship.TryGetWarshipMap(ent, out var warshipMap) ? warshipMap : _transform.GetMapId(ent.Owner);
-
         // Stories-Chat-Start
-        var text = args.Message;
-
-        text = Regex.Replace(text, @"\[/?.*?\]", "");
-        text = _rmcChat.SanitizeMessageReplaceWords(user, text);
+        var text = _rmcChat.SanitizeAnnouncement(user, args.Message);
+        if (text.Length == 0)
+            return;
         // Stories-Chat-End
 
+        ent.Comp.LastShipAnnouncement = _timing.CurTime;
+        var map = _warship.TryGetWarshipMap(ent, out var warshipMap) ? warshipMap : _transform.GetMapId(ent.Owner);
         _marineAnnounce.AnnounceSigned(
             user,
-            text,
+            text, // Stories-Chat
             Loc.GetString("rmc-announcement-author-shipside"),
-            options: new SignedAnnouncementOptions
-            {
-                Sound = SharedMarineAnnounceSystem.AresAnnouncementSound,
-                Filter = _marineAnnounce.GetShipFilter(map),
-                SendOverlay = ent.Comp.ShipAnnouncementOverlay != null,
-            }
+            sound: SharedMarineAnnounceSystem.AresAnnouncementSound,
+            filter: _marineAnnounce.GetShipFilter(map),
+            overlay: ent.Comp.ShipAnnouncementOverlay
         );
 
-        _core.CreateARESLog(ent, LogCat, (string)$"{Name(user)} sent a Warship Announcement: {args.Message}");
+        _core.CreateARESLog(ent, LogCat, (string)$"{Name(user)} sent a Warship Announcement: {text}"); // Stories-Chat
     }
 
     private void OnComputerMapInit(Entity<MarineControlComputerComponent> ent, ref MapInitEvent args)
