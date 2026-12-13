@@ -89,6 +89,11 @@
       GoldenAutumn: /Textures/_Stories/Objects/Weapons/Snipers/xm43e1.rsi
   - type: RMCGunChamber
     enabled: false
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-xm43e1
+    whitelist:
+      components:
+      - Xeno
 
 - type: entity
   parent: CMMagazineSniperM96S

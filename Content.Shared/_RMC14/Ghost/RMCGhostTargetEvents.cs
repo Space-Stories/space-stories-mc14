@@ -54,11 +54,6 @@ public sealed class RMCGhostWarpToTargetRequestEvent : EntityEventArgs
 }
 
 [Serializable, NetSerializable]
-public sealed class RMCGhostnadoRequestEvent : EntityEventArgs
-{
-}
-
-[Serializable, NetSerializable]
 public sealed class RMCGhostTargetSection
 {
     public RMCGhostTargetSection(
@@ -159,6 +154,7 @@ public enum RMCGhostTargetSectionKind : byte
     Survivors,
     Escaped,
     Faction,
+    Department,
     Others,
     MarineOthers,
     Dead,
@@ -166,6 +162,8 @@ public enum RMCGhostTargetSectionKind : byte
     Ghosts,
     Squad,
     Cryo,
+    Hive,
+    XenoOthers,
 }
 
 [Flags]

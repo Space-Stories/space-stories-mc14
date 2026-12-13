@@ -17,8 +17,7 @@ public readonly record struct RadioReceiveEvent(
     RadioChannelPrototype Channel,
     EntityUid RadioSource,
     MsgChatMessage ChatMsg,
-    ProtoId<LanguagePrototype> Language
-)
+    ProtoId<LanguagePrototype> Language)
 {
     /// <summary>
     /// Radio speakers receiving this transmission, collected before delivering local chat.

@@ -19,20 +19,20 @@ using Robust.Shared.Player;
 
 namespace Content.Shared._RMC14.Xenonids.Bombard;
 
-public sealed class XenoBombardSystem : EntitySystem
+public sealed partial class XenoBombardSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
-    [Dependency] private readonly SharedXenoHiveSystem _hive = default!;
-    [Dependency] private readonly IMapManager _map = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedRMCActionsSystem _rmcActions = default!;
-    [Dependency] private readonly RMCProjectileSystem _rmcProjectile = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly XenoPlasmaSystem _xenoPlasma = default!;
-    [Dependency] private readonly SharedZLevelsSystem _zLevels = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedGunSystem _gun = default!;
+    [Dependency] private SharedXenoHiveSystem _hive = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedRMCActionsSystem _rmcActions = default!;
+    [Dependency] private RMCProjectileSystem _rmcProjectile = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private XenoPlasmaSystem _xenoPlasma = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!;
 
     public override void Initialize()
     {
@@ -122,8 +122,8 @@ public sealed class XenoBombardSystem : EntitySystem
         _gun.ShootProjectile(projectile, direction, Vector2.Zero, ent, ent, speed: 7.5f);
 
         // Stories-ZLevels-Start
-        var originMapUid = _map.GetMapEntityId(source.MapId);
-        var targetMapUid = _map.GetMapEntityId(args.Coordinates.MapId);
+        var originMapUid = _map.GetMapOrInvalid(source.MapId);
+        var targetMapUid = _map.GetMapOrInvalid(args.Coordinates.MapId);
         var zOffset = 0;
 
         if (source.MapId != args.Coordinates.MapId)

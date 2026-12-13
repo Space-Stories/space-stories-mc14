@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Content.Shared._RMC14.Announce;
 using Content.Shared._RMC14.AntiAir;
 using Content.Shared._RMC14.ARES;
 using Content.Shared._RMC14.ARES.Logs;
@@ -39,31 +40,33 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Dropship;
 
-public abstract class SharedDropshipSystem : EntitySystem
+public abstract partial class SharedDropshipSystem : EntitySystem
 {
-    [Dependency] protected readonly SharedAudioSystem Audio = default!;
+    [Dependency] protected SharedAudioSystem Audio = default!;
 
-    [Dependency] private readonly AccessReaderSystem _access = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly RMCShipAntiAirSystem _antiAir = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly ARESCoreSystem _core = default!;
-    [Dependency] private readonly SharedGameTicker _gameTicker = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedMarineAnnounceSystem _marineAnnounce = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SkillsSystem _skills = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private RMCShipAntiAirSystem _antiAir = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private ARESCoreSystem _core = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedGameTicker _gameTicker = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private SharedMarineAnnounceSystem _marineAnnounce = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SkillsSystem _skills = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     private TimeSpan _dropshipInitialDelay;
     private TimeSpan _hijackInitialDelay;
 
     private static readonly EntProtoId<ARESLogTypeComponent> LogCat = "ARESTabDropshipLogs";
+    private static readonly EntProtoId<RMCAnnouncementPresetComponent> LZDesignatedOverlay = "RMCAnnouncementMarineCommand";
+    private static readonly EntProtoId<RMCAnnouncementPresetComponent> LZDesignatedAutoOverlay = "RMCAnnouncementMarineCommandNoPortrait";
 
     public override void Initialize()
     {
@@ -765,7 +768,7 @@ public abstract class SharedDropshipSystem : EntitySystem
         return true;
     }
 
-    private static bool MatchesAny(IReadOnlyCollection<string> left, IReadOnlyCollection<string> right)
+    private static bool MatchesAny<T>(IReadOnlyCollection<T> left, IReadOnlyCollection<T> right)
     {
         if (left.Count == 0 || right.Count == 0)
             return false;
@@ -932,7 +935,12 @@ public abstract class SharedDropshipSystem : EntitySystem
         RaiseLocalEvent(ref changed);
 
         var message = Loc.GetString("rmc-announcement-ares-lz-designated", ("name", Name(lz)));
-        _marineAnnounce.AnnounceARESStaging(actor, message);
+        var overlayText = Loc.GetString("rmc-announcement-lz-designated-overlay", ("name", Name(lz)));
+        var overlay = Exists(actor)
+            ? new RMCAnnouncementOverlay(LZDesignatedOverlay, overlayText, actor)
+            : new RMCAnnouncementOverlay(LZDesignatedAutoOverlay, overlayText);
+
+        _marineAnnounce.AnnounceARESStaging(actor, message, overlay: overlay);
 
         return true;
     }

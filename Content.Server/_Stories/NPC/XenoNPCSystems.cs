@@ -115,7 +115,6 @@ namespace Content.Server.NPC.HTN.PrimitiveTasks.Operators.Xeno
     public sealed partial class FleeOperator : HTNOperator, IHtnConditionalShutdown
     {
         [Dependency] private readonly IEntityManager _entManager = default!;
-        [Dependency] private readonly IMapManager _mapManager = default!;
 
         private NPCSteeringSystem _steering = default!;
         private PathfindingSystem _pathfinding = default!;
@@ -169,7 +168,7 @@ namespace Content.Server.NPC.HTN.PrimitiveTasks.Operators.Xeno
 
                 var targetPosition = ownerXform.WorldPosition + direction.Normalized() * fleeDistance;
 
-                if (_mapManager.TryFindGridAt(ownerXform.MapID, targetPosition, out var gridUid, out var mapGrid))
+                if (_mapSystem.TryFindGridAt(ownerXform.MapID, targetPosition, out var gridUid, out var mapGrid))
                 {
                     finalCoordinates = new EntityCoordinates(gridUid, _mapSystem.WorldToLocal(gridUid, mapGrid, targetPosition));
                 }

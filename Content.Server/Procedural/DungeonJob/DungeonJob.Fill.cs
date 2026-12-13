@@ -38,7 +38,7 @@ public sealed partial class DungeonJob
                     return;
 
                 // Stories-ZLevels-End
-                _entManager.SpawnEntity(fill.Entity, gridPos);
+                _entManager.SpawnAttachedTo(fill.Entity, gridPos);
 
                 await SuspendDungeon();
                 if (!ValidateResume())

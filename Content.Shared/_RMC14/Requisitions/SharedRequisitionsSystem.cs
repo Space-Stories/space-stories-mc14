@@ -16,14 +16,15 @@ using static Content.Shared._RMC14.Requisitions.Components.RequisitionsRailingMo
 
 namespace Content.Shared._RMC14.Requisitions;
 
-public abstract class SharedRequisitionsSystem : EntitySystem
+public abstract partial class SharedRequisitionsSystem : EntitySystem
 {
     [Dependency] private readonly IConfigurationManager _config = default!;
     [Dependency] private readonly FixtureSystem _fixtures = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
 
     public int Starting { get; private set; }
     public int StartingDollarsPerMarine { get; private set; }
@@ -162,6 +163,9 @@ public abstract class SharedRequisitionsSystem : EntitySystem
         computer.Comp.BlackMarketStatus = computer.Comp.RequestOnly
             ? RequisitionsBlackMarketStatus.LockedOut
             : blackMarketStatus;
+        computer.Comp.BlackMarketHeatWarning = !computer.Comp.RequestOnly && computer.Comp.BlackMarketUnlocked &&
+            blackMarketStatus == RequisitionsBlackMarketStatus.Available && account != null &&
+            account.BlackMarketHeat >= account.BlackMarketHeatWarningThreshold;
         computer.Comp.PendingOrders = computer.Comp.RequestOnly ? new List<RequisitionsPendingOrder>() : pendingOrders;
         computer.Comp.Requests = computer.Comp.RequestOnly || account == null
             ? new List<RequisitionsRequest>()

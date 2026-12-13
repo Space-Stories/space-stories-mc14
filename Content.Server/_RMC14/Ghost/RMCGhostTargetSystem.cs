@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Server._RMC14.Rules.DistressSignal;
+using Content.Server._RMC14.Xenonids.Hive;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Body.Components;
@@ -49,15 +50,16 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._RMC14.Ghost;
 
-public sealed class RMCGhostTargetSystem : EntitySystem
+public sealed partial class RMCGhostTargetSystem : EntitySystem
 {
     private static readonly ProtoId<NpcFactionPrototype> MarineFaction = "UNMC";
     private static readonly ProtoId<NpcFactionPrototype> XenoFaction = "RMCXeno";
+    private static readonly ProtoId<JobPrototype> ChiefMPJob = "CMChiefMP";
     private static readonly ProtoId<JobPrototype> SquadLeaderJob = "CMSquadLeader";
     private static readonly ProtoId<JobPrototype> XenoQueenJob = "CMXenoQueen";
     private static readonly ProtoId<JobPrototype> XenoKingJob = "RMCXenoKing";
     private static readonly SpriteSpecifier.Rsi SquadLeaderMapIcon = new(
-        new ResPath("/Textures/_RMC14/Interface/map_blips.rsi"),
+        new ResPath("/Textures/_RMC14/Interface/map_blips/UNMC/marine.rsi"),
         "leader");
 
     private static readonly LocId EmptyTitle = string.Empty;
@@ -72,18 +74,19 @@ public sealed class RMCGhostTargetSystem : EntitySystem
     private static readonly LocId GhostsTitle = "rmc-ghost-target-window-group-ghosts";
     private static readonly LocId WarpPointsTitle = "rmc-ghost-target-window-group-warp-points";
 
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly FollowerSystem _follower = default!;
-    [Dependency] private readonly JobSystem _jobs = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SquadSystem _squad = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private IAdminManager _adminManager = default!;
+    [Dependency] private FollowerSystem _follower = default!;
+    [Dependency] private XenoHiveSystem _hive = default!;
+    [Dependency] private JobSystem _jobs = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private MobThresholdSystem _mobThreshold = default!;
+    [Dependency] private NpcFactionSystem _npcFaction = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SquadSystem _squad = default!;
+    [Dependency] private TransformSystem _transform = default!;
 
     private EntityQuery<GhostComponent> _ghostQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -100,15 +103,14 @@ public sealed class RMCGhostTargetSystem : EntitySystem
 
         SubscribeNetworkEvent<RMCGhostWarpsRequestEvent>(OnGhostWarpsRequest);
         SubscribeNetworkEvent<RMCGhostWarpToTargetRequestEvent>(OnGhostWarpToTargetRequest);
-        SubscribeNetworkEvent<RMCGhostnadoRequestEvent>(OnGhostnadoRequest);
 
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStarting);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         SubscribeLocalEvent<DistressSignalEndgameChangedEvent>(OnDistressEndgameChanged);
 
-        SubscribeLocalEvent<MindComponent, MindGotAddedEvent>(OnMindAdded);
-        SubscribeLocalEvent<MindComponent, MindGotRemovedEvent>(OnMindRemoved);
+        SubscribeLocalEvent<MindComponent, MindGotAddedEvent>(OnMindGotAdded);
+        SubscribeLocalEvent<MindComponent, MindGotRemovedEvent>(OnMindGotRemoved);
         SubscribeLocalEvent<MindComponent, RoleAddedEvent>(OnMindRoleChanged);
         SubscribeLocalEvent<MindComponent, RoleRemovedEvent>(OnMindRoleChanged);
         SubscribeLocalEvent<RMCGhostTargetTrackedComponent, MobStateChangedEvent>(OnTrackedStateChanged);
@@ -223,20 +225,6 @@ public sealed class RMCGhostTargetSystem : EntitySystem
         WarpTo(ghost, target);
     }
 
-    private void OnGhostnadoRequest(RMCGhostnadoRequestEvent msg, EntitySessionEventArgs args)
-    {
-        if (!TryGetSenderGhost(args, out var ghost))
-        {
-            Log.Warning($"User {args.SenderSession.Name} tried to RMC ghostnado without being a ghost.");
-            return;
-        }
-
-        if (_follower.GetMostGhostFollowed() is not { } target)
-            return;
-
-        WarpTo(ghost, target);
-    }
-
     private static RMCGhostTargetPreparedView GetView(RMCGhostTargetStoreComponent store, bool admin)
     {
         return admin ? store.Admin : store.Public;
@@ -258,20 +246,27 @@ public sealed class RMCGhostTargetSystem : EntitySystem
     private Entity<RMCGhostTargetStoreComponent> EnsureStore()
     {
         if (_store is { } storeUid &&
+            !EntityManager.IsQueuedForDeletion(storeUid) &&
             TryComp(storeUid, out RMCGhostTargetStoreComponent? existing))
         {
             return (storeUid, existing);
         }
 
         var query = EntityQueryEnumerator<RMCGhostTargetStoreComponent>();
-        if (query.MoveNext(out storeUid, out existing))
+        while (query.MoveNext(out storeUid, out existing))
         {
+            if (EntityManager.IsQueuedForDeletion(storeUid))
+                continue;
+
             _store = storeUid;
             if (!existing.IsInitialized)
                 InitializeStore((storeUid, existing));
 
             while (query.MoveNext(out var duplicate, out _))
             {
+                if (EntityManager.IsQueuedForDeletion(duplicate))
+                    continue;
+
                 Log.Error($"Removing duplicate {nameof(RMCGhostTargetStoreComponent)} from {ToPrettyString(duplicate)}.");
                 QueueDel(duplicate);
             }
@@ -371,15 +366,16 @@ public sealed class RMCGhostTargetSystem : EntitySystem
             UpsertRecord(store, uid);
     }
 
-    private void OnMindAdded(Entity<MindComponent> ent, ref MindGotAddedEvent args)
+    private void OnMindGotAdded(Entity<MindComponent> mind, ref MindGotAddedEvent args)
     {
-        EnsureComp<RMCGhostTargetTrackedComponent>(args.Container);
-        RefreshTarget(args.Container);
+        var body = args.Container.Owner;
+        EnsureComp<RMCGhostTargetTrackedComponent>(body);
+        RefreshTarget(body);
     }
 
-    private void OnMindRemoved(Entity<MindComponent> ent, ref MindGotRemovedEvent args)
+    private void OnMindGotRemoved(Entity<MindComponent> mind, ref MindGotRemovedEvent args)
     {
-        RefreshTarget(args.Container);
+        RefreshTarget(args.Container.Owner);
     }
 
     private void OnMindRoleChanged<T>(Entity<MindComponent> ent, ref T args)
@@ -473,12 +469,9 @@ public sealed class RMCGhostTargetSystem : EntitySystem
         RefreshEntry(args.Following);
     }
 
-    private void OnGhostVisibilityChanged(
-        EntityUid uid,
-        GhostComponent component,
-        GhostCanInteractChangedEvent args)
+    private void OnGhostVisibilityChanged(Entity<GhostComponent> ent, ref GhostCanInteractChangedEvent args)
     {
-        RefreshTarget(uid);
+        RefreshTarget(ent);
     }
 
     private void OnGhostTerminating(Entity<GhostComponent> ent, ref EntityTerminatingEvent args)
@@ -503,12 +496,9 @@ public sealed class RMCGhostTargetSystem : EntitySystem
             RefreshTarget(ent);
     }
 
-    private void OnWarpPointLocationChanged(
-        EntityUid uid,
-        WarpPointComponent component,
-        WarpPointLocationChangedEvent args)
+    private void OnWarpPointLocationChanged(Entity<WarpPointComponent> ent, ref WarpPointLocationChangedEvent args)
     {
-        RefreshTarget(uid);
+        RefreshTarget(ent);
     }
 
     private void OnWarpPointTerminating(Entity<WarpPointComponent> ent, ref EntityTerminatingEvent args)
@@ -531,10 +521,10 @@ public sealed class RMCGhostTargetSystem : EntitySystem
         RefreshTarget(args.Target);
     }
 
-    private void OnMindVisited(EntityUid uid, VisitingMindComponent component, MindVisitedMessage args)
+    private void OnMindVisited(Entity<VisitingMindComponent> ent, ref MindVisitedMessage args)
     {
-        EnsureComp<RMCGhostTargetTrackedComponent>(uid);
-        RefreshTarget(uid);
+        EnsureComp<RMCGhostTargetTrackedComponent>(ent);
+        RefreshTarget(ent);
     }
 
     private void OnTrackableTargetStartup<T>(Entity<T> ent, ref ComponentStartup args) where T : IComponent
@@ -935,8 +925,7 @@ public sealed class RMCGhostTargetSystem : EntitySystem
         }
 
         if (TryComp(uid, out OriginalRoleComponent? originalRole) &&
-            originalRole.Job is { } originalJob &&
-            _prototypes.TryIndex(originalJob, out var job))
+            _prototypes.TryIndex(originalRole.Job, out var job))
         {
             jobName = job.LocalizedName;
             return true;
@@ -991,33 +980,34 @@ public sealed class RMCGhostTargetSystem : EntitySystem
             ? (icon.Icon, icon.Background)
             : (null, null);
 
+        if (icon != null && _squad.TryGetMemberSquad(uid, out var squad) && squad.Comp.MinimapBackground is { } background)
+            tactical.Background = background;
+
         if (!HasComp<MarineComponent>(uid))
             return tactical;
 
-        // Marine HUD icons use a different size and visual language from tactical map blips.
-        // Keep the map icon family here while applying the same role precedence as the HUD:
-        // acting squad leader, specialization override, then the marine's base map icon.
+        var job = CompOrNull<OriginalRoleComponent>(uid)?.Job;
+        if (job == null && _jobs.MindTryGetJob(GetMindId(uid), out var mindJob))
+            job = mindJob.ID;
+
         if (HasComp<SquadLeaderComponent>(uid))
+        {
+            if (job == ChiefMPJob && tactical.Icon != null)
+                return tactical;
+
             return (SquadLeaderMapIcon, tactical.Background);
+        }
 
         // A marine whose actual job is Squad Leader can remain in the squad after being
         // replaced through Overwatch. Do not leave the base leader blip visible in that
         // state: the active SquadLeaderComponent above is the sole source of leader status.
-        if (IsSquadLeaderJob(uid))
+        if (job == SquadLeaderJob)
             return (null, null);
 
         if (TryComp(uid, out MapBlipIconOverrideComponent? mapBlip) && mapBlip.Icon is { } overrideIcon)
             return (overrideIcon, tactical.Background);
 
         return tactical;
-    }
-
-    private bool IsSquadLeaderJob(EntityUid uid)
-    {
-        if (TryComp(uid, out OriginalRoleComponent? originalRole) && originalRole.Job is { } originalJob)
-            return originalJob == SquadLeaderJob;
-
-        return _jobs.MindTryGetJob(GetMindId(uid), out var job) && job.ID == SquadLeaderJob;
     }
 
     private int GetFollowerCount(EntityUid uid)
@@ -1187,11 +1177,7 @@ public sealed class RMCGhostTargetSystem : EntitySystem
 
         if (TryComp(uid, out XenoComponent? xeno))
         {
-            var isRuler = xeno.Role == XenoQueenJob || xeno.Role == XenoKingJob;
-            AddMembership(
-                target,
-                RMCGhostTargetSectionKind.Xenos,
-                new RMCGhostTargetSortKey(isRuler ? 1 : 0, xeno.Tier));
+            AddXenoMembership(store, target, xeno);
             return;
         }
 
@@ -1215,10 +1201,47 @@ public sealed class RMCGhostTargetSystem : EntitySystem
         var authorityLevel = GetMarineAuthorityLevel(target.Uid);
         if (!_squad.TryGetMemberSquad(target.Uid, out var squad))
         {
-            RMCGhostTargetSortKey? sortKey = authorityLevel is { } level
-                ? new RMCGhostTargetSortKey(level)
+            var jobId = CompOrNull<OriginalRoleComponent>(target.Uid)?.Job;
+            if (jobId == null && _jobs.MindTryGetJob(GetMindId(target.Uid), out var mindJob))
+                jobId = mindJob.ID;
+
+            DepartmentPrototype? department = null;
+            if (jobId is { } id &&
+                !_jobs.TryGetPrimaryDepartment(id, out department))
+            {
+                _jobs.TryGetDepartment(id, out department);
+            }
+
+            if (department == null)
+            {
+                RMCGhostTargetSortKey? sortKey = authorityLevel is { } level
+                    ? new RMCGhostTargetSortKey(level)
+                    : null;
+                AddMembership(target, RMCGhostTargetSectionKind.MarineOthers, sortKey);
+                return;
+            }
+
+            var departmentKey = new RMCGhostTargetSectionKey(
+                RMCGhostTargetSectionKind.Department,
+                department.ID);
+            if (!store.Sections.TryGetValue(departmentKey, out var departmentSection))
+            {
+                departmentSection = new RMCGhostTargetStoredSection(
+                    departmentKey,
+                    EmptyTitle,
+                    Loc.GetString(department.Name),
+                    department.Color,
+                    true,
+                    true);
+                var marines = GetSection(store, RMCGhostTargetSectionKind.Marines);
+                AddChildSection(marines, departmentSection);
+                store.Sections.Add(departmentKey, departmentSection);
+            }
+
+            RMCGhostTargetSortKey? departmentSortKey = authorityLevel is { } departmentAuthority
+                ? new RMCGhostTargetSortKey(departmentAuthority)
                 : null;
-            AddMembership(target, RMCGhostTargetSectionKind.MarineOthers, sortKey);
+            target.Memberships.Add(new RMCGhostTargetMembership(departmentKey, departmentSortKey));
             return;
         }
 
@@ -1252,6 +1275,43 @@ public sealed class RMCGhostTargetSystem : EntitySystem
         }
 
         target.Memberships.Add(new RMCGhostTargetMembership(key, squadSortKey));
+    }
+
+    private void AddXenoMembership(
+        RMCGhostTargetStoreComponent store,
+        RMCGhostTargetRecord target,
+        XenoComponent xeno)
+    {
+        var isRuler = xeno.Role == XenoQueenJob || xeno.Role == XenoKingJob;
+        var sortKey = new RMCGhostTargetSortKey(isRuler ? 1 : 0, xeno.Tier);
+
+        if (_hive.GetHive(target.Uid) is not { } hive)
+        {
+            AddMembership(target, RMCGhostTargetSectionKind.XenoOthers, sortKey);
+            return;
+        }
+
+        // TODO RMC14, hive colors?
+        var color = Color.FromHex("#472f4f");
+
+        var key = new RMCGhostTargetSectionKey(
+            RMCGhostTargetSectionKind.Hive,
+            Entity: GetNetEntity(hive));
+        if (!store.Sections.TryGetValue(key, out var section))
+        {
+            section = new RMCGhostTargetStoredSection(
+                key,
+                EmptyTitle,
+                Name(hive),
+                AdjustLightness(color, -0.1f),
+                true,
+                true);
+            var xenos = GetSection(store, RMCGhostTargetSectionKind.Xenos);
+            AddChildSection(xenos, section);
+            store.Sections.Add(key, section);
+        }
+
+        target.Memberships.Add(new RMCGhostTargetMembership(key, sortKey));
     }
 
     private void AddMemberships(
@@ -1346,9 +1406,8 @@ public sealed class RMCGhostTargetSystem : EntitySystem
             return job.MarineAuthorityLevel;
 
         return TryComp(uid, out OriginalRoleComponent? originalRole) &&
-               originalRole.Job is { } originalJob &&
-               _prototypes.TryIndex(originalJob, out var originalJobProto)
-            ? originalJobProto.MarineAuthorityLevel
+               _prototypes.TryIndex(originalRole.Job, out var originalJob)
+            ? originalJob.MarineAuthorityLevel
             : null;
     }
 
@@ -1450,6 +1509,15 @@ public sealed class RMCGhostTargetSystem : EntitySystem
             true);
         store.Sections.Add(marineOthers.Key, marineOthers);
         AddChildSection(GetSection(store, RMCGhostTargetSectionKind.Marines), marineOthers);
+
+        var xenoOthers = new RMCGhostTargetStoredSection(
+            new RMCGhostTargetSectionKey(RMCGhostTargetSectionKind.XenoOthers),
+            OthersTitle,
+            null,
+            Color.FromHex("#3c3c3c"),
+            true);
+        store.Sections.Add(xenoOthers.Key, xenoOthers);
+        AddChildSection(GetSection(store, RMCGhostTargetSectionKind.Xenos), xenoOthers);
     }
 
     private void AddRootSection(

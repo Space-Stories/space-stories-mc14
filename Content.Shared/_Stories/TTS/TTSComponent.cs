@@ -1,5 +1,4 @@
 ﻿using Robust.Shared.GameStates;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared._Stories.TTS;
 
@@ -7,6 +6,6 @@ namespace Content.Shared._Stories.TTS;
 public sealed partial class TTSComponent : Component
 {
     [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("voice", customTypeSerializer: typeof(PrototypeIdSerializer<TTSVoicePrototype>))]
+    [DataField("voice")]
     public string? VoicePrototypeId { get; set; }
 }

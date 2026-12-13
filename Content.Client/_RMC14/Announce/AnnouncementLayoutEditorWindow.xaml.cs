@@ -364,7 +364,7 @@ public sealed partial class AnnouncementLayoutEditorWindow : DefaultWindow
             return null;
 
         var trimmed = value.Trim();
-        return Color.TryFromHex(trimmed) != null ? trimmed : null;
+        return Color.TryFromHex(trimmed, out _) ? trimmed : null;
     }
 
     private void CommitAppearanceInputs()

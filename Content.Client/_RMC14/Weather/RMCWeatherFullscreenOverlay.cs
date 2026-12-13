@@ -24,6 +24,8 @@ public sealed class RMCWeatherFullscreenOverlay : Overlay
     private const float FadeInPerSecond = 1.8f;
     private const float FadeOutPerSecond = 2.4f;
 
+    private static readonly ProtoId<ShaderPrototype> WeatherShader = "RMCWeatherPersonalOverlay";
+
     private readonly IEntityManager _entity;
     private readonly IPlayerManager _player;
     private readonly WeatherSystem _weather;
@@ -59,7 +61,7 @@ public sealed class RMCWeatherFullscreenOverlay : Overlay
         _transform = transform;
         _lookup = lookup;
         _timing = timing;
-        _shader = prototypes.Index<ShaderPrototype>("RMCWeatherPersonalOverlay").InstanceUnique();
+        _shader = prototypes.Index(WeatherShader).InstanceUnique();
         // Draw above night vision and xeno world-info overlays so weather limits their visibility.
         ZIndex = 3;
     }
@@ -121,7 +123,10 @@ public sealed class RMCWeatherFullscreenOverlay : Overlay
             _entity.HasComponent<RMCAdminGhostComponent>(player) ||
             !_entity.HasComponent<MobStateComponent>(player) ||
             !_entity.TryGetComponent(player, out TransformComponent? playerXform) ||
-            playerXform.MapUid is not { } mapUid) // Stories-ZLevels
+            !_entity.TryGetComponent(player, out EyeComponent? eye) ||
+            args.Viewport.Eye != eye.Eye ||
+            playerXform.MapUid is not { } mapUid || // Stories-ZLevels
+            playerXform.MapID != args.MapId)
         {
             return false;
         }
@@ -158,7 +163,6 @@ public sealed class RMCWeatherFullscreenOverlay : Overlay
                 return false;
             // Stories-ZLevels-End
         }
-
         var playerMapPos = _transform.ToMapCoordinates(moverCoords).Position;
         return !IsRMCWeatherBlocked(playerXform.MapID, playerMapPos);
     }

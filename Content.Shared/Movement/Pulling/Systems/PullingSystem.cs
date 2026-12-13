@@ -45,27 +45,32 @@ namespace Content.Shared.Movement.Pulling.Systems;
 /// <summary>
 /// Allows one entity to pull another behind them via a physics distance joint.
 /// </summary>
-public sealed class PullingSystem : EntitySystem
+public sealed partial class PullingSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly AlertsSystem _alertsSystem = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly HeldSpeedModifierSystem _clothingMoveSpeed = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedJointSystem _joints = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _modifierSystem = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly RMCPullingSystem _rmcPulling = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtual = default!;
-    [Dependency] private readonly SharedZLevelsSystem _zLevels = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private AlertsSystem _alertsSystem = default!;
+    [Dependency] private HeldSpeedModifierSystem _clothingMoveSpeed = default!;
+    [Dependency] private MovementSpeedModifierSystem _modifierSystem = default!;
+    [Dependency] private SharedContainerSystem _containerSystem = default!;
+    [Dependency] private SharedHandsSystem _handsSystem = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private SharedJointSystem _joints = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedVirtualItemSystem _virtual = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!;
+
+    // RMC14
+    [Dependency] private RMCPullingSystem _rmcPulling = default!;
 
     private bool _isRecreatingJoint;
+    // Stories-MobCollision-Start
+    private readonly List<Joint> _jointsToRemove = new();
+    // Stories-MobCollision-End
 
     public override void Initialize()
     {
@@ -956,52 +961,45 @@ public sealed class PullingSystem : EntitySystem
         _isRecreatingJoint = true;
         try
         {
-            Joint? targetJoint = null;
+            // Stories-MobCollision-Start
+            _jointsToRemove.Clear();
 
             if (TryComp<JointComponent>(pullableUid, out var jA))
             {
-                if (jointId != null && jA.GetJoints.TryGetValue(jointId, out var directJointA))
+                foreach (var jointVal in jA.GetJoints.Values)
                 {
-                    targetJoint = directJointA;
-                }
-                else if (pullerUid != null)
-                {
-                    foreach (var jointVal in jA.GetJoints.Values)
+                    if ((jointId != null && jointVal.ID == jointId) ||
+                        (pullerUid != null && (jointVal.BodyAUid == pullerUid || jointVal.BodyBUid == pullerUid)))
                     {
-                        if (jointVal.BodyAUid == pullerUid || jointVal.BodyBUid == pullerUid)
-                        {
-                            targetJoint = jointVal;
-                            break;
-                        }
+                        if (!_jointsToRemove.Contains(jointVal))
+                            _jointsToRemove.Add(jointVal);
                     }
                 }
             }
 
-            if (targetJoint == null && pullerUid != null && TryComp<JointComponent>(pullerUid.Value, out var jB))
+            if (pullerUid != null && TryComp<JointComponent>(pullerUid.Value, out var jB))
             {
-                if (jointId != null && jB.GetJoints.TryGetValue(jointId, out var directJointB))
+                foreach (var jointVal in jB.GetJoints.Values)
                 {
-                    targetJoint = directJointB;
-                }
-                else
-                {
-                    foreach (var jointVal in jB.GetJoints.Values)
+                    if ((jointId != null && jointVal.ID == jointId) ||
+                        jointVal.BodyAUid == pullableUid ||
+                        jointVal.BodyBUid == pullableUid)
                     {
-                        if (jointVal.BodyAUid == pullableUid || jointVal.BodyBUid == pullableUid)
-                        {
-                            targetJoint = jointVal;
-                            break;
-                        }
+                        if (!_jointsToRemove.Contains(jointVal))
+                            _jointsToRemove.Add(jointVal);
                     }
                 }
             }
 
-            if (targetJoint != null)
+            foreach (var joint in _jointsToRemove)
             {
-                EnsureComp<JointComponent>(targetJoint.BodyAUid);
-                EnsureComp<JointComponent>(targetJoint.BodyBUid);
-                _joints.RemoveJoint(targetJoint);
+                EnsureComp<JointComponent>(joint.BodyAUid);
+                EnsureComp<JointComponent>(joint.BodyBUid);
+                _joints.RemoveJoint(joint);
             }
+
+            _jointsToRemove.Clear();
+            // Stories-MobCollision-End
 
             if (jointId != null)
             {

@@ -92,7 +92,7 @@
     - [ WeaponRifleMAR40, RMCMagazineRifleMAR40, RMCMagazineRifleMAR40, RMCMagazineRifleMAR40 ]
     - [ RMCWeaponSMGPCAC5A4, RMCMagazineSMGPCAC5, RMCMagazineSMGPCAC5, RMCMagazineSMGPCAC5 ]
     - [ RMCWeaponShotgunM12, CMShellShotgunBuckshot, CMShellShotgunBuckshot, CMShellShotgunBuckshot ] # Stories: HG 37-12 is not ported, Model 12 instead
-    - [ WeaponRifleM16, RMCMagazineRifleM16 , RMCMagazineRifleM16 , RMCMagazineRifleM16 ]
+    - [ RMCWeaponRifleCR16, RMCMagazineRifleCR16, RMCMagazineRifleCR16, RMCMagazineRifleCR16 ]
     - [ WeaponSMGMAC15, RMCMagazineSMGMAC15, RMCMagazineSMGMAC15, RMCMagazineSMGMAC15 ]
     - [ RMCWeaponSMGMP27, RMCMagazineSMGMP27, RMCMagazineSMGMP27, RMCMagazineSMGMP27 ]
     primaryWeaponChance: 1

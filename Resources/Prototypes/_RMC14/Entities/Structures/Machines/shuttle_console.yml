@@ -29,6 +29,7 @@
   - type: Sprite
     state: console
   - type: DropshipNavigationComputer
+    deniedLandingTags: ["ert"]
   - type: ActivatableUI
     key: enum.DropshipNavigationUiKey.Key
   - type: AccessReader
@@ -50,6 +51,7 @@
   - type: Sprite
     state: syndishuttle
   - type: DropshipNavigationComputer
+    deniedLandingTags: []
     hijackable: false
     requiresRestrictedDestination: true
     shuttleDockingClass: Standard
@@ -60,6 +62,7 @@
     showIndividualDoorControls: false
     showLaunchAlarmControls: false
     showAutopilotControls: false
+    showRemoteControlControls: false
   - type: AccessReader
     access: [["CMAccessERT"]]
   - type: UserInterface
@@ -115,7 +118,7 @@
     state: comm_alt
 
 - type: entity
-  parent: CMComputerDropshipNavigation
+  parent: CMComputerDropshipNavigationERT
   id: CMComputerDropshipNavigationERTTSE
   name: transport shuttle
   description: A transport shuttle flight computer.
@@ -129,13 +132,27 @@
     anchored: false
 
 - type: entity
-  parent: CMComputerDropshipNavigation
+  parent: CMComputerDropshipNavigationERT
   id: CMComputerDropshipNavigationERTCLF
   name: transport shuttle
   description: A transport shuttle flight computer.
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Dropships/clf.rsi
+    state: 93
+  - type: DropshipNavigationComputer
+    hijackable: false
+  - type: Transform
+    anchored: false
+
+- type: entity
+  parent: CMComputerDropshipNavigationERT
+  id: CMComputerDropshipNavigationERTWEYA
+  name: transport shuttle
+  description: A transport shuttle flight computer.
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Dropships/weya.rsi
     state: 93
   - type: DropshipNavigationComputer
     hijackable: false
@@ -207,6 +224,9 @@
         type: DropshipWeaponsBui
   - type: DropshipTerminalWeapons
   - type: TacticalMapComputer
+    allSquads: false
+    uiKeys:
+    - enum.DropshipTerminalWeaponsUi.Key
   - type: RequiresSkill
     skills:
       RMCSkillPilot: 1
@@ -247,6 +267,7 @@
   - type: WallMount
     arc: 360
   - type: DropshipNavigationComputer
+    deniedLandingTags: ["ert"]
   - type: ActivatableUI
     key: enum.DropshipNavigationUiKey.Key
   - type: AccessReader
@@ -265,7 +286,7 @@
     energy: 1
     offset: "0,0"
     color: "#FFEFD2"
-    mask: /Textures/_RMC14/Effects/LightMasks/quad_cone.png
+    lightMask: RMCQuadCone
 
 - type: entity
   parent: CMBaseStructure
@@ -304,7 +325,7 @@
     energy: 1
     offset: "0,0"
     color: "#FFEFD2"
-    mask: /Textures/_RMC14/Effects/LightMasks/quad_cone.png
+    lightMask: RMCQuadCone
   - type: ActivatableUI
     key: enum.DropshipTerminalWeaponsUi.Key
   - type: ActivatableUIRequiresAccess
@@ -314,6 +335,9 @@
         type: DropshipWeaponsBui
   - type: DropshipTerminalWeapons
   - type: TacticalMapComputer
+    allSquads: false
+    uiKeys:
+    - enum.DropshipTerminalWeaponsUi.Key
 
 - type: entity
   parent: MarkerBase
@@ -329,6 +353,20 @@
   - type: DropshipDestination
   - type: FTLSmashImmune
   - type: NoFTL
+  - type: CrashLandingBlocked
+
+- type: entity
+  parent: CMDropshipDestination
+  id: RMCDropshipDestinationERTDebug
+  name: dropship ERT destination
+  description: Defines a location for ERT to land.
+  suffix: Debug, ERT
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: DropshipDestination
+    landingClasses: [ Internal, ExternalSide ]
+    landingTags: [ mainship, ert, internal, external_side ]
 
 - type: entity
   parent: CMDropshipDestination
@@ -364,9 +402,9 @@
   suffix: Shuttle, Internal
   components:
   - type: DropshipDestination
-    dockBounds: "-4,-8.5,4,6.5"
+    dockBounds: "-4,-8.5,4,7"
     reserved: true
-    landingClasses: [ internal ]
+    landingClasses: [ Internal ]
     landingTags: [ mainship, ert, internal ]
 
 - type: entity
@@ -398,7 +436,7 @@
   - type: DropshipDestination
     dockBounds: "-5,-9.5,5,7.5"
     reserved: true
-    landingClasses: [ external_side ]
+    landingClasses: [ ExternalSide ]
     landingTags: [ mainship, ert, external_side ]
   - type: RMCDockingPortAirlockControl
     airlockTags: [ RMCShuttleAirlockExternalSide ]
@@ -412,7 +450,7 @@
   - type: DropshipDestination
     dockBounds: "-6,-10.5,6,8.5"
     reserved: true
-    landingClasses: [ external_hangar ]
+    landingClasses: [ ExternalHangar ]
     landingTags: [ mainship, ert, external_hangar ]
   - type: RMCDockingPortAirlockControl
     airlockTags: [ RMCShuttleAirlockExternalHangar ]

@@ -20,12 +20,14 @@ using Content.Shared.GameTicking.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
+using Content.Shared.Tools;
 using Content.Shared.Tools.Systems;
 using Content.Shared.UserInterface;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Stories.Nuke;
@@ -179,7 +181,7 @@ public sealed class SharedSTNukeSystem : EntitySystem
 
         var delay = TimeSpan.FromSeconds(15) * _skills.GetSkillDelayMultiplier(args.User, ent.Comp.DefuseSkill);
 
-        _tools.UseTool(args.Used, args.User, ent, (float)delay.TotalSeconds, new[] { "Cutting" }, new STNukeDefuseDoAfterEvent());
+        _tools.UseTool(args.Used, args.User, ent, (float)delay.TotalSeconds, new ProtoId<ToolQualityPrototype>[] { "Cutting" }, new STNukeDefuseDoAfterEvent());
     }
 
     private void OnInteractHand(Entity<STNukeComponent> ent, ref InteractHandEvent args)

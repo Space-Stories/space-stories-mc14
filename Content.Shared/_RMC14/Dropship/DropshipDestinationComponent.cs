@@ -2,6 +2,7 @@ using Content.Shared._RMC14.Evacuation;
 using Robust.Shared.GameStates;
 using Robust.Shared.Maths;
 using Robust.Shared.Utility;
+using Robust.Shared.Maths;
 
 namespace Content.Shared._RMC14.Dropship;
 
@@ -14,7 +15,6 @@ public sealed partial class DropshipDestinationComponent : Component
 {
     [DataField, AutoNetworkedField]
     public DropshipDestinationKind Kind;
-
     /// <summary>
     /// Optional map path spawned when this destination represents a shuttle template.
     /// </summary>
@@ -37,7 +37,7 @@ public sealed partial class DropshipDestinationComponent : Component
     /// Docking class tags describing which shuttle profiles may use this destination.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public List<string> LandingClasses = [];
+    public List<RMCShuttleLandingClass> LandingClasses = [];
 
     /// <summary>
     /// Whether this destination is reserved by a pending launch or routing operation.
@@ -56,6 +56,12 @@ public sealed partial class DropshipDestinationComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public EntityUid? Ship;
+
+    /// <summary>
+    /// Whether the shuttle should automatically recall from this destination.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool AutoRecall;
 
     /// <summary>
     /// Tile radius used to find landing lights associated with this destination.

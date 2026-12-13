@@ -7,7 +7,6 @@ namespace Content.Server._Stories.ZLevels.Gravity;
 public sealed partial class AutoGridGravitySystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _map = default!;
-    [Dependency] private IMapManager _mapManager = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
@@ -25,9 +24,11 @@ public sealed partial class AutoGridGravitySystem : EntitySystem
         if (!TryComp<MapComponent>(ent, out var mapComp) || !_map.IsInitialized(ent.Owner))
             return;
 
-        foreach (var grid in _mapManager.GetAllGrids(mapComp.MapId))
+        var gridQuery = EntityQueryEnumerator<MapGridComponent, TransformComponent>();
+        while (gridQuery.MoveNext(out var gridUid, out _, out var xform))
         {
-            EnableGravity(grid.Owner);
+            if (xform.MapID == mapComp.MapId)
+                EnableGravity(gridUid);
         }
 
         EnableGravity(ent);

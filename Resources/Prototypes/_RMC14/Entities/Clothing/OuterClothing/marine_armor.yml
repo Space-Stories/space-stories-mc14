@@ -804,6 +804,9 @@
   - type: ClothingSpeedModifier # Stories-Armor-Balance
     walkModifier: 0.9
     sprintModifier: 0.9
+  - type: Tag
+    tags:
+    - RMCSynthAllowedArmor
 
 # m35
 - type: entity
@@ -862,6 +865,9 @@
     walkModifier: 0.75
     sprintModifier: 0.75
   - type: GhillieSuit
+    opacity: 0.05883 # 15/255, rounded up
+    darkFactor: 0.45
+    addedOpacityOnShoot: 0.137255 # 35/255, rounded up
     whitelist:
       components:
       - SniperWhitelist

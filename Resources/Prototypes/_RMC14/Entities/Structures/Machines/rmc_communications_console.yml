@@ -75,15 +75,15 @@
         type: DialogBui
   - type: GroundsideOperationsConsole
   - type: MarineCommunicationsComputer
-    sendAnnouncementOverlay: true # Stories-Announcements
+    # announcementOverlay: null # Stories-Announcements
     canGiveMedals: true
     canInitiateEvac: true
   - type: MarineControlComputer
   - type: OverwatchConsole
     canMessageSquad: true
-    canOrbitalBombardment: false # Stories-InterfaceSecurity
   - type: SupplyDropComputer
   - type: TacticalMapComputer
+    canDraw: true
   - type: GuideHelp
     guides:
     - RMCGuideMarineCommunications
@@ -167,6 +167,7 @@
       RMCSkillOverwatch: 1
   - type: OverwatchConsole
   - type: TacticalMapComputer
+    canDraw: true
   - type: SupplyDropComputer
   - type: GuideHelp
     guides:
@@ -215,6 +216,9 @@
   name: map table
   description: A table that displays a map of the current operation location.
   components:
+  - type: Physics
+    bodyType: Static
+    canCollide: true
   - type: Sprite
     sprite: _RMC14/Structures/Machines/map_table.rsi
     state: maptable
@@ -287,7 +291,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.4,-0.5,2.4,1.4"
+          bounds: "-0.4,-0.4,2.4,1.4"
         density: 60
         mask:
         - MachineMask
@@ -309,7 +313,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.5,-0.4,1.4,2.4"
+          bounds: "-0.4,-0.4,1.4,2.4"
         density: 60
         mask:
         - MachineMask
@@ -330,7 +334,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.5,-0.5,1.4,1.4"
+          bounds: "-0.4,-0.4,1.4,1.4"
         density: 60
         mask:
         - MachineMask

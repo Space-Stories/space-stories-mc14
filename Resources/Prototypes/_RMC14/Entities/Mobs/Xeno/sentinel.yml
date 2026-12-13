@@ -13,9 +13,9 @@
   components:
   - type: RMCKeybindActions
     actions:
-      XenoPrimaryOne: [ ActionXenoSlowingSpit ]
-      XenoPrimaryTwo: [ ActionXenoScatteredSpit ]
-      XenoPrimaryThree: [ ActionXenoParalyzingSlash ]
+      XenoPrimaryOne: [ ActionXenoParatoxinSpit ] # Stories-KeybindActions
+      XenoPrimaryTwo: [ ActionXenoParatoxinSlash ] # Stories-KeybindActions
+      XenoPrimaryThree: [ ActionXenoDrainingBite ] # Stories-KeybindActions
   - type: XenoBaseCaste
   - type: GuideHelp
     guides:
@@ -141,7 +141,7 @@
     prefix: sentinel
   - type: TacticalMapIcon
     icon:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_RMC14/Interface/map_blips/Xeno/castes.rsi
       state: sentinel
   - type: AcidTrap
     trapLevel: 1
@@ -160,5 +160,4 @@
   - type: XenoAcidAnimation
     actionIds:
     - ActionXenoAcidWeak
-    - ActionXenoSlowingSpit
-    - ActionXenoScatteredSpit
+    - ActionXenoParatoxinSpit # Stories-AcidAnimation

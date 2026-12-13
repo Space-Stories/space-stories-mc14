@@ -1,7 +1,6 @@
 using System.Numerics;
 using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.Atmos;
-using Content.Shared._RMC14.Campfire;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Marines.Announce;
@@ -10,14 +9,9 @@ using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Acid;
 using Content.Shared._RMC14.Xenonids.Announce;
 using Content.Shared._Stories.ZLevels.Core.EntitySystems;
-using Content.Shared.Atmos.Components;
-using Content.Shared.Damage;
-using Content.Shared.Decals;
 using Content.Shared.Ghost;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
-using Content.Shared.Mobs.Components;
-using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Weather;
 using Robust.Shared.Audio;
@@ -33,13 +27,14 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Weather;
 
-public sealed class RMCWeatherSystem : EntitySystem
+public sealed partial class RMCWeatherSystem : EntitySystem
 {
+    private static readonly TimeSpan DefaultMinTimeBetweenChecks = TimeSpan.FromMinutes(15);
+    private static readonly TimeSpan DefaultMinCheckVariance = TimeSpan.FromMinutes(10);
     private static readonly TimeSpan WeatherEffectInterval = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan WeatherCleanInterval = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan WeatherEffectMessageMinDelay = TimeSpan.FromSeconds(30);
     private static readonly TimeSpan WeatherEffectMessageMaxDelay = TimeSpan.FromSeconds(120);
-    private const float CleanDecalChance = 0.05f;
     private const float WeatherSirenPopupRange = 7f;
 
     private static readonly SoundSpecifier MarineWeatherWarningSound =
@@ -48,28 +43,24 @@ public sealed class RMCWeatherSystem : EntitySystem
     private static readonly SoundSpecifier XenoWeatherWarningSound =
         new SoundPathSpecifier("/Audio/_RMC14/Xeno/alien_distantroar_3.ogg", AudioParams.Default.WithVolume(-4));
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly SharedRoofSystem _roof = default!;
-    [Dependency] private readonly AreaSystem _area = default!;
-    [Dependency] private readonly SharedWeatherSystem _weather = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly RMCAmbientLightSystem _rmcLight = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedRMCFlammableSystem _flammable = default!;
-    [Dependency] private readonly SharedXenoAcidSystem _acid = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedDecalSystem _decals = default!;
-    [Dependency] private readonly SharedMarineAnnounceSystem _marineAnnounce = default!;
-    [Dependency] private readonly SharedXenoAnnounceSystem _xenoAnnounce = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedXenoAcidSystem _acid = default!;
+    [Dependency] private AreaSystem _area = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] private SharedMarineAnnounceSystem _marineAnnounce = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private RMCAmbientLightSystem _rmcLight = default!;
+    [Dependency] private SharedRoofSystem _roof = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedWeatherSystem _weather = default!;
+    [Dependency] private SharedXenoAnnounceSystem _xenoAnnounce = default!;
     // Stories-ZLevels-Start
-    [Dependency] private readonly SharedZLevelsSystem _zLevels = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!;
 
     public bool IsSameMapOrZNetwork(MapId map1, MapId map2)
     {
@@ -93,7 +84,6 @@ public sealed class RMCWeatherSystem : EntitySystem
     private EntityQuery<BlockWeatherComponent> _blockQuery;
     // RMC weather blockers can protect only part of a tile, so cache the lookup set for point-in-bounds checks.
     private readonly HashSet<Entity<RMCBlockWeatherComponent>> _weatherBlockers = new();
-    private readonly List<(EntityUid GridUid, uint DecalId)> _decalsToRemove = new();
 
     public override void Initialize()
     {
@@ -101,6 +91,7 @@ public sealed class RMCWeatherSystem : EntitySystem
         _blockQuery = GetEntityQuery<BlockWeatherComponent>();
 
         SubscribeLocalEvent<RMCWeatherCycleComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<RMCWeatherCycleComponent, ComponentShutdown>(OnCycleShutdown);
         SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLandedOnPlanet);
     }
 
@@ -258,7 +249,7 @@ public sealed class RMCWeatherSystem : EntitySystem
         if (!_area.IsWeatherEnabled((uid, grid), tileRef.GridIndices))
             return false;
 
-        var anchoredEntities = _mapSystem.GetAnchoredEntitiesEnumerator(uid, grid, tileRef.GridIndices);
+        var anchoredEntities = _mapSystem.GetAnchoredEntities(uid, grid, tileRef.GridIndices);
 
         while (anchoredEntities.MoveNext(out var ent))
         {
@@ -428,22 +419,7 @@ public sealed class RMCWeatherSystem : EntitySystem
             ent.Comp.LightningCooldown = weatherEvent.LightningCooldownDuration;
         }
 
-        ent.Comp.EffectCooldown -= delta;
-        if (ent.Comp.EffectCooldown <= TimeSpan.Zero)
-        {
-            ProcessGameplayEffects(ent, weatherEvent);
-            ent.Comp.EffectCooldown = WeatherEffectInterval;
-        }
-
-        if (!weatherEvent.CleansDecals || !ent.Comp.FirstDropComplete)
-            return;
-
-        ent.Comp.CleanCooldown -= delta;
-        if (ent.Comp.CleanCooldown > TimeSpan.Zero)
-            return;
-
-        ProcessWeatherCleaning(ent, weatherEvent);
-        ent.Comp.CleanCooldown = WeatherCleanInterval;
+        UpdateWeatherWork(ent, weatherEvent, delta);
     }
 
     private void UpdateCooldown(Entity<RMCWeatherCycleComponent> ent, TimeSpan delta)
@@ -554,6 +530,7 @@ public sealed class RMCWeatherSystem : EntitySystem
 
     private void EndWeather(Entity<RMCWeatherCycleComponent> ent)
     {
+        _weatherWork.Remove(ent);
         var mapId = Transform(ent).MapID;
         var hasEvent = TryGetCurrentEvent(ent.Comp, out var weatherEvent);
         var elapsed = hasEvent && ent.Comp.EventStartedAt > TimeSpan.Zero
@@ -574,7 +551,6 @@ public sealed class RMCWeatherSystem : EntitySystem
         {
             _weather.SetWeather(mapId, null, null);
         }
-
         // Stories-ZLevels-End
         ent.Comp.State = RMCWeatherCycleState.Cooldown;
         ent.Comp.CurrentScreenOverlay = RMCWeatherScreenOverlay.None;
@@ -670,9 +646,11 @@ public sealed class RMCWeatherSystem : EntitySystem
 
     private TimeSpan GetCheckDelay(RMCWeatherCycleComponent cycle)
     {
-        var delay = cycle.MinTimeBetweenChecks;
-        if (cycle.MinCheckVariance > TimeSpan.Zero)
-            delay += _random.Next(cycle.MinCheckVariance) - TimeSpan.FromTicks(cycle.MinCheckVariance.Ticks / 2);
+        // Resolve omitted settings here so the map serializer retains explicitly configured values.
+        var delay = cycle.MinTimeBetweenChecks ?? DefaultMinTimeBetweenChecks;
+        var variance = cycle.MinCheckVariance ?? DefaultMinCheckVariance;
+        if (variance > TimeSpan.Zero)
+            delay += _random.Next(variance) - TimeSpan.FromTicks(variance.Ticks / 2);
 
         return delay > TimeSpan.Zero ? delay : TimeSpan.Zero;
     }
@@ -797,121 +775,7 @@ public sealed class RMCWeatherSystem : EntitySystem
         }
     }
 
-    private void ProcessGameplayEffects(Entity<RMCWeatherCycleComponent> ent, RMCWeatherEvent weatherEvent)
-    {
-        var mapId = Transform(ent).MapID;
-
-        // Gameplay effects are CMSS13-style side effects layered over Robust weather visuals.
-        if (weatherEvent.FireSmotheringStrength > 0)
-        {
-            ProcessBurningEntities(mapId, weatherEvent.FireSmotheringStrength);
-            ProcessTileFires(mapId, weatherEvent.FireSmotheringStrength);
-            ProcessCampfires(mapId, weatherEvent.FireSmotheringStrength);
-            ProcessAcidDilution(mapId, weatherEvent, ent.Comp.EventSequence);
-        }
-
-        if (!weatherEvent.ExposureDamage.Empty || weatherEvent.EffectMessage != null)
-            ProcessMobEffects(mapId, weatherEvent);
-    }
-
-    private void ProcessBurningEntities(MapId mapId, int fireSmotheringStrength)
-    {
-        // Burning mobs lose fire stacks each effect tick while exposed.
-        var query = EntityQueryEnumerator<FlammableComponent, OnFireComponent>();
-        while (query.MoveNext(out var uid, out var flammable, out _))
-        {
-            if (!flammable.OnFire || !IsSameMapOrZNetwork(Transform(uid).MapID, mapId) || !IsWeatherExposed(uid, mapId)) // Stories-ZLevels
-                continue;
-
-            _flammable.AdjustStacks((uid, flammable), -fireSmotheringStrength);
-        }
-    }
-
-    private void ProcessTileFires(MapId mapId, int fireSmotheringStrength)
-    {
-        // Tile fires are duration-based, so smothering removes seconds from their remaining burn time.
-        var reduction = TimeSpan.FromSeconds(fireSmotheringStrength);
-        var query = EntityQueryEnumerator<TileFireComponent>();
-        while (query.MoveNext(out var uid, out var fire))
-        {
-            if (!IsSameMapOrZNetwork(Transform(uid).MapID, mapId) || !IsWeatherExposed(uid, mapId)) // Stories-ZLevels
-                continue;
-
-            var remaining = fire.SpawnedAt + fire.Duration - _timing.CurTime;
-            if (remaining <= reduction)
-            {
-                QueueDel(uid);
-                continue;
-            }
-
-            fire.Duration -= reduction;
-            Dirty(uid, fire);
-        }
-    }
-
-    private void ProcessCampfires(MapId mapId, int fireSmotheringStrength)
-    {
-        // Campfires own their fuel timing; raise an event instead of reaching into that state here.
-        var reduction = TimeSpan.FromSeconds(fireSmotheringStrength);
-        var query = EntityQueryEnumerator<CampfireComponent>();
-        while (query.MoveNext(out var uid, out var campfire))
-        {
-            if (!campfire.Lit || !IsSameMapOrZNetwork(Transform(uid).MapID, mapId) || !IsWeatherExposed(uid, mapId)) // Stories-ZLevels
-                continue;
-
-            var ev = new CampfireWeatherSmotherEvent(reduction);
-            RaiseLocalEvent(uid, ref ev);
-        }
-    }
-
-    private void ProcessAcidDilution(MapId mapId, RMCWeatherEvent weatherEvent, int eventSequence)
-    {
-        // Acid should be diluted once per weather event, not once per effect tick.
-        var multiplier = Math.Clamp(
-            1 - weatherEvent.FireSmotheringStrength * weatherEvent.AcidDilutionPerFireSmotheringStrength,
-            0,
-            1);
-        if (multiplier >= 1)
-            return;
-
-        var timedQuery = EntityQueryEnumerator<TimedCorrodingComponent>();
-        while (timedQuery.MoveNext(out var uid, out var timed))
-        {
-            if (!TryMarkAcidDiluted(uid, mapId, eventSequence))
-                continue;
-
-            if (multiplier <= 0)
-            {
-                _acid.RemoveAcid(uid);
-                continue;
-            }
-
-            timed.CorrodesAt = _timing.CurTime + (timed.CorrodesAt - _timing.CurTime) * multiplier;
-            timed.Dps *= multiplier;
-            timed.LightDps *= multiplier;
-            Dirty(uid, timed);
-        }
-
-        var damageableQuery = EntityQueryEnumerator<DamageableCorrodingComponent>();
-        while (damageableQuery.MoveNext(out var uid, out var damageable))
-        {
-            if (!TryMarkAcidDiluted(uid, mapId, eventSequence))
-                continue;
-
-            if (multiplier <= 0)
-            {
-                _acid.RemoveAcid(uid);
-                continue;
-            }
-
-            damageable.AcidExpiresAt = _timing.CurTime + (damageable.AcidExpiresAt - _timing.CurTime) * multiplier;
-            damageable.Dps *= multiplier;
-            damageable.Damage = damageable.Damage * multiplier;
-            Dirty(uid, damageable);
-        }
-    }
-
-    private bool TryMarkAcidDiluted(EntityUid uid, MapId mapId, int eventSequence)
+    private bool TryMarkAcidDiluted(EntityUid uid, int eventSequence)
     {
         if (TryComp(uid, out RMCWeatherDilutedAcidComponent? weatherAcid) &&
             weatherAcid.LastWeatherSequence == eventSequence)
@@ -919,51 +783,11 @@ public sealed class RMCWeatherSystem : EntitySystem
             return false;
         }
 
-        if (!IsSameMapOrZNetwork(Transform(uid).MapID, mapId)) // Stories-ZLevels
-            return false;
-
-        if (!IsWeatherExposed(uid, mapId))
-            return false;
-
         weatherAcid ??= EnsureComp<RMCWeatherDilutedAcidComponent>(uid);
 
         weatherAcid.LastWeatherSequence = eventSequence;
-        Dirty(uid, weatherAcid);
         return true;
     }
-
-    private void ProcessMobEffects(MapId mapId, RMCWeatherEvent weatherEvent)
-    {
-        // Exposure damage and flavor messages only affect living mobs currently exposed to the storm.
-        var query = EntityQueryEnumerator<MobStateComponent, DamageableComponent>();
-        while (query.MoveNext(out var uid, out var mobState, out var damageable))
-        {
-            if (!_mobState.IsAlive(uid, mobState) ||
-                HasComp<GhostComponent>(uid) ||
-                !IsSameMapOrZNetwork(Transform(uid).MapID, mapId) || // Stories-ZLevels
-                !IsWeatherExposed(uid, mapId))
-            {
-                continue;
-            }
-
-            if (!weatherEvent.ExposureDamage.Empty)
-            {
-                var xenoMultiplier = Math.Max(weatherEvent.XenoExposureDamageMultiplier, 0f);
-                var damage = HasComp<XenoComponent>(uid)
-                    ? weatherEvent.ExposureDamage * xenoMultiplier
-                    : weatherEvent.ExposureDamage;
-
-                _damageable.TryChangeDamage(uid, damage, true, false, damageable);
-            }
-
-            if (weatherEvent.EffectMessage is { } effectMessage &&
-                CanShowWeatherEffectMessage(uid, weatherEvent))
-            {
-                _popup.PopupEntity(Loc.GetString(effectMessage), uid, uid, PopupType.Small);
-            }
-        }
-    }
-
     private bool CanShowWeatherEffectMessage(EntityUid uid, RMCWeatherEvent weatherEvent)
     {
         if (weatherEvent.EffectMessage == null)
@@ -984,43 +808,6 @@ public sealed class RMCWeatherSystem : EntitySystem
         return true;
     }
 
-    private void ProcessWeatherCleaning(Entity<RMCWeatherCycleComponent> ent, RMCWeatherEvent weatherEvent)
-    {
-        var mapId = Transform(ent).MapID;
-        var grids = EntityQueryEnumerator<MapGridComponent, DecalGridComponent>();
-        while (grids.MoveNext(out var gridUid, out var mapGrid, out var decalGrid))
-        {
-            if (Transform(gridUid).MapID != mapId)
-                continue;
-
-            _decalsToRemove.Clear();
-            foreach (var chunk in decalGrid.ChunkCollection.ChunkCollection.Values)
-            {
-                foreach (var (decalId, decal) in chunk.Decals)
-                {
-                    if (!decal.Cleanable)
-                        continue;
-
-                    var coords = new EntityCoordinates(gridUid, decal.Coordinates);
-                    if (!_mapSystem.TryGetTileRef(gridUid, mapGrid, coords, out var tile) ||
-                        !_weather.CanWeatherAffect(gridUid, mapGrid, tile) ||
-                        IsRMCWeatherBlocked(mapId, _transform.ToMapCoordinates(coords).Position))
-                    {
-                        continue;
-                    }
-
-                    if (_random.Prob(CleanDecalChance))
-                        _decalsToRemove.Add((gridUid, decalId));
-                }
-            }
-
-            foreach (var (removeGrid, decalId) in _decalsToRemove)
-            {
-                _decals.RemoveDecal(removeGrid, decalId);
-            }
-        }
-    }
-
     private bool IsWeatherExposed(EntityUid uid, MapId mapId)
     {
         // Exposure combines the entity's mover tile with RMC partial blockers such as weather cover props.
@@ -1037,7 +824,6 @@ public sealed class RMCWeatherSystem : EntitySystem
     {
         if (Count<RMCBlockWeatherComponent>() == 0) // Stories-Optimization
             return false;
-
         // RMC blockers use sprite bounds, allowing small shelters to block weather without changing whole tiles.
         _weatherBlockers.Clear();
         var radius = RMCWeatherConstants.BlockerLookupRadius;

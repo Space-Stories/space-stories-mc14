@@ -99,7 +99,6 @@ public sealed class ZLevelOpeningCache(int chunkSize = ZLevelOpeningCache.Defaul
         int maxOpeningBounds,
         bool exactOpeningBounds,
         List<Entity<MapGridComponent>> gridScratch,
-        IMapManager mapManager,
         SharedMapSystem map,
         SharedTransformSystem transform,
         ITileDefinitionManager tileDefinition)
@@ -107,7 +106,7 @@ public sealed class ZLevelOpeningCache(int chunkSize = ZLevelOpeningCache.Defaul
         combinedOpeningBounds = default;
         gridScratch.Clear();
 
-        mapManager.FindGridsIntersecting(mapId, worldAabb, ref gridScratch, approx: true, includeMap: true);
+        map.FindGridsIntersecting(mapId, worldAabb, ref gridScratch, approx: true, includeMap: true);
         if (gridScratch.Count == 0)
             return false;
 
@@ -198,7 +197,6 @@ public sealed class ZLevelOpeningCache(int chunkSize = ZLevelOpeningCache.Defaul
         float searchRadius,
         List<(Vector2 Center, float Distance)> openings,
         List<Entity<MapGridComponent>> gridScratch,
-        IMapManager mapManager,
         SharedMapSystem map,
         SharedTransformSystem transform,
         ITileDefinitionManager tileDefinition,
@@ -206,7 +204,7 @@ public sealed class ZLevelOpeningCache(int chunkSize = ZLevelOpeningCache.Defaul
     {
         var searchBounds = Box2.CenteredAround(sourcePosition, new Vector2(searchRadius * 2f, searchRadius * 2f));
         gridScratch.Clear();
-        mapManager.FindGridsIntersecting(mapId, searchBounds, ref gridScratch, approx: true, includeMap: true);
+        map.FindGridsIntersecting(mapId, searchBounds, ref gridScratch, approx: true, includeMap: true);
 
         if (gridScratch.Count == 0)
             return;
@@ -285,7 +283,6 @@ public sealed class ZLevelOpeningCache(int chunkSize = ZLevelOpeningCache.Defaul
         float searchRadius,
         out Vector2 openingCenter,
         List<Entity<MapGridComponent>> gridScratch,
-        IMapManager mapManager,
         SharedMapSystem map,
         SharedTransformSystem transform,
         ITileDefinitionManager tileDefinition,
@@ -295,7 +292,7 @@ public sealed class ZLevelOpeningCache(int chunkSize = ZLevelOpeningCache.Defaul
 
         var searchBounds = Box2.CenteredAround(sourcePosition, new Vector2(searchRadius * 2f, searchRadius * 2f));
         gridScratch.Clear();
-        mapManager.FindGridsIntersecting(mapId, searchBounds, ref gridScratch, approx: true, includeMap: true);
+        map.FindGridsIntersecting(mapId, searchBounds, ref gridScratch, approx: true, includeMap: true);
 
         if (gridScratch.Count == 0)
             return false;

@@ -2,38 +2,46 @@
   id: RMCRankFLFreelancer
   name: Наемник
   prefix: Наем.
+  paygrade: FL-S
 
 - type: rank
   id: RMCRankFLMedic
   name: Медик
   prefix: Мед.
+  paygrade: FL-M
 
 - type: rank
   id: RMCRankFLLeader
   name: Лидер
   prefix: Барон
+  paygrade: FL-WL
 
 - type: rank
   id: RMCRankFLEliteFreelancer
   name: Элита
   prefix: Наем.
+  paygrade: EFL-S
 
 - type: rank
   id: RMCRankFLEliteHeavy
   name: Элитный Пулеметчик
   prefix: Тяж.
+  paygrade: EFL-H
 
 - type: rank
   id: RMCRankFLEliteEngineer
   name: Элитный Инженер
   prefix: Инж.
+  paygrade: EFL-E
 
 - type: rank
   id: RMCRankFLEliteMedic
   name: Элитный Медик
   prefix: Мед.
+  paygrade: EFL-M
 
 - type: rank
   id: RMCRankFLEliteLeader
   name: Элитный Лидер
   prefix: Барон
+  paygrade: EFL-TL

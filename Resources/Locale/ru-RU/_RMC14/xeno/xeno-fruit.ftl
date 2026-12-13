@@ -107,3 +107,9 @@ rmc-xeno-fruit-shield = Дает сверхщит, равный [bold]{ $percent
 rmc-xeno-fruit-cooldown = Уменьшает время перезарядки способностей при следующем применении на [bold]{ $amount }%[/bold], но не более [bold]{ $max }%[/bold]. Этот эффект длится { $time } секунд.
 rmc-xeno-fruit-speed = Увеличивает нашу скорость на [bold]{ $amount }[/bold] в течение { $time } секунд.
 rmc-xeno-fruit-regen-plasma = Восстанавливает [bold]{ $amount }[/bold] плазмы в секунду в течение { $time } секунд.
+
+rmc-alerts-fruit-haste-name = Фрукт ускорения перезарядки
+rmc-alerts-fruit-haste-desc = Удары когтями дают ускорение перезарядки вплоть до определённого максимального процента.
+
+rmc-alerts-fruit-speed-name = Фрукт ускорения
+rmc-alerts-fruit-speed-desc = Ваша скорость повышена.

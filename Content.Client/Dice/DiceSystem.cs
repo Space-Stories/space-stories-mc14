@@ -3,9 +3,9 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client.Dice;
 
-public sealed class DiceSystem : SharedDiceSystem
+public sealed partial class DiceSystem : SharedDiceSystem
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {
@@ -16,6 +16,11 @@ public sealed class DiceSystem : SharedDiceSystem
 
     private void OnDiceAfterHandleState(Entity<DiceComponent> entity, ref AfterAutoHandleStateEvent args)
     {
+        // Stories-Coin-Start
+        if (!entity.Comp.UpdateSpriteOnRoll)
+            return;
+        // Stories-Coin-End
+        
         if (!TryComp<SpriteComponent>(entity, out var sprite))
             return;
 

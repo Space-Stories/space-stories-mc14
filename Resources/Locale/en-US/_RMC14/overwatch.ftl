@@ -110,6 +110,9 @@ rmc-overwatch-console-choose-marine-transfer = Choose marine to transfer
 # Console messages
 rmc-overwatch-console-pain-kicked-out = The pain kicked you out of the console!
 
+# Camera offset
+rmc-overwatch-console-offset-calibration = Camera Offset
+
 # Squad message announcements
 rmc-overwatch-console-announce-message = [color={$color}][bold]Overwatch:[/bold] {$operatorName} transmits: [font size=16][bold]{$message}[/bold][/font][/color]
 rmc-overwatch-console-announce-leader-message = [color=#3C70FF][bold]Overwatch — Squad Leader:[/bold] { $operatorName } transmits: [font size=16][bold]{ $message }[/bold][/font][/color]

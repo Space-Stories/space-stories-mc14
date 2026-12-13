@@ -22,17 +22,17 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._RMC14.Xenonids.HiveTeam;
 
-public sealed class HiveTeamSystem : EntitySystem
+public sealed partial class HiveTeamSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly SharedXenoHiveSystem _hive = default!;
-    [Dependency] private readonly HiveLeaderSystem _hiveLeader = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly HiveTrackerSystem _tracker = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private SharedXenoHiveSystem _hive = default!;
+    [Dependency] private HiveLeaderSystem _hiveLeader = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private HiveTrackerSystem _tracker = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
     private static readonly SoundSpecifier TeamAnnounceSound = new SoundCollectionSpecifier("XenoQueenCommand", AudioParams.Default.WithVolume(-6));
     private static readonly ResPath FireteamRsi = new("/Textures/_RMC14/Interface/fireteam.rsi");
@@ -47,6 +47,7 @@ public sealed class HiveTeamSystem : EntitySystem
         SubscribeLocalEvent<HiveMemberComponent, XenoDevolvedEvent>(OnXenoDevolved);
         SubscribeLocalEvent<XenoComponent, HiveLeaderRemovedEvent>(OnLeaderRemoved);
         SubscribeLocalEvent<HiveTeamMemberComponent, MobStateChangedEvent>(OnMemberMobStateChanged);
+        SubscribeLocalEvent<HiveMemberComponent, MobStateChangedEvent>(OnHiveMemberMobStateChanged); // Stories-HiveTeamDeadCheck
         SubscribeLocalEvent<HiveTeamMemberComponent, BeingGibbedEvent>(OnMemberGibbed);
 
         Subs.BuiEvents<XenoComponent>(HiveTeamUIKey.Key, subs =>
@@ -300,6 +301,22 @@ public sealed class HiveTeamSystem : EntitySystem
         RemoveMemberFromTeams(ent.Owner, hive, teams);
     }
 
+    // Stories-HiveTeamDeadCheck-Start
+    private void OnHiveMemberMobStateChanged(Entity<HiveMemberComponent> ent, ref MobStateChangedEvent args)
+    {
+        if (args.NewMobState != MobState.Dead)
+            return;
+
+        if (_hive.GetHive(ent.Owner) is not { } hive)
+            return;
+
+        if (!TryComp(hive.Owner, out HiveTeamsComponent? teams))
+            return;
+
+        SendHiveTeamUIUpdates(hive, teams);
+    }
+    // Stories-HiveTeamDeadCheck-End
+
     private void OnMemberGibbed(Entity<HiveTeamMemberComponent> ent, ref BeingGibbedEvent args)
     {
         if (_hive.GetHive(ent.Owner) is not { } hive)
@@ -502,7 +519,7 @@ public sealed class HiveTeamSystem : EntitySystem
             return;
 
         // Stories-UIValidation-Start
-        if (!_hive.FromSameHive(leaderUid, xeno.Value))
+        if (!_hive.FromSameHive(leaderUid, xeno.Value) || _mobState.IsDead(xeno.Value))
             return;
         // Stories-UIValidation-End
 
@@ -596,7 +613,7 @@ public sealed class HiveTeamSystem : EntitySystem
             return;
 
         // Stories-UIValidation-Start
-        if (!_hive.FromSameHive(queen.Owner, xeno.Value))
+        if (!_hive.FromSameHive(queen.Owner, xeno.Value) || _mobState.IsDead(xeno.Value))
             return;
         // Stories-UIValidation-End
 
@@ -675,7 +692,7 @@ public sealed class HiveTeamSystem : EntitySystem
             return;
 
         // Stories-UIValidation-Start
-        if (!_hive.FromSameHive(queen.Owner, xeno.Value))
+        if (!_hive.FromSameHive(queen.Owner, xeno.Value) || _mobState.IsDead(xeno.Value))
             return;
         // Stories-UIValidation-End
 

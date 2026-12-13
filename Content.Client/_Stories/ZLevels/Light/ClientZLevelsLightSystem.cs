@@ -23,7 +23,6 @@ public sealed partial class ClientZLevelsLightSystem : SharedZLevelsLightSystem
 {
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly SharedPointLightSystem _pointLight = default!;
@@ -246,7 +245,9 @@ public sealed partial class ClientZLevelsLightSystem : SharedZLevelsLightSystem
         var box = Box2.CenteredAround(center, new Vector2(radius * 2f, radius * 2f));
         var hasGrid = false;
 
-        foreach (var grid in _mapManager.FindGridsIntersecting(mapId, box))
+        var grids = new List<Entity<MapGridComponent>>();
+        _map.FindGridsIntersecting(mapId, box, ref grids);
+        foreach (var grid in grids)
         {
             hasGrid = true;
             var gridUid = grid.Owner;
@@ -391,7 +392,7 @@ public sealed partial class ClientZLevelsLightSystem : SharedZLevelsLightSystem
             // If shining up to an upper level, verify that the opening tile on the upper level is actually open/transparent
             if (targetDepth > sourceDepth)
             {
-                if (_zLevels.TryFindGridAt(_mapManager.GetMapEntityId(targetMapId), proxyPos, out var targetGridUid, out var targetGrid))
+                if (_zLevels.TryFindGridAt(_map.GetMapOrInvalid(targetMapId), proxyPos, out var targetGridUid, out var targetGrid))
                 {
                     var targetTile = _map.GetTileRef(targetGridUid, targetGrid, _map.WorldToTile(targetGridUid, targetGrid, proxyPos));
                     if (!targetTile.Tile.IsEmpty)

@@ -11,13 +11,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Players.JobWhitelist;
 
-public sealed class JobWhitelistSystem : EntitySystem
+public sealed partial class JobWhitelistSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly JobWhitelistManager _manager = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SponsorsManager _sponsors = default!; // Stories-Sponsor
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private JobWhitelistManager _manager = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SponsorsManager _sponsors = default!; // Stories-Sponsor
 
     private ImmutableArray<ProtoId<JobPrototype>> _whitelistedJobs = [];
 

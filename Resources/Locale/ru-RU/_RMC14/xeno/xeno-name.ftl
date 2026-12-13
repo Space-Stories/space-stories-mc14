@@ -8,6 +8,9 @@ rmc-xeno-elder = Старший { $baseName }
 rmc-xeno-ancient = Древний { $baseName }
 rmc-xeno-prime = Первородный { $baseName }
 rmc-xeno-apex = Высший { $baseName }
+rmc-xeno-perfected = Высший { $baseName }
+rmc-xeno-progenitor = Высший { $baseName }
+rmc-xeno-firstborn = Высший { $baseName }
 
 rmc-xeno-mature-parasite = Неоперившийся { $baseName }
 rmc-xeno-elder-parasite = Ветеран { $baseName }
@@ -19,6 +22,6 @@ rmc-xeno-mature-king = Беспощадный { $baseName }
 
 rmc-xeno-young-larva = Маленькая { $baseName }
 rmc-xeno-mature-larva = Зрелая { $baseName }
-rmc-xeno-elder-larva = Большая { $baseName }
-rmc-xeno-ancient-larva = Big { $baseName }
-rmc-xeno-prime-larva = Fat { $baseName }
+rmc-xeno-elder-larva = Длинная { $baseName }
+rmc-xeno-ancient-larva = Большая { $baseName }
+rmc-xeno-prime-larva = Жирная { $baseName }

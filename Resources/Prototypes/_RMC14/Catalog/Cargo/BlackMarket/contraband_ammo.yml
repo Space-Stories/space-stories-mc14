@@ -45,6 +45,14 @@
       - cost: 0
         unit: true
         blackMarket: true
+        blackMarketCost: 8
+        blackMarketHeat: 1
+        crate: RMCBoxShotgunBuckshot
+        name: rmc-requisitions-black-market-buckshot-12g
+
+      - cost: 0
+        unit: true
+        blackMarket: true
         blackMarketCost: 115
         blackMarketHeat: 5
         crate: RMCBoxShellsType23Slugs
@@ -94,13 +102,13 @@
         blackMarket: true
         blackMarketCost: 9
         blackMarketHeat: 1
-        crate: RMCMagazineRifleM16
+        crate: RMCMagazineRifleCR16
       - cost: 0
         unit: true
         blackMarket: true
         blackMarketCost: 100
         blackMarketHeat: 5
-        crate: RMCBoxMagazineRifleM16
+        crate: RMCBoxMagazineRifleCR16
 
       - cost: 0
         unit: true
@@ -140,6 +148,13 @@
         blackMarketCost: 260
         blackMarketHeat: 5
         crate: RMCBoxMagazinePistolHandcannonHIAP
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 8
+        blackMarketHeat: 1
+        crate: RMCMagazinePistolL54Custom
 
       - cost: 0
         unit: true
@@ -374,6 +389,13 @@
         blackMarketCost: 30
         blackMarketHeat: 5
         crate: RMCBoxMagazineRevolverZHNK72
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 8
+        blackMarketHeat: 1
+        crate: RMCSpeedLoaderM44
 
       - cost: 0
         unit: true

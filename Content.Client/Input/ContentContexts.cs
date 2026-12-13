@@ -1,4 +1,5 @@
 using Content.Client._RMC14.Input;
+using Content.Shared._RMC14.Input;
 using Content.Shared.Input;
 using Robust.Shared.Input;
 
@@ -139,6 +140,26 @@ namespace Content.Client.Input
 
             // RMC14
             RMCInputContexts.Setup(contexts);
+            CMFunctions(contexts);
+        }
+
+        private static void CMFunctions(IInputContextContainer contexts)
+        {
+            var human = contexts.GetContext("human");
+            human.AddFunction(CMKeyFunctions.RMCOpenLanguageMenu);
+            human.AddFunction(CMKeyFunctions.RMCCycleLanguage);
+            human.AddFunction(CMKeyFunctions.RMCVehicleHorn);
+            human.AddFunction(CMKeyFunctions.RMCVehicleOvercharge);
+            human.AddFunction(CMKeyFunctions.RMCVehicleSpotlight);
+            human.AddFunction(CMKeyFunctions.RMCVehicleSafety);
+
+            // Only while viewing overwatch cameras
+            var overwatch = contexts.New("overwatch", human);
+            overwatch.AddFunction(CMKeyFunctions.RMCCameraAdjustNorth);
+            overwatch.AddFunction(CMKeyFunctions.RMCCameraAdjustWest);
+            overwatch.AddFunction(CMKeyFunctions.RMCCameraAdjustSouth);
+            overwatch.AddFunction(CMKeyFunctions.RMCCameraAdjustEast);
+            overwatch.AddFunction(CMKeyFunctions.RMCCameraReset);
         }
     }
 }

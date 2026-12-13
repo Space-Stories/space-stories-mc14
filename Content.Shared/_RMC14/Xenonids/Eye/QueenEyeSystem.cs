@@ -1,4 +1,5 @@
 using Content.Shared._RMC14.Actions;
+using Content.Shared._RMC14.TacticalMap;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Construction.Events;
 using Content.Shared._RMC14.Xenonids.Egg;
@@ -12,6 +13,7 @@ using Content.Shared.Ghost;
 using Content.Shared.Mind;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
+using Content.Shared.Popups;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
@@ -23,22 +25,24 @@ using System.Numerics;
 
 namespace Content.Shared._RMC14.Xenonids.Eye;
 
-public sealed class QueenEyeSystem : EntitySystem
+public sealed partial class QueenEyeSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly SharedXenoHiveSystem _hive = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedMoverController _mover = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IParallelManager _parallel = default!;
-    [Dependency] private readonly SwappableActionSystem _swappableAction = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedVisibilitySystem _visibility = default!;
-    [Dependency] private readonly SharedViewSubscriberSystem _viewSubscriber = default!;
-    [Dependency] private readonly SharedXenoWatchSystem _xenoWatch = default!;
+    [Dependency] private EntityLookupSystem _entityLookup = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private SharedXenoHiveSystem _hive = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private SharedMoverController _mover = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private IParallelManager _parallel = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SwappableActionSystem _swappableAction = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedVisibilitySystem _visibility = default!;
+    [Dependency] private SharedViewSubscriberSystem _viewSubscriber = default!;
+    [Dependency] private SharedXenoWatchSystem _xenoWatch = default!;
+    [Dependency] private SharedXenoWeedsSystem _weeds = default!;
 
     private SeedJob _seedJob;
     private ViewJob _job;
@@ -79,6 +83,7 @@ public sealed class QueenEyeSystem : EntitySystem
         SubscribeLocalEvent<QueenEyeActionComponent, XenoOvipositorChangedEvent>(OnQueenEyeOvipositorChanged);
         SubscribeLocalEvent<QueenEyeActionComponent, HiveChangedEvent>(OnQueenHiveChanged);
         SubscribeLocalEvent<QueenEyeActionComponent, DamageChangedEvent>(OnQueenDamage);
+        SubscribeLocalEvent<QueenEyeActionComponent, TacticalMapPointActivatedEvent>(OnTacticalMapPointActivated);
 
         SubscribeLocalEvent<QueenEyeComponent, XenoUnwatchEvent>(OnQueenEyeUnwatch);
         SubscribeLocalEvent<QueenEyeComponent, MoveEvent>(OnQueenEyeMove);
@@ -192,6 +197,26 @@ public sealed class QueenEyeSystem : EntitySystem
             return;
 
         _eye.SetTarget(queen, ent);
+    }
+
+    private void OnTacticalMapPointActivated(Entity<QueenEyeActionComponent> ent, ref TacticalMapPointActivatedEvent args)
+    {
+        if (args.Handled || ent.Comp.Eye is not { } eye || !TryComp(args.Map, out MapGridComponent? grid))
+            return;
+
+        args.Handled = true;
+        if (_transform.GetMapId(ent.Owner) != _transform.GetMapId(args.Map))
+            return;
+
+        var position = new Vector2(args.Indices.X + 0.5f, args.Indices.Y + 0.5f) * grid.TileSize;
+        var coordinates = new EntityCoordinates(args.Map, position);
+        if (!_weeds.IsOnWeeds((args.Map, grid), coordinates))
+        {
+            _popup.PopupCursor(Loc.GetString("rmc-xeno-queen-eye-no-weeds"), ent, PopupType.MediumCaution);
+            return;
+        }
+
+        _transform.SetWorldPosition(eye, _transform.ToMapCoordinates(coordinates).Position);
     }
 
     private void OnPlayerAttached(PlayerAttachedEvent args)
@@ -403,6 +428,10 @@ public sealed class QueenEyeSystem : EntitySystem
 
         _job.Grid = (grid.Owner, grid.Comp2);
         _job.VisibleTiles = visibleTiles;
+        // Stories-QueenEyePerf-Start
+        _job.InvMatrix = invMatrix;
+        _job.LocalViewportBounds = invMatrix.TransformBox(worldBounds);
+        // Stories-QueenEyePerf-End
         _parallel.ProcessNow(_job, _job.Data.Count);
     }
 
@@ -532,7 +561,7 @@ public sealed class QueenEyeSystem : EntitySystem
 
     private record struct ViewJob() : IParallelRobustJob
     {
-        public int BatchSize => 1;
+        public int BatchSize => 16; // Stories-QueenEyePerf
 
         public required IEntityManager EntManager;
         public required SharedMapSystem Maps;
@@ -542,23 +571,37 @@ public sealed class QueenEyeSystem : EntitySystem
         public List<Entity<QueenEyeVisionComponent>> Data = new();
 
         public required HashSet<Vector2i> VisibleTiles;
+        // Stories-QueenEyePerf-Start
+        public Matrix3x2 InvMatrix;
+        public Box2 LocalViewportBounds;
 
         public void Execute(int index)
         {
             var seed = Data[index];
             var seedXform = EntManager.GetComponent<TransformComponent>(seed);
-            var squircles = Maps.GetLocalTilesIntersecting(Grid.Owner,
-                Grid.Comp,
-                Box2.CenteredAround(System._transform.GetWorldPosition(seedXform), new Vector2(seed.Comp.Range)),
-                ignoreEmpty: false);
+            var localPos = Vector2.Transform(System._transform.GetWorldPosition(seedXform), InvMatrix);
+            var seedBox = Box2.CenteredAround(localPos, new Vector2(seed.Comp.Range));
+            var clamped = seedBox.Intersect(LocalViewportBounds);
+            if (clamped.IsEmpty())
+                return;
+
+            var tileSize = Grid.Comp.TileSize;
+            var minX = (int) MathF.Floor(clamped.Left / tileSize);
+            var maxX = (int) MathF.Floor(clamped.Right / tileSize);
+            var minY = (int) MathF.Floor(clamped.Bottom / tileSize);
+            var maxY = (int) MathF.Floor(clamped.Top / tileSize);
 
             lock (VisibleTiles)
             {
-                foreach (var tile in squircles)
+                for (var x = minX; x <= maxX; x++)
                 {
-                    VisibleTiles.Add(tile.GridIndices);
+                    for (var y = minY; y <= maxY; y++)
+                    {
+                        VisibleTiles.Add(new Vector2i(x, y));
+                    }
                 }
             }
         }
+        // Stories-QueenEyePerf-End
     }
 }

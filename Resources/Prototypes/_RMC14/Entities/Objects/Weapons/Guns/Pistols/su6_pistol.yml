@@ -70,6 +70,11 @@
     skins:
       Default: /Textures/_RMC14/Objects/Weapons/Guns/Pistols/su6.rsi
       Phantom: /Textures/_Stories/Objects/Weapons/Pistols/su6.rsi
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-su6
+    whitelist:
+      components:
+      - Xeno
 
 - type: entity
   parent: CMBaseMagazinePistol

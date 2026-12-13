@@ -20,7 +20,6 @@
     - suitStorage
     - belt
   - type: Wieldable
-  - type: Akimbo # Stories-Balance
   - type: GunClickToFire
   - type: WieldDelay
     baseDelay: 0.2
@@ -61,8 +60,7 @@
     autoEject: true
   - type: RMCNameItemOnVend
     item: Sidearm
-  - type: GunUnskilledPenalty
-    angleIncrease: 5
+  - type: GunUnskilledUsable
   - type: GunPointBlank
   - type: GunDualWielding
     weaponGroup: Handgun
@@ -91,6 +89,11 @@
   - type: RMCFireGroup # Stories-GunBalance
     group: Sidearm
     delay: 0
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-pistol
+    whitelist:
+      components:
+      - Xeno
   - type: RMCGunChamber
     sound:
       path: /Audio/_RMC14/Weapons/Guns/Cock/gun_pistol_cocked.ogg

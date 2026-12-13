@@ -24,7 +24,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Projectiles;
 
-public sealed class RMCProjectileSystem : EntitySystem
+public sealed partial class RMCProjectileSystem : EntitySystem
 {
     [Dependency] private readonly ExamineSystemShared _examine = default!;
     [Dependency] private readonly FixtureSystem _fixtures = default!;
@@ -204,28 +204,9 @@ public sealed class RMCProjectileSystem : EntitySystem
         if (!TryComp(target, out EvasionComponent? evasionComponent))
             return true;
 
-        var accuracy = accuracyComp.Accuracy;
         var targetCoords = _transform.GetMoverCoordinates(target);
         var distance = (targetCoords.Position - accuracyComp.ShotFrom.Value.Position).Length();
-
-        foreach (var threshold in accuracyComp.Thresholds)
-        {
-            var pastRange = distance - threshold.Range;
-
-            if (threshold.Buildup)
-            {
-                if (pastRange >= 0)
-                    continue;
-
-                accuracy += threshold.Falloff * pastRange;
-                continue;
-            }
-
-            if (pastRange <= 0)
-                continue;
-
-            accuracy -= threshold.Falloff * pastRange;
-        }
+        var accuracy = ApplyAccuracyFalloff(accuracyComp, distance);
 
         if (!_examine.InRangeUnOccluded(_transform.ToMapCoordinates(accuracyComp.ShotFrom.Value), _transform.ToMapCoordinates(targetCoords), distance, null))
             accuracy += (int)AccuracyModifiers.TargetOccluded;
@@ -239,7 +220,8 @@ public sealed class RMCProjectileSystem : EntitySystem
 
         var random = new Xoshiro128P(accuracyComp.GunSeed, (long)accuracyComp.Tick << 32 | netOther.Id).NextFloat(0f, 100f);
 
-        if (accuracy >= random)
+        var withinMinimumRange = accuracyComp.MinimumRange > 0 && distance < accuracyComp.MinimumRange;
+        if (!withinMinimumRange && accuracy >= random)
             return true;
 
         accuracyComp.Dodged.Add(netOther);
@@ -417,6 +399,9 @@ public sealed class RMCProjectileSystem : EntitySystem
     {
         if (ent.Comp.Delete)
         {
+            var ev = new BeforeProjectileMaxRangeDeleteEvent();
+            RaiseLocalEvent(ent, ref ev);
+
             if (_net.IsServer || IsClientSide(ent))
                 QueueDel(ent);
         }
@@ -580,3 +565,6 @@ public sealed class RMCProjectileSystem : EntitySystem
 [ByRefEvent]
 public readonly record struct ProjectileShotEvent(EntityUid? Shooter, bool Predicted = true);
 // Stories-Projectiles-End
+
+[ByRefEvent]
+public record struct BeforeProjectileMaxRangeDeleteEvent();

@@ -529,6 +529,8 @@ public enum LogType
     RMCElevatorLaunched = RMCMarineAnnounce + 47,
     RMCDropshipAutopilot = RMCMarineAnnounce + 48,
     RMCMentorHelp = RMCMarineAnnounce + 49,
+    RMCXenoBanish = RMCMarineAnnounce + 50,
+    RMCXenoReadmit = RMCMarineAnnounce + 51,
 
     // Stories-LogType
     STHunter = 20000,

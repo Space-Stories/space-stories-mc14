@@ -76,7 +76,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: RMCBoxMagazineRifleM16
+    - id: RMCBoxMagazineRifleCR16
 
 - type: entity
   parent: RMCCrateWoodenBuildable

@@ -44,7 +44,6 @@ public abstract class SharedZLevelLadderSystem : EntitySystem
     [Dependency] private readonly SharedEyeSystem _eye = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly ISharedPlayerManager _player = default!;
@@ -198,7 +197,7 @@ public abstract class SharedZLevelLadderSystem : EntitySystem
             return false;
 
         var worldPos = _transform.GetWorldPosition(ladder);
-        if (!_mapManager.TryFindGridAt(targetMapUid, worldPos, out var destGridUid, out var destGrid))
+        if (!_map.TryFindGridAt(targetMapUid, worldPos, out var destGridUid, out var destGrid))
         {
             if (TryComp<MapGridComponent>(targetMapUid, out destGrid))
                 destGridUid = targetMapUid;

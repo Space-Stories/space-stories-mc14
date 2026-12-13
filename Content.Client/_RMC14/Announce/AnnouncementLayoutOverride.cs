@@ -43,7 +43,7 @@ public readonly record struct AnnouncementLayoutOverride(
             return null;
 
         var trimmed = value.Trim();
-        return Color.TryFromHex(trimmed) != null ? trimmed : null;
+        return Color.TryFromHex(trimmed, out _) ? trimmed : null;
     }
 
     private static float? NormalizeScale(float? value)
@@ -203,32 +203,22 @@ public static class AnnouncementLayoutOverrides
     private static string SerializeLayout(AnnouncementLayoutOverride layout)
     {
         var clamped = layout.Clamp();
-        return string.Concat(
+        return string.Join(",", new string[]
+        {
             clamped.ScreenPosition.X.ToString("F4", Culture),
-            ",",
             clamped.ScreenPosition.Y.ToString("F4", Culture),
-            ",",
             clamped.Scale.ToString("F3", Culture),
-            ",",
             SerializeOptionalBool(clamped.ShowTitle),
-            ",",
             SerializeOptionalBool(clamped.ShowSprite),
-            ",",
             clamped.TextColor ?? string.Empty,
-            ",",
             clamped.TitleColor ?? string.Empty,
-            ",",
             SerializeOptionalScale(clamped.BodyTextScale),
-            ",",
             SerializeOptionalScale(clamped.TitleTextScale),
-            ",",
             clamped.SpriteBoxColor ?? string.Empty,
-            ",",
             clamped.SpriteBoxBorderColor ?? string.Empty,
-            ",",
             clamped.CRTGlowColor ?? string.Empty,
-            ",",
-            clamped.BackgroundColor ?? string.Empty);
+            clamped.BackgroundColor ?? string.Empty,
+        });
     }
 
     private static bool? ParseOptionalBool(string value)
@@ -257,7 +247,7 @@ public static class AnnouncementLayoutOverrides
             return null;
 
         var trimmed = value.Trim();
-        return Color.TryFromHex(trimmed) != null ? trimmed : null;
+        return Color.TryFromHex(trimmed, out _) ? trimmed : null;
     }
 
     private static float? ParseOptionalScale(string value)

@@ -107,14 +107,14 @@
     head: ArmorHelmetSPPEngineer
     ears: RMCHeadsetSPPEngineer
     eyes: RMCWeldingGoggles
-    mask: CMMaskGas
+    mask: RMCMaskGasSPP
     jumpsuit: CMJumpsuitSPPEngi
     outerClothing: RMCArmorSPPRifleman
     gloves: RMCHandsVeteranInsulated
     shoes: RMCBootsSPPFilled
-    suitstorage: RMCWeaponRifleType71Flamer
+    suitstorage: RMCWeaponRifleKP71Flamer
     id: RMCIDSPPEngineer
-    belt: RMCType71BeltFilled
+    belt: RMCKP71BeltFilled
     back: RMCSatchelSPPWelderEngineer
     pocket1: RMCPouchAutoinjectorFill
     pocket2: RMCPouchConstructionFillFull

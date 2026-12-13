@@ -13,6 +13,7 @@ using Robust.UnitTesting;
 namespace Content.IntegrationTests._RMC14;
 
 [TestFixture]
+[NonParallelizable] // Stories-IntegrationTestsOOM
 public sealed class PlanetMapLoadTests
 {
     [Test]
@@ -77,6 +78,11 @@ public sealed class PlanetMapLoadTests
 
             await pair.WaitCommand("golobby");
             await PoolManager.WaitUntil(server, () => ticker.RunLevel == GameRunLevel.PreRoundLobby);
+
+            // Stories-IntegrationTestsOOM-Start
+            System.GC.Collect();
+            System.GC.WaitForPendingFinalizers();
+            // Stories-IntegrationTestsOOM-End
         }
 
         await server.WaitIdleAsync();

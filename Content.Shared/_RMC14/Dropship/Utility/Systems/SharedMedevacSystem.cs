@@ -10,14 +10,14 @@ using Robust.Shared.Network;
 
 namespace Content.Shared._RMC14.Dropship.Utility.Systems;
 
-public abstract class SharedMedevacSystem : EntitySystem
+public abstract partial class SharedMedevacSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly DropshipUtilitySystem _dropshipUtility = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly MedevacStretcherSystem _stretcher = default!;
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private DropshipUtilitySystem _dropshipUtility = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private MedevacStretcherSystem _stretcher = default!;
+    [Dependency] private UseDelaySystem _useDelay = default!;
 
     public override void Initialize()
     {
@@ -104,17 +104,23 @@ public abstract class SharedMedevacSystem : EntitySystem
             _appearance.SetData(utilId.Value, DropshipUtilityVisuals.State, sprite.Sprite.RsiState);
         }
 
+        // Stories-MedevacFix-Start
+        if (_net.IsClient)
+            return;
+
         if (_stretcher.TryMedevac(stretcherEnt, ent.Owner))
         {
             _dropshipUtility.ResetActivationCooldown(utilEnt);
-            ent.Comp.Target = null;
-            Dirty(ent);
         }
         else
         {
             var ev = new MedevacFailedEvent();
             RaiseLocalEvent(target.Value, ref ev);
         }
+
+        ent.Comp.Target = null;
+        Dirty(ent);
+        // Stories-MedevacFix-End
     }
 
     public override void Update(float frameTime)
@@ -124,8 +130,10 @@ public abstract class SharedMedevacSystem : EntitySystem
         var medevacQuery = AllEntityQuery<MedevacComponent>();
         while (medevacQuery.MoveNext(out var ent, out var medicomp))
         {
+            // Stories-MedevacFix-Start
             if (!TryComp(ent, out UseDelayComponent? delayComp))
-                return;
+                continue;
+            // Stories-MedevacFix-End
 
             if (medicomp.IsActivated &&
                 !_useDelay.IsDelayed((ent, delayComp), MedevacComponent.AnimationDelay))

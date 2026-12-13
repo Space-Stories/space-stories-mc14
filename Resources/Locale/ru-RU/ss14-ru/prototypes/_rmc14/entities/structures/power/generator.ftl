@@ -3,3 +3,4 @@ ent-RMCGeneratorFusionCellEmpty = { ent-RMCGeneratorFusionCell }
     .suffix = Empty
 ent-RMCPortableGeneratorBase = { ent-BaseMachine }
     .desc = { ent-BaseMachine.desc }
+    .suffix = RMC

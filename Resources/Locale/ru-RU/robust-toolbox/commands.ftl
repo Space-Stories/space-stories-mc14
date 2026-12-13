@@ -16,6 +16,7 @@ cmd-parse-failure-grid = { $arg } is not a valid grid.
 cmd-parse-failure-cultureinfo = "{ $arg }" is not valid CultureInfo.
 cmd-parse-failure-entity-exist = UID { $arg } не соответствует существующей сущности.
 cmd-parse-failure-session = There is no session with username: { $username }
+cmd-parse-failure-session-guid = There is no session with the GUID: { $guid }
 
 cmd-error-file-not-found = Не удалось найти файл: { $file }.
 cmd-error-dir-not-found = Не удалось найти директорию: { $dir }.
@@ -234,6 +235,22 @@ cmd-togglelightbuf-help = Использование: togglelightbuf
 cmd-chunkinfo-desc = Получает информацию о чанке под курсором мыши.
 cmd-chunkinfo-help = Использование: chunkinfo
 
+cmd-chunkentities-desc = Lists chunk entities in the client viewport OR in the specified range.
+cmd-chunkentities-help = Usage: { $command } [<root entity> <x> <y> <range>]
+cmd-chunkentities-error-invalid-root = Invalid root entity: { $root }
+cmd-chunkentities-error-parse = x, y, and range must be numbers.
+cmd-chunkentities-error-nullspace = Current eye is in nullspace.
+cmd-chunkentities-error-no-map = No map entity for current eye map { $map }.
+cmd-chunkentities-range-header = Chunk entities for { $root } around ({ $x }, { $y }) range { $range }:
+cmd-chunkentities-viewport-header = Chunk entities in client viewport on map { $map } ({ $viewport }):
+cmd-chunkentities-total = Total: { $count }
+cmd-chunkentities-root-count = Root { $root }: { $count }
+cmd-chunkentities-entry = { $netEntity } uid={ $uid } root={ $root } chunk={ $chunk } comps={ $componentCount } { $name }
+cmd-chunkentities-arg-root = <root entity>
+cmd-chunkentities-arg-x = <x>
+cmd-chunkentities-arg-y = <y>
+cmd-chunkentities-arg-range = <range>
+
 cmd-rldshader-desc = Перезагружает все шейдеры.
 cmd-rldshader-help = Использование: rldshader
 
@@ -301,6 +318,15 @@ cmd-addmap-help = addmap <mapID> [initialize]
 
 cmd-rmmap-desc = Удаляет карту из мира. Вы не можете удалить nullspace.
 cmd-rmmap-help = rmmap <mapId>
+
+cmd-pausemap-desc = Pauses a map, pausing all simulation processing on it.
+cmd-pausemap-help = Usage: pausemap <map ID>
+
+cmd-unpausemap-desc = Unpauses a map, resuming all simulation processing on it.
+cmd-unpausemap-help = Usage: unpausemap <map ID>
+
+cmd-querymappaused-desc = Check whether a map is paused or not.
+cmd-querymappaused-help = Usage: querymappaused <map ID>
 
 cmd-savegrid-desc = Сериализует грид на диск.
 cmd-savegrid-help = savegrid <gridID> <Path>
@@ -374,6 +400,7 @@ cmd-restart-help = restart
 
 cmd-shutdown-desc = Корректно выключает сервер.
 cmd-shutdown-help = shutdown
+cmd-shutdown-hint-1 = Reason
 
 cmd-saveconfig-desc = Сохраняет конфигурацию клиента в файл конфигурации.
 cmd-saveconfig-help = saveconfig
@@ -410,9 +437,6 @@ cmd-spawn-desc = Создаёт сущность определённого ти
 cmd-spawn-help = spawn <прототип> ИЛИ spawn <прототип> <относительная сущность ID> ИЛИ spawn <прототип> <x> <y>
 cmd-cspawn-desc = Спавнит на стороне клиента сущность определённого типа у ваших ног.
 cmd-cspawn-help = cspawn <entity type>
-
-cmd-scale-desc = Increases or decreases an entity's size naively.
-cmd-scale-help = scale <entityUid> <float>
 
 cmd-dumpentities-desc = Дамп списка объектов.
 cmd-dumpentities-help = Выводит список объектов с UID и прототипом.
@@ -580,3 +604,5 @@ cmd-localization_set_culture-desc = Set DefaultCulture for the client Localizati
 cmd-localization_set_culture-help = Usage: localization_set_culture <cultureName>
 cmd-localization_set_culture-culture-name = <cultureName>
 cmd-localization_set_culture-changed = Localization changed to { $code } ({ $nativeName } / { $englishName })
+
+cmd-addmap-hint-2 = runMapInit [true / false]

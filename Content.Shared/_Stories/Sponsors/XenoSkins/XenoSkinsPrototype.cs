@@ -13,7 +13,7 @@ public sealed partial class XenoSkinsPrototype : IPrototype
     /// A unique key used to identify this skin within the system.
     /// </summary>
     [IdDataField]
-    public string ID { get; } = string.Empty;
+    public string ID { get; private set; } = string.Empty;
 
     /// <summary>
     /// The name of the skin.

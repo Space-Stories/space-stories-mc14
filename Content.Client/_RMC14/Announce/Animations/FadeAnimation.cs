@@ -19,7 +19,7 @@ public sealed class FadeAnimation : IAnnouncementAnimation
     {
         _timer += deltaTime;
 
-        var progress = Math.Min(_timer / _config.Duration, 1.0f);
+        var progress = Math.Min(_timer / (float) _config.Duration.TotalSeconds, 1.0f);
         context.Output.FadeAlpha = progress;
 
         if (progress >= 1.0f)

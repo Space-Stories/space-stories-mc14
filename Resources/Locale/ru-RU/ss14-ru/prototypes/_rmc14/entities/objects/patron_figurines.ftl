@@ -575,8 +575,6 @@ ent-RMCFigurinePatronRhonaDeerHanes = Rhona 'Deer' Hanes figurine
     .desc = Looks like someone who hates rain, and snow, and sun, and heat, and cold.
 ent-RMCFigurinePatronJatayuNerdCorvuson = Jatayu 'Nerd' Corvuson figurine
     .desc = "They're jumping me!!"
-ent-RMCFigurinePatronCadeStripesSagan = Cade 'Stripes' Sagan figurine
-    .desc = { ent-RMCBaseFigurinePatron.desc }
 ent-RMCFigurinePatronCheeryHeather = Cheery Heather figurine
     .desc = A mini of a middle-aged rabbit woman.  She has a smile on her face, and dark circles under her eyes.
 
@@ -642,6 +640,54 @@ ent-RMCFigurinePatronEulaEventide = Eula Eventide figurine
     .desc = { ent-RMCBaseFigurinePatron.desc }
 ent-RMCFigurinePatronAdamSalamanderThatcher = Adam 'Salamander' Thatcher figurine
     .desc = A Japanese man who looks like he has seen the fires of war. This one seems to be kitted in Royal Crown Marine gunner armor and seems ready to serve the Empress. He also has written on the smart gun, "FOR THE EMPRESS!!"
+ent-RMCFigurinePatronTabulaAWMorningstar = Tabula AW Morningstar figurine
+    .desc = A made-to-order figurine of Tabula AW Morningstar, created to reinvigorate public support for the AW program. She is holding a command tablet and MK80 pistol. She is standing on top of a dead xenonid queen. On the underside of the base is the Weston Yamada logo, and the United Nations flag. Made in Hybrisa Prospera.
+ent-RMCFigurinePatronRaniaPasiphae = Rania Pasiphae figurine
+    .desc = Dont look away from it for too long, it has a habit of stealing boots...
+ent-RMCFigurinePatronLyudmilaHyenaSavanna = Lyudmila 'Hyena' Savanna figurine
+    .desc = Not really Italian, not at all an elf, definitely not a hyena.
+ent-RMCFigurinePatronPaduxi-Utamukeeus = Paduxi-Utamukeeus figurine
+    .desc = Mou Mou Mou.
+ent-RMCFigurinePatronAxelFitzroy = Axel Fitzroy figurine
+    .desc = I KNOW THAT GUY!!!
+ent-RMCFigurinePatronKonamiRunner = Konami Runner figurine
+    .desc = { ent-RMCBaseFigurinePatron.desc }
+ent-RMCFigurinePatrondisposalunit = disposal unit figurine
+    .desc = I would like my figurine model to be a trash can.
+ent-RMCFigurinePatronWomboniusWomboWallace = Wombonius 'Wombo' Wallace figurine
+    .desc = Wombo, The Moth who loves the light a little to much. Rumor has it that he visited 'The Grand Light' and got some brain damage, but no one will speak about it...
+ent-RMCFigurinePatronJackLancerCroshaw = Jack 'Lancer' Croshaw figurine
+    .desc = { ent-RMCBaseFigurinePatron.desc }
+ent-RMCFigurinePatronMichaelCarrotsSanchez = Michael 'Carrots' Sanchez figurine
+    .desc = A very orange Bravo FTL. He seems to be screaming about something, probably the cades.
+ent-RMCFigurinePatronVarrunBoogerKross = Varrun 'Booger' Kross figurine
+    .desc = He's green for an amazing reason!
+ent-RMCFigurinePatronJeanineSheepherderPygmalion = Jeanine 'Sheepherder' Pygmalion figurine
+    .desc = She looks like she is about to bark...
+ent-RMCFigurinePatronToaFlameAhi = Toa 'Flame' Ahi figurine
+    .desc = This ideal corpsman has a surprisingly low malpractice rate among his surviving patients.
+ent-RMCFigurinePatronSebastianLivewireGalliard = Sebastian 'Livewire' Galliard figurine
+    .desc = A Squad Leader with a questionable habit of becoming bugfood.
+ent-RMCFigurinePatronAriochPhoenixArcalis = Arioch 'Phoenix' Arcalis figurine
+    .desc = This little figurine reeks of fuel/napalm and iron. As you can see it portrays that one and only big living scar tissue of 'Phoenix'. You don't know why it is quite hot to the touch.
+ent-RMCFigurinePatronSolusFirebrush = Solus Firebrush figurine
+    .desc = This moff is very...VERY Fluffy...Pet him!
+ent-RMCFigurinePatronSusieKrestel = Susie Krestel figurine
+    .desc = The Little Gem of the Krestel Family.
+
+        Looks like it ate a waffle.
+ent-RMCFigurinePatronAlexisQueenGreenholt = Alexis 'Queen' Greenholt figurine
+    .desc = A small figurine of the Queen of Bravo. They say that the FOB is her kingdom and as long as she stands, the FOB will weather any attack... unless someone pulls out their laser designator.
+ent-RMCFigurinePatronMAT = MAT figurine
+    .desc = Silent. Savage. Impossibly fast.
+
+        Hidden in the weed, Step on a single weed, and it's already there. Moving at blistering speed, it erupts from the shadows before you can even draw breath. No warning. No footsteps. No time to scream.
+
+        Its glossy purple exoskeleton blends into the darkness. Once its claws close around you, there's no escape. You're dragged into the dark, and the dark doesn't give you back.
+
+        Every step is a risk. Every weed is a tripwire.
+ent-RMCFigurinePatronCadeStripesSagan = Cade 'Stripes' Sagan figurine
+    .desc = { ent-RMCBaseFigurinePatron.desc }
 ent-RMCFigurinePatronRikkiNakesone = Rikki Nakesone figurine
     .desc = When one loaf of banana bread isn't enough.
 ent-RMCFigurinePatronEats-The-Crayons = Eats-The-Crayons figurine

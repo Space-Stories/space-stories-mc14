@@ -50,6 +50,10 @@ public sealed partial class GhostComponent : Component
     /// Real server uptime when the player died or started observing.
     /// Used for respawn delays and votekick eligibility, including time spent paused.
     /// </summary>
+    /// <remarks>
+    /// May not reflect actual time of death if this entity has been paused,
+    /// but will give an accurate length of time <i>since</i> death.
+    /// </remarks>
     [DataField]
     public TimeSpan TimeOfDeath = TimeSpan.Zero;
     // Stories-XenoRespawnCooldown-End

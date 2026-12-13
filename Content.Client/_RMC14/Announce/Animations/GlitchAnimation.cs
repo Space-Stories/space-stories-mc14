@@ -51,7 +51,7 @@ public sealed class GlitchAnimation : IAnnouncementAnimation
         var burstActive = _burstTimer > 0f;
         var printInterval = MathF.Max(
             MinTickInterval,
-            _config.PrintSpeed * (burstActive ? 0.22f : 0.60f));
+            (float) _config.PrintSpeed.TotalSeconds * (burstActive ? 0.22f : 0.60f));
 
         _glitchTimer += deltaTime;
         var advanced = 0;
