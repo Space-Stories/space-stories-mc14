@@ -1,0 +1,39 @@
+- type: entity
+  id: StoriesChemStorageArmory
+  name: armory chemical storage system
+  suffix: Armory
+  description: Storage system for a large supply of chemicals.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _RMC14/Structures/Machines/chemical_storage.rsi
+    state: chemstorage
+    offset: 0.5,0
+  - type: ApcPowerReceiver
+    powerLoad: 250
+    needsPower: false
+  - type: RMCPowerReceiver
+    idleLoad: 0
+    activeLoad: 0
+    channel: Equipment
+  - type: RMCChemicalStorage
+    network: StoriesChemStorageArmory
+    energy: 650
+    baseMax: 650
+    baseRecharge: 5

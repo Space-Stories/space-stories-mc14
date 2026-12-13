@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 264.0.2-fix-physics
+  engineVersion: 264.0.2
   forkId: ""
   forkVersion: ""
-  time: 11/18/2026 00:49:56
-  entityCount: 29636
+  time: 11/28/2026 18:30:59
+  entityCount: 29642
 maps:
 - 1
 grids:
@@ -32771,13 +32771,6 @@ entities:
     - type: Transform
       pos: 1.4797564,87.5982
       parent: 1
-- proto: ChessBoard
-  entities:
-  - uid: 33
-    components:
-    - type: Transform
-      pos: -109.5146,87.55837
-      parent: 1
 - proto: Cigar
   entities:
   - uid: 34
@@ -34700,6 +34693,23 @@ entities:
       parent: 1
 - proto: CMAirlockMaintEngineerLocked
   entities:
+  - uid: 346
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -103.5,-9.5
+      parent: 1
+  - uid: 349
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -114.5,10.5
+      parent: 1
+  - uid: 350
+    components:
+    - type: Transform
+      pos: -114.5,-11.5
+      parent: 1
   - uid: 359
     components:
     - type: Transform
@@ -34831,23 +34841,6 @@ entities:
       access:
       - - CMAccessOT
       - - RMCAccessCommand
-  - uid: 346
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -103.5,-9.5
-      parent: 1
-  - uid: 349
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -114.5,10.5
-      parent: 1
-  - uid: 350
-    components:
-    - type: Transform
-      pos: -114.5,-11.5
-      parent: 1
 - proto: CMAirlockMaintKitchenLocked
   entities:
   - uid: 381
@@ -62084,7 +62077,7 @@ entities:
     - type: CMDoubleDoor
       lastOpeningAt: 10761.05
     - type: Door
-      secondsUntilStateChange: -235851.98
+      secondsUntilStateChange: -236033.69
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -62108,7 +62101,7 @@ entities:
     - type: CMDoubleDoor
       lastOpeningAt: 10761.05
     - type: Door
-      secondsUntilStateChange: -235851.98
+      secondsUntilStateChange: -236033.69
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -65219,78 +65212,6 @@ entities:
     - type: ActiveRadio
       channels:
       - MarineCommon
-- proto: CMIV
-  entities:
-  - uid: 5790
-    components:
-    - type: Transform
-      pos: -109.5,107.5
-      parent: 1
-  - uid: 5791
-    components:
-    - type: Transform
-      pos: 8.5,101.5
-      parent: 1
-  - uid: 5792
-    components:
-    - type: Transform
-      pos: -14.5,100.5
-      parent: 1
-  - uid: 5793
-    components:
-    - type: Transform
-      pos: -8.5,99.5
-      parent: 1
-  - uid: 5794
-    components:
-    - type: Transform
-      pos: 1.5,99.5
-      parent: 1
-  - uid: 5795
-    components:
-    - type: Transform
-      pos: -19.5,3.5
-      parent: 1
-  - uid: 5796
-    components:
-    - type: Transform
-      pos: -23.5,3.5
-      parent: 1
-  - uid: 5797
-    components:
-    - type: Transform
-      pos: -23.5,-4.5
-      parent: 1
-  - uid: 5798
-    components:
-    - type: Transform
-      pos: -19.5,-4.5
-      parent: 1
-  - uid: 5799
-    components:
-    - type: Transform
-      pos: -24.5,8.5
-      parent: 1
-  - uid: 5800
-    components:
-    - type: Transform
-      pos: -18.5,8.5
-      parent: 1
-  - uid: 5801
-    components:
-    - type: Transform
-      pos: -18.5,-9.5
-      parent: 1
-  - uid: 5802
-    components:
-    - type: Transform
-      pos: -24.5,-9.5
-      parent: 1
-  - uid: 5803
-    components:
-    - type: Transform
-      pos: -10.5,7.5
-      parent: 1
 - proto: CMJanitorialCart
   entities:
   - uid: 5804
@@ -79292,11 +79213,6 @@ entities:
     components:
     - type: Transform
       pos: -49.5,-17.5
-      parent: 1
-  - uid: 8339
-    components:
-    - type: Transform
-      pos: -39.5,-15.5
       parent: 1
 - proto: CMVendorIngredients
   entities:
@@ -136005,6 +135921,32 @@ entities:
       parent: 1
     missingComponents:
     - RMCPowerReceiver
+- proto: RMCAirlockWeaponsNavigationLocked
+  entities:
+  - uid: 458
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -100.5,0.5
+      parent: 1
+  - uid: 459
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -103.5,-1.5
+      parent: 1
+  - uid: 460
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -103.5,0.5
+      parent: 1
+  - uid: 461
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -100.5,-1.5
+      parent: 1
 - proto: RMCAirPumpPortable
   entities:
   - uid: 18752
@@ -141294,6 +141236,13 @@ entities:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: -15.5,111
+      parent: 1
+- proto: RMCChessBoard
+  entities:
+  - uid: 33
+    components:
+    - type: Transform
+      pos: -109.5146,87.55837
       parent: 1
 - proto: RMCCigarCase
   entities:
@@ -150658,7 +150607,7 @@ entities:
       pos: 71.5,-14.5
       parent: 1
     - type: Door
-      secondsUntilStateChange: -382439.62
+      secondsUntilStateChange: -382621.34
       state: Opening
   - uid: 21431
     components:
@@ -150666,7 +150615,7 @@ entities:
       pos: 72.5,-14.5
       parent: 1
     - type: Door
-      secondsUntilStateChange: -382439.2
+      secondsUntilStateChange: -382620.9
       state: Opening
   - uid: 21432
     components:
@@ -150674,7 +150623,7 @@ entities:
       pos: 73.5,-14.5
       parent: 1
     - type: Door
-      secondsUntilStateChange: -382438.78
+      secondsUntilStateChange: -382620.5
       state: Opening
   - uid: 21433
     components:
@@ -150682,7 +150631,7 @@ entities:
       pos: 71.5,13.5
       parent: 1
     - type: Door
-      secondsUntilStateChange: -382433.25
+      secondsUntilStateChange: -382614.97
       state: Opening
   - uid: 21434
     components:
@@ -150690,7 +150639,7 @@ entities:
       pos: 72.5,13.5
       parent: 1
     - type: Door
-      secondsUntilStateChange: -382433.66
+      secondsUntilStateChange: -382615.38
       state: Opening
   - uid: 21435
     components:
@@ -150698,7 +150647,7 @@ entities:
       pos: 73.5,13.5
       parent: 1
     - type: Door
-      secondsUntilStateChange: -382434.06
+      secondsUntilStateChange: -382615.78
       state: Opening
   - uid: 21436
     components:
@@ -150708,7 +150657,7 @@ entities:
       pos: 11.5,91.5
       parent: 1
     - type: Door
-      secondsUntilStateChange: -114979.73
+      secondsUntilStateChange: -115161.43
       state: Opening
   - uid: 21437
     components:
@@ -176284,11 +176233,11 @@ entities:
       - OT
       - Nurse
       - CombatTech
-      - MarineMain
       - FTL
+      - MarineMain
       - QuarterMaster
-      - Pilot
       - DropshipCrewChief
+      - Pilot
       - SquadLeader
       - SEA
       - RMCWeYaExec
@@ -176389,11 +176338,11 @@ entities:
       - OT
       - Nurse
       - CombatTech
-      - MarineMain
       - FTL
+      - MarineMain
       - QuarterMaster
-      - Pilot
       - DropshipCrewChief
+      - Pilot
       - SquadLeader
       - SEA
       - RMCWeYaExec
@@ -176494,11 +176443,11 @@ entities:
       - OT
       - Nurse
       - CombatTech
-      - MarineMain
       - FTL
+      - MarineMain
       - QuarterMaster
-      - Pilot
       - DropshipCrewChief
+      - Pilot
       - SquadLeader
       - SEA
       - RMCWeYaExec
@@ -176599,11 +176548,11 @@ entities:
       - OT
       - Nurse
       - CombatTech
-      - MarineMain
       - FTL
+      - MarineMain
       - QuarterMaster
-      - Pilot
       - DropshipCrewChief
+      - Pilot
       - SquadLeader
       - SEA
       - RMCWeYaExec
@@ -176703,11 +176652,11 @@ entities:
       - OT
       - Nurse
       - CombatTech
-      - MarineMain
       - FTL
+      - MarineMain
       - QuarterMaster
-      - Pilot
       - DropshipCrewChief
+      - Pilot
       - SquadLeader
       - SEA
       - RMCWeYaExec
@@ -176936,6 +176885,78 @@ entities:
     missingComponents:
     - Damageable
     - DisassembleOnAltVerb
+- proto: RMCIVStand
+  entities:
+  - uid: 5790
+    components:
+    - type: Transform
+      pos: -109.5,107.5
+      parent: 1
+  - uid: 5791
+    components:
+    - type: Transform
+      pos: 8.5,101.5
+      parent: 1
+  - uid: 5792
+    components:
+    - type: Transform
+      pos: -14.5,100.5
+      parent: 1
+  - uid: 5793
+    components:
+    - type: Transform
+      pos: -8.5,99.5
+      parent: 1
+  - uid: 5794
+    components:
+    - type: Transform
+      pos: 1.5,99.5
+      parent: 1
+  - uid: 5795
+    components:
+    - type: Transform
+      pos: -19.5,3.5
+      parent: 1
+  - uid: 5796
+    components:
+    - type: Transform
+      pos: -23.5,3.5
+      parent: 1
+  - uid: 5797
+    components:
+    - type: Transform
+      pos: -23.5,-4.5
+      parent: 1
+  - uid: 5798
+    components:
+    - type: Transform
+      pos: -19.5,-4.5
+      parent: 1
+  - uid: 5799
+    components:
+    - type: Transform
+      pos: -24.5,8.5
+      parent: 1
+  - uid: 5800
+    components:
+    - type: Transform
+      pos: -18.5,8.5
+      parent: 1
+  - uid: 5801
+    components:
+    - type: Transform
+      pos: -18.5,-9.5
+      parent: 1
+  - uid: 5802
+    components:
+    - type: Transform
+      pos: -24.5,-9.5
+      parent: 1
+  - uid: 5803
+    components:
+    - type: Transform
+      pos: -10.5,7.5
+      parent: 1
 - proto: RMCJacketWindbreakerBrown
   entities:
   - uid: 24730
@@ -177359,201 +177380,321 @@ entities:
     - type: Transform
       pos: -66.31679,119.53716
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24781
     components:
     - type: Transform
       pos: 26.434029,84.77989
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24782
     components:
     - type: Transform
       pos: -98.850655,-16.50052
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24783
     components:
     - type: Transform
       pos: -84.5,126.5
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24784
     components:
     - type: Transform
       pos: 58.65,-4.1
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24785
     components:
     - type: Transform
       pos: 4.275071,15.545603
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24786
     components:
     - type: Transform
       pos: 5.603196,15.62381
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24787
     components:
     - type: Transform
       pos: 4.196946,17.56333
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24788
     components:
     - type: Transform
       pos: 5.337571,17.56333
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24789
     components:
     - type: Transform
       pos: 3.6656961,20.237991
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24790
     components:
     - type: Transform
       pos: 13.181321,17.500765
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24791
     components:
     - type: Transform
       pos: 12.040696,17.344353
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24792
     components:
     - type: Transform
       pos: 11.587571,15.295343
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24793
     components:
     - type: Transform
       pos: 13.040696,15.342266
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24794
     components:
     - type: Transform
       pos: -8.589769,17.538528
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24795
     components:
     - type: Transform
       pos: -97.33083,104.414635
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24796
     components:
     - type: Transform
       pos: -92.36603,106.662865
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24797
     components:
     - type: Transform
       pos: 77.51627,0.3979
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24798
     components:
     - type: Transform
       pos: 88.59866,-2.5441382
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24799
     components:
     - type: Transform
       pos: -62.5,-15.5
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24800
     components:
     - type: Transform
       pos: -84.521065,78.37474
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24801
     components:
     - type: Transform
       pos: 3.97885,-16.578382
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24802
     components:
     - type: Transform
       pos: 6.04135,-16.609665
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24803
     components:
     - type: Transform
       pos: 3.97885,-18.58047
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24804
     components:
     - type: Transform
       pos: 4.9476,-18.611752
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24805
     components:
     - type: Transform
       pos: 12.007224,-16.562742
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24806
     components:
     - type: Transform
       pos: 12.850974,-16.53146
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24807
     components:
     - type: Transform
       pos: 11.944724,-18.627392
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24808
     components:
     - type: Transform
       pos: 12.866599,-18.564827
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24809
     components:
     - type: Transform
       pos: -29.5,127.5
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24810
     components:
     - type: Transform
       pos: -28.537296,106.71019
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24811
     components:
     - type: Transform
       pos: 41.4,99.5
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24812
     components:
     - type: Transform
       pos: -46.643326,109.752205
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24813
     components:
     - type: Transform
       pos: 13.61769,20.056522
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24814
     components:
     - type: Transform
       pos: 0.2740159,76.89975
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24815
     components:
     - type: Transform
       pos: -7.2775044,80.89524
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24816
     components:
     - type: Transform
       pos: -12.314787,83.78708
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24817
     components:
     - type: Transform
       pos: -71.333405,77.43395
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24818
     components:
     - type: Transform
       pos: -64.24016,76.65063
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 29636
     components:
     - type: Transform
       pos: 51.670578,7.2703857
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
 - proto: RMCLampGreen
   entities:
   - uid: 24819
@@ -177561,51 +177702,81 @@ entities:
     - type: Transform
       pos: -59.861866,120.62133
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24820
     components:
     - type: Transform
       pos: -71.50954,121.18985
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24821
     components:
     - type: Transform
       pos: -85.36925,102.44282
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24822
     components:
     - type: Transform
       pos: -49.657684,97.504875
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24823
     components:
     - type: Transform
       pos: -91.5,100.5
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24824
     components:
     - type: Transform
       pos: -87.50217,102.418785
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24825
     components:
     - type: Transform
       pos: -78.5,107.5
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24826
     components:
     - type: Transform
       pos: 13.5,116.5
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24827
     components:
     - type: Transform
       pos: -3.50176,86.9769
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
   - uid: 24828
     components:
     - type: Transform
       pos: 146.46783,44.528236
       parent: 1
+    missingComponents:
+    - Tag
+    - Clothing
 - proto: RMCLighter
   entities:
   - uid: 24829
@@ -194787,6 +194958,16 @@ entities:
       id: Command Armory
     - type: Fixtures
       fixtures: {}
+  - uid: 29642
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -35.756584,-16.154442
+      parent: 1
+    - type: RMCDoorButton
+      id: OT1
+    - type: Fixtures
+      fixtures: {}
 - proto: RMCPodDoorButtonShip
   entities:
   - uid: 27039
@@ -200053,6 +200234,34 @@ entities:
       parent: 1
     - type: RMCPodDoor
       id: Maintenance
+  - uid: 29638
+    components:
+    - type: Transform
+      pos: -36.5,-15.5
+      parent: 1
+    - type: RMCPodDoor
+      id: OT1
+  - uid: 29639
+    components:
+    - type: Transform
+      pos: -34.5,-15.5
+      parent: 1
+    - type: RMCPodDoor
+      id: OT1
+  - uid: 29640
+    components:
+    - type: Transform
+      pos: -32.5,-15.5
+      parent: 1
+    - type: RMCPodDoor
+      id: OT1
+  - uid: 29641
+    components:
+    - type: Transform
+      pos: -31.5,-15.5
+      parent: 1
+    - type: RMCPodDoor
+      id: OT1
 - proto: RMCShutterAlmayerUniformVendors
   entities:
   - uid: 27758
@@ -200066,6 +200275,9 @@ entities:
     missingComponents:
     - RMCWallExplosionDeletable
     - DestroyedByExplosionType
+    - DoorSignalControl
+    - DeviceLinkSink
+    - DeviceLinkSource
   - uid: 27759
     components:
     - type: Transform
@@ -200077,6 +200289,9 @@ entities:
     missingComponents:
     - RMCWallExplosionDeletable
     - DestroyedByExplosionType
+    - DoorSignalControl
+    - DeviceLinkSink
+    - DeviceLinkSource
   - uid: 27760
     components:
     - type: Transform
@@ -200088,6 +200303,9 @@ entities:
     missingComponents:
     - RMCWallExplosionDeletable
     - DestroyedByExplosionType
+    - DoorSignalControl
+    - DeviceLinkSink
+    - DeviceLinkSource
   - uid: 27761
     components:
     - type: Transform
@@ -200099,6 +200317,9 @@ entities:
     missingComponents:
     - RMCWallExplosionDeletable
     - DestroyedByExplosionType
+    - DoorSignalControl
+    - DeviceLinkSink
+    - DeviceLinkSource
   - uid: 27762
     components:
     - type: Transform
@@ -200109,6 +200330,9 @@ entities:
     missingComponents:
     - RMCWallExplosionDeletable
     - DestroyedByExplosionType
+    - DoorSignalControl
+    - DeviceLinkSink
+    - DeviceLinkSource
   - uid: 27763
     components:
     - type: Transform
@@ -200119,6 +200343,9 @@ entities:
     missingComponents:
     - RMCWallExplosionDeletable
     - DestroyedByExplosionType
+    - DoorSignalControl
+    - DeviceLinkSink
+    - DeviceLinkSource
   - uid: 27764
     components:
     - type: Transform
@@ -200129,6 +200356,9 @@ entities:
     missingComponents:
     - RMCWallExplosionDeletable
     - DestroyedByExplosionType
+    - DoorSignalControl
+    - DeviceLinkSink
+    - DeviceLinkSource
   - uid: 27765
     components:
     - type: Transform
@@ -200140,6 +200370,9 @@ entities:
     missingComponents:
     - RMCWallExplosionDeletable
     - DestroyedByExplosionType
+    - DoorSignalControl
+    - DeviceLinkSink
+    - DeviceLinkSource
   - uid: 27766
     components:
     - type: Transform
@@ -200151,6 +200384,9 @@ entities:
     missingComponents:
     - RMCWallExplosionDeletable
     - DestroyedByExplosionType
+    - DoorSignalControl
+    - DeviceLinkSink
+    - DeviceLinkSource
 - proto: RMCSigintTerminal
   entities:
   - uid: 27767
@@ -209001,7 +209237,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2186.939
+      secondsUntilStateChange: -2368.644
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209020,7 +209256,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2125.7197
+      secondsUntilStateChange: -2307.4248
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209039,7 +209275,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2131.5198
+      secondsUntilStateChange: -2313.2249
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209059,7 +209295,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2192.239
+      secondsUntilStateChange: -2373.944
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209079,7 +209315,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2197.8723
+      secondsUntilStateChange: -2379.5774
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209098,7 +209334,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2120.053
+      secondsUntilStateChange: -2301.758
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209118,7 +209354,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2208.5723
+      secondsUntilStateChange: -2390.2773
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209138,7 +209374,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2203.1055
+      secondsUntilStateChange: -2384.8105
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209158,7 +209394,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2214.739
+      secondsUntilStateChange: -2396.444
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209179,7 +209415,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2325.9387
+      secondsUntilStateChange: -2507.6438
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209199,7 +209435,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2044.253
+      secondsUntilStateChange: -2225.958
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209219,7 +209455,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2039.8197
+      secondsUntilStateChange: -2221.5247
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209238,7 +209474,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2322.372
+      secondsUntilStateChange: -2504.0771
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209257,7 +209493,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2302.5054
+      secondsUntilStateChange: -2484.2104
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209276,7 +209512,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2298.872
+      secondsUntilStateChange: -2480.5771
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209296,7 +209532,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2033.5864
+      secondsUntilStateChange: -2215.2915
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209315,7 +209551,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2337.1055
+      secondsUntilStateChange: -2518.8105
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209334,7 +209570,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2290.2722
+      secondsUntilStateChange: -2471.9773
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209353,7 +209589,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2294.5723
+      secondsUntilStateChange: -2476.2773
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209373,7 +209609,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2313.0054
+      secondsUntilStateChange: -2494.7104
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209393,7 +209629,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2316.9722
+      secondsUntilStateChange: -2498.6772
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209412,7 +209648,7 @@ entities:
     - type: Airtight
       airBlocked: True
     - type: Door
-      secondsUntilStateChange: -2308.9722
+      secondsUntilStateChange: -2490.6772
       state: Opening
     - type: DeviceLinkSource
       lastSignals:
@@ -209847,6 +210083,20 @@ entities:
           pitch: 1
           volume: 0
         path: /Audio/Items/crowbar.ogg
+- proto: StoriesChemDispenserArmory
+  entities:
+  - uid: 8339
+    components:
+    - type: Transform
+      pos: -39.5,-15.5
+      parent: 1
+- proto: StoriesChemStorageArmory
+  entities:
+  - uid: 29637
+    components:
+    - type: Transform
+      pos: -16.5,110.5
+      parent: 1
 - proto: STPodDoorButtonHermesCore
   entities:
   - uid: 29324
@@ -211779,31 +212029,5 @@ entities:
     components:
     - type: Transform
       pos: -115.5,87.5
-      parent: 1
-- proto: RMCAirlockWeaponsNavigationLocked
-  entities:
-  - uid: 458
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -100.5,0.5
-      parent: 1
-  - uid: 459
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -103.5,-1.5
-      parent: 1
-  - uid: 460
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -103.5,0.5
-      parent: 1
-  - uid: 461
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -100.5,-1.5
       parent: 1
 ...
