@@ -2,6 +2,7 @@
   id: RMCPlanetLV624
   name: LV-624 Lazarus Landing
   components:
+  - type: SnowfallPlanet # Stories-Snowfall
   - type: RMCPlanetMapPrototype
     map: /Maps/_RMC14/lv624.yml
     camouflage: Jungle
@@ -281,6 +282,7 @@
   id: RMCPlanetShiva
   name: Снежный Шар Шивы # Stories-Translate
   components:
+  - type: SnowfallPlanet # Stories-Snowfall
   - type: RMCPlanetMapPrototype
     map: /Maps/_RMC14/shiva.yml
     camouflage: Snow
@@ -395,6 +397,7 @@
   id: RMCPlanetFiorina
   name: Научный Комплекс Фиорины # Stories-Translate
   components:
+  - type: SnowfallPlanet # Stories-Snowfall
   - type: RMCPlanetMapPrototype
     map: /Maps/_RMC14/prison.yml
     camouflage: Classic
@@ -685,6 +688,7 @@
   id: RMCPlanetVaradero
   name: Новый Варадеро # Stories-Translate
   components:
+  - type: SnowfallPlanet # Stories-Snowfall
   - type: RMCPlanetMapPrototype
     map: /Maps/_RMC14/varadero.yml
     camouflage: Jungle
@@ -868,6 +872,7 @@
   id: RMCPlanetChances
   name: LV-522 Притензия Шанса # Stories-Translate
   components:
+  - type: SnowfallPlanet # Stories-Snowfall
   - type: RMCPlanetMapPrototype
     map: /Maps/_RMC14/chances.yml
     camouflage: Classic
@@ -924,6 +929,7 @@
   id: RMCPlanetHybrisa
   name: LV-759 Гибриса Проспера
   components:
+  - type: SnowfallPlanet # Stories-Snowfall
   - type: RMCPlanetMapPrototype
     map: /Maps/_RMC14/hybrisa.yml
     camouflage: Urban
@@ -1063,6 +1069,7 @@
   id: RMCPlanetSorokyne
   name: LV-976 Sorokyne Strata
   components:
+  - type: SnowfallPlanet # Stories-Snowfall
   - type: RMCPlanetMapPrototype
     map: /Maps/_RMC14/sorokyne.yml
     camouflage: Jungle

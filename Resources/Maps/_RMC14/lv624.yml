@@ -187,29 +187,29 @@ entities:
       data: {}
     - type: RMCWeatherCycle
       weatherEvents:
-      - weatherType: RMCStrataStormVeryLight
-        screenOverlay: Low
-        name: Light Rain
+      - weatherType: STWeatherSnow
+        screenOverlay: None
+        name: Snow
+        lightningSound: !type:SoundCollectionSpecifier
+          collection: RMCThunder
+        lightningEffects:
+        - RMCColorSequenceLightningSharpPeak
+        - RMCColorSequenceLightningFlicker
+        duration: 600
+        displayName: rmc-weather-name-snow
+        cleansDecals: False
+      - weatherType: STWeatherSnowstorm
+        screenOverlay: High
+        name: Snowstorm
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         fireSmotheringStrength: 1
-        duration: 480
-        displayName: rmc-weather-name-light-rain
-      - weatherType: RMCStrataStormLight
-        screenOverlay: Medium
-        name: Heavy Rain
-        lightningSound: !type:SoundCollectionSpecifier
-          collection: RMCThunder
-        lightningEffects:
-        - RMCColorSequenceLightningSharpPeak
-        - RMCColorSequenceLightningFlicker
-        lightningChance: 0.02
-        fireSmotheringStrength: 4
-        duration: 720
-        displayName: rmc-weather-name-heavy-rain
+        duration: 360
+        displayName: rmc-weather-name-snowstorm
+        cleansDecals: False
       startChance: 0.3
       minTimeBetweenEvents: 1200
       minTimeBetweenChecks: 900
