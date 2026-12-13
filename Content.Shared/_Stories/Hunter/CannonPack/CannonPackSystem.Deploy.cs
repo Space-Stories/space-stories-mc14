@@ -45,8 +45,11 @@ public sealed partial class CannonPackSystem
         }
         if (_net.IsServer && HasComp<ActorComponent>(user))
         {
-            PunishHumanUser(user, pack);
-            return;
+            if (CompOrNull<MetaDataComponent>(user)?.EntityPrototype?.ID != "STMobHunter")
+            {
+                PunishHumanUser(user, pack);
+                return;
+            }
         }
         if (!TryDrainPower(user, pack, packComp.DeployCost))
             return;

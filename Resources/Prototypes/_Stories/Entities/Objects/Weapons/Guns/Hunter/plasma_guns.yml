@@ -28,7 +28,7 @@
     - SemiAuto
     recoilUnwielded: 0.1
     recoilWielded: 0
-    scatterWielded: 0
+    scatterWielded: 2
     scatterUnwielded: 5
     baseFireRate: 2.2
   - type: Wieldable
@@ -45,7 +45,7 @@
       fireRate: 2.2
     - proto: STPistolBoltIncendiary
       fireCost: 5
-      fireRate: 1.67
+      fireRate: 1.5
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 0.75
@@ -108,7 +108,7 @@
       fireRate: 3
     - proto: STPlasmaBoltLethalProjectile
       fireCost: 2
-      fireRate: 1.9
+      fireRate: 1.7
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 1

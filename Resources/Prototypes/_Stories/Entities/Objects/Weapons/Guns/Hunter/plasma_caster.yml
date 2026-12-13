@@ -290,6 +290,12 @@
     whitelist:
       components:
       - Hunter
+  - type: PlasmaLance
+    baseDamage: 150
+    humanoidBonusDamage: 150
+    damageForce: 100
+    weakenTime: 8
+    paralyzeTime: 3
 
 - type: entity
   parent: STPlasmaBoltBaseProjectile
@@ -304,14 +310,14 @@
   - type: Projectile
     damage:
       types:
-        Heat: 175
+        Heat: 150
   - type: ExplodeOnTrigger
   - type: TriggerOnCollide
     fixtureID: projectile
   - type: Explosive
     explosionType: RMC
     totalIntensity: 100
-    intensitySlope: 50
-    maxIntensity: 70
+    intensitySlope: 70
+    maxIntensity: 50
   - type: CMExplosionEffect
   - type: RMCScorchEffect

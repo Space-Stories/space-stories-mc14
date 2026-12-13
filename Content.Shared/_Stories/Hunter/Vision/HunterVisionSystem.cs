@@ -45,27 +45,40 @@ public sealed class HunterVisionSystem : EntitySystem
         if (!TryComp<ScopeComponent>(ent, out var scope) || scope.ScopingToggleActionEntity == null)
             return;
 
-        var shouldRemove = false;
-
         if (!HasComp<HunterComponent>(args.User))
-            shouldRemove = true;
-        else if (!_inventory.TryGetSlotEntity(args.User, "mask", out var wornMask) || wornMask != ent.Owner)
-            shouldRemove = true;
-        else if (
+        {
+            args.Actions.Remove(scope.ScopingToggleActionEntity.Value);
+            return;
+        }
+
+        _inventory.TryGetSlotEntity(args.User, "mask", out var wornMask);
+        _inventory.TryGetSlotEntity(args.User, "head", out var wornHead);
+
+        var isWorn = false;
+        if (wornMask.HasValue && wornMask.Value == ent.Owner)
+            isWorn = true;
+        if (wornHead.HasValue && wornHead.Value == ent.Owner)
+            isWorn = true;
+
+        if (!isWorn)
+        {
+            args.Actions.Remove(scope.ScopingToggleActionEntity.Value);
+            return;
+        }
+
+        if (
             !_bracer.IsHunterWithBracer(args.User, out var bracer)
             || !_bracer.IsAuthorized(args.User, bracer.Value.Comp)
         )
-            shouldRemove = true;
-
-        if (shouldRemove)
         {
             args.Actions.Remove(scope.ScopingToggleActionEntity.Value);
+            return;
         }
     }
 
     private void OnMaskEquipped(Entity<HunterVisionMaskComponent> ent, ref GotEquippedEvent args)
     {
-        if (args.Slot != "mask")
+        if (args.Slot != "mask" || args.Slot != "head")
             return;
 
         if (_net.IsServer)
@@ -86,11 +99,18 @@ public sealed class HunterVisionSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        if (
-            _inventory.TryGetSlotEntity(user, "mask", out var maskUid)
-            && TryComp<HunterVisionMaskComponent>(maskUid, out var maskComp)
-        )
+        _inventory.TryGetSlotEntity(user, "mask", out var maskUid);
+        if (maskUid != null && TryComp<HunterVisionMaskComponent>(maskUid, out var maskComp))
+        {
             UpdateMaskAbilities((maskUid.Value, maskComp), user);
+            return;
+        }
+
+        _inventory.TryGetSlotEntity(user, "head", out var headUid);
+        if (headUid != null && TryComp<HunterVisionMaskComponent>(headUid, out var headComp))
+        {
+            UpdateMaskAbilities((headUid.Value, headComp), user);
+        }
     }
 
     public void HandleBracerUnequipped(EntityUid user)
@@ -98,12 +118,17 @@ public sealed class HunterVisionSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        if (
-            _inventory.TryGetSlotEntity(user, "mask", out var maskUid)
-            && TryComp<HunterVisionMaskComponent>(maskUid, out var maskComp)
-        )
+        _inventory.TryGetSlotEntity(user, "mask", out var maskUid);
+        if (maskUid != null && TryComp<HunterVisionMaskComponent>(maskUid, out var maskComp))
         {
             UpdateMaskAbilities((maskUid.Value, maskComp), user);
+            return;
+        }
+
+        _inventory.TryGetSlotEntity(user, "head", out var headUid);
+        if (headUid != null && TryComp<HunterVisionMaskComponent>(headUid, out var headComp))
+        {
+            UpdateMaskAbilities((headUid.Value, headComp), user);
         }
     }
 
@@ -158,7 +183,7 @@ public sealed class HunterVisionSystem : EntitySystem
         {
             if (TryComp(mask.Comp.ToggleVisionAction, out ActionComponent? action) && action.AttachedEntity == user)
                 _actions.RemoveAction(user, mask.Comp.ToggleVisionAction.Value);
-            
+
             mask.Comp.ToggleVisionAction = null;
             Dirty(mask);
         }
@@ -168,7 +193,7 @@ public sealed class HunterVisionSystem : EntitySystem
         {
             if (TryComp(scope.ScopingToggleActionEntity, out ActionComponent? action) && action.AttachedEntity == user)
                 _actions.RemoveAction(user, scope.ScopingToggleActionEntity.Value);
-            
+
             scope.ScopingToggleActionEntity = null;
             Dirty(mask);
         }

@@ -376,18 +376,18 @@
   - type: Blocking
     passiveBlockModifier:
       coefficients:
-        Blunt: 0.3
-        Slash: 0.3
-        Piercing: 0.5
+        Blunt: 0.2
+        Slash: 0.2
+        Piercing: 0.2
         Heat: 0.9
     activeBlockModifier:
       coefficients:
           Blunt: 0.2
           Slash: 0.2
-          Piercing: 0.3
+          Piercing: 0.2
           Heat: 0.9
-    passiveBlockFraction: 0.15
-    activeBlockFraction: 0.30
+    passiveBlockFraction: 0.2
+    activeBlockFraction: 0.4
   - type: Damageable
     damageContainer: Shield
 
@@ -408,18 +408,18 @@
   - type: Blocking
     passiveBlockModifier:
       coefficients:
-        Blunt: 0.3
-        Slash: 0.3
-        Piercing: 0.5
+        Blunt: 0.2
+        Slash: 0.2
+        Piercing: 0.2
         Heat: 0.9
     activeBlockModifier:
       coefficients:
           Blunt: 0.2
           Slash: 0.2
-          Piercing: 0.3
+          Piercing: 0.2
           Heat: 0.9
-    passiveBlockFraction: 0.15
-    activeBlockFraction: 0.30
+    passiveBlockFraction: 0.2
+    activeBlockFraction: 0.4
   - type: Damageable
     damageContainer: Shield
 
