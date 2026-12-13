@@ -102,6 +102,7 @@
     attackRate: 1
     soundHit:
       collection: STHunterSwordHit
+    wideAnimationRotation: 226
 
 - type: entity
   parent: STClanSword
