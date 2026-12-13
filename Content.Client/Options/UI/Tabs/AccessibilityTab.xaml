@@ -14,17 +14,6 @@
                         StyleClasses="LabelKeyText"/>
                 <CheckBox Name="RMCChatSquadColorModeCheckBox" Text="{Loc 'rmc-ui-options-chat-squad-color-mode'}" />
                 <CheckBox Name="RMCUseAlternateSpritesCheckBox" Text="{Loc 'rmc-ui-options-alternate-sprites'}" />
-                <ui:OptionSlider Name="AnnouncementMaxVisibleSlider" Title="{Loc 'rmc-ui-options-announcements-max-visible'}" />
-                <Label Name="AnnouncementPresetOverridesLabel" Text="{Loc 'rmc-ui-options-announcements-style-per-announcement'}"
-                       StyleClasses="LabelKeyText"/>
-                <BoxContainer Name="AnnouncementPresetOverridesContainer" Orientation="Vertical" />
-                <Label Text="{Loc 'rmc-ui-options-announcements-layout'}"
-                       StyleClasses="LabelKeyText"/>
-                <BoxContainer Orientation="Horizontal" SeparationOverride="8">
-                    <Button Name="AnnouncementLayoutEditorButton" Text="{Loc 'rmc-ui-options-announcements-layout-open-editor'}" />
-                    <Button Name="AnnouncementLayoutResetButton" Text="{Loc 'rmc-ui-options-announcements-layout-reset-all'}" />
-                </BoxContainer>
-                <RichTextLabel Name="AnnouncementLayoutSummaryLabel" />
                 <CheckBox Name="RMCRepeatingFoodDoAfterCheckBox" Text="{Loc 'rmc-ui-options-repeating-food-doafter'}" />
                 <!-- RMC14 -->
                 <CheckBox Name="RMCCrtThemeEnabledCheckBox" Text="{Loc 'rmc-ui-options-crt-theme'}" />

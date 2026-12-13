@@ -96,11 +96,9 @@ public abstract partial class SharedOverwatchConsoleSystem : EntitySystem // Sto
     private TimeSpan _updateEvery;
     private readonly Dictionary<Entity<SquadTeamComponent>, Queue<EntityUid>> _toProcess = new();
     private readonly HashSet<Entity<SquadTeamComponent>> _toRemove = new();
-    private readonly Dictionary<EntityUid, TimeSpan> _nextSquadAnnouncement = new();
     private float _offsetAmount = OverwatchWatchingComponent.OffsetAmount;
 
     private static readonly EntProtoId<ARESLogTypeComponent> LogCat = "ARESTabAnnouncementLogs";
-    private static readonly TimeSpan SquadAnnouncementCooldown = TimeSpan.FromSeconds(8);
 
     public override void Initialize()
     {
@@ -123,7 +121,6 @@ public abstract partial class SharedOverwatchConsoleSystem : EntitySystem // Sto
         SubscribeLocalEvent<OverwatchConsoleComponent, BoundUIClosedEvent>(OnBUIClosed);
         SubscribeLocalEvent<OverwatchConsoleComponent, OverwatchTransferMarineSelectedEvent>(OnTransferMarineSelected);
         SubscribeLocalEvent<OverwatchConsoleComponent, OverwatchTransferMarineSquadEvent>(OnTransferMarineSquad);
-        SubscribeLocalEvent<SquadTeamComponent, ComponentShutdown>(OnSquadShutdown);
         SubscribeLocalEvent<OverwatchConsoleComponent, TacticalMapCanDrawEvent>(OnTacticalMapCanDraw);
         SubscribeLocalEvent<OverwatchConsoleComponent, TacticalMapBlipActivatedEvent>(OnTacticalMapBlipActivated);
 
@@ -202,25 +199,6 @@ public abstract partial class SharedOverwatchConsoleSystem : EntitySystem // Sto
             console.HasOrbital = hasOrbital;
             Dirty(uid, console);
         }
-    }
-
-    private void OnSquadShutdown(Entity<SquadTeamComponent> squad, ref ComponentShutdown args)
-    {
-        _nextSquadAnnouncement.Remove(squad.Owner);
-    }
-
-    protected bool TryStartSquadAnnouncementCooldown(EntityUid squad, TimeSpan time, out int remainingSeconds)
-    {
-        if (_nextSquadAnnouncement.TryGetValue(squad, out var nextAnnouncement) &&
-            time < nextAnnouncement)
-        {
-            remainingSeconds = Math.Max(1, (int) Math.Ceiling((nextAnnouncement - time).TotalSeconds));
-            return false;
-        }
-
-        _nextSquadAnnouncement[squad] = time + SquadAnnouncementCooldown;
-        remainingSeconds = 0;
-        return true;
     }
 
     private void OnOrbitalCannonLaunch(ref OrbitalCannonLaunchEvent ev)

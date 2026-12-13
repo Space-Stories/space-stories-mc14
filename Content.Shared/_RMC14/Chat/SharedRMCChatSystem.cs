@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using System.Text.RegularExpressions;
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Marines.Squads;
@@ -17,6 +18,8 @@ public abstract partial class SharedRMCChatSystem : EntitySystem
     [Dependency] private SharedRMCGhostSystem _rmcGhost = default!;
     [Dependency] private SquadSystem _squadSystem = default!;
 
+    private static readonly Regex AnnouncementMarkup = new(@"\[/?.*?\]", RegexOptions.Compiled); // Stories-Chat
+
     public override void Initialize()
     {
         SubscribeLocalEvent<MarineComponent, ChatGetPrefixEvent>(OnMarineGetPrefix);
@@ -34,6 +37,14 @@ public abstract partial class SharedRMCChatSystem : EntitySystem
         if (args.Channel?.ID != SharedChatSystem.HivemindChannel.Id)
             args.Channel = null;
     }
+
+    // Stories-Chat-Start
+    public string SanitizeAnnouncement(EntityUid source, string message)
+    {
+        var text = AnnouncementMarkup.Replace(message, string.Empty);
+        return SanitizeMessageReplaceWords(source, text).Trim();
+    }
+    // Stories-Chat-End
 
     public virtual string SanitizeMessageReplaceWords(EntityUid source, string msg)
     {
