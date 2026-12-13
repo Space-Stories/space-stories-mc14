@@ -78,7 +78,7 @@ public sealed class HunterVisionSystem : EntitySystem
 
     private void OnMaskEquipped(Entity<HunterVisionMaskComponent> ent, ref GotEquippedEvent args)
     {
-        if (args.Slot != "mask" || args.Slot != "head")
+        if (args.Slot != "mask" && args.Slot != "head")
             return;
 
         if (_net.IsServer)
