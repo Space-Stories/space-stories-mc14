@@ -400,4 +400,15 @@ public sealed partial class CMDistressSignalRuleComponent : Component
 
     [DataField]
     public bool Nuked; // Stories-Nuke
+
+    // Stories-BlackMarketBalance-Start
+    [DataField]
+    public int ColonyCashBudget = 1000;
+
+    [DataField]
+    public float BlackMarketHackingDevicePlanetChance = 0.7f;
+
+    [DataField]
+    public float BlackMarketHackingDeviceAlmayerChance = 0.5f;
+    // Stories-BlackMarketBalance-End
 }

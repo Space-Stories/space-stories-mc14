@@ -486,7 +486,8 @@ namespace Content.IntegrationTests.Tests
             var gameMaps = protoMan.EnumeratePrototypes<GameMapPrototype>()
                 .Where(x => !pair.IsTestPrototype(x))
                 .Where(x => x.ID == PoolManager.TestMap // RMC14
-                    || x.MapPath.ToString().StartsWith("/Maps/_RMC14"))
+                    || x.MapPath.ToString().StartsWith("/Maps/_RMC14")
+                    || x.ID == "RMCAdminFax") // Stories-AdminFax
                 .Select(x => x.ID)
                 .ToHashSet();
 
