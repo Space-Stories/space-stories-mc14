@@ -1,4 +1,3 @@
-using Content.Server._RMC14.Announce;
 using Content.Server._RMC14.Dropship;
 using Content.Server._RMC14.MapInsert;
 using Content.Server._RMC14.Marines;
@@ -46,7 +45,6 @@ using Content.Shared._RMC14.Marines.Command;
 using Content.Shared._RMC14.Marines.HyperSleep;
 using Content.Shared._RMC14.Marines.Squads;
 using Content.Shared._RMC14.Power;
-using Content.Shared._RMC14.RMCClock;
 using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Scaling;
 using Content.Shared._RMC14.Weapons.Ranged.IFF;
@@ -71,7 +69,6 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Roles;
-using Content.Shared.Roles.Jobs;
 using Robust.Server.GameStates;
 using Robust.Server.Audio;
 using Robust.Server.Containers;
@@ -99,7 +96,6 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
     private const int QueenDeathXenoThreshold = 4;
 
     [Dependency] private FaxSystem _fax = default!;
-    [Dependency] private AnnouncementRouterSystem _announcementRouter = default!;
     [Dependency] private GunIFFSystem _gunIFF = default!;
     [Dependency] private RMCPowerSystem _rmcPower = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
@@ -166,8 +162,6 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
     [Dependency] private SharedXenoConstructionSystem _xenoConstruction = default!;
     [Dependency] private SharedRoleSystem _roles = default!;
     [Dependency] private LarvaQueueSystem _larvaQueue = default!;
-    [Dependency] private SharedJobSystem _jobs = default!;
-    [Dependency] private RMCClockSystem _rmcClock = default!;
     [Dependency] private PvsOverrideSystem _pvs = default!;
     [Dependency] private BlackMarketBalanceSystem _blackMarketBalance = default!; // Stories-BlackMarketBalance
 
@@ -286,7 +280,6 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
         SubscribeLocalEvent<RoundEndMessageEvent>(OnRoundEndMessage);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
         SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLandedOnPlanet);
-        SubscribeLocalEvent<DropshipLaunchedFromWarshipEvent>(OnDropshipLaunchedFromWarship);
         SubscribeLocalEvent<DropshipHijackLaunchedEvent>(OnDropshipHijackLaunched);
         SubscribeLocalEvent<DropshipHijackLandedEvent>(OnDropshipHijackLanded);
         SubscribeLocalEvent<EvacuationProgressEvent>(OnEvacuationProgress);
@@ -355,8 +348,6 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
         _scaling.TryStartScaling(component.MarineFaction);
 
         var announcementTime = time - component.StartTime;
-
-        UpdateFirstDeploymentAnnouncement(component, time);
 
         if (_queenBuildingBoostEnabled &&
             time - component.StartTime >= _queenBoostDuration &&

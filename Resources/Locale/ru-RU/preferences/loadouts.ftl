@@ -6,7 +6,7 @@ loadout-name-edit-tooltip = Не более { $max } символов. Если 
 # Restrictions
 loadout-restrictions = Ограничения
 loadouts-min-limit = Мин. кол-во: { $count }
-loadouts-max-limit = Макс. кол-во: { $count }
+loadouts-max-limit = Выбрано: { $count } / { $max }
 loadouts-max-limit-reached = Выбрано максимальное количество
 loadouts-points-limit = Очки: { $count } / { $max }
 
