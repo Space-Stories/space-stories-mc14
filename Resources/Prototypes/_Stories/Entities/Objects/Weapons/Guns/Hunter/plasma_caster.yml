@@ -283,8 +283,8 @@
     soundGunshot: /Audio/_Stories/Weapons/pred_plasmacaster_fire.ogg
   - type: BasicEntityAmmoProvider
     proto: STDualPlasmaProjectile
-   # capacity: 1
-   # count: 1
+    capacity: 1
+    count: 1
   - type: DualPlasmaCannon
   - type: GunUserWhitelist
     whitelist:

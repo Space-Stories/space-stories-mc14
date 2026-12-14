@@ -201,5 +201,23 @@
     disableCloak: true
     deathExplosion: true
   - type: ItemSlots
-    slots: {}
+    slots:
+      st-bracer-left-attachment-slot:
+        name: st-bracer-left-attachment-slot
+        insertOnInteract: false
+        ejectOnInteract: false
+        insertSound: /Audio/_Stories/Weapons/pred_attach.ogg
+        ejectSound: /Audio/_Stories/Machines/click.ogg
+        whitelist:
+          tags:
+          - STBracerAttachment
+      st-bracer-right-attachment-slot:
+        name: st-bracer-right-attachment-slot
+        insertOnInteract: false
+        ejectOnInteract: false
+        insertSound: /Audio/_Stories/Weapons/pred_attach.ogg
+        ejectSound: /Audio/_Stories/Machines/click.ogg
+        whitelist:
+          tags:
+          - STBracerAttachment
 

@@ -28,6 +28,7 @@
     walkModifier: 0.7
     sprintModifier: 0.7
   - type: RMCGrantLeapProtection
+  - type: PowerArmor
 
 - type: entity
   parent: STFullArmorHunterEnforcerLeader

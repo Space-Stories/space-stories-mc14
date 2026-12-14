@@ -1,4 +1,5 @@
-﻿using Content.Shared.Weapons.Ranged.Components;
+﻿using Content.Shared._Stories.Hunter.CannonPack.Components;
+using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.GameStates;
 
@@ -26,6 +27,10 @@ public abstract partial class SharedGunSystem
 
     private void OnBasicEntityTakeAmmo(EntityUid uid, BasicEntityAmmoProviderComponent component, TakeAmmoEvent args)
     {
+        // Dual plasma cannons handle their own ammo spawning with charge checks
+        if (HasComp<DualPlasmaCannonComponent>(uid))
+            return;
+
         for (var i = 0; i < args.Shots; i++)
         {
             if (component.Count <= 0)

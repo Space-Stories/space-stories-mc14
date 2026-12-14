@@ -90,3 +90,9 @@ st-cannonpack-deploy = Развернуть плазменные пушки
 st-cannonpack-retract = Убрать плазменные пушки
 st-cannonpack-cannon-slot = слот плазменных пушек
 st-cannonpack-punishment-shock = Обнаружен несанкционированный доступ. Активация контрмер.
+# Power Armor
+st-powerarmor-ap-boost-active = Пластины активны.
+st-powerarmor-ap-boost-enabled = Ваши пластины поднимаются, защищая от бронебойных снарядов!
+st-powerarmor-ap-boost-disabled = Пластины опускаются!
+st-powerarmor-ap-boost-disabled-no-bracer = Необходим наруч!
+st-powerarmor-ap-boost-disabled-no-power = Энергия закончилась!

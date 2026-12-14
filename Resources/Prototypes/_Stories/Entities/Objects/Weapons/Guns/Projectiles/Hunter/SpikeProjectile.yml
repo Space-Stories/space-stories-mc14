@@ -10,6 +10,6 @@
   - type: Projectile
     damage:
       types:
-        Piercing: 45
+        Piercing: 30
   - type: CMArmorPiercing
-    amount: 20
+    amount: 50

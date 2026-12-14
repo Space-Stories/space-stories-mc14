@@ -52,15 +52,7 @@ public sealed partial class CannonPackSystem
         if (costPerShot <= 0)
             return;
 
-        // Client-side: just check, don't drain or spawn
-        if (_net.IsClient)
-        {
-            if (packComp.Charge < costPerShot)
-                args.Reason = Loc.GetString("st-cannonpack-no-power");
-            return;
-        }
-
-        // Server-side: check total energy needed for all cannons
+        // Check total energy needed for all cannons
         var totalShots = args.Shots;
         var totalCost = totalShots * costPerShot;
         if (packComp.Charge < totalCost)
@@ -69,15 +61,26 @@ public sealed partial class CannonPackSystem
             return;
         }
 
-        packComp.Charge -= totalCost;
-        Dirty(packUid.Value, packComp);
-
-        // Restore ammo count so the cannons can keep firing as long as there is pack energy
-        if (TryComp<BasicEntityAmmoProviderComponent>(ent, out var ammoProvider))
+        // Drain charge only on server (client prediction doesn't drain)
+        if (_net.IsServer)
         {
-            ammoProvider.Count = ammoProvider.Capacity;
-            Dirty(ent, ammoProvider);
+            packComp.Charge -= totalCost;
+            Dirty(packUid.Value, packComp);
         }
+
+        // Spawn projectile manually (OnBasicEntityTakeAmmo skips dual plasma cannons)
+        // Both client and server spawn for prediction consistency
+        var ammoProvider = Comp<BasicEntityAmmoProviderComponent>(ent);
+        for (var i = 0; i < args.Shots; i++)
+        {
+            var projectile = SpawnAttachedTo(ammoProvider.Proto, args.Coordinates);
+            args.Ammo.Add((projectile, _gunSystem.EnsureShootable(projectile)));
+        }
+        ammoProvider.Count--;
+        _appearance.SetData(ent.Owner, AmmoVisuals.HasAmmo, ammoProvider.Count != 0);
+        _appearance.SetData(ent.Owner, AmmoVisuals.AmmoCount, ammoProvider.Count ?? 0);
+        _appearance.SetData(ent.Owner, AmmoVisuals.AmmoMax, ammoProvider.Capacity ?? 0);
+        Dirty(ent, ammoProvider);
 
         // Update power alert for wearer
         var wearer = Transform(packUid.Value).ParentUid;

@@ -48,11 +48,7 @@
       fireRate: 1.5
   - type: BatterySelfRecharger
     autoRecharge: true
-    autoRechargeRate: 0.75
-  - type: MagazineVisuals
-    magState: mag
-    steps: 1
-    zeroVisible: true
+    autoRechargeRate: 0.5
   - type: Appearance
   - type: GunUserWhitelist
     whitelist:
@@ -66,12 +62,13 @@
   description: A short-barreled rapid-fire assault weapon only given to military caste soldiers, unsuitable for hunting actual prey. Features a deadly burst-fire mode, alongside incendiary or impact-explosive rounds. Although more accurate when wielded, it can be fired with one hand.
   components:
   - type: Sprite
-    sprite: _Stories/Objects/Weapons/Guns/Hunter/plasma_carbine.rsi
+    sprite: _Stories/Objects/Weapons/Guns/Hunter/plasma_carbine/inhand.rsi
     layers:
     - state: plasma-carbine
+      sprite: _Stories/Objects/Weapons/Guns/Hunter/plasma_carbine/carbine.rsi
       map: [ "enum.GunVisualLayers.Base" ]
   - type: Clothing
-    sprite: _Stories/Objects/Weapons/Guns/Hunter/plasma_carbine.rsi
+    sprite: _Stories/Objects/Weapons/Guns/Hunter/plasma_carbine/inhand.rsi
     slots:
     - suitStorage
     - Back
@@ -124,12 +121,13 @@
   description: A long-barreled heavy plasma weapon. Intended for combat, not hunting. Has an integrated battery that allows for a functionally unlimited amount of shots to be discharged. Equipped with an internal gyroscopic stabilizer allowing its operator to fire the weapon one-handed if desired.
   components:
   - type: Sprite
-    sprite: _Stories/Objects/Weapons/Guns/Hunter/plasma_rifle.rsi
+    sprite: _Stories/Objects/Weapons/Guns/Hunter/plasma_rifle/inhand.rsi
     layers:
     - state: plasma-rifle
+      sprite: _Stories/Objects/Weapons/Guns/Hunter/plasma_rifle/rifle.rsi
       map: [ "enum.GunVisualLayers.Base" ]
   - type: Clothing
-    sprite: _Stories/Objects/Weapons/Guns/Hunter/plasma_rifle.rsi
+    sprite: _Stories/Objects/Weapons/Guns/Hunter/plasma_rifle/inhand.rsi
     slots:
     - suitStorage
     - Back

@@ -1,9 +1,12 @@
 using Content.Shared._RMC14.Rules;
 using Content.Shared._Stories.Hunter.Bracer.Components;
+using Content.Shared._Stories.Hunter.Marking;
+using Content.Shared._Stories.Hunter.Marking.Components;
 using Content.Shared.Database;
 using Content.Shared.Hands.Components;
 using Content.Shared.Mobs;
 using Content.Shared.NPC.Prototypes;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Stories.Hunter.Bracer;
@@ -129,10 +132,26 @@ public sealed partial class BracerSystem
         if (args.NewMobState != MobState.Dead)
             return;
 
-        if (!ent.Comp.DeathExplosion)
+        var bracerWearer = Transform(ent.Owner).ParentUid;
+        if (!bracerWearer.IsValid())
             return;
 
-        Explode(ent.Owner, ent.Comp);
+        if (CompOrNull<MetaDataComponent>(bracerWearer)?.EntityPrototype?.ID == "STMobHunter")
+        {
+            if (_inventory.TryGetSlotEntity(bracerWearer, "gloves", out var gloves) && gloves.HasValue && Exists(gloves.Value))
+            {
+                if (TryComp<HunterBracerComponent>(gloves.Value, out var gloveBracer) && gloveBracer.DeathExplosion)
+                {
+                    Explode(gloves.Value, gloveBracer);
+                }
+            }
+            return;
+        }
+
+        if (ent.Comp.DeathExplosion)
+        {
+            Explode(ent.Owner, ent.Comp);
+        }
     }
 
     private void UpdateSelfDestruct()
