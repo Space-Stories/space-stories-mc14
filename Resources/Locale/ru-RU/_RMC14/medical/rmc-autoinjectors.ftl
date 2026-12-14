@@ -10,7 +10,7 @@ rmc-autoinjector-medic-1 = Автоинъектор МЕД (6x1 ед.)
 rmc-autoinjector-medic-5 = Автоинъектор МЕД (6x5 ед.)
 rmc-autoinjector-medic-10 = Автоинъектор МЕД (6x10 ед.)
 rmc-autoinjector-medic-15 = Автоинъектор МЕД (6x15 ед.)
-rmc-autoinjector-medic-20 = Автоинъектор МЕД (6x20 ед.) 
+rmc-autoinjector-medic-20 = Автоинъектор МЕД (6x20 ед.)
 rmc-autoinjector-medic-30 = Автоинъектор МЕД (6x30 ед.)
 
 rmc-autoinjector-custom-5 = Автоинъектор СПЕЦ (3x5 ед.)
