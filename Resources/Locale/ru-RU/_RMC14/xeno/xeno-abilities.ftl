@@ -97,10 +97,10 @@ rmc-xeno-evolution-raffle-grace-health = Место открылось для н
 rmc-xeno-evolution-raffle-grace-location = Место открылось для нас, но мы не можем развиваться здесь! У нас есть { $seconds } секунд.
 rmc-xeno-evolution-raffle-grace-weeds = Место открылось для нас, но мы должны быть на сорняках! У нас есть { $seconds } секунд.
 rmc-xeno-evolution-raffle-missed = Мы не успели подготовиться вовремя и потеряли свое место в лотерее.
-rmc-xeno-evolution-raffle-out-of-line = That caste is no longer within our evolution line. We lose our place in the raffle.
-rmc-xeno-evolution-raffle-left-changed = Our new form cannot become that caste. We lose our place in the raffle.
-rmc-xeno-evolution-raffle-left-closed = The hive has made its choice without us. We must evolve the usual way.
-rmc-xeno-evolution-raffle-left-crit = We are too wounded to be chosen. We lose our place in the raffle.
+rmc-xeno-evolution-raffle-out-of-line = Эта каста больше не входит в нашу ветку эволюции. Мы теряем своё место в очереди.
+rmc-xeno-evolution-raffle-left-changed = Наша новая форма не может стать этой кастой. Мы теряем своё место в очереди.
+rmc-xeno-evolution-raffle-left-closed = Улей сделал выбор без нас. Нам придётся эволюционировать обычным путём.
+rmc-xeno-evolution-raffle-left-crit = Мы слишком тяжело ранены, чтобы быть выбранными. Мы теряем своё место в очереди.
 rmc-xeno-evolution-raffle-progress = { $name } — { $progress }/{ $cost }
 rmc-xeno-evolution-tab-evolve = Эволюция
 rmc-xeno-evolution-tab-raffle = Лотерея
@@ -171,7 +171,7 @@ cm-xeno-paralyzing-slash-immune = { $target } невосприимчив к не
 # Crippling Strike
 cm-xeno-crippling-strike-activate = Следующий удар будет нанесен нейротоксином!
 cm-xeno-crippling-strike-expire = Вы слишком долго ждали, ваш слэш больше не будет наносить нейротоксин!
-cm-xeno-crippling-strike-hit = Мы значительно усиливаем нашу атаку, замедляя неизвестного!
+cm-xeno-crippling-strike-hit = Мы значительно усиливаем нашу атаку, замедляя { THE($target) }!
 
 # Pheromones
 rmc-xeno-pheromones-help =

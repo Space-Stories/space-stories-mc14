@@ -7,6 +7,9 @@ reagent-desc-rmc-peanut-butter = Нежная паста из арахиса.
 reagent-name-rmc-chocolate-syrup = шоколадный сироп
 reagent-desc-rmc-chocolate-syrup = Нектар богов.
 
+reagent-name-rmc-chocolate-milk = шоколадное молоко
+reagent-desc-rmc-chocolate-milk = Нектар богов и источник жизни морпехов.
+
 reagent-name-rmc-batter = тесто
 reagent-desc-rmc-batter = Смесь муки и других ингредиентов, таких как соль, яйцо и молоко.
 

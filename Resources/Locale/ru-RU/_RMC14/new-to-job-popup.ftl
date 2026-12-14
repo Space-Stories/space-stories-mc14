@@ -123,53 +123,53 @@ rmc-new-to-job-cl = Вы являетесь представителем отд�
 
                                              Если у вас есть другие вопросы, обратитесь к странице "Корпоративный представитель" в руководстве.
 
-rmc-new-to-job-fireteam-leader = As a Fireteam Leader, your role is possibly the most multifaceted in the squad, foremost of which is leading smaller teams and coordinating fire support.
+rmc-new-to-job-fireteam-leader = В качестве командира огневой группы (КОГ) ваша роль, пожалуй, самая разносторонняя в отряде — прежде всего это руководство малыми группами и координация огневой поддержки.
 
-                                             Your primary duty is communication and small unit leadership aided by a wide range of tools, most importantly your radiotelephone backpack. (For further information on communication methods please refer to the "Marine Communications" guidebook entry.) Relay and execute your squad leader’s directives and pass on supply requests to Requisitions. You are the squad's second-in-command, this means that upon losing your Squad Leader you are first in line to be assigned as Acting Squad Leader (ASL). No one is expecting miracles from you, just listen to your commander and get your jarheads home alive.
+                                             Ваша основная обязанность — связь и руководство малым подразделением с помощью широкого набора инструментов, главным из которых является ваш радиотелефонный рюкзак (подробнее о способах связи смотрите в разделе руководства «Связь морпехов»). Передавайте и выполняйте указания командира отряда, а также направляйте запросы на снабжение в отдел снабжения. Вы — заместитель командира отряда, а значит, при потере командира отряда вы первый в очереди на назначение исполняющим обязанности командира отряда (ИО КО). Никто не ждёт от вас чудес — просто слушайте командира и верните своих бойцов домой живыми.
 
-                                             You are issued advanced support tools as standard, while you also have access to breaching explosives (Breaching charges and plastic explosives) and very affordable signal flare packs as optional equipment.
+                                             В стандартное снаряжение входят продвинутые инструменты поддержки, а в качестве дополнительного снаряжения вам доступны прорывные взрывчатые вещества (прорывные заряды и пластид) и недорогие наборы сигнальных ракет.
 
-                                             You are extensively trained as a Joint Terminal Attack Controller (JTAC), speeding up your laser designator use massively. Use this to mark targets for Close Air Support (CAS) or to obtain coordinates for supply drops (to be transmitted to squad overwatch, preferably by phone), mortar support, or even an orbital strike. (You can switch the designator between laser designation [Target] and rangefinding [Coordinate] modes by alt+left clicking on it.)
+                                             Вы прошли углублённую подготовку передового авианаводчика (JTAC), что значительно ускоряет вашу работу с лазерным целеуказателем. Используйте его для отметки целей для непосредственной авиационной поддержки (CAS) или для получения координат сброса припасов (которые следует передать наблюдателю отряда, желательно по телефону), миномётного огня или даже орбитального удара (переключать режимы целеуказателя между лазерным наведением [Цель] и дальномером [Координаты] можно через Alt+ЛКМ по нему).
 
-                                             Additionally, your engineering and construction skills rival those of a Combat Technician's; permitting you to do everything they can, only marginally slower. It is recommended that you carry tools with you for this reason.
+                                             Кроме того, ваши инженерные и строительные навыки почти не уступают навыкам боевого техника, позволяя выполнять всё то же самое, лишь немного медленнее. По этой причине рекомендуется всегда носить с собой инструменты.
 
-                                             Help maintain cohesion, ensure everyone gets the supplies they need, and leverage the heaviest of UNMC armaments. Bring the hammer down, Lance Corporal.
+                                             Помогайте поддерживать слаженность, следите, чтобы у всех были необходимые припасы, и задействуйте самое тяжёлое вооружение КМП США. Покажите им мощь, младший капрал.
 
-rmc-new-to-job-smart-gun-operator = As a Smart Gun Operator your job is to provide a robust base of fire and occasionally information to your squad by making use of your advanced equipment and training.
+rmc-new-to-job-smart-gun-operator = В качестве оператора смартгана ваша задача — обеспечивать мощную огневую базу, а иногда и разведданные для вашего отряда, используя передовое снаряжение и подготовку.
 
-                                             You will find all your specialized gear in the preparations room assigned to you, look for the appropriate marking on the floor near the hypersleep bay. Should you require more ammunition, a few drums may be found in the ASRS munition squad vendor within your squad preparations room along with some at Requisitions, but keep in mind that drums are somewhat expensive to procure.
+                                             Всё ваше специализированное снаряжение находится в закреплённой за вами комнате подготовки — ориентируйтесь на соответствующую разметку на полу рядом с отсеком гиперсна. Если вам понадобятся дополнительные боеприпасы, несколько барабанов можно найти в отрядном автомате боеприпасов ASRS в вашей комнате подготовки или запросить в отделе снабжения, но учтите, что барабаны довольно дороги в заказе.
 
-                                             A quick summary for the parts of your issued ML66A Smart Gun System:
+                                             Краткий обзор компонентов вашей системы умного пулемёта ML66A:
 
-                                              -Combat harness: Reinforced light armor required to use the smartgun, no backpack can be worn while equipping and wearing this (with the sole exception of your optional back scabbard).
+                                              -Боевая сбруя: усиленная лёгкая броня, необходимая для использования смартгана; при её ношении нельзя надеть рюкзак (за исключением опциональных ножен на спину).
 
-                                              -Head mounted sight: An eyepiece with flawless night vision capabilities, allowing for the concurrent use of binoculars unlike standard night vision visors, providing unmatched scouting potential.
+                                              -Нашлемный прицел: окуляр с безупречным ночным зрением, позволяющий, в отличие от обычных ПНВ, одновременно пользоваться биноклем, что даёт непревзойдённые возможности разведки.
 
-                                              -Smart gun: The centrepiece of your kit, a high-tech machine gun equipped with an integral motion detector and Identify Friend or Foe (IFF) technology, allowing you to fire from behind your teammates; note that ONLY fellow marines are protected, civilians and other third parties are not. It also has several smaller features, such as an on-demand armor piercing mode (the hotkey for switching ammo types is space by default) and an integrated magnetic harness.
+                                              -Смартган: основа вашего комплекта — высокотехнологичный пулемёт со встроенным датчиком движения и системой опознавания «свой-чужой» (IFF), позволяющей вести огонь из-за спин сослуживцев; учтите, что защищены ТОЛЬКО союзные морпехи — гражданские и третьи лица под защиту не попадают. Также имеется ряд дополнительных функций, например бронебойный режим по требованию (по умолчанию смена типа боеприпасов на пробел) и встроенный магнитный подвес.
 
-                                             You should remember that the battery in your weapon has finite charge, though changing it will only be necessary during the longest and most intense deployments.
+                                             Помните, что заряд батареи вашего оружия ограничен, хотя менять её придётся только во время самых долгих и напряжённых операций.
 
-                                             Stick close to your squad leader, scout with your sight, and provide mobile area denial to your squad. Light ‘em up, Lance Corporal.
+                                             Держитесь рядом с командиром отряда, ведите разведку с помощью прицела и обеспечивайте мобильное подавление противника для вашего отряда. Задайте им жару, младший капрал.
 
-rmc-new-to-job-squad-leader = As a Squad Leader your job is to execute the plan made by shipside command, to navigate, to lead, and to keep your squad alive and combat effective.
+rmc-new-to-job-squad-leader = В качестве командира отряда (КО) ваша задача — выполнять план, разработанный корабельным командованием, ориентироваться на местности, руководить бойцами и сохранять отряд живым и боеспособным.
 
-                                             Your equipment racks are somewhat unique, in that they are well suited to equipping your squaddies with some otherwise limited pieces of equipment on the cheap, though you are under no obligation to do so.
+                                             Ваши стойки снаряжения по-своему уникальны: они отлично подходят для дешёвой экипировки ваших бойцов некоторыми редкими предметами, хотя вы и не обязаны этим заниматься.
 
-                                             Your primary task is to direct and organize your squad. The squad tracker interface (Accessible from the alert on the right edge of your screen) is especially helpful in this regard, allowing you to assign fireteams and track other leaders when needed. Delegate tasks to your squaddies and fireteams or lead by example to inspire your men. (For practical advice on leading a squad refer to the "Squad Leader" guidebook entry)
+                                             Ваша главная задача — направлять и организовывать отряд. В этом особенно помогает интерфейс отслеживания отряда (доступный по значку тревоги на правом краю экрана), позволяющий распределять огневые группы и отслеживать других командиров при необходимости. Ставьте задачи своим бойцам и огневым группам или вдохновляйте подчинённых личным примером (практические советы по руководству отрядом смотрите в разделе руководства «Командир отряда»).
 
-                                             Your skillset is the widest, but also shallowest in your squad, allowing you to fill in for most basic tasks, but perform them worse than those specially trained. You are also trained in leadership, allowing you to give motivating orders to marines close to you.
+                                             Ваш набор навыков самый широкий в отряде, но и самый поверхностный: вы можете подменить бойца в большинстве базовых задач, однако выполните их хуже профильных специалистов. Также вы обучены лидерству, что позволяет отдавать мотивирующие приказы находящимся рядом морпехам.
 
-                                             As a de-facto command member, you are expected to know and abide by Marine Law and the Standard Operating Procedures (SOP), as well as to report, or in the worst case detain offenders (Your armor is issued with a ziptie box).
+                                             Как фактический представитель командования, вы обязаны знать и соблюдать Морской закон и Стандартные операционные процедуры (СОП), а также докладывать о нарушителях или, в крайнем случае, задерживать их (в комплекте с вашей бронёй выдаётся коробка со стяжками).
 
-                                             Listen to the officers in the Combat Information Centre (CIC), keep in contact with your fellow SLs, study the tactical map and exercise initiative to place your squad in advantageous positions. Do the corps proud, Sergeant.
+                                             Слушайте офицеров в Центре боевой информации (ЦИК), поддерживайте связь с другими КО, изучайте тактическую карту и проявляйте инициативу, выводя отряд на выгодные позиции. Не подведите корпус, сержант.
 
-rmc-new-to-job-weapons-specialist = As a weapon specialist, your job is to bring armaments of unparalleled destructive power to the field, and act as a force multiplier to the squad.
+rmc-new-to-job-weapons-specialist = В качестве специалиста по вооружению ваша задача — доставлять на поле боя оружие беспрецедентной разрушительной мощи и выступать главным усилителем огневой мощи отряда.
 
-                                             You have a multitude of special weapons to choose from, but due to their immense cost only one specialist can employ each specific kit in a given operation. You may choose between Demolitionist (Anti-Tank), Grenadier, Pyro, Scout, Sniper, and Anti-Materiel Rifle kits.  Some choices come with a support kit to be given to a rifleman that allows them to help you become even more lethal. (For further information on specialist equipment please consult the "Specialists” guidebook entry)
+                                             У вас есть множество вариантов специального вооружения, но из-за их огромной стоимости каждый конкретный комплект может использовать только один специалист за операцию. Вы можете выбрать комплект подрывника (противотанковый), гранатомётчика, огнемётчика, разведчика, снайпера или крупнокалиберной антиматериальной винтовки. Некоторые комплекты включают набор поддержки для стрелка, позволяющий ему помогать вам действовать ещё смертоноснее (подробнее о снаряжении специалистов смотрите в разделе руководства «Специалисты»).
 
-                                             Because of your unique ordnance, ammunition conservation and communication with requisitions is essential to stay in the fight. Additionally, heightened situational awareness and careful positioning is vital due to your almost irreplaceable nature.
+                                             Из-за уникальности ваших боеприпасов экономия патронов и связь с отделом снабжения жизненно важны для продолжения боя. Кроме того, из-за вашей почти незаменимой роли критически важны повышенная ситуационная осведомлённость и грамотный выбор позиции.
 
-                                             Hostile forces will do everything in their power to remove you from the field. Turn the tables on them and help your squad achieve victory. Good hunting, Lance Corporal.
+                                             Вражеские силы сделают всё возможное, чтобы вывести вас из строя. Переверните ход боя и помогите отряду добиться победы. Удачной охоты, младший капрал.
 rmc-new-to-job-cc = В роли корреспондента ваша задача — держать общественность в курсе действий КМП США! Будь то видеосъемка и трансляции, печатная журналистика или любые другие средства.
 
     Направляйтесь в комнату корреспондентов. Там вы сможете получить базовое снаряжение и телекамеру для съемки происходящего. Эта камера транслирует изображение в реальном времени на любые телевизоры корабля (без звука), так что постарайтесь сделать хорошие кадры для зрителей дома! Факс в комнате также служит вашим инструментом для рассылки статей по кораблю или связи с независимой прессой ("Свободная пресса").
