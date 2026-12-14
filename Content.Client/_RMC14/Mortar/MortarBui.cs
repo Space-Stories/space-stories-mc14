@@ -22,22 +22,34 @@ public sealed class MortarBui(EntityUid owner, Enum uiKey) : BoundUserInterface(
             return (int) spinBox.Value;
         }
 
-        static void SetSpinBox(FloatSpinBox spinBox, int limit, int value)
+
+        // Stories-Mortar-Azimuth-Fix-start
+
+        static void SetSpinBox(FloatSpinBox spinBox, int min, int max, int value)
         {
-            spinBox.Value = value;
+            spinBox.Value = Math.Clamp(value, min, max);
+
             spinBox.OnValueChanged += args =>
             {
-                var value = Math.Clamp(args.Value, -limit, limit);
-                spinBox.Value = value;
+                var newValue = Math.Clamp(args.Value, min, max);
+                spinBox.Value = newValue;
             };
         }
 
+        // Stories-Mortar-Azimuth-Fix-End
+
+
+
         if (EntMan.TryGetComponent(Owner, out MortarComponent? mortar))
         {
-            SetSpinBox(_window.TargetX, mortar.MaxTarget, mortar.Target.X);
-            SetSpinBox(_window.TargetY, mortar.MaxTarget, mortar.Target.Y);
-            SetSpinBox(_window.DialX, mortar.MaxDial, mortar.Dial.X);
-            SetSpinBox(_window.DialY, mortar.MaxDial, mortar.Dial.Y);
+
+            // Stories-Mortar-Azimuth-Fix-Start
+            SetSpinBox(_window.TargetX, 0, 359, mortar.Target.X);
+            SetSpinBox(_window.TargetY, mortar.MinTarget, mortar.MaxTarget, mortar.Target.Y);
+            SetSpinBox(_window.DialX, -mortar.MaxDial, mortar.MaxDial, mortar.Dial.X);
+            SetSpinBox(_window.DialY, -mortar.MaxDial, mortar.MaxDial, mortar.Dial.Y);
+            // Stories-Mortar-Azimuth-Fix-End
+
             _window.SetTargetButton.OnPressed += _ =>
                 SendPredictedMessage(new MortarTargetBuiMsg((Parse(_window.TargetX), Parse(_window.TargetY))));
 

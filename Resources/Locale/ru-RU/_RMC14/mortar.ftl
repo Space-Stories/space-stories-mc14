@@ -12,14 +12,16 @@ rmc-mortar-cant-insert = Вы не можете поместить { $shell } в
 rmc-mortar-not-deployed = Сначала нужно развернуть { $mortar }!
 rmc-mortar-fire-cooldown = { CAPITALIZE($mortar) } Ствол все еще горячий. Подождите несколько секунд что бы продолжить стрельбу.
 rmc-mortar-less-accurate-with-range = [color=red]Он будет тем менее точным, чем дальше цель![/color]
-rmc-mortar-target-start-self = Вы начинаете корректировать угол и расстояние стрельбы { $mortar } в соответствии с новыми координатами.
-rmc-mortar-target-start-others = { $user } начинает корректировать угол и дистанцию стрельбы { $mortar }.
-rmc-mortar-target-finish-self = Вы завершаете настройку угла и дистанции стрельбы { $mortar } в соответствии с новыми координатами.
-rmc-mortar-target-finish-others = { $user } завершает настройку угла и дистанции стрельбы { $mortar }.
-rmc-mortar-dial-start-self = Вы начинаете набирать угол и дистанцию стрельбы { $mortar }, чтобы они соответствовали новым координатам.
-rmc-mortar-dial-start-others = { $user } начинает набирать { $mortar } угол обстрела и дистанцию.
-rmc-mortar-dial-finish-self = Вы завершаете набор { $mortar } угла и дистанции стрельбы, чтобы они соответствовали новым координатам.
-rmc-mortar-dial-finish-others = { $user } завершает набор { $mortar } угла и дистанции стрельбы.
+
+rmc-mortar-target-start-self = Вы начинаете настраивать азимут и угол возвышения { $mortar }.
+rmc-mortar-target-start-others = { $user } начинает настраивать азимут и угол возвышения { $mortar }.
+rmc-mortar-target-finish-self = Вы завершаете настройку азимута и угла возвышения { $mortar }.
+rmc-mortar-target-finish-others = { $user } завершает настройку азимута и угла возвышения { $mortar }.
+
+rmc-mortar-dial-start-self = Вы начинаете корректировать азимут и угол возвышения { $mortar }.
+rmc-mortar-dial-start-others = { $user } начинает корректировать азимут и угол возвышения { $mortar }.
+rmc-mortar-dial-finish-self = Вы завершаете корректировку азимута и угла возвышения { $mortar }.
+rmc-mortar-dial-finish-others = { $user } завершает корректировку азимута и угла возвышения { $mortar }.
 
 rmc-mortar-shell-load-start-self = Вы начинаете загружать { $shell } в { $mortar }.
 rmc-mortar-shell-load-start-others = { $user } начинает загрузку { $shell } в { $mortar }.
@@ -32,25 +34,25 @@ rmc-mortar-shell-impact-warning = СНАРЯД ВОТ-ВОТ УДАРИТ РЯД
 rmc-mortar-shell-impact-warning-above = СНАРЯД ВОТ-ВОТ УПАДЕТ ПРЯМО НАД ВАМИ.
 
 rmc-mortar-interface = Интерфейс миномета
-rmc-mortar-target-title = Координаты цели
-rmc-mortar-offset-title = Смещение цели
+rmc-mortar-target-title = Баллистическое наведение
+rmc-mortar-offset-title = Точная корректировка
 
-rmc-mortar-target-x = Цель X:
-rmc-mortar-target-y = Цель Y:
-rmc-mortar-target-set = Установить цель
-rmc-mortar-target-too-close = Вы не можете прицелиться по этой координате, она находится слишком близко к вашему миномету.
-rmc-mortar-target-too-far = Вы не можете прицелиться по этой координате, она находится слишком близко к вашему миномету.
+rmc-mortar-target-x = Азимут (0–359°):
+rmc-mortar-target-y = Угол возвышения (7–83°):
+rmc-mortar-target-set = Установить наведение
+rmc-mortar-target-too-close = Цель находится слишком близко к миномету.
+rmc-mortar-target-too-far = Цель находится за пределами дальности стрельбы миномета.
 
-rmc-mortar-offset-x = X Смещение:
-rmc-mortar-offset-y = Y Смещение:
-rmc-mortar-offset-set = Откалибровать смещение
-rmc-mortar-offset-too-far = Вы не можете прицелиться по этой координате, она находится слишком близко к вашему миномету.
-rmc-mortar-offset-too-close = Вы не можете прицелиться по этой координате, она находится слишком близко к вашему миномету.
-rmc-mortar-offset-max = Максимальный набор
-  смещение: { $max }
+rmc-mortar-offset-x = Поправка азимута:
+rmc-mortar-offset-y = Поправка возвышения:
+rmc-mortar-offset-set = Применить поправки
+rmc-mortar-offset-too-far = Невозможно применить поправку: цель находится за пределами дальности стрельбы.
+rmc-mortar-offset-too-close = Невозможно применить поправку: цель находится слишком близко к миномету.
+rmc-mortar-offset-max = Максимальная поправка:
+  { $max }
 
 rmc-mortar-view-camera = Посмотреть
-  Камеру
+  камеру
 
 rmc-mortar-camera-title = Интерфейс камеры миномета
 rmc-mortar-camera-name = Паракам ({ $x }):({ $y })
