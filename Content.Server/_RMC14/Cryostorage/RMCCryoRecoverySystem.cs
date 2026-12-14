@@ -16,6 +16,7 @@ using Content.Shared.Roles.Jobs;
 using Content.Shared.UserInterface;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._RMC14.Cryostorage;
@@ -140,10 +141,24 @@ public sealed partial class RMCCryoRecoverySystem : EntitySystem
     {
         var players = new List<RMCCryoRecoveryPlayerData>();
 
+        // Stories-CryoRecoveryMap-Start
+        var consoleMapId = Transform(console.Owner).MapID;
+        if (consoleMapId == MapId.Nullspace)
+        {
+            _ui.SetUiState(console.Owner, RMCCryoRecoveryUiKey.Key, new RMCCryoRecoveryBuiState(players));
+            return;
+        }
+        // Stories-CryoRecoveryMap-End
+
         // This is the only full scan. It happens when a console opens or stored items change, not every tick.
         var query = EntityQueryEnumerator<CryostorageComponent>();
         while (query.MoveNext(out var uid, out var cryostorage))
         {
+            // Stories-CryoRecoveryMap-Start
+            if (Transform(uid).MapID != consoleMapId)
+                continue;
+            // Stories-CryoRecoveryMap-End
+
             foreach (var stored in cryostorage.StoredPlayers.ToArray())
             {
                 if (!TryFindStoredPlayer(console, stored, out var storedCryostorage) || storedCryostorage != uid)
@@ -193,6 +208,12 @@ public sealed partial class RMCCryoRecoverySystem : EntitySystem
         {
             return false;
         }
+
+        // Stories-CryoRecoveryMap-Start
+        var consoleMapId = Transform(console.Owner).MapID;
+        if (consoleMapId == MapId.Nullspace || Transform(storedIn).MapID != consoleMapId)
+            return false;
+        // Stories-CryoRecoveryMap-End
 
         cryostorage = storedIn;
         return true;

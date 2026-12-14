@@ -42,19 +42,21 @@ cargo-console-insufficient-funds = Недостаточно средств (тр
 cargo-console-unfulfilled = Нет места для выполнения заказа
 cargo-console-trade-station = Отправлено на { $destination }
 cargo-console-unlock-approved-order-broadcast = [bold]Заказ на { $productName } x{ $orderAmount }[/bold], стоимостью [bold]{ $cost }[/bold], был одобрен [bold]{ $approver }[/bold]
-cargo-console-fund-withdraw-broadcast = [bold]{ $name } снял { $amount } кредитов с { $name1 } \[{ $code1 }\]
+cargo-console-fund-withdraw-broadcast = [bold]{ $name } снял { $amount } кредитов с { $name1 } \[{ $code1 }\][/bold]
 cargo-console-fund-transfer-broadcast = [bold]{ $name } перевёл { $amount } кредитов { $name1 } \[{ $code1 }\] на { $name2 } \[{ $code2 }\][/bold]
 cargo-console-fund-transfer-user-unknown = Неизвестно
 
 cargo-console-paper-reason-default = Отсутствует
 cargo-console-paper-approver-default = Самостоятельно
 cargo-console-paper-print-name = Заказ #{ $orderNumber }
-cargo-console-paper-print-text = Заказ #{ $orderNumber }
-    Товар: { $itemName }
-    Кол-во: { $orderQuantity }
-    Запросил: { $requester }
-    Причина: { $reason }
-    Одобрил: { $approver }
+cargo-console-paper-print-text = [head=2]Заказ #{ $orderNumber }[/head]
+    { "[bold]Товар:[/bold]" } { $itemName } (x{ $orderQuantity })
+    { "[bold]Запросил:[/bold]" } { $requester }
+
+    { "[head=3]Информация о заказе[/head]" }
+    { "[bold]Плательщик:[/bold]" } { $account } [font="Monospace"]\[{ $accountcode }\][/font]
+    { "[bold]Одобрил:[/bold]" } { $approver }
+    { "[bold]Причина:[/bold]" } { $reason }
 
 # Cargo shuttle console
 cargo-shuttle-console-menu-title = Консоль вызова грузового шаттла

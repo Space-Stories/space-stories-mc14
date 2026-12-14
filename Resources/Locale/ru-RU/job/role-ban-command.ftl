@@ -39,8 +39,10 @@ cmd-rolebanlist-hint-1 = <name or user ID>
 cmd-rolebanlist-hint-2 = [include unbanned]
 
 
-cmd-roleban-minutes-parse = { $time } — недопустимое количество минут.\n{ $help }
-cmd-roleban-severity-parse = ${ severity } не является валидной тяжестью\n{ $help }.
+cmd-roleban-minutes-parse = { $time } — недопустимое количество минут.
+    { $help }
+cmd-roleban-severity-parse = Недопустимая степень тяжести «{ $severity }».
+    { $help }
 cmd-roleban-arg-count = Недопустимое количество аргументов.
 cmd-roleban-job-parse = Работа { $job } не существует.
 cmd-roleban-name-parse = Невозможно найти игрока с таким именем.

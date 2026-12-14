@@ -66,6 +66,13 @@ public sealed partial class ManageHiveSystem : EntitySystem
         SubscribeLocalEvent<ManageHiveComponent, ManageHiveDevolveConfirmEvent>(OnManageHiveDevolveConfirm);
         SubscribeLocalEvent<ManageHiveComponent, ManageHiveDevolveMessageEvent>(OnManageHiveDevolveMessage);
         SubscribeLocalEvent<ManageHiveComponent, ManageHiveTeamsEvent>(OnManageHiveTeams);
+        SubscribeLocalEvent<ManageHiveComponent, ManageHivePrioritySlotsEvent>(OnManageHivePrioritySlots);
+
+        Subs.BuiEvents<ManageHiveComponent>(XenoPrioritySlotsUIKey.Key,
+            subs =>
+            {
+                subs.Event<XenoPrioritySlotsChangeBuiMsg>(OnPrioritySlotsChangeBui);
+            });
 
         SubscribeLocalEvent<ManageHiveComponent, ManageHivePermissionsEvent>(OnManageHivePermissions);
         SubscribeLocalEvent<ManageHiveComponent, ManageHivePermissionsHarmEvent>(OnManageHivePermissionsHarm);
@@ -102,6 +109,7 @@ public sealed partial class ManageHiveSystem : EntitySystem
         options.Add(new DialogOption(Loc.GetString("rmc-boon-activate"), new ManageHiveActivateBoonsEvent()));
         options.Add(new DialogOption(Loc.GetString("rmc-hivemanagement-manage-teams"), new ManageHiveTeamsEvent()));
         options.Add(new DialogOption(Loc.GetString("rmc-hivemanagement-permissions"), new ManageHivePermissionsEvent()));
+        options.Add(new DialogOption("Priority Evolution Slots", new ManageHivePrioritySlotsEvent()));
         options.Add(new DialogOption(Loc.GetString("rmc-hivemanagement-banish"), new ManageHiveBanishEvent()));
         options.Add(new DialogOption(Loc.GetString("rmc-hivemanagement-readmit"), new ManageHiveReadmitEvent()));
 
@@ -399,9 +407,6 @@ public sealed partial class ManageHiveSystem : EntitySystem
             // ignored
         }
 
-        if (!_xenoPlasma.HasPlasmaPopup(ent.Owner, ent.Comp.JellyPlasmaCost, false))
-            return;
-
         var choices = new List<DialogOption>();
         var manageMemberComp = CompOrNull<HiveMemberComponent>(ent);
         var manageMember = new Entity<ManageHiveComponent?, CommendationGiverComponent?, HiveMemberComponent?, ActorComponent?>(ent, ent, giver, manageMemberComp, giverActor);
@@ -558,17 +563,11 @@ public sealed partial class ManageHiveSystem : EntitySystem
             if (!_commendation.ValidCommendation(ent.Owner, xeno.Value, args.Message))
                 return;
 
-            if (!_xenoPlasma.TryRemovePlasmaPopup(ent.Owner, ent.Comp.JellyPlasmaCost))
-                return;
-
             _commendation.GiveCommendation(ent.Owner, xeno.Value, Loc.GetString(args.Name), args.Message, CommendationType.Jelly);
         }
         else if (args.Gibbed != null)
         {
             if (!CanAwardJellyPopup(ent.Owner, args.Gibbed))
-                return;
-
-            if (!_xenoPlasma.TryRemovePlasmaPopup(ent.Owner, ent.Comp.JellyPlasmaCost))
                 return;
 
             _commendation.GiveCommendationByLastPlayerId(ent.Owner, args.Gibbed.LastPlayerId, args.Gibbed.Name, Loc.GetString(args.Name), args.Message, CommendationType.Jelly);
@@ -721,6 +720,25 @@ public sealed partial class ManageHiveSystem : EntitySystem
         // Have to raise a local event so the server HiveTeamSystem can open the UI
         var ev = new OpenHiveTeamsUIEvent();
         RaiseLocalEvent(manage.Owner, ref ev);
+    }
+
+    private void OnManageHivePrioritySlots(Entity<ManageHiveComponent> manage, ref ManageHivePrioritySlotsEvent args)
+    {
+        if (_net.IsClient)
+            return;
+
+        _xenoEvolution.OpenPrioritySlotsUi(manage);
+    }
+
+    private void OnPrioritySlotsChangeBui(Entity<ManageHiveComponent> manage, ref XenoPrioritySlotsChangeBuiMsg args)
+    {
+        if (_net.IsClient || args.Change is not (1 or -1))
+            return;
+
+        if (_hive.GetHive(manage.Owner) is not { } hive)
+            return;
+
+        _xenoEvolution.TryChangePrioritySlots(hive, args.Caste, args.Change);
     }
 
     private bool CanSacrificeBurrowedPopup(Entity<ManageHiveComponent> user, out Entity<HiveComponent> hive)

@@ -379,6 +379,8 @@
       - id: RMCGlassesExperimentalMeson
         points: 15
       # Stories-SynthExperimentalMeson-End
+      - id: RMCMaintenanceJack
+        points: 15
 
 - type: entity
   parent: CMVendorBundleRiflemanApparel

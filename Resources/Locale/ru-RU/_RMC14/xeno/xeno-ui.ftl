@@ -32,6 +32,7 @@ rmc-xeno-tracker-target-HiveLeader = Лидер улья
 rmc-xeno-tracker-target-Tunnel = Туннель
 rmc-xeno-tracker-target-HiveCore = Ядро Улья
 
-rmc-xeno-ui-ovi-needed-label = [bold][color=red]Для получения очков Королева должна находиться в своем\n яйцекладе![/color][/bold]
+rmc-xeno-ui-ovi-needed-label = [bold][color=red]Для начисления очков эволюции
+    Королева должна быть на яйцекладе![/color][/bold]
 rmc-xeno-ui-evolution-points = Очки эволюции: { $points } / { $maxPoints }
 rmc-ui-xeno-strain-confirm = Подтвердить

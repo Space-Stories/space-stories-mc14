@@ -1,18 +1,25 @@
-# generic survs
-cm-job-name-survivor = Гражданский Колонист
-cm-job-description-survivor = Вы выжили после нападения на корпоративный объект. Вы работали или жили в колонии/на станции, и вам удалось избежать нападения пришельцев... до сих пор.
+# Standard Survivors
 
 rmc-job-name-survivor-civilian = Гражданский
+rmc-job-description-survivor = Вы — выживший после вспышки ксеноморфов.
 
-cm-job-name-survivor-doctor = Доктор-Колонист
-
-cm-job-name-survivor-engineer = Инженер-Колонист
-
-cm-job-name-survivor-security = Колонист Службы Безопасности
+cm-job-name-survivor = Гражданский Колонист
+rmc-job-description-survivor-civilian = Вы — гражданский колонист, выживший после вспышки ксеноморфов.
 
 cm-job-name-survivor-corporate = Корпоративный Колонист
+rmc-job-description-survivor-corporate = Вы — корпоративный руководитель колонии, выживший после вспышки ксеноморфов.
+
+cm-job-name-survivor-doctor = Доктор-Колонист
+rmc-job-description-survivor-doctor = Вы — врач колонии, выживший после вспышки ксеноморфов.
+
+cm-job-name-survivor-engineer = Инженер-Колонист
+rmc-job-description-survivor-engineer = Вы — инженер колонии, выживший после вспышки ксеноморфов.
+
+cm-job-name-survivor-security = Колонист Службы Безопасности
+rmc-job-description-survivor-security = Вы — сотрудник службы безопасности колонии, выживший после вспышки ксеноморфов.
 
 cm-job-name-survivor-scientist = Ученый-колонист
+rmc-job-description-survivor-scientist = Вы — учёный колонии, выживший после вспышки ксеноморфов.
 
 rmc-job-name-survivor-co = Командир выживших
 rmc-job-description-survivor-co = Вы являетесь майором КМП США.
@@ -24,6 +31,7 @@ rmc-job-name-survivor-military = Военный выживший
 rmc-job-description-survivor-military = Вы выжили после заражения ксеноморфами в колонии, принадлежащей к какой-то военной организации.
 
 # Playtime trackers
+
 rmc-playtime-tracker-job-name-survivor = Гражданский выживший
 rmc-playtime-tracker-job-name-survivor-doctor = Выживший врач
 rmc-playtime-tracker-job-name-survivor-engineer = Выживший инженер
@@ -35,26 +43,20 @@ rmc-playtime-tracker-job-name-survivor-co = Выживший командир
 rmc-playtime-tracker-job-name-survivor-synth = Выживший синтетик
 rmc-playtime-tracker-job-name-survivor-clf = Выживший КОФ
 
+# Standard Primer
+
+rmc-job-greeting-survivor = Вы выжили после нападения на колонию. Вы работали или жили в колонии, и вам удалось избежать нападения пришельцев... до сих пор.
+    Вы полностью осведомлены об угрозе ксеноморфов и можете использовать эти знания по своему усмотрению.
+  Вы НЕ знаете о морпехах и их намерениях.
+  Вы [bold][color=#51A16C][font size=16]НЕ ИМЕЕТЕ ОТНОШЕНИЯ К КМП США![/font][/color][/bold]
+
+# Standard Survivor Variants
+
 cm-job-name-survivor-trucker = Колонист-дальнобойщик
-
-cm-job-name-survivor-icb = Связной Межзвёздного коммерческого бюро
-CMJobSurvivorICB = Связной Межзвёздного коммерческого бюро
-cm-job-prefix-survivor-icb = МКБ
-
-cm-job-name-survivor-isr = Наблюдатель за правами разумных межзвёздных форм жизни
-CMJobSurvivorISR = Наблюдатель за правами разумных межзвёздных форм жизни
-
-rmc-job-name-survivor-cmb-deputy = заместитель БКМ
-CMSurvivorCMBDeputy = Заместитель БКМ
-
-rmc-job-name-survivor-bureau-marshal = Маршал БКМ
-cm-job-prefix-survivor-cmb-marshal = Маршал БКМ
-
 cm-job-name-survivor-flight-control-operator = Оператор управления полетом
-
 cm-job-name-survivor-unmc = Боец КМП США
-
-# misc survs
+cm-job-name-survivor-miner = Шахтер-колонист
+cm-job-name-surivor-priest = Священник-колонист
 
 cm-job-name-survivor-prisoner = Заключённый
 CMSurvivorPrisoner = Заключённый
@@ -62,17 +64,20 @@ CMSurvivorPrisoner = Заключённый
 cm-job-name-survivor-gang-leader = Лидер банды
 CMSurvivorGangLeader = Лидер банды
 
-rmc-job-greeting-survivor = Вы выжили после нападения на колонию. Вы работали или жили в колонии, и вам удалось избежать нападения пришельцев... до сих пор.
-    Вы полностью осведомлены об угрозе ксеноморфов и можете использовать эти знания по своему усмотрению.
-  Вы НЕ знаете о морпехах и их намерениях.
-  Вы [bold][color=#51A16C][font size=16]НЕ ИМЕЕТЕ ОТНОШЕНИЯ К КМП США![/font][/color][/bold]
+rmc-job-name-survivor-cmb-deputy = заместитель БКМ
+CMSurvivorCMBDeputy = Заместитель БКМ
 
-# Misc variants
-cm-job-name-survivor-miner = Шахтер-колонист
+rmc-job-name-survivor-bureau-marshal = Маршал БКМ
+cm-job-prefix-survivor-cmb-marshal = Маршал БКМ
 
-cm-job-name-surivor-priest = Священник-колонист
+cm-job-name-survivor-isr = Наблюдатель за правами разумных межзвёздных форм жизни
+CMJobSurvivorISR = Наблюдатель за правами разумных межзвёздных форм жизни
 
-# FORECON survs
+cm-job-name-survivor-icb = Связной Межзвёздного коммерческого бюро
+CMJobSurvivorICB = Связной Межзвёздного коммерческого бюро
+cm-job-prefix-survivor-icb = МКБ
+
+# FORECON Survivors (Chance's Claim)
 
 rmc-job-greeting-forecon = Вы морской пехотинец разведки морской пехоты США (ФОРКОН) с корабля ВКСШ Ханьют, оказавшийся на этой планете после того, как ваш отряд был уничтожен во время расследования сигнала бедствия. Ваш пилот погиб вместе с большинством вашего отряда, и вы с командой сражались, чтобы выжить... но запасы подходят к концу, а еда заканчивается, возможно, ваш единственный шанс на выживание — двигаться на запад к упавшему десантному кораблю, чтобы найти что-нибудь полезное.
     Вы полностью осведомлены об угрозе ксеноморфов и можете использовать эти знания по своему усмотрению.
@@ -88,7 +93,7 @@ rmc-job-name-forecon-support-tech = Техник поддержки
 rmc-job-name-forecon-synth = Синтетик
 rmc-job-name-forecon-commander = Командир
 
-# LV-624 survs
+# LV-624 Survivor Variants
 
 rmc-job-name-survivor-lv624-archeologist = Археолог
 rmc-job-name-survivor-lv624-cargo-technician = Техник грузового отсека
@@ -97,75 +102,59 @@ rmc-job-name-survivor-lv624-security-guard = Охранник Ве-Я
 rmc-job-name-survivor-lv624-medical-technician = Фельдшер скорой помощи
 rmc-job-name-survivor-lv624-engineer = Инженер
 
-rmc-job-greeting-corporate-dome-cl = Вы последний выживший руководитель Пристани Лазаря!
+# Asset Protection (LV-624)
 
-  Вы осведомлены об угрозе ксеноморфов.
+rmc-job-greeting-corporate-dome-executive = Вы — исполнительный специалист компании «Вестон-Ямада»!
 
-  Ваша основная задача — выжить после вспышки.
+  После раскопок различных образцов ксеноморфов в пещерах ваша паранойя росла, и вы запросили наряд корпоративной безопасности для своей охраны. Исследовательский купол становился всё оживлённее, пока не вылупился первый образец — и тогда всё покатилось под откос.
 
-  Вы — корпоративный представитель, прикомандированный на LV-624 от Вестон-Ямада. Вам намекнули о весьма странного вида яйцах, найденных в инопланетном храме к северо-востоку от колонии. Будучи умным руководителем, которого компания наняла, вы решили подготовить свой офис к худшему, когда в чанах Исследовательского купола появилось первое "паразитическое существо". Оказалось, вы были правы: все, кто называл вас сумасшедшим и считал это новыми "синтетиками", теперь мертвы. Вы и ваша корпоративная служба безопасности — единственные выжившие благодаря вашей паранойе. Натиск ксеноморфов был неумолим, один из офицеров подстрелил топливный бак, что привело к разрушению части купола, а также к расплавлению многих оборонительных сооружений. Вы должны выжить и найти способ связаться с Вестон-Ямада.
+  Вы забаррикадировались в корпоративном куполе, пытаясь сдержать натиск ксеноморфов, но после недель обороны сил почти не осталось. Вы обещали своей команде, что скоро найдёте способ связаться с «Вестон-Ямада», но это оказалось куда безнадёжнее, чем вы думали.
 
-  Вы [bold][color=#51A16C][font size=16]НЕВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
+  Вы должны выжить и найти способ связаться с «Вестон-Ямада».
 
-rmc-job-greeting-corporate-dome-goon = Вы — офицер корпоративной службы безопасности!
+  Вы [bold][color=#ce1e1e][font size=14]не знаете[/font][/color][/bold] о морпехах и их намерениях.
 
-  Вы осведомлены об угрозе ксеноморфов.
+  Вы [bold][color=#51A16C][font size=14]осведомлены[/font][/color][/bold] об угрозе ксеноморфов.
 
-  Ваша основная задача — выжить после вспышки.
+  Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
 
-  Вы — офицер корпоративной службы безопасности, прикомандированный на LV-624 от Вестон-Ямада. В один прекрасный день вас отвел в сторону корпоративный представитель и велел как можно скорее принести припасы из офиса маршалов в его кабинет. Вы начали укреплять Корпоративный купол, и руководитель сказал вам, что нечто большое опустошит всю колонию, кроме вас. Оказалось, представитель был прав: эти так называемые "ксеноморфы" вырвались из Исследовательского купола и начали уничтожать всю колонию. Когда они пришли к Куполу и попытались убить вас всех, вам едва удалось отбиться, несмотря на потерю одного офицера и многих оборонительных сооружений. Представитель сказал, что они скоро найдут способ связаться с Вестон-Ямада, и велел оставаться стойкими до прибытия помощи.
+rmc-job-greeting-corporate-dome-security = Вы — боец отряда корпоративной безопасности компании «Вестон-Ямада»!
 
-  Вы [bold][color=#51A16C][font size=16]НЕВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
+  Вас назначили охранять вашего руководителя. После раскопок различных образцов ксеноморфов в пещерах исследовательский купол становился всё оживлённее, пока не вылупился первый образец — и тогда всё покатилось под откос.
 
-rmc-job-greeting-corporate-dome-goon-lead = Вы — руководитель корпоративной службы безопасности!
+  Вы забаррикадировались в корпоративном куполе, пытаясь сдержать натиск ксеноморфов, но после недель обороны сил почти не осталось. Ваш руководитель пообещал, что скоро найдёт способ связаться с «Вестон-Ямада», но пока этого так и не произошло.
 
-  Вы осведомлены об угрозе ксеноморфов.
+  Вы должны выжить и найти способ связаться с «Вестон-Ямада».
 
-  Ваша основная задача — выжить после вспышки.
+  Вы [bold][color=#ce1e1e][font size=14]не знаете[/font][/color][/bold] о морпехах и их намерениях.
 
-  Вы — руководитель корпоративной службы безопасности, прикомандированный на LV-624 от Вестон-Ямада. В один прекрасный день вас отвел в сторону корпоративный представитель и велел как можно скорее организовать имеющиеся силы безопасности. Вы начали укреплять Корпоративный купол, и руководитель сказал вам, что нечто большое опустошит всю колонию, кроме вас. Оказалось, представитель был прав: эти так называемые "ксеноморфы" вырвались из Исследовательского купола и начали уничтожать всю колонию. Когда они пришли к Куполу и попытались убить вас всех, вам едва удалось отбиться, несмотря на потерю одного офицера и многих оборонительных сооружений. Представитель сказал, что они скоро найдут способ связаться с Вестон-Ямада, и велел оставаться стойкими до прибытия помощи.
+  Вы [bold][color=#51A16C][font size=14]осведомлены[/font][/color][/bold] об угрозе ксеноморфов.
 
-  Вы [bold][color=#51A16C][font size=16]НЕВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
+  Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
 
-rmc-job-greeting-corporate-dome-goon-medic = Вы — корпоративный медик службы безопасности!
+rmc-job-description-corporate-dome = Вы — последний уцелевший отряд корпоративной безопасности «Вестон-Ямада» в колонии. Вы должны выжить и найти способ связаться с «Вестон-Ямада».
 
-  Вы осведомлены об угрозе ксеноморфов.
-
-  Ваша основная задача — выжить после вспышки.
-
-  Вы — корпоративный медик службы безопасности, прикомандированный на LV-624 от Вестон-Ямада. В один прекрасный день вас отвел в сторону корпоративный представитель и велел как можно скорее принести припасы из лазарета в его кабинет. Вы начали укреплять Корпоративный купол, и руководитель сказал вам, что нечто большое опустошит всю колонию, кроме вас. Оказалось, представитель был прав: эти так называемые "ксеноморфы" вырвались из Исследовательского купола и начали уничтожать всю колонию. Когда они пришли к Куполу и попытались убить вас всех, вам едва удалось отбиться, несмотря на потерю одного офицера и многих оборонительных сооружений. Представитель сказал, что они скоро найдут способ связаться с Вестон-Ямада, и велел оставаться стойкими до прибытия помощи.
-
-  Вы [bold][color=#51A16C][font size=16]НЕВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
-
-rmc-job-greeting-corporate-dome-goon-engi = Вы — корпоративный техник службы безопасности!
-
-  Вы осведомлены об угрозе ксеноморфов.
-
-  Ваша основная задача — выжить после вспышки.
-
-  Вы — корпоративный техник службы безопасности, прикомандированный на LV-624 от Вестон-Ямада. В один прекрасный день вас отвел в сторону корпоративный представитель и велел как можно скорее принести припасы из инженерного отдела в его кабинет. Вы начали укреплять Корпоративный купол, и руководитель сказал вам, что нечто большое опустошит всю колонию, кроме вас. Оказалось, представитель был прав: эти так называемые "ксеноморфы" вырвались из Исследовательского купола и начали уничтожать всю колонию. Когда они пришли к Куполу и попытались убить вас всех, вам едва удалось отбиться, несмотря на потерю одного офицера и многих оборонительных сооружений. Представитель сказал, что они скоро найдут способ связаться с Вестон-Ямада, и велел оставаться стойкими до прибытия помощи.
-
-  Вы [bold][color=#51A16C][font size=16]НЕВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
-
-# New Varadero Survs
+# New Varadero Survivor Variants
 
 rmc-job-greeting-varadero = В соленом вечернем бризе разрушенной военно-морской базы Новый Варадеро все еще витает зловоние горящего форона. Предсмертный хохот спектра эхом отдается в вашей голове, когда вы понимаете, что теперь вы одни из немногих выживших людей на этих измученных войной берегах. Благодаря чистой хитрости, стойкости и огневой мощи Организации Объединенных Наций вам удалось выжить против непрекращающихся орд ксеноморфов и поверженного одинокого спектра... но крик новой королевы-матери возвращает вас к реальности. Это лишь вопрос времени, когда очередная кислотная волна этих ужасных тварей попытается смести вас.
 
-   Вы осведомлены об угрозе ксеноморфов.
+  Вы осведомлены об угрозе ксеноморфов.
 
-   Ваша главная цель — пережить вспышку заражения.
+  Ваша главная цель — пережить вспышку заражения.
 
-   Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
+  Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
 
-rmc-job-prefix-survivor-varadero-rifleman = UNMC RFN
+rmc-job-name-surivor-beach-bum = Пляжный бродяга
+
+rmc-job-name-survivor-new-varadero-contractor = Гражданский подрядчик ООН
+
+rmc-job-prefix-survivor-varadero-rifleman = КМП СТР
 
 rmc-job-name-survivor-commander-new-varadero = Командир
 rmc-job-prefix-survivor-varadero-commander = КМП США КОМ
 
 rmc-job-name-survivor-varadero-synth = Вспомогательный синтетик
 rmc-job-prefix-survivor-varadero-synth = КМП США СИН
-
-rmc-job-name-surivor-beach-bum = Пляжный бродяга
 
 rmc-job-name-survivor-varadero-radio-operator = Оператор радиосвязи
 rmc-job-prefix-survivor-varadero-radio-operator = КМП США ОПРС
@@ -197,34 +186,24 @@ rmc-job-prefix-survivor-new-varadero-xenobiologist = Ве-Я КСБИО
 rmc-job-name-survivor-new-varadero-rd = Научный руководитель Нового Варадеро
 rmc-job-prefix-survivor-new-varadero-rd = Ве-Я НР
 
-rmc-job-name-survivor-new-varadero-contractor = UN Civilian Contractor
-
-# Hybrisa Prospera Survs
+# Hybrisa Prospera Survivor Variants
 
 rmc-job-name-survivor-hybrisa-civilian = Гражданский
-
 rmc-job-name-survivor-hybrisa-office-worker = Гражданский — Офисный работник
-
 rmc-job-name-survivor-hybrisa-weyamart-employee = Гражданский — Сотрудник Ве-Я-Март
-
 rmc-job-name-survivor-material-reprocessing-technician = Гражданский — Техник переработки материалов
+rmc-job-name-survivor-grind-barista = Гражданский — Бариста Дейли Грайнд
+rmc-job-name-survivor-tmcc-miner = TMCC — Шахтёр
+rmc-job-name-survivor-pizza-galaxy = Гражданский — Курьер "Пицца Галактика"
 
 rmc-job-name-survivor-fire-protection-specialist-hybrisa = Гражданский — Специалист по противопожарной защите
 rmc-job-prefix-fire-protection-specialist-hybrisa = СППЗ
 
-rmc-job-name-survivor-grind-barista = Гражданский — Бариста Дейли Грайнд
-
-rmc-job-name-survivor-tmcc-miner = TMCC — Шахтёр
-
 rmc-job-name-survivor-medical-doctor = Врач
-
 rmc-job-name-survivor-emt-paramedic = Техник скорой помощи — Парамедик
 
 rmc-job-name-survivor-xenoarchaeologist = Ксеноархеолог
-
 rmc-job-name-survivor-xenobiologist = Ксенобиолог
-
-rmc-job-name-survivor-pizza-galaxy = Гражданский — Курьер "Пицца Галактика"
 
 rmc-job-name-survivor-commercial-pilot = Вестон-Ямада — Коммерческий пилот
 
@@ -232,7 +211,7 @@ rmc-job-name-survivor-hybrisa-engineer = Инженер-электрик
 rmc-job-name-survivor-construction-worker = Строитель
 rmc-job-name-survivor-heavy-vehicle-operator = Оператор тяжелой техники
 
-# Paramarine survs
+# Royal Crown Paramarines (Hybrisa Prospera)
 
 rmc-job-greeting-para = Вы — боец 24-го полка парадесантников Королевской морской пехоты!
 
@@ -262,117 +241,98 @@ rmc-job-prefix-para-synth = 24/ПАРА Синт
 rmc-job-name-para-commander = Командир
 rmc-job-prefix-para-commander = 24/ПАРА КМД
 
-# Sorokyne Strata Survs
+# Sorokyne Strata Survivor Variants
 
 rmc-job-name-survivor-infrastructure-engineer = Инженер инфраструктуры
-
 rmc-job-name-survivor-reactor-technician = Техник реактора
-
 rmc-job-name-survivor-civil-gendarmes-officer = Офицер народной жандармерии
-
-rmc-job-name-survivor-army-reservist = Армейский резервист
-rmc-job-prefix-army-reservist = 202/АРМИЯ
-
 rmc-job-name-survivor-moh-doctor = Врач Министерства здравоохранения
-
 rmc-job-name-survivor-msc-researcher = Исследователь Министерства колонизации
-
 rmc-job-name-survivor-soro-civilian = Гражданин
+rmc-job-name-survivor-soro-miner = Комбинат Цзюйтоу — Шахтёр
+rmc-job-name-survivor-halcyon-liaison = Хальцион — Корпоративный Связной
 
 rmc-job-name-survivor-fire-protection-specialist = Специалист по пожарной безопасности
 rmc-job-prefix-fire-protection-specialist = СППБ
 
-rmc-job-name-survivor-soro-miner = Комбинат Цзюйтоу — Шахтёр
+rmc-job-name-survivor-army-reservist = Армейский резервист
+rmc-job-prefix-army-reservist = 202/АРМИЯ
 
-rmc-job-name-survivor-halcyon-liaison = Хальцион — Корпоративный Связной
+# Group B Spetnaz Reconnaissance Unit (Sorokyne Strata)
 
-# Sorokyne SPP special forces insert survs
+rmc-job-greeting-soro-spetsnaz = Вы — боец разведывательного отряда спецназа СПП!
 
-rmc-job-greeting-soro-spetsnaz = You are a member of the SPP Spetsnaz Reconnaissance Unit!
+  Ваша главная задача — выжить. Вы полагаете, что где-то к юго-западу разбился второй десантный корабль, перевозивший дополнительное вооружение.
 
-  Your primary objective is to survive. You believe a second dropship crashed somewhere to the south west, which was carrying additional weapons.
+  Вы входите в состав группы «Б» разведывательного отряда спецназа СПП, направленной совместно с Министерством космической колонизации для передовой разведки на далёких планетах. На обратном пути с фронтира вы получили сигнал бедствия из народной колонии «Сорокине Страта» на планете «Терма I» (LV-976). Ваш отряд отправили на разведку. Разведданные указывали на сепаратистов КОФ или вторжение ООН/ИТС, но как только вы приземлились в ангаре, сразу стало ясно, что что-то не так. Никакой группы встречи. Никакой привычной суеты рабочей колонии. Никаких следов вторжения. Ваша задача ясна — выяснить, что случилось с вашим кораблём снабжения и товарищами, вернуть снаряжение и раскрыть правду о том, что произошло с колонией.
 
-  You are part of the Group 'B' Spetsnaz Reconnaissance Unit of the SPP, deployed alongside the Ministry of Space Colonization to perform forward reconnaissance on distant worlds. On the return trip from the frontier, you receive a distress signal from the Peoples' colony of 'Sorokyne Strata' on the planet 'Thermae I' (LV-976). Your team is sent to investigate. Intel suggests CLF separatists or a UN/TSE incursion, but as you touch down in the hangar, something feels wrong. No welcome party. No usual hustle of a working colony. Nothing to suggest an incursion of any kind. Your mission is clear—find out what happened to your supply ship and comrades, retrieve your equipment, and uncover the truth of what really happened to the colony.
+  Вы полностью осведомлены об угрозе ксеноморфов и вольны использовать эти знания по своему усмотрению.
 
-  You are fully aware of the xenonid threat and are able to use this knowledge as you see fit.
+  Вы НЕ знаете о морпехах и их намерениях.
 
-  You are NOT aware of the marines or their intentions.
+  Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
 
-  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+rmc-job-name-spetsnaz = Выживший СРО СПП
+rmc-job-description-soro-spetsnaz = Вы — застрявший морпех группы «Б» СРО СПП. Ваш отряд отправили проверить сигнал бедствия. Выясните, что произошло с колонией.
 
-rmc-job-name-spetsnaz = SPP SRU Survivor
+rmc-job-name-spetsnaz-sapper = Сапёр спецназа
+rmc-job-prefix-soro-spetsnaz-sapper = Б/СРО САП
 
-rmc-job-description-soro-spetsnaz = You are a stranded SPP Group 'B' SRU marine. Your team was sent to investigate a distress signal. Find out what happened to the colony.
+rmc-job-name-spetsnaz-medic = Медик спецназа
+rmc-job-prefix-soro-spetsnaz-medic = Б/СРО МЕД
 
-rmc-job-name-spetsnaz-sapper = Spetsnaz Sapper
-rmc-job-prefix-soro-spetsnaz-sapper = B/SRU SAP
+rmc-job-name-spetsnaz-sl = Командир отряда спецназа
+rmc-job-prefix-soro-spetsnaz-sl = Б/СРО КО
 
-rmc-job-name-spetsnaz-medic = Spetsnaz Medic
-rmc-job-prefix-soro-spetsnaz-medic = B/SRU MED
+rmc-job-name-spetsnaz-spec = Специалист спецназа
+rmc-job-prefix-soro-spetsnaz-spec = Б/СРО СПЕЦ
 
-rmc-job-name-spetsnaz-sl = Spetsnaz Squad Leader
-rmc-job-prefix-soro-spetsnaz-sl = B/SRU SL
+rmc-job-name-spetsnaz-operator = Оперативник спецназа
+rmc-job-prefix-soro-spetsnaz-operator = Б/СРО ОПР
 
-rmc-job-name-spetsnaz-spec = Spetsnaz Specialist
-rmc-job-prefix-soro-spetsnaz-spec = B/SRU SPEC
+rmc-job-name-spetsnaz-synth = Синтетик СРО спецназа
+rmc-job-prefix-soro-spetsnaz-synth = Б/СРО СИН
 
-rmc-job-name-spetsnaz-operator = Spetsnaz Operator
-rmc-job-prefix-soro-spetsnaz-operator = B/SRU OPR
-
-rmc-job-name-spetsnaz-synth = Spetsnaz SRU Synthetic
-rmc-job-prefix-soro-spetsnaz-synth = B/SRU SYN
-
-# Trijent survs
+# Trijent Survivor Variants
 
 rmc-job-name-survivor-trijent-roughneck = Головорез
 
 rmc-job-name-survivor-trijent-chaplain = Капеллан Дамбы Триджент
-
 rmc-job-name-survivor-trijent-goon = Охрана Дамбы Триджент
-
 cm-job-name-survivor-trijent-doctor = Врач Дамбы Триджент
-
 cm-job-name-survivor-trijent-researcher = Исследователь Дамбы Триджент
-
 cm-job-name-survivor-trijent-trucker = Оператор тяжёлой техники Дамбы Триджент
-
 cm-job-name-survivor-trijent-engi-hydro = Инженер-гидроэнергетик
-
 cm-job-name-survivor-trijent-dam-tech = Техник по обслуживанию плотины
 
 cm-job-name-survivor-trijent-corporate = Представитель Корпорации Триджент
 CMSurvivorTrijentCorporate = Представитель Корпорации Триджент
 
-# Trijent SPP special forces insert survs
+# Group D Spetnaz Reconnaissance Unit (Sorokyne Strata)
 
-rmc-job-greeting-trijent-spetsnaz = You are a member of the SPP Spetsnaz Reconnaissance Unit!
+rmc-job-greeting-trijent-spetsnaz = Вы — боец разведывательного отряда спецназа СПП!
 
-  Your primary objective is to survive. You believe a second dropship crashed somewhere to the south east, which was carrying additional weapons.
+  Ваша главная задача — выжить. Вы полагаете, что где-то к юго-востоку разбился второй десантный корабль, перевозивший дополнительное вооружение.
 
-  You are part of the Group 'D' Spetsnaz Reconnaissance Unit of the SPP. Your orders were simple, recon the site, ascertain if there is a biological weapons program in the area, and if so to secure the colony and retrieve a sample. However your team failed to account for an active anti-air battery near the area. Both your craft and your sister ship crashed. Barely having a chance to catch your breath, you found yourself being assailed by vile xenonids! You and your team have barely held your ground, at the cost of four of your own, but more are coming and ammo is low. You believe a United Nations rescue force is en route.
+  Вы входите в состав группы «Д» разведывательного отряда спецназа СПП. Ваш приказ был прост: провести разведку местности, выяснить, ведётся ли в этом районе программа разработки биологического оружия, и если да — взять колонию под контроль и добыть образец. Однако ваша группа не учла действующую батарею ПВО поблизости. И ваш корабль, и второй борт были сбиты. Едва успев перевести дух, вы оказались под натиском мерзких ксеноморфов! Вы с отрядом с трудом удерживали позиции ценой жизни четверых бойцов, но врагов всё больше, а боеприпасы на исходе. Вы полагаете, что спасательные силы Объединённых Наций уже в пути.
 
-  You are fully aware of the xenonid threat and are able to use this knowledge as you see fit.
+  Вы полностью осведомлены об угрозе ксеноморфов и вольны использовать эти знания по своему усмотрению.
 
-  You are NOT aware of the marines or their intentions.
+  Вы НЕ знаете о морпехах и их намерениях.
 
-  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+  Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
 
-rmc-job-description-trijent-spetsnaz = You are a stranded SPP Group 'D' SRU marine. Your Mi-220 assault gunship crashed and you are stranded on the planet. Do what it takes to survive!
+rmc-job-description-trijent-spetsnaz = Вы — застрявший морпех группы «Д» СРО СПП. Ваш штурмовой корабль Ми-220 потерпел крушение, и вы оказались на этой планете. Сделайте всё, чтобы выжить!
 
-rmc-job-prefix-trijent-spetsnaz-sapper = D/SRU SAP
-
-rmc-job-prefix-trijent-spetsnaz-medic = D/SRU MED
-
-rmc-job-prefix-trijent-spetsnaz-sl = D/SRU SL
-
-rmc-job-prefix-trijent-spetsnaz-spec = D/SRU SPEC
-
-rmc-job-prefix-trijent-spetsnaz-operator = D/SRU OPR
-
-rmc-job-prefix-trijent-spetsnaz-synth = D/SRU SYN
+rmc-job-prefix-trijent-spetsnaz-sapper = Д/СРО САП
+rmc-job-prefix-trijent-spetsnaz-medic = Д/СРО МЕД
+rmc-job-prefix-trijent-spetsnaz-sl = Д/СРО КО
+rmc-job-prefix-trijent-spetsnaz-spec = Д/СРО СПЕЦ
+rmc-job-prefix-trijent-spetsnaz-operator = Д/СРО ОПР
+rmc-job-prefix-trijent-spetsnaz-synth = Д/СРО СИН
 
 rmc-job-name-trijent-spetsnaz-commander = Командир спецназа
-rmc-job-prefix-trijent-spetsnaz-commander = D/SRU CDR
+rmc-job-prefix-trijent-spetsnaz-commander = Д/СРО КОМ
 
 # Fiorina Science Annex Survs
 
@@ -388,9 +348,25 @@ CMSurvivorFiorinaEngineer = Инженер Фиорины
 cm-job-name-survivor-fiorina-researcher = Исследователь Фиорины
 CMSurvivorFiorinaResearcher = Исследователь Фиорины
 
-cm-job-name-survivor-riot-officer = Офицер СА по борьбе с беспорядками
-CMSurvivorFiorinaRiotOfficer = Офицер СА по борьбе с беспорядками
-cm-job-prefix-survivor-riot-officer = СА ОБ
+CMSurvivorFiorinaPrisonGuard = Корпоративная охрана Ве-Я
+
+# Riot in Progress (Fiorina Science Annex)
+
+rmc-job-greeting-riot-in-progress = Вы — боец группы по борьбе с беспорядками БКМ!
+
+  Вас направили в орбитальную тюрьму Фиорина по сигналу бедствия. Опираясь на скудные разведданные, ваш диспетчер решил, что вероятнее всего там вспыхнул бунт, и приказал выяснить обстановку на месте. По прибытии вы наткнулись на трупы заключённых, охранников и персонала — но они не были застрелены или избиты, все тела были изрезаны и залиты кровью.
+
+  Ваша группа выдвинулась к узлу безопасности, чтобы восстановить связь и доложить диспетчеру о ситуации. По пути на вас внезапно обрушилась волна ксеноморфов, утащивших одного из ваших при отступлении — его крики затихли в коридорах. К такому вас явно не готовили.
+
+  Вы должны выжить во время вспышки ксеноморфов.
+
+  Вы [bold][color=#ce1e1e][font size=14]не знаете[/font][/color][/bold] о морпехах и их намерениях.
+
+  Вы [bold][color=#51A16C][font size=14]осведомлены[/font][/color][/bold] об угрозе ксеноморфов.
+
+  Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
+
+rmc-job-description-survivor-riot = Вы — боец группы по борьбе с беспорядками БКМ. Не имея связи с диспетчером, вы должны выжить во время вспышки ксеноморфов.
 
 rmc-job-name-survivor-riot-TL = Руководитель группы по борьбе с беспорядками БКМ
 rmc-job-prefix-survivor-riot-TL = РГББ БКМ
@@ -401,84 +377,30 @@ cm-job-prefix-survivor-fiorina-cmb-synth = БКМ СИН
 cm-job-name-survivor-fiorina-cmb-riot-control-synth = Синтетик группы по борьбе с беспорядками БКМ
 cm-job-prefix-survivor-fiorina-cmb-riot-control-synth = БКМ ГББ СИН
 
-CMSurvivorFiorinaPrisonGuard = Корпоративная охрана Ве-Я
+cm-job-name-survivor-riot-officer = Офицер СА по борьбе с беспорядками
+CMSurvivorFiorinaRiotOfficer = Офицер СА по борьбе с беспорядками
+cm-job-prefix-survivor-riot-officer = СА ОБ
 
-rmc-job-greeting-riot-in-progress-CMB-TL = Вы — руководитель группы по борьбе с беспорядками БКМ!
-
-  Вы осведомлены об угрозе ксеноморфов.
-
-  Ваша главная цель — выжить.
-
-  Вы — руководитель группы в подразделении по борьбе с беспорядками Бюро колониальных маршалов. Ваш диспетчер получил сигнал бедствия из печально известной Орбитальной тюрьмы «Фиорина». Вы решили, что это очередной типичный случай: тюрьма не справляется с бунтом силами своей малочисленной охраны, ведь всё больше её персонала отправляют в другие уголки галактики. Вашу группу вызывали на помощь уже не в первый раз. К сожалению для вас, на этот раз это оказался вовсе не тот «небольшой бунт», которого вы ожидали. Вооружённые одними травматическими патронами и никого не встретив в ЗП после высадки, вы повели свою группу к оружейной, чтобы поговорить с квартирмейстером, но по пути находили лишь трупы заключённых и охраны. Опасаясь вооружённых заключённых, ваша группа уже меняла боеприпасы на летальные в оружейной, когда из тени выпрыгнуло какое-то огромное чудовище и утащило Джерри, отошедшего помолиться. Тварь уволокла его слишком быстро, чтобы успеть его догнать, а его крики затихли где-то в коридорах. Бедолага. Теперь вам предстоит решить: искать новые улики о том, что, чёрт возьми, здесь произошло, охотиться на то, что бродит снаружи, или удерживать позицию в надежде, что кто-то ещё откликнется на сигнал бедствия, пока не стало слишком поздно...
-
-  Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
-
-rmc-job-greeting-riot-in-progress-CMB = Вы — офицер группы по борьбе с беспорядками БКМ!
-
-  Вы осведомлены об угрозе ксеноморфов.
-
-  Ваша главная цель — выжить.
-
-  Вы — офицер подразделения по борьбе с беспорядками Бюро колониальных маршалов. Командир группы проинструктировал вас о сигнале бедствия, поступившем из печально известной Орбитальной тюрьмы «Фиорина», — скорее всего, очередной небольшой бунт, который быстро вышел из-под контроля. Тюрьма страдала от нехватки персонала, так что вы не особо удивились, что они подали сигнал бедствия и снова вызвали вас делать их работу. К сожалению для вас, на этот раз это оказался вовсе не тот «небольшой бунт», которого вы ожидали. Вооружённые одними травматическими патронами и никого не встретив в ЗП после высадки, вы с остальной группой направились к оружейной, чтобы поговорить с квартирмейстером, но по пути находили лишь трупы заключённых и охраны. Опасаясь вооружённых заключённых, ваша группа уже меняла боеприпасы на летальные в оружейной, когда из тени выпрыгнуло какое-то огромное чудовище и утащило Джерри, отошедшего помолиться. Тварь уволокла его слишком быстро, чтобы успеть его догнать, а его крики затихли где-то в коридорах. Бедолага. Теперь вам предстоит решить: искать новые улики о том, что, чёрт возьми, здесь произошло, охотиться на то, что бродит снаружи, или удерживать позицию в надежде, что кто-то ещё откликнется на сигнал бедствия, пока не стало слишком поздно...
-
-  Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
-
-rmc-job-greeting-riot-in-progress-CMB-synth = Вы — синтетик поддержки БКМ!
-
-  Вы осведомлены об угрозе ксеноморфов.
-
-  Ваша главная цель — выжить.
-
-  Вы — синтетик поддержки, приписанный к подразделению по борьбе с беспорядками Бюро колониальных маршалов. Командир группы проинструктировал вас о сигнале бедствия, поступившем из печально известной Орбитальной тюрьмы «Фиорина», — скорее всего, очередной небольшой бунт, который быстро вышел из-под контроля. Тюрьма страдала от нехватки персонала, так что вы не особо удивились, что они подали сигнал бедствия и снова вызвали вас делать их работу. К сожалению для вас, на этот раз это оказался вовсе не тот «небольшой бунт», которого вы ожидали. Вооружённые одними травматическими патронами и никого не встретив в ЗП после высадки, вы с остальной группой направились к оружейной, чтобы поговорить с квартирмейстером, но по пути находили лишь трупы заключённых и охраны. Опасаясь вооружённых заключённых, ваша группа уже меняла боеприпасы на летальные в оружейной, когда из тени выпрыгнуло какое-то огромное чудовище и утащило Джерри, отошедшего помолиться. Тварь уволокла его слишком быстро, чтобы успеть его догнать, а его крики затихли где-то в коридорах. Бедолага. Теперь вам предстоит решить: искать новые улики о том, что, чёрт возьми, здесь произошло, охотиться на то, что бродит снаружи, или удерживать позицию в надежде, что кто-то ещё откликнется на сигнал бедствия, пока не стало слишком поздно...
-
-  Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
-
-rmc-job-greeting-riot-in-progress-CMB-riot-synth = Вы — синтетик группы по борьбе с беспорядками БКМ!
-
-  Вы осведомлены об угрозе ксеноморфов.
-
-  Ваша главная цель — выжить.
-
-  Вы — синтетик подразделения по борьбе с беспорядками Бюро колониальных маршалов. Командир группы проинструктировал вас о сигнале бедствия, поступившем из печально известной Орбитальной тюрьмы «Фиорина», — скорее всего, очередной небольшой бунт, который быстро вышел из-под контроля. Тюрьма страдала от нехватки персонала, так что вы не особо удивились, что они подали сигнал бедствия и снова вызвали вас делать их работу. К сожалению для вас, на этот раз это оказался вовсе не тот «небольшой бунт», которого вы ожидали. Вооружённые одними травматическими патронами и никого не встретив в ЗП после высадки, вы с остальной группой направились к оружейной, чтобы поговорить с квартирмейстером, но по пути находили лишь трупы заключённых и охраны. Опасаясь вооружённых заключённых, ваша группа уже меняла боеприпасы на летальные в оружейной, когда из тени выпрыгнуло какое-то огромное чудовище и утащило Джерри, отошедшего помолиться. Тварь уволокла его слишком быстро, чтобы успеть его догнать, а его крики затихли где-то в коридорах. Бедолага. Теперь вам предстоит решить: искать новые улики о том, что, чёрт возьми, здесь произошло, охотиться на то, что бродит снаружи, или удерживать позицию в надежде, что кто-то ещё откликнется на сигнал бедствия, пока не стало слишком поздно...
-
-  Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
-
-# Kutjevo Refinery Survs
+# Kutjevo Refinery Survivor Variants
 
 rmc-job-name-survivor-kutjevo-chaplain = Священник Кутьево
-
 rmc-job-name-survivor-kutjevo-corporate = Корпоративный связной Кутьево
-
 rmc-job-name-survivor-kutjevo-doctor = Доктор Кутьево
-
 rmc-job-name-survivor-kutjevo-engineer = Инженер Кутьево
-
 rmc-job-name-survivor-kutjevo-goon = Охранник Кутьево
-
 rmc-job-name-survivor-kutjevo-researcher = Исследователь Кутьево
-
 rmc-job-name-survivor-kutjevo-trucker = Оператор тяжелой техники Кутьево
 
-# Solaris Ridge Survs
+# Solaris Ridge Survivor Variants
 
 rmc-job-name-survivor-solaris-chaplain = Священник Соляриса
-
 rmc-job-name-survivor-solaris-corporate-liaison = Корпоративный связной Соляриса
-
 rmc-job-name-survivor-solaris-doctor = Доктор Соляриса
-
 rmc-job-name-survivor-solaris-engineer = Инженер Соляриса
-
 rmc-job-name-survivor-solaris-scientist = Исследователь Соляриса
-
 rmc-job-name-survivor-solaris-trucker = Оператор тяжелой техники Соляриса
-
 rmc-job-name-survivor-unmc-recruiter = Рекрутер КМП США
-
 cm-job-name-survivor-un-peacekeeper = Миротворец США
-
-rmc-job-name-survivor-solaris-corporate-supervisor = Руководитель колонии
-rmc-job-prefix-survivor-solaris-corporate-supervisor = Руководитель
 
 rmc-job-greeting-solaris-pmc = Вы — выживший после аварийной посадки!
 
@@ -487,44 +409,6 @@ rmc-job-greeting-solaris-pmc = Вы — выживший после аварий
   Ваша главная цель — выжить. Вы считаете, что где-то к северу разбился второй десантный корабль, перевозивший дополнительные припасы.
 
   Вы — наемник ЧВК Ве-Я. Ваш корабль направлялся к Солярис Ридж, чтобы сопроводить помощника управляющего. По пути ваш корабль получил сигнал бедствия от колонии о нападении. Опасаясь, что это может быть атака КОФ, ваш пилот набрал полную скорость, направляясь к колонии. Однако во время входа в атмосферу отказал двигатель, и вы потеряли сознание от перегрузок. Вы приходите в себя раненым… и видите, что корабль разбился о колонию. Ваши товарищи по отряду лежат мертвыми рядом с вами, но некоторые пропали без вести. Возможно, они выжили и перебрались в другое место? Вам нужно выяснить, что случилось с колонией, найти кого-нибудь из своих товарищей по отряду и связаться с Ве-Я.
-
-  Вы [bold][color=#51A16C][font size=16]НЕВРАЖДЕБНЫ по отношению к КМП США![/font][/color][/bold]
-
-rmc-job-greeting-solaris-pmc-medic = Вы — выживший после аварийной посадки!
-
-  Вы НЕ знаете об угрозе ксеноморфов.
-
-  Ваша главная цель — выжить. Вы считаете, что где-то к северу разбился второй десантный корабль, перевозивший дополнительные припасы.
-
-  Вы — медик ЧВК Ве-Я. Ваш корабль направлялся к Солярис Ридж, чтобы сопроводить помощника управляющего. По пути ваш корабль получил сигнал бедствия от колонии о нападении. Опасаясь, что это может быть атака КОФ, ваш пилот набрал полную скорость, направляясь к колонии. Однако во время входа в атмосферу отказал двигатель, и вы потеряли сознание от перегрузок. Вы приходите в себя раненым… и видите, что корабль разбился о колонию. Ваши товарищи по отряду лежат мертвыми рядом с вами, но некоторые пропали без вести. Возможно, они выжили и перебрались в другое место? Вам нужно выяснить, что случилось с колонией, найти кого-нибудь из своих товарищей по отряду и связаться с Ве-Я.
-
-  Вы [bold][color=#51A16C][font size=16]НЕВРАЖДЕБНЫ по отношению к КМП США![/font][/color][/bold]
-
-rmc-job-greeting-solaris-pmc-engineer = Вы — выживший после аварийной посадки!
-
-  Вы НЕ знаете об угрозе ксеноморфов.
-
-  Вы — инженер ЧВК Ве-Я. Ваш корабль направлялся к Солярис Ридж, чтобы сопроводить помощника управляющего. По пути ваш корабль получил сигнал бедствия от колонии о нападении. Опасаясь, что это может быть атака КОФ, ваш пилот набрал полную скорость, направляясь к колонии. Однако во время входа в атмосферу отказал двигатель, и вы потеряли сознание от перегрузок. Вы приходите в себя раненым… и видите, что корабль разбился о колонию. Ваши товарищи по отряду лежат мертвыми рядом с вами, но некоторые пропали без вести. Возможно, они выжили и перебрались в другое место? Вам нужно выяснить, что случилось с колонией, найти кого-нибудь из своих товарищей по отряду и связаться с Ве-Я.
-
-  Вы [bold][color=#51A16C][font size=16]НЕВРАЖДЕБНЫ по отношению к КМП США![/font][/color][/bold]
-
-rmc-job-greeting-solaris-pmc-leader = Вы — выживший после аварийной посадки!
-
-  Вы НЕ знаете об угрозе ксеноморфов.
-
-  Ваша главная цель — выжить. Вы считаете, что где-то к северу разбился второй десантный корабль, перевозивший дополнительные припасы.
-
-  Вы — командир отряда ЧВК Ве-Я. Ваш корабль направлялся к Солярис Ридж, чтобы сопроводить помощника управляющего. По пути ваш корабль получил сигнал бедствия от колонии о нападении. Опасаясь, что это может быть атака КОФ, ваш пилот набрал полную скорость, направляясь к колонии. Однако во время входа в атмосферу отказал двигатель, и вы потеряли сознание от перегрузок. Вы приходите в себя раненым… и видите, что корабль разбился о колонию. Ваши товарищи по отряду лежат мертвыми рядом с вами, но некоторые пропали без вести. Возможно, они выжили и перебрались в другое место? Вам нужно выяснить, что случилось с колонией, найти кого-нибудь из своих товарищей по отряду и связаться с Ве-Я.
-
-  Вы [bold][color=#51A16C][font size=16]НЕВРАЖДЕБНЫ по отношению к КМП США![/font][/color][/bold]
-
-rmc-job-greeting-solaris-pmc-commander = Вы — выживший после аварийной посадки!
-
-  Вы НЕ знаете об угрозе ксеноморфов.
-
-  Ваша главная цель — выжить. Вы считаете, что где-то к северу разбился второй десантный корабль, перевозивший дополнительные припасы.
-
-  Вы — руководитель наземных операций ЧВК Ве-Я. Ваш корабль направлялся к Солярис Ридж, чтобы сопроводить помощника управляющего. По пути ваш корабль получил сигнал бедствия от колонии о нападении. Опасаясь, что это может быть атака КОФ, ваш пилот набрал полную скорость, направляясь к колонии. Однако во время входа в атмосферу отказал двигатель, и вы потеряли сознание от перегрузок. Вы приходите в себя раненым… и видите, что корабль разбился о колонию. Ваши товарищи по отряду лежат мертвыми рядом с вами, но некоторые пропали без вести. Возможно, они выжили и перебрались в другое место? Вам нужно выяснить, что случилось с колонией, найти кого-нибудь из своих товарищей по отряду и связаться с Ве-Я.
 
   Вы [bold][color=#51A16C][font size=16]НЕВРАЖДЕБНЫ по отношению к КМП США![/font][/color][/bold]
 
@@ -538,15 +422,19 @@ rmc-job-greeting-solaris-pmc-supervisor = Вы — выживший после �
 
   Вы [bold][color=#51A16C][font size=16]НЕВРАЖДЕБНЫ по отношению к КМП США![/font][/color][/bold]
 
-# Shivas survs
+rmc-job-description-solaris-pmc = Вы — боец ЧВК «Вестон-Ямада», выживший после аварийной посадки. Вы должны выжить и найти способ связаться с «Вестон-Ямада».
+
+rmc-job-name-survivor-solaris-corporate-supervisor = Руководитель колонии
+rmc-job-prefix-survivor-solaris-corporate-supervisor = Руководитель
+
+# Shivas Survivor Variants
 
 rmc-job-name-survivor-shivas-liaison = Корпоративный специалист шивы по связям с общественностью
 rmc-job-name-survivor-shivas-doctor = Доктор Шивы
 rmc-job-name-survivor-shivas-researcher = Исследователь Шивы
 rmc-job-name-survivor-shivas-engineer = Инженер Шивы
 
-rmc-job-name-survivor-shivas-weya-commando = Коммандо "Вестон-Ямада"
-rmc-job-name-survivor-shivas-assman = Ассистент операционного менеджера
+# Panic Room (Shivas Snowball)
 
 rmc-job-greeting-shivas-assistant-manager = Вы — последний живой старший администратор в колонии!
 
@@ -568,39 +456,27 @@ rmc-job-greeting-shivas-commando = Вы — последний живой бое
 
   Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
 
-rmc-job-greeting-shivas-panic-room-researcher = Вы — ученый "Вестон-Ямада" в колонии!
+rmc-job-greeting-shivas-panic-room-colonist = Вы — сотрудник компании «Вестон-Ямада» на «Снежке Шивы»!
 
-  Вы осведомлены о угрозе ксеноморфов.
+  Вы работали в колонии на компанию «Вестон-Ямада». Когда началась вспышка, ваш руководитель завёл вас и ваших коллег в комнату безопасности и опустил защитные жалюзи, как только все оказались внутри. Вы укрылись здесь в надежде переждать заражение.
 
-  Ваша основная задача — выжить в условиях эпидемии.
+  Прошли недели. Припасы на исходе. Никто из вас не знает, сколько ещё вы сможете продержаться. Жалюзи время от времени содрогаются, когда уродливые когти пытаются поддеть их снизу, но безуспешно. Сколько времени пройдёт, прежде чем им это удастся — неизвестно.
 
-  Вы — ученый, работающий на "Ифрите" на компанию "Вестон-Ямада". Вся эта вспышка превратилась в гигантский кошмар. Вы и весь остальной персонал компании бежали в оперативный бункер, пока не услышали стрельбу снаружи и не закрыли гермозатворы. У вас заканчиваются еда, вода и боеприпасы. Вы помните, что вид Ксеноморфов (такое кодовое название им дал директор по исследованиям Кларк) имеет множество различных подвидов, среди которых есть некий "лидер", а их кислота смертельна, если попадет на вас или на затворы. Вы убежали далеко от лабораторий и с тех пор не видели своих коллег. Пытаясь прорваться внутрь, эти так называемые "ксеноморфы" атаковали затворы, но безрезультатно. Скоро они попробуют снова. Вы должны выжить и найти способ связаться с "Вестон-Ямада".
+  Вы должны выжить и найти способ связаться с «Вестон-Ямада».
 
-  Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
+  Вы [bold][color=#ce1e1e][font size=14]не знаете[/font][/color][/bold] о морпехах и их намерениях.
 
-rmc-job-greeting-shivas-panic-room-doctor = Вы — врач в колонии!
-
-  Вы осведомлены о угрозе ксеноморфов.
-
-  Ваша основная задача — выжить в условиях эпидемии.
-
-  Вы — врач, работающий на "Ифрите" на компанию "Вестон-Ямада". Вся эта вспышка превратилась в гигантский кошмар. Вы и весь остальной персонал компании бежали в оперативный бункер, пока не услышали стрельбу снаружи и не закрыли гермозатворы. У вас заканчиваются еда, вода и боеприпасы. Вы помните, что у ксеноморфов есть своего рода имплантатор, который вцепляется в лицо, а затем... что-то вырывается из груди, проламывая грудную клетку. В медблоке у вас было предостаточно таких случаев. Пытаясь прорваться внутрь, так называемые "ксеноморфы" атаковали затворы, но безрезультатно. Скоро они попробуют снова. Вы должны выжить и найти способ связаться с "Вестон-Ямада".
+  Вы [bold][color=#51A16C][font size=14]осведомлены[/font][/color][/bold] об угрозе ксеноморфов.
 
   Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
 
-rmc-job-greeting-shivas-panic-room-engineer = Вы — инженер в колонии!
+rmc-job-description-survivor-shivas-panic-room = Вы — последние выжившие сотрудники корпорации «Вестон-Ямада» в колонии. Вы должны выжить и найти способ связаться с «Вестон-Ямада».
 
-  Вы осведомлены о угрозе ксеноморфов.
-
-  Ваша основная задача — выжить в условиях эпидемии.
-
-  Вы — инженер, работающий на "Ифрите" на компанию "Вестон-Ямада". Вся эта вспышка превратилась в гигантский кошмар. Вы и весь остальной персонал компании бежали в оперативный бункер, пока не услышали стрельбу снаружи и не закрыли гермозатворы. У вас заканчиваются еда, вода и боеприпасы. Вы помните, что ксеноморфы, похоже, способны видеть в темноте: вы видели, как один из них схватил вашего коллегу, пытавшегося починить генераторы после отключения электричества. Пытаясь прорваться внутрь, так называемые "ксеноморфы" атаковали затворы, но безрезультатно. Скоро они попробуют снова. Вы должны выжить и найти способ связаться с "Вестон-Ямада".
-
-  Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
-
+rmc-job-name-survivor-shivas-weya-commando = Коммандо "Вестон-Ямада"
+rmc-job-name-survivor-shivas-assman = Ассистент операционного менеджера
 rmc-job-name-survivor-corpse-colonial-division-manager = Менеджер колониального подразделения
 
-# Tyrargo Rift survs
+# Tyrargo Rift Survivor Variants
 
 rmc-job-greeting-tyrargo = Вы — морпех КМП США. То, что начиналось как учения на этой планете, превратилось в кошмар: неожиданное появление огромного улья ксеноморфов сделало этот мир зоной боевых действий. Вам и вашему батальону поручено оборонять город Тирарго-Рифт, чтобы дать время эвакуировать десятки тысяч мирных жителей в безопасную зону. С начала осады города прошло две недели. Последние несколько тысяч мирных жителей укрываются в пункте эвакуации у музея. Последнюю неделю вы со своим отделением в одиночку удерживаете эту линию окопов, но патроны почти закончились, а жуки вот-вот пойдут в самый мощный натиск. Пора готовиться к последнему бою.
 
@@ -615,8 +491,10 @@ rmc-job-description-tyrargo = Вы — морпех КМП США. Ваши уч
 
 rmc-job-name-tyrargo-cmt = Боевой медицинский техник
 rmc-job-prefix-tyrargo-cmt = БМТ
+
 rmc-job-name-tyrargo-cet = Боевой инженер-техник
 rmc-job-prefix-tyrargo-cet = БИТ
+
 rmc-job-name-tyrargo-heavy-gunner = Тяжёлый пулемётчик
 rmc-job-prefix-tyrargo-heavy-gunner = Тяж. Пул.
 

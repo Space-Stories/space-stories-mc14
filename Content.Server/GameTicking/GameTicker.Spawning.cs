@@ -34,6 +34,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using Content.Server._RMC14.Announce;
+using Content.Server._RMC14.Ghost;
 
 namespace Content.Server.GameTicking
 {
@@ -47,6 +48,7 @@ namespace Content.Server.GameTicking
         [Dependency] private SharedCMAutomatedVendorSystem _automatedVendor = default!; // Stories-Sponsors
         [Dependency] private ISharedPlaytimeManager _playtimeManager = default!; // Stories-AntiGrief
         [Dependency] private MarinePresenceAnnounceSystem _marinePresenceAnnounce = default!;
+        [Dependency] private RMCObserverAppearanceSystem _rmcObserverAppearance = default!;
 
         public static readonly EntProtoId ObserverPrototypeName = "MobObserver";
         public static readonly EntProtoId AdminObserverPrototypeName = "RMCAdminObserver";
@@ -430,14 +432,14 @@ namespace Content.Server.GameTicking
                 return;
 
             PlayerJoinGame(player);
-            SpawnObserver(player);
+            SpawnObserver(player, true); // RMC14
         }
 
         /// <summary>
         /// Spawns an observer ghost and attaches the given player to it. If the player does not yet have a mind, the
         /// player is given a new mind with the observer role. Otherwise, the current mind is transferred to the ghost.
         /// </summary>
-        public void SpawnObserver(ICommonSession player)
+        public void SpawnObserver(ICommonSession player, bool profileAppearance = false) // RMC14
         {
             if (DummyTicker)
                 return;
@@ -453,7 +455,11 @@ namespace Content.Server.GameTicking
                 makeObserver = true;
             }
 
-            var ghost = _ghost.SpawnGhost(mind.Value);
+            // RMC14
+            var ghost = makeObserver && profileAppearance
+                ? _rmcObserverAppearance.SpawnProfileGhost(mind.Value, player, GetPlayerProfile(player))
+                : _ghost.SpawnGhost(mind.Value);
+            // RMC14
             if (makeObserver)
                 _roles.MindAddRole(mind.Value, "MindRoleObserver");
 
