@@ -153,8 +153,8 @@
   components:
   - type: Action
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: tail_attack_acid
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: tail_attack
 
 - type: entity
   parent: ActionXenoTailStabCorrosive
@@ -168,8 +168,8 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: Sprite
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: tail_attack_acid
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: tail_attack
 
 - type: entity
   id: ActionXenoTailStabLance
@@ -395,6 +395,9 @@
   description: Launches a damageless projectile that goes over allies and will slow the first enemy that it hits, then paralyze them if they have no armor. It'll also drain helpful substances from their body and apply 5 paratoxin stacks. [color=yellow]Paratoxin stacks do oxygen damage over time, and max out at 30 stacks.[/color]
   components:
   - type: Action
+    icon:
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: neurotoxin_spit
     useDelay: 1
 
 - type: entity
@@ -403,8 +406,8 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: Sprite
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: xeno_spit_neuro
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: neurotoxin_spit
 
 - type: entity
   id: ActionXenoScatteredSpit
@@ -647,8 +650,8 @@
   - type: Action
     itemIconStyle: NoItem
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: lurker_inject_neuro
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: para_slash
     useDelay: 10
   - type: InstantAction
     event: !type:XenoParatoxinSlashActionEvent
@@ -1785,8 +1788,8 @@
   - type: Action
     itemIconStyle: NoItem
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: headbite
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: draining_bite
     useDelay: 12
   - type: TargetAction
     range: 1.5
@@ -1804,8 +1807,8 @@
   - type: Action
     itemIconStyle: NoItem
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: shift_spit_xeno_acid
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: shift_spit_xeno_acid_normal
   - type: TargetAction
   - type: EntityTargetAction
   - type: WorldTargetAction
@@ -1821,8 +1824,8 @@
   - type: Action
     itemIconStyle: NoItem
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: prae_acid_ball
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: acid_glob
   - type: TargetAction
   - type: EntityTargetAction
   - type: WorldTargetAction
@@ -1842,8 +1845,8 @@
   - type: Action
     itemIconStyle: NoItem
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: acid_shotgun
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: breath
   - type: TargetAction
   - type: EntityTargetAction
   - type: WorldTargetAction
@@ -1859,12 +1862,12 @@
   parent: ActionXenoBase
   id: RMCActionXenoDespoilerAcidBarrage
   name: Acid Barrage (100)
-  description: Activate and hold to charge up spit, then release to fire in the direction aimed. The longer you hold, the more projectiles spat. Being empowered adds even more projectiles to the volley. You can move while charging. [color=red]This cannot hit anyone within a 3.5 tile range![/color]
+  description: Activate and hold to charge up spit, then release to fire in the direction aimed. The longer you hold, the more projectiles spat. Your spit leaves behind lingering acid puddles, and if they hit a target, covers them in acid. Being empowered adds even more projectiles to the volley. You can move while charging. [color=red]This cannot hit anyone within a 3.5 tile range![/color]
   components:
   - type: Action
     icon:
-      sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler_ability_icons.rsi
-      state: acid_barrage
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: volley
   - type: InstantAction
     event: !type:XenoDespoilerAcidBarrageActionEvent
   - type: XenoActionPlasma
@@ -1874,12 +1877,12 @@
   parent: ActionXenoLeap
   id: RMCActionXenoDespoilerCausticEmbrace
   name: Caustic Embrace (100)
-  description: Leap toward a destination with an acid splash when unempowered. Empowered instead lets you strike a chosen target up to 5 tiles away for high damage and covering them in strong, armor-weakening acid.
+  description: Leap toward a destination with an acid splash around you that can leave lingering acid puddles when unempowered. Empowered instead lets you strike a chosen target up to 5 tiles away for high damage and covering them in strong, armor-weakening acid.
   components:
   - type: Action
     icon:
-      sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler_ability_icons.rsi
-      state: caustic_embrace
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: embrace
     useDelay: 12
   - type: TargetAction
     checkCanAccess: false
@@ -1890,11 +1893,11 @@
   parent: ActionXenoBase
   id: RMCActionXenoDespoilerOozingWounds
   name: Oozing Wounds (100)
-  description: Creates a ring of acid spray around you, that has a chance of leaving behind lingering acid. The radius grows under when you're under 70% health, and even more under 30%. The empowered version stuns and covers foes in acid.
+  description: Creates a ring of acid spray around you that covers foes in acid, and has a chance of leaving behind lingering acid puddles. The radius grows when you're under 70% health, and even more under 30%. The empowered version stuns and covers foes in a stronger acid.
   components:
   - type: Action
     icon:
-      sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler_ability_icons.rsi
+      sprite: _Stories/Actions/xeno_actions.rsi
       state: oozing_wounds
     useDelay: 25
   - type: InstantAction

@@ -540,7 +540,6 @@ public abstract partial class SharedEvacuationSystem : EntitySystem
                 startSound,
                 overlay: new RMCAnnouncementOverlay(EvacuationOverlay, startText)
             );
-            _marineAnnounce.AnnounceAlertLevel("MarineAlertLevel", Loc.GetString("rmc-evacuation-started"));
             var ev = new EvacuationEnabledEvent();
             RaiseLocalEvent(map.Value, ref ev, true);
         }

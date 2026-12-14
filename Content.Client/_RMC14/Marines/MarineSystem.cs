@@ -139,22 +139,75 @@ public sealed partial class MarineSystem : SharedMarineSystem
         if (_fireteamBounds.TryGetValue(texture, out var cached))
             return cached;
 
-        // The marker is a small glyph inside a much larger transparent frame.
-        // Read its alpha bounds once on the CPU, rather than reading back the GPU texture while drawing.
-        var path = new ResPath("/Textures") / specifier.RsiPath.ToRelativePath() / (specifier.RsiState + ".png");
-        using var stream = _resources.ContentFileRead(path);
-        using var image = Image.Load<Rgba32>(stream);
+        // Stories-FireteamBounds-Start
+        var rsiPath = new ResPath("/Textures") / specifier.RsiPath.ToRelativePath();
+        if (_resources.TryContentFileRead(rsiPath / (specifier.RsiState + ".png"), out var stream))
+        {
+            using (stream)
+            using (var image = Image.Load<Rgba32>(stream))
+            {
+                var occupied = ComputeAlphaBounds(image, Vector2i.Zero, texture.Size);
+                _fireteamBounds[texture] = occupied;
+                return occupied;
+            }
+        }
+
+        if (_resources.TryContentFileRead(rsiPath.WithExtension("rsic"), out var packed) &&
+            _resources.TryGetResource<RSIResource>(rsiPath, out var resource))
+        {
+            using (packed)
+            using (var image = Image.Load<Rgba32>(packed))
+            {
+                var rsi = resource.RSI;
+                var origin = new Vector2i(int.MaxValue, int.MaxValue);
+                foreach (var state in rsi)
+                {
+                    if (state.Icons.Length == 0 || state.Icons[0].Length == 0)
+                        continue;
+
+                    origin = Vector2i.ComponentMin(origin, (Vector2i) state.Icons[0][0].SubRegion.TopLeft);
+                }
+
+                if (origin.X != int.MaxValue)
+                {
+                    foreach (var state in rsi)
+                    {
+                        if (state.Icons.Length == 0 || state.Icons[0].Length == 0)
+                            continue;
+
+                        var iconTexture = state.Icons[0][0];
+                        var offset = (Vector2i) iconTexture.SubRegion.TopLeft - origin;
+                        _fireteamBounds[iconTexture] = ComputeAlphaBounds(image, offset, rsi.Size);
+                    }
+                }
+            }
+
+            if (_fireteamBounds.TryGetValue(texture, out cached))
+                return cached;
+        }
+
+        Box2? fallback = Box2.FromDimensions(Vector2.Zero, texture.Size / (float) EyeManager.PixelsPerMeter);
+        _fireteamBounds[texture] = fallback;
+        return fallback;
+    }
+
+    private static Box2? ComputeAlphaBounds(SixLabors.ImageSharp.Image<Rgba32> image, Vector2i offset, Vector2i size)
+    {
+        if (offset.X < 0 || offset.Y < 0 || offset.X + size.X > image.Width || offset.Y + size.Y > image.Height)
+            return null;
+
         var pixels = image.GetPixelSpan();
-        var left = texture.Width;
-        var top = texture.Height;
+        var left = size.X;
+        var top = size.Y;
         var right = 0;
         var bottom = 0;
-        for (var y = 0; y < texture.Height; y++)
+        for (var y = 0; y < size.Y; y++)
         {
-            for (var x = 0; x < texture.Width; x++)
+            for (var x = 0; x < size.X; x++)
             {
-                if (pixels[y * image.Width + x].A == 0)
+                if (pixels[(offset.Y + y) * image.Width + offset.X + x].A == 0)
                     continue;
+
                 left = Math.Min(left, x);
                 top = Math.Min(top, y);
                 right = Math.Max(right, x + 1);
@@ -162,13 +215,12 @@ public sealed partial class MarineSystem : SharedMarineSystem
             }
         }
 
-        Box2? occupied = right > left && bottom > top
+        return right > left && bottom > top
             ? new Box2(left / (float) EyeManager.PixelsPerMeter,
-                (texture.Height - bottom) / (float) EyeManager.PixelsPerMeter,
+                (size.Y - bottom) / (float) EyeManager.PixelsPerMeter,
                 right / (float) EyeManager.PixelsPerMeter,
-                (texture.Height - top) / (float) EyeManager.PixelsPerMeter)
+                (size.Y - top) / (float) EyeManager.PixelsPerMeter)
             : null;
-        _fireteamBounds[texture] = occupied;
-        return occupied;
+        // Stories-FireteamBounds-End
     }
 }

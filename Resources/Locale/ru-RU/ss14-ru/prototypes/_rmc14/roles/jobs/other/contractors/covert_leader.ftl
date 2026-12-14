@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidContractorCovertLeader = covert contractor ghost role leader
+ent-RMCRandomHumanoidContractorCovertLeader = роль призрака подрядчик под прикрытием лидер
     .desc = { ent-RMCRandomHumanoidContractorLeader.desc }
-    .suffix = Spawner, Player, Friendly, Covert
+    .suffix = Спавнер, Игрок, Дружелюбный, Под прикрытием

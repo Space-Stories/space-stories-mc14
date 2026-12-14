@@ -1,7 +1,7 @@
-using Content.Server._RMC14.Announce;
 using Content.Server._RMC14.Rules.DistressSignal;
 using Content.Server._Stories.TTS;
 using Content.Server.Administration.Logs;
+using Content.Server.Chat.Managers;
 using Content.Server.Radio.EntitySystems;
 using Content.Shared._RMC14.AlertLevel;
 using Content.Shared._RMC14.Announce;
@@ -17,9 +17,9 @@ using Content.Shared._Stories.TTS;
 using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared.Radio;
+using Robust.Server.Audio;
 using Robust.Shared.Audio;
 using Robust.Shared.Configuration;
-using Robust.Shared.Maths;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -32,7 +32,8 @@ public sealed partial class MarineAnnounceSystem : SharedMarineAnnounceSystem
     [Dependency] private IAdminLogManager _adminLogs = default!;
     [Dependency] private RMCAlertLevelSystem _alertLevel = default!;
     [Dependency] private RMCAnnouncementOverlaySystem _announcementOverlay = default!;
-    [Dependency] private AnnouncementRouterSystem _announcementRouter = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private IConfigurationManager _configManager = default!; // Stories-TTS
     [Dependency] private ARESCoreSystem _core = default!;
     [Dependency] private CMDistressSignalRuleSystem _distressSignal = default!;
@@ -42,7 +43,6 @@ public sealed partial class MarineAnnounceSystem : SharedMarineAnnounceSystem
     [Dependency] private TTSSystem _tts = default!; // Stories-TTS
 
     private static readonly EntProtoId<ARESLogTypeComponent> LogCat = "ARESTabAnnouncementLogs";
-    private static readonly ProtoId<AnnouncementPresetPrototype> PresetMarineOverwatch = "MarineOverwatch";
 
     public override void Initialize()
     {
@@ -144,105 +144,65 @@ public sealed partial class MarineAnnounceSystem : SharedMarineAnnounceSystem
 
     public override void AnnounceToMarines(
         string message,
-        string wrappedMessage,
         SoundSpecifier? sound = null,
         Filter? filter = null,
-        bool excludeSurvivors = true,
         RMCAnnouncementOverlay? overlay = null)
     {
-        filter = GetMarineFilter(filter, excludeSurvivors);
-
-        var plainMessage = FormattedMessage.RemoveMarkupPermissive(message);
-
-        _announcementRouter.Announce(new AnnouncementRequest
-        {
-            Message = message,
-            Route = new AnnouncementRoute
-            {
-                Target = AnnouncementTarget.Marines,
-                Channels = AnnouncementChannels.Chat | AnnouncementChannels.Sound,
-            },
-            Chat = new AnnouncementChatOptions
-            {
-                Message = plainMessage,
-                WrappedMessage = wrappedMessage,
-                Channel = ChatChannel.Radio,
-            },
-            Sound = CreateSoundOptions(sound ?? DefaultAnnouncementSound),
-        }, filter);
-
-        _announcementOverlay.Show(overlay, filter);
+        // Stories-Chat-Start
+        filter = filter == null ? GetAnnouncementFilter() : GetMarineFilter(filter);
+        AnnounceToFilter(message, filter, sound ?? DefaultAnnouncementSound, overlay);
+        // Stories-Chat-End
     }
 
     // Stories-TTS-Start
-    public override void AnnounceSigned(
+    protected override void DispatchSignedAnnouncement(
         EntityUid sender,
         string message,
-        string? author = null,
-        string? name = null,
-        SignedAnnouncementOptions? options = null)
+        string wrappedMessage,
+        string author,
+        SoundSpecifier? sound,
+        Filter? filter,
+        RMCAnnouncementOverlay? overlay)
     {
-        options ??= new SignedAnnouncementOptions();
-        base.AnnounceSigned(sender, message, author, name, options);
+        filter = filter == null ? GetAnnouncementFilter() : GetMarineFilter(filter);
+        AnnounceToFilter(message, filter, sound ?? DefaultAnnouncementSound, overlay, wrappedMessage, sender);
 
-        var aresVoice = _configManager.GetCVar(SCCVars.TTSAresVoice);
-        var authorVoice = _configManager.GetCVar(SCCVars.TTSCommandVoice);
+        var voice = _configManager.GetCVar(SCCVars.TTSCommandVoice);
         if (TryComp<TTSComponent>(sender, out var tts) && !string.IsNullOrEmpty(tts.VoicePrototypeId))
-            authorVoice = tts.VoicePrototypeId;
+            voice = tts.VoicePrototypeId;
 
-        author ??= Loc.GetString("rmc-announcement-author");
-
-        var headerMsg = Loc.GetString("tts-announce-header", ("author", author));
-        var cleanHeader = FormattedMessage.RemoveMarkupPermissive(headerMsg).Trim();
-        var wordCount = cleanHeader.Split(new[] { ' ', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries).Length;
-        var delay = TimeSpan.FromSeconds(Math.Max(3.0, wordCount * 0.65));
-        var recipientsFilter = GetMarineFilter(options.Filter, options.ExcludeSurvivors);
-
-        if (!string.IsNullOrEmpty(aresVoice))
-            _tts.PlayGlobalTTS(cleanHeader, aresVoice, recipientsFilter, TTSAudioEffect.Ares, isAnnounce: true);
-
-        if (!string.IsNullOrEmpty(authorVoice))
-        {
-            Timer.Spawn(delay, () =>
-            {
-                _tts.PlayGlobalTTS(message, authorVoice, recipientsFilter, isAnnounce: true);
-            });
-        }
+        PlayCommandTTS(message, author, voice, filter);
     }
-    // Stories-TTS-End
 
-    // Stories-TTS-Start
     public override void AnnounceHighCommand(
         string message,
         string? author = null,
         SoundSpecifier? sound = null,
         string? voiceId = null)
     {
-        base.AnnounceHighCommand(message, author, sound, voiceId);
+        var filter = GetAnnouncementFilter();
+        author ??= Loc.GetString("rmc-announcement-author-highcommand");
+        AnnounceToFilter(message, filter, sound ?? DefaultAnnouncementSound, wrappedMessage: FormatHighCommand(author, message));
+        PlayCommandTTS(message, author, voiceId ?? _configManager.GetCVar(SCCVars.TTSHighCommandVoice), filter);
+    }
 
-        var wrappedMessage = FormatHighCommand(author, message);
-        AnnounceToMarines(message, wrappedMessage, sound);
+    private void PlayCommandTTS(string message, string author, string voice, Filter filter)
+    {
+        if (filter.Count == 0 || !_configManager.GetCVar(SCCVars.TTSEnabled))
+            return;
 
         var aresVoice = _configManager.GetCVar(SCCVars.TTSAresVoice);
-        var authorVoice = voiceId ?? _configManager.GetCVar(SCCVars.TTSHighCommandVoice);
-        author ??= Loc.GetString("rmc-announcement-author-highcommand");
+        var header = Loc.GetString("tts-announce-header", ("author", author));
+        var cleanHeader = FormattedMessage.RemoveMarkupPermissive(header).Trim();
+        if (!string.IsNullOrEmpty(aresVoice))
+            _tts.PlayGlobalTTS(cleanHeader, aresVoice, filter, TTSAudioEffect.Ares, isAnnounce: true);
 
-        var headerMsg = Loc.GetString("tts-announce-header", ("author", author));
-        var cleanHeader = FormattedMessage.RemoveMarkupPermissive(headerMsg).Trim();
+        if (string.IsNullOrEmpty(voice))
+            return;
+
         var wordCount = cleanHeader.Split(new[] { ' ', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries).Length;
         var delay = TimeSpan.FromSeconds(Math.Max(3.0, wordCount * 0.65));
-        var recipientsFilter = GetMarineFilter();
-
-        if (!string.IsNullOrEmpty(aresVoice))
-            _tts.PlayGlobalTTS(cleanHeader, aresVoice, recipientsFilter, TTSAudioEffect.Ares, isAnnounce: true);
-
-        if (!string.IsNullOrEmpty(authorVoice))
-        {
-            Timer.Spawn(delay, () =>
-            {
-                _tts.PlayGlobalTTS(message, authorVoice, recipientsFilter, isAnnounce: true);
-            });
-        }
+        Timer.Spawn(delay, () => _tts.PlayGlobalTTS(message, voice, filter, isAnnounce: true));
     }
     // Stories-TTS-End
 
@@ -273,9 +233,10 @@ public sealed partial class MarineAnnounceSystem : SharedMarineAnnounceSystem
         LocId? announcement = null,
         RMCAnnouncementOverlay? overlay = null)
     {
-        AnnounceARESStaging(source, message, sound, announcement, true, overlay);
+        AnnounceARESStaging(source, message, sound, announcement, true, overlay); // Stories-TTS
     }
 
+    // Stories-TTS-Start
     public void AnnounceARESStaging(
         EntityUid? source,
         string message,
@@ -288,26 +249,30 @@ public sealed partial class MarineAnnounceSystem : SharedMarineAnnounceSystem
 
         var wrappedMessage = FormatARESStaging(announcement, message);
 
-        AnnounceToMarines(message, wrappedMessage, sound, overlay: overlay);
+        var filter = GetAnnouncementFilter();
+        AnnounceToFilter(message, filter, sound ?? DefaultAnnouncementSound, overlay, wrappedMessage);
         if (source != null)
             _adminLogs.Add(LogType.RMCMarineAnnounce, $"{ToPrettyString(source.Value):player} ARES announced message: {wrappedMessage}");
 
         var voice = _configManager.GetCVar(SCCVars.TTSAresVoice);
+        if (!playTTS || string.IsNullOrEmpty(voice))
+            return;
 
         var rawHeader = Loc.GetString(announcement ?? "rmc-announcement-ares-command", ("message", ""));
         var cleanHeader = FormattedMessage.RemoveMarkupPermissive(rawHeader).Trim();
         var ttsMessage = $"{cleanHeader} {message}";
 
-        if (playTTS && !string.IsNullOrEmpty(voice))
-            _tts.PlayGlobalTTS(ttsMessage, voice, GetMarineFilter(), TTSAudioEffect.Ares, isAnnounce: true);
+        _tts.PlayGlobalTTS(ttsMessage, voice, filter, TTSAudioEffect.Ares, isAnnounce: true);
     }
+    // Stories-TTS-End
 
     public override void AnnounceSquad(string message, EntProtoId<SquadTeamComponent> squad, SoundSpecifier? sound = null)
     {
         base.AnnounceSquad(message, squad, sound);
 
         var filter = Filter.Empty().AddWhereAttachedEntity(e => _squad.IsInSquad(e, squad));
-        AnnounceToFilter(message, filter, sound ?? DefaultSquadSound);
+
+        AnnounceToFilter(message, filter, sound ?? DefaultSquadSound); // Stories-Chat
     }
 
     public override void AnnounceSquad(
@@ -319,150 +284,31 @@ public sealed partial class MarineAnnounceSystem : SharedMarineAnnounceSystem
         base.AnnounceSquad(message, squad, sound, overlay);
 
         var filter = Filter.Empty().AddWhereAttachedEntity(e => _squad.IsInSquad(e, squad));
-        AnnounceToFilter(message, filter, sound ?? DefaultSquadSound);
-        _announcementOverlay.Show(overlay, filter);
+
+        AnnounceToFilter(message, filter, sound ?? DefaultSquadSound, overlay); // Stories-Chat
     }
 
     public override void AnnounceSingle(string message, EntityUid receiver, SoundSpecifier? sound = null)
     {
         base.AnnounceSingle(message, receiver, sound);
 
-        if (!TryComp(receiver, out ActorComponent? actor))
-            return;
-
-        var filter = Filter.Empty().AddPlayer(actor.PlayerSession);
-        AnnounceToFilter(message, filter, sound);
+        if (TryComp(receiver, out ActorComponent? actor))
+            AnnounceToFilter(message, Filter.Empty().AddPlayer(actor.PlayerSession), sound); // Stories-Chat
     }
 
-    protected override void DispatchSignedAnnouncement(
-        EntityUid sender,
+    // Stories-Chat-Start
+    private void AnnounceToFilter(
         string message,
-        string wrappedMessage,
-        string author,
-        string name,
-        SignedAnnouncementOptions options)
-    {
-        var dispatchFilter = GetMarineFilter(options.Filter, options.ExcludeSurvivors);
-
-        var channels = AnnouncementChannels.Chat | AnnouncementChannels.Sound;
-        if (options.SendOverlay)
-            channels |= AnnouncementChannels.Overlay;
-        _announcementRouter.Announce(new AnnouncementRequest
-        {
-            Message = message,
-            Preset = AnnouncementRouterSystem.PresetMarineCommand,
-            Route = new AnnouncementRoute
-            {
-                Target = AnnouncementTarget.Marines,
-                Speaker = sender,
-                Source = sender,
-                Channels = channels,
-            },
-            Chat = new AnnouncementChatOptions
-            {
-                Message = FormattedMessage.RemoveMarkupPermissive(message),
-                WrappedMessage = wrappedMessage,
-                Channel = ChatChannel.Radio,
-            },
-            Sound = CreateSoundOptions(options.Sound),
-        }, dispatchFilter);
-    }
-
-    public override void AnnounceOverwatchSquad(
-        EntityUid sender,
-        string message,
-        EntityUid squad,
-        SoundSpecifier? sound = null)
-    {
-        var color = Color.White;
-        ProtoId<AnnouncementPresetPrototype> preset = PresetMarineOverwatch;
-
-        if (TryComp(squad, out SquadTeamComponent? squadComp))
-        {
-            color = squadComp.AccessibleColor ?? squadComp.Color;
-            preset = squadComp.OverwatchAnnouncementPreset;
-        }
-
-        var chatMessage = Loc.GetString(
-            "rmc-overwatch-console-announce-message",
-            ("color", color.ToHex()),
-            ("operatorName", Name(sender)),
-            ("message", message));
-
-        var filter = Filter.Empty().AddWhereAttachedEntity(e => _squad.IsInSquad(e, squad));
-        _announcementRouter.Announce(new AnnouncementRequest
-        {
-            Message = message,
-            Preset = preset,
-            Route = new AnnouncementRoute
-            {
-                Target = AnnouncementTarget.Marines,
-                Speaker = sender,
-                Source = sender,
-                Channels = AnnouncementChannels.Chat | AnnouncementChannels.Overlay | AnnouncementChannels.Sound,
-            },
-            Chat = new AnnouncementChatOptions
-            {
-                Message = chatMessage,
-                WrappedMessage = chatMessage,
-                Channel = ChatChannel.Radio,
-            },
-            Sound = CreateSoundOptions(sound),
-        }, filter);
-    }
-
-    public override void AnnounceAlertLevel(
-        ProtoId<AnnouncementPresetPrototype> preset,
-        string message,
-        Filter? filter = null)
-    {
-        var request = new AnnouncementRequest
-        {
-            Message = message,
-            Preset = preset,
-            Route = new AnnouncementRoute
-            {
-                Target = AnnouncementTarget.Marines,
-                Channels = AnnouncementChannels.Overlay,
-            },
-        };
-
-        if (filter != null)
-            _announcementRouter.Announce(request, filter);
-        else
-            _announcementRouter.Announce(request);
-    }
-
-    private void AnnounceToFilter(string message, Filter filter, SoundSpecifier? sound)
+        Filter filter,
+        SoundSpecifier? sound,
+        RMCAnnouncementOverlay? overlay = null,
+        string? wrappedMessage = null,
+        EntityUid sender = default)
     {
         var plainMessage = FormattedMessage.RemoveMarkupPermissive(message);
-
-        _announcementRouter.Announce(new AnnouncementRequest
-        {
-            Message = message,
-            Route = new AnnouncementRoute
-            {
-                Target = AnnouncementTarget.Marines,
-                Channels = AnnouncementChannels.Chat | AnnouncementChannels.Sound,
-            },
-            Chat = new AnnouncementChatOptions
-            {
-                Message = plainMessage,
-                WrappedMessage = message,
-                Channel = ChatChannel.Radio,
-            },
-            Sound = CreateSoundOptions(sound),
-        }, filter);
+        _chatManager.ChatMessageToManyFiltered(filter, ChatChannel.Radio, plainMessage, wrappedMessage ?? message, sender, false, true, null);
+        _audio.PlayGlobal(sound, filter, true);
+        _announcementOverlay.Show(overlay, filter);
     }
-
-    private static AnnouncementSoundOptions? CreateSoundOptions(SoundSpecifier? sound)
-    {
-        if (sound == null)
-            return null;
-
-        return new AnnouncementSoundOptions
-        {
-            Sound = sound,
-        };
-    }
+    // Stories-Chat-End
 }

@@ -1,6 +1,5 @@
 using System.Linq;
 using Content.Shared._RMC14.Hands;
-using Content.Shared._Stories.Weapons.Guns;
 using Content.Shared.Examine;
 using Content.Shared.Hands.Components;
 using Content.Shared.IdentityManagement;

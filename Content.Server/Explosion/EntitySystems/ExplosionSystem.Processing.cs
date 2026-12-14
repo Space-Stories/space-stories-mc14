@@ -262,8 +262,10 @@ public sealed partial class ExplosionSystem
             }
         }
 
-        if (!tileBlocked)
+        // Stories-ExplosionDeletedGrid-Start
+        if (!tileBlocked && !TerminatingOrDeleted(grid.Owner))
             SpawnAttachedTo(ShockwaveSmoke, new EntityCoordinates(grid.Owner, tile));
+        // Stories-ExplosionDeletedGrid-End
 
         // Next, we get the intersecting entities AGAIN, but purely for throwing. This way, glass shards spawned from
         // windows will be flung outwards, and not stay where they spawned. This is however somewhat unnecessary, and a
@@ -891,6 +893,7 @@ sealed class Explosion
 
             // Is the current tile on a grid (instead of in space)?
             if (_currentGrid is { } currentGrid &&
+                _entMan.EntityExists(currentGrid.Owner) && // Stories-ExplosionDeletedGrid
                 _mapSystem.TryGetTileRef(currentGrid, currentGrid.Comp, _currentEnumerator.Current, out var tileRef) &&
                 !tileRef.Tile.IsEmpty)
             {

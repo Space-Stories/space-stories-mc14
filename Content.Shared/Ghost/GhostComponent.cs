@@ -58,6 +58,11 @@ public sealed partial class GhostComponent : Component
     public TimeSpan TimeOfDeath = TimeSpan.Zero;
     // Stories-XenoRespawnCooldown-End
 
+    // RMC14 start
+    [DataField]
+    public TimeSpan TimeOfDeathInSim = TimeSpan.Zero;
+    // RMC14 end
+
     /// <summary>
     /// Range of the Boo action.
     /// </summary>

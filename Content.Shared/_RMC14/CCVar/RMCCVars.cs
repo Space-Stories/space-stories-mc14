@@ -1,4 +1,3 @@
-using Content.Shared._RMC14.Announce;
 using Content.Shared._RMC14.NightVision;
 using Content.Shared._RMC14.Weapons.Ranged;
 using Robust.Shared;
@@ -565,6 +564,9 @@ public sealed partial class RMCCVars : CVars
     public static readonly CVarDef<int> RMCXenoEarlyEvoPointBoostBeforeMinutes =
         CVarDef.Create("rmc.evolution_early_evo_point_boost_minutes", 15, CVar.REPLICATED | CVar.SERVER);
 
+    public static readonly CVarDef<float> RMCXenoPrioritySlotFraction =
+        CVarDef.Create("rmc.xeno_priority_slot_fraction", 0.4f, CVar.REPLICATED | CVar.SERVER);
+
     public static readonly CVarDef<bool> RMCDamageYourself =
         CVarDef.Create("rmc.damage_yourself", false, CVar.ARCHIVE | CVar.CLIENT | CVar.REPLICATED);
 
@@ -593,20 +595,8 @@ public sealed partial class RMCCVars : CVars
     public static readonly CVarDef<bool> RMCUseAlternateSprites =
         CVarDef.Create("rmc.use_alternate_sprites", false, CVar.REPLICATED | CVar.CLIENT | CVar.ARCHIVE);
 
-    public static readonly CVarDef<AnnouncementDisplayPreference> RMCAnnouncementStyle =
-        CVarDef.Create("rmc.announcement_style", AnnouncementDisplayPreference.Stylized, CVar.ARCHIVE | CVar.CLIENTONLY);
-
     public static readonly CVarDef<int> RMCAnnouncementMaxVisible =
         CVarDef.Create("rmc.announcement_max_visible", 2, CVar.ARCHIVE | CVar.CLIENTONLY);
-
-    public static readonly CVarDef<string> RMCAnnouncementStyleOverrides =
-        CVarDef.Create("rmc.announcement_style_overrides", string.Empty, CVar.ARCHIVE | CVar.CLIENTONLY);
-
-    public static readonly CVarDef<string> RMCAnnouncementLayout =
-        CVarDef.Create("rmc.announcement_layout", string.Empty, CVar.ARCHIVE | CVar.CLIENTONLY);
-
-    public static readonly CVarDef<string> RMCAnnouncementLayoutOverrides =
-        CVarDef.Create("rmc.announcement_layout_overrides", string.Empty, CVar.ARCHIVE | CVar.CLIENTONLY);
 
     public static readonly CVarDef<string> RMCAnnouncementOverrides =
         CVarDef.Create("rmc.announcement_overrides", string.Empty, CVar.ARCHIVE | CVar.CLIENTONLY);

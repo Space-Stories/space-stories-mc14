@@ -1,9 +1,11 @@
 using System.Globalization;
 using System.Linq;
 using Content.Server._RMC14.Marines;
+using Content.Server.GameTicking;
 using Content.Server.StationRecords;
 using Content.Server.StationRecords.Systems;
 using Content.Shared._RMC14.ARES;
+using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Marines.Roles.Ranks;
 using Content.Shared._RMC14.Marines.Squads;
 using Content.Shared.Bed.Cryostorage;
@@ -17,6 +19,7 @@ namespace Content.Server._RMC14.Announce;
 public sealed class MarinePresenceAnnounceSystem : EntitySystem
 {
     [Dependency] private readonly ARESCoreSystem _aresCore = default!;
+    [Dependency] private readonly GameTicker _gameTicker = default!; // Stories-LateJoinAnnounce
     [Dependency] private readonly MarineAnnounceSystem _marineAnnounce = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly SharedRankSystem _rank = default!;
@@ -24,11 +27,17 @@ public sealed class MarinePresenceAnnounceSystem : EntitySystem
     [Dependency] private readonly StationRecordsSystem _stationRecords = default!;
 
     private static readonly ProtoId<RadioChannelPrototype> CommonChannel = "MarineCommon";
+    private static readonly TimeSpan PresenceAnnouncementDelay = TimeSpan.FromMinutes(1); // Stories-LateJoinAnnounce
 
     public void AnnounceLateJoin(bool lateJoin, bool silent, EntityUid mob, string jobId, string jobName, JobPrototype jobPrototype)
     {
         if (!lateJoin || silent)
             return;
+
+        // Stories-LateJoinAnnounce-Start
+        if (_gameTicker.RoundDuration() < PresenceAnnouncementDelay || !IsOnShipMap(mob))
+            return;
+        // Stories-LateJoinAnnounce-End
 
         var ares = _aresCore.EnsureMarineARES();
         var titleJobName = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(jobName);
@@ -63,6 +72,11 @@ public sealed class MarinePresenceAnnounceSystem : EntitySystem
 
     public void AnnounceEarlyLeave(Entity<CryostorageContainedComponent> ent, uint? recordId, EntityUid? station, string jobName)
     {
+        // Stories-LateJoinAnnounce-Start
+        if (_gameTicker.RoundDuration() < PresenceAnnouncementDelay || !IsOnShipMap(ent.Comp.Cryostorage))
+            return;
+        // Stories-LateJoinAnnounce-End
+
         var ares = _aresCore.EnsureMarineARES();
         var rankName = _rank.GetSpeakerRankName(ent.Owner) ?? Name(ent.Owner);
         var titleJobName = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(jobName);
@@ -126,4 +140,15 @@ public sealed class MarinePresenceAnnounceSystem : EntitySystem
         if (!departmentChannelFound || isHead)
             _marineAnnounce.AnnounceRadio(ares, message, CommonChannel, playTTS: false); // Stories-TTS-Skip
     }
+
+    // Stories-LateJoinAnnounce-Start
+    private bool IsOnShipMap(EntityUid? entity)
+    {
+        if (entity == null || TerminatingOrDeleted(entity.Value))
+            return false;
+
+        var xform = Transform(entity.Value);
+        return HasComp<AlmayerComponent>(xform.MapUid) || HasComp<AlmayerComponent>(xform.GridUid);
+    }
+    // Stories-LateJoinAnnounce-End
 }

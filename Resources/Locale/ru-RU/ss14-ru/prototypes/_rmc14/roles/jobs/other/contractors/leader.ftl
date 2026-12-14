@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidContractorLeader = contractor ghost role leader
+ent-RMCRandomHumanoidContractorLeader = роль призрака подрядчик лидер
     .desc = { "" }
-    .suffix = Spawner, Player, Friendly
+    .suffix = Спавнер, Игрок, Дружелюбный

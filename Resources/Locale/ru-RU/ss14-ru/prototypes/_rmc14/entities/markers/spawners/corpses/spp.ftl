@@ -1,3 +1,9 @@
 ent-RMCSpawnerCorpseSPPSoldier = спавнер трупов — Солдат СПН
     .desc = { ent-RMCSpawnerCorpse.desc }
     .suffix = { ent-RMCSpawnerCorpse.suffix }
+ent-RMCSpawnerCorpseSPPColonist = спавнер трупов — Колонист СПН (Случайная работа)
+    .desc = { ent-RMCSpawnerCorpse.desc }
+    .suffix = { ent-RMCSpawnerCorpse.suffix }
+ent-RMCSpawnerCorpseSPPChef = спавнер трупов — повар СПН
+    .desc = { ent-RMCSpawnerCorpse.desc }
+    .suffix = { ent-RMCSpawnerCorpse.suffix }

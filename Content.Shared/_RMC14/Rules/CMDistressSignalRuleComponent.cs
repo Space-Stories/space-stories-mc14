@@ -200,18 +200,6 @@ public sealed partial class CMDistressSignalRuleComponent : Component
     public bool MarinesLanded;
 
     [DataField]
-    public TimeSpan FirstDeploymentAnnouncementDelay = TimeSpan.FromSeconds(5);
-
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
-    public TimeSpan? FirstDeploymentAnnouncementAt;
-
-    [DataField]
-    public bool FirstDeploymentAnnouncementDone;
-
-    [DataField]
-    public string? FirstDeploymentWarshipName;
-
-    [DataField]
     public ProtoId<JobPrototype> QueenJob = "CMXenoQueen";
 
     [DataField]
@@ -347,9 +335,11 @@ public sealed partial class CMDistressSignalRuleComponent : Component
     [DataField]
     public ResPath Thunderdome = new("/Maps/_RMC14/thunderdome.yml");
 
+    // Stories-AdminFax-Start
     public List<string> AuxiliaryMaps = new() {
-        "/Maps/_RMC14/admin_fax.yml"
+        "/Maps/_Stories/admin_fax.yml"
     };
+    // Stories-AdminFax-End
 
     [DataField]
     public ProtoId<JobPrototype> XenoSurvivorCorpseJob = "CMSurvivorHost";
@@ -398,4 +388,15 @@ public sealed partial class CMDistressSignalRuleComponent : Component
 
     [DataField]
     public bool Nuked; // Stories-Nuke
+
+    // Stories-BlackMarketBalance-Start
+    [DataField]
+    public int ColonyCashBudget = 1000;
+
+    [DataField]
+    public float BlackMarketHackingDevicePlanetChance = 0.7f;
+
+    [DataField]
+    public float BlackMarketHackingDeviceAlmayerChance = 0.5f;
+    // Stories-BlackMarketBalance-End
 }

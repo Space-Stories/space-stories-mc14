@@ -1,0 +1,12 @@
+ent-RMCFoodBakingBase = { ent-FoodBase }
+    .desc = Используется в различных рецептах.
+ent-RMCFoodDough = тесто
+    .desc = Кусок теста.
+ent-RMCFoodDoughSlice = кусок теста
+    .desc = Ломтик теста. Можно запечь в булочку.
+ent-RMCFoodDoughFlat = раскатанное тесто
+    .desc = Расплющенное тесто.
+ent-RMCFoodFlatbread = лепёшка
+    .desc = Пресная, но сытная.
+ent-RMCFoodBreadBun = булочка
+    .desc = Булочка для гамбургера. Круглая и удобная для удержания.

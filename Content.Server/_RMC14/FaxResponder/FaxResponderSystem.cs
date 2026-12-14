@@ -26,6 +26,10 @@ public sealed partial class FaxResponderSystem : EntitySystem
     [
         "CMWeYaresponder",
         "CMFreePressResponder",
+        // Stories-FaxResponder-Start
+        "CMProvostResponder",
+        "CMCMBResponder",
+        // Stories-FaxResponder-End
     ];
 
     // Jobs that have already been claimed this round, one player each

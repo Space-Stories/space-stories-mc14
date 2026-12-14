@@ -68,6 +68,9 @@ public sealed partial class PullingSystem : EntitySystem
     [Dependency] private RMCPullingSystem _rmcPulling = default!;
 
     private bool _isRecreatingJoint;
+    // Stories-MobCollision-Start
+    private readonly List<Joint> _jointsToRemove = new();
+    // Stories-MobCollision-End
 
     public override void Initialize()
     {
@@ -958,52 +961,45 @@ public sealed partial class PullingSystem : EntitySystem
         _isRecreatingJoint = true;
         try
         {
-            Joint? targetJoint = null;
+            // Stories-MobCollision-Start
+            _jointsToRemove.Clear();
 
             if (TryComp<JointComponent>(pullableUid, out var jA))
             {
-                if (jointId != null && jA.GetJoints.TryGetValue(jointId, out var directJointA))
+                foreach (var jointVal in jA.GetJoints.Values)
                 {
-                    targetJoint = directJointA;
-                }
-                else if (pullerUid != null)
-                {
-                    foreach (var jointVal in jA.GetJoints.Values)
+                    if ((jointId != null && jointVal.ID == jointId) ||
+                        (pullerUid != null && (jointVal.BodyAUid == pullerUid || jointVal.BodyBUid == pullerUid)))
                     {
-                        if (jointVal.BodyAUid == pullerUid || jointVal.BodyBUid == pullerUid)
-                        {
-                            targetJoint = jointVal;
-                            break;
-                        }
+                        if (!_jointsToRemove.Contains(jointVal))
+                            _jointsToRemove.Add(jointVal);
                     }
                 }
             }
 
-            if (targetJoint == null && pullerUid != null && TryComp<JointComponent>(pullerUid.Value, out var jB))
+            if (pullerUid != null && TryComp<JointComponent>(pullerUid.Value, out var jB))
             {
-                if (jointId != null && jB.GetJoints.TryGetValue(jointId, out var directJointB))
+                foreach (var jointVal in jB.GetJoints.Values)
                 {
-                    targetJoint = directJointB;
-                }
-                else
-                {
-                    foreach (var jointVal in jB.GetJoints.Values)
+                    if ((jointId != null && jointVal.ID == jointId) ||
+                        jointVal.BodyAUid == pullableUid ||
+                        jointVal.BodyBUid == pullableUid)
                     {
-                        if (jointVal.BodyAUid == pullableUid || jointVal.BodyBUid == pullableUid)
-                        {
-                            targetJoint = jointVal;
-                            break;
-                        }
+                        if (!_jointsToRemove.Contains(jointVal))
+                            _jointsToRemove.Add(jointVal);
                     }
                 }
             }
 
-            if (targetJoint != null)
+            foreach (var joint in _jointsToRemove)
             {
-                EnsureComp<JointComponent>(targetJoint.BodyAUid);
-                EnsureComp<JointComponent>(targetJoint.BodyBUid);
-                _joints.RemoveJoint(targetJoint);
+                EnsureComp<JointComponent>(joint.BodyAUid);
+                EnsureComp<JointComponent>(joint.BodyBUid);
+                _joints.RemoveJoint(joint);
             }
+
+            _jointsToRemove.Clear();
+            // Stories-MobCollision-End
 
             if (jointId != null)
             {
