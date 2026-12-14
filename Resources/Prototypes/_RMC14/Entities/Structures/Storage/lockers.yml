@@ -413,6 +413,15 @@
   - type: AccessReader
     access: [ [ "RMCAccessFieldDoctor" ], [ "RMCAccessCommand" ] ] # Stories-Access
 
+- type: entity
+  parent: CMLockerBase
+  id: RMCLockerSynthetic
+  name: synthetic equipment locker
+  suffix: Locked
+  components:
+  - type: AccessReader
+    access: [["RMCAccessSynth"]]
+
 # Engineering
 - type: entity
   parent: CMLockerBase

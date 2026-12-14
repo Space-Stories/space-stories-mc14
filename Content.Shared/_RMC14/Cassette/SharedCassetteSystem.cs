@@ -34,7 +34,7 @@ public abstract partial class SharedCassetteSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private INetConfigurationManager _netConfig = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private IGameTiming _timing = default!; // Stories-CassetteFix
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -165,7 +165,8 @@ public abstract partial class SharedCassetteSystem : EntitySystem
             return;
         }
 
-        StopAllAudio(player);
+        if (_timing.IsFirstTimePredicted)
+            StopAllAudio(player);
 
         tape ??= player.Comp.Tape;
         if (tape < 0 || tape >= tapeComp.Songs.Count)
