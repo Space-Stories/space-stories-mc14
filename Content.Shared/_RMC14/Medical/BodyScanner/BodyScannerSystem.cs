@@ -17,7 +17,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Medical.BodyScanner;
 
-public abstract partial class BodyScannerSystem : EntitySystem
+public sealed partial class BodyScannerSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -180,7 +180,7 @@ public abstract partial class BodyScannerSystem : EntitySystem
             RaiseNetworkEvent(ev, session);
     }
 
-    protected bool TryGetLinkedScanner(Entity<BodyScannerConsoleComponent> console, out Entity<BodyScannerComponent> scanner)
+    private bool TryGetLinkedScanner(Entity<BodyScannerConsoleComponent> console, out Entity<BodyScannerComponent> scanner)
     {
         scanner = default;
         if (console.Comp.LinkedBodyScanner is not { } linkedId || !TryComp(linkedId, out BodyScannerComponent? comp))

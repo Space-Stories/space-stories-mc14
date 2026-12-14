@@ -29,7 +29,7 @@ rmc-distress-signal-fallen = В память о наших павших солд
 cm-distress-signal-medals = Награждёные медалями:
 cm-distress-signal-jellies = Награждёные королевским желе:
 
-rmc-distress-signal-got-medal = { $receiver } награжден { $award }: '{ $awardDescription }'
+rmc-distress-signal-got-medal = { $receiver } награжден { $award }: '{ $awardDescription }' от { $giver }
 
 rmc-distress-signal-got-jelly = { $receiver } награжден { $award }: '{ $awardDescription }' от { $giver }
 

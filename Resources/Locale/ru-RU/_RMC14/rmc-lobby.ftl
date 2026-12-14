@@ -1,7 +1,7 @@
 rmc-lobby-join-xeno = Присоединиться как Ксеноморф
 rmc-lobby-no-burrowed-larva = Нет доступных личинок.
 rmc-lobby-burrowed-larva-available = В улье имеются зарывшиеся личинки.
-rmc-lobby-join-as-larva = Присоединиться как личинка
+rmc-lobby-enter-larva-queue = Встать в очередь на личинку
 
 rmc-lobby-join-fax-responder = Оператор факса
 rmc-lobby-fax-responder-available = Выберите роль, чтобы присоединиться как оператор факса.

@@ -1,7 +1,7 @@
 rmc-xeno-failed-cant-infect = Вы не можете заразить { $target }!
 rmc-xeno-failed-cant-reach = Вы не можете достать { $target }, они должны лежать!
 rmc-xeno-failed-target-dead = Вы не можете заразить мертвого!
-rmc-xeno-infect-success = Лицехват врезается в маску { $target } и срывает ее!
+rmc-xeno-infect-success = Лицехват врезается в { $clothing } { $target } и срывает её!
 rmc-xeno-infect-fail = Лицехват разбивается о { $target } { $clothing }!
 rmc-xeno-failed-parasite-dead = Мы не можем заразить мертвого лицехвата!
 rmc-xeno-cant-throw = Мы не можем бросить { $target }!

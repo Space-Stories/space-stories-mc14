@@ -3,3 +3,4 @@ ent-RMCHollowCane = изысканная трость
     .suffix = Полый
 ent-STHollowCaneWithBayonet = { ent-RMCHollowCane }
     .desc = { ent-RMCHollowCane.desc }
+    .suffix = Filled
