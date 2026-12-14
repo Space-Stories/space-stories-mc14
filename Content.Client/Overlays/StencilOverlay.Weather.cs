@@ -13,6 +13,32 @@ public sealed partial class StencilOverlay
 {
     private List<Entity<MapGridComponent>> _grids = new();
     private readonly HashSet<Entity<RMCBlockWeatherComponent>> _rmcWeatherBlockers = new();
+    private float _indoorExposureFactor = 1f; // Stories-Snowfall
+
+    // Stories-Snowfall-Start
+    private bool IsLocalPlayerExposedToWeather(Robust.Shared.Map.MapId mapId)
+    {
+        if (_playerManager.LocalEntity is not { } player ||
+            !_entManager.TryGetComponent(player, out TransformComponent? playerXform) ||
+            playerXform.MapID != mapId)
+        {
+            return true;
+        }
+
+        if (playerXform.GridUid is not { } gridUid ||
+            !_entManager.TryGetComponent(gridUid, out MapGridComponent? grid))
+        {
+            return true;
+        }
+
+        _entManager.TryGetComponent(gridUid, out RoofComponent? roofComp);
+        var indices = _map.CoordinatesToTile(gridUid, grid, playerXform.Coordinates);
+        if (!_map.TryGetTileRef(gridUid, grid, indices, out var tileRef))
+            return true;
+
+        return _weather.CanWeatherAffect(gridUid, grid, tileRef, roofComp);
+    }
+    // Stories-Snowfall-End
 
     private void DrawWeather(in OverlayDrawArgs args, WeatherPrototype weatherProto, float alpha, Matrix3x2 invMatrix)
     {
@@ -95,7 +121,35 @@ public sealed partial class StencilOverlay
 
         // Draw the rain
         worldHandle.UseShader(_protoManager.Index(StencilDraw).Instance());
-        _parallax.DrawParallax(worldHandle, worldAABB, sprite, curTime, position, Vector2.Zero, modulate: (weatherProto.Color ?? Color.White).WithAlpha(alpha));
+        // Stories-Snowfall-Start
+        var exposed = IsLocalPlayerExposedToWeather(mapId);
+        var targetExposure = exposed ? 1f : 0f;
+        var dt = (float) _timing.FrameTime.TotalSeconds;
+        _indoorExposureFactor += (targetExposure - _indoorExposureFactor) * MathF.Min(1f, dt * 2.5f);
+
+        if (weatherProto.ParallaxLayers is { Count: > 0 } layers)
+        {
+            foreach (var layer in layers)
+            {
+                var layerTex = _sprite.GetFrame(layer.Sprite, curTime);
+                var indoorMul = layer.IndoorAlphaMultiplier + (1f - layer.IndoorAlphaMultiplier) * _indoorExposureFactor;
+                _parallax.DrawParallax(
+                    worldHandle,
+                    worldAABB,
+                    layerTex,
+                    curTime,
+                    position,
+                    layer.Scrolling,
+                    layer.Scale,
+                    layer.Slowness,
+                    modulate: layer.Color.WithAlpha(layer.Color.A * alpha * indoorMul));
+            }
+        }
+        else
+        {
+            _parallax.DrawParallax(worldHandle, worldAABB, sprite, curTime, position, Vector2.Zero, modulate: (weatherProto.Color ?? Color.White).WithAlpha(alpha));
+        }
+        // Stories-Snowfall-End
 
         worldHandle.SetTransform(Matrix3x2.Identity);
         worldHandle.UseShader(null);

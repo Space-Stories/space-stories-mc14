@@ -129,7 +129,7 @@ public sealed partial class XenoEvolutionBui : BoundUserInterface
     // Stories-XenoEvolutionQueue-Start
     private void AddRaffleChoice(
         EntProtoId targetId,
-        int candidateCount,
+        XenoEvolveBuiState? state,
         bool queued,
         Dictionary<EntProtoId, XenoChoiceControl> pool,
         Control container,
@@ -144,9 +144,13 @@ public sealed partial class XenoEvolutionBui : BoundUserInterface
 
         var control = GetOrCreateChoiceControl(pool, targetId, container);
 
-        var name = $"{target.Name} ({candidateCount})";
+        var name = $"{target.Name} ({GetCandidateCount(state, targetId)})";
+        if (GetPrioritySlots(targetId) is > 0 and var priority)
+            name = $"{name} · {priority} priority";
+
+        EntMan.TryGetComponent(Owner, out XenoRaffleCandidateComponent? candidate);
         if (queued &&
-            EntMan.TryGetComponent(Owner, out XenoRaffleCandidateComponent? candidate) &&
+            candidate != null &&
             candidate.Leapfrog &&
             candidate.RaffleCost > FixedPoint2.Zero)
         {
@@ -344,11 +348,10 @@ public sealed partial class XenoEvolutionBui : BoundUserInterface
             foreach (var entry in _cachedRaffleTargets)
             {
                 var queued = myCandidate != null && myCandidate.Target == entry.Target;
-                var count = GetCandidateCount(state, entry.Target);
 
                 AddRaffleChoice(
                     entry.Target,
-                    count,
+                    state,
                     queued,
                     _raffleControls,
                     _window.RaffleContainer,
@@ -437,7 +440,7 @@ public sealed partial class XenoEvolutionBui : BoundUserInterface
         var queued = myCandidate != null && myCandidate.Target == evolutionId;
         if (queued)
         {
-            AddRaffleChoice(evolutionId, GetCandidateCount(state, evolutionId), true, _evolutionControls, _window.EvolutionsContainer);
+            AddRaffleChoice(evolutionId, state, true, _evolutionControls, _window.EvolutionsContainer);
             return;
         }
 
@@ -446,7 +449,7 @@ public sealed partial class XenoEvolutionBui : BoundUserInterface
         {
             AddRaffleChoice(
                 evolutionId,
-                GetCandidateCount(state, evolutionId),
+                state,
                 false,
                 _evolutionControls,
                 _window.EvolutionsContainer,
@@ -464,6 +467,18 @@ public sealed partial class XenoEvolutionBui : BoundUserInterface
             return 0;
 
         return state.RaffleCandidates.GetValueOrDefault(targetId.Id);
+    }
+
+    private int GetPrioritySlots(EntProtoId caste)
+    {
+        if (!EntMan.TryGetComponent(Owner, out HiveMemberComponent? member) ||
+            member.Hive is not { } hive ||
+            !EntMan.TryGetComponent(hive, out XenoHiveRaffleComponent? raffle))
+        {
+            return 0;
+        }
+
+        return raffle.PrioritySlots.GetValueOrDefault(caste);
     }
 
     private bool HiveHasLivingQueen()

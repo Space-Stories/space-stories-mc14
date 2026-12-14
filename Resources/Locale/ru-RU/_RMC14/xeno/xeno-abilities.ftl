@@ -74,6 +74,20 @@ rmc-xeno-evolution-failed-early-weeds = Улей еще не настолько 
 rmc-xeno-evolution-failed-bad-location = Мы не можем развиваться здесь.
 rmc-xeno-evolution-failed-marines-dropped = Небесные верзилы уже высадились, мы больше не можем принять эту форму.
 rmc-xeno-evolution-failed-queen-exists = В улье уже есть Королева!
+rmc-xeno-evolution-failed-queen-requirement-minutes = Мы ещё не доказали, что достойны вести улей. Любой сможет откликнуться на зов через { $minutes } { $minutes ->
+    [one] минуту
+    [few] минуты
+    *[other] минут
+} и { $seconds } { $seconds ->
+    [one] секунду
+    [few] секунды
+    *[other] секунд
+}, если никто другой этого не сделает.
+rmc-xeno-evolution-failed-queen-requirement-seconds = Мы ещё не доказали, что достойны вести улей. Любой сможет откликнуться на зов через { $seconds } { $seconds ->
+    [one] секунду
+    [few] секунды
+    *[other] секунд
+}, если никто другой этого не сделает.
 rmc-xeno-evolution-failed-not-enough-points = Нам нужно больше материала эволюции.
 rmc-xeno-evolution-start-self = Мы начинаем скручиваться и деформироваться.
 rmc-xeno-evolution-start-others = { $xeno } начинает крутиться и извиваться.
@@ -83,10 +97,10 @@ rmc-xeno-evolution-raffle-grace-health = Место открылось для н
 rmc-xeno-evolution-raffle-grace-location = Место открылось для нас, но мы не можем развиваться здесь! У нас есть { $seconds } секунд.
 rmc-xeno-evolution-raffle-grace-weeds = Место открылось для нас, но мы должны быть на сорняках! У нас есть { $seconds } секунд.
 rmc-xeno-evolution-raffle-missed = Мы не успели подготовиться вовремя и потеряли свое место в лотерее.
-rmc-xeno-evolution-raffle-out-of-line = That caste is no longer within our evolution line. We lose our place in the raffle.
-rmc-xeno-evolution-raffle-left-changed = Our new form cannot become that caste. We lose our place in the raffle.
-rmc-xeno-evolution-raffle-left-closed = The hive has made its choice without us. We must evolve the usual way.
-rmc-xeno-evolution-raffle-left-crit = We are too wounded to be chosen. We lose our place in the raffle.
+rmc-xeno-evolution-raffle-out-of-line = Эта каста больше не входит в нашу ветку эволюции. Мы теряем своё место в очереди.
+rmc-xeno-evolution-raffle-left-changed = Наша новая форма не может стать этой кастой. Мы теряем своё место в очереди.
+rmc-xeno-evolution-raffle-left-closed = Улей сделал выбор без нас. Нам придётся эволюционировать обычным путём.
+rmc-xeno-evolution-raffle-left-crit = Мы слишком тяжело ранены, чтобы быть выбранными. Мы теряем своё место в очереди.
 rmc-xeno-evolution-raffle-progress = { $name } — { $progress }/{ $cost }
 rmc-xeno-evolution-tab-evolve = Эволюция
 rmc-xeno-evolution-tab-raffle = Лотерея
@@ -157,7 +171,7 @@ cm-xeno-paralyzing-slash-immune = { $target } невосприимчив к не
 # Crippling Strike
 cm-xeno-crippling-strike-activate = Следующий удар будет нанесен нейротоксином!
 cm-xeno-crippling-strike-expire = Вы слишком долго ждали, ваш слэш больше не будет наносить нейротоксин!
-cm-xeno-crippling-strike-hit = Мы значительно усиливаем нашу атаку, замедляя неизвестного!
+cm-xeno-crippling-strike-hit = Мы значительно усиливаем нашу атаку, замедляя { THE($target) }!
 
 # Pheromones
 rmc-xeno-pheromones-help =
@@ -174,6 +188,7 @@ cm-pheromones-warding = Охрана
 cm-pheromones-frenzy = Буйство
 cm-xeno-pheromones-start = Вы начинаете излучать феромоны { $pheromones }
 cm-xeno-pheromones-stop = Вы прекращаете испускать феромоны
+rmc-xeno-pheromones-already = Мы уже выделяем феромоны { $pheromones }!
 
 # Regurgitate
 cm-xeno-none-devoured = Вы никого не сожрали!
@@ -519,7 +534,7 @@ rmc-xeno-blood-drain-down = Нам нужно удерживать { CAPITALIZE(
 rmc-xeno-paratoxin-slashes-apply = { $number ->
     [one] Наш следующий удар
     [few] Наши следующие { $number } удара
-   *[other] Наши следующие { $number } ударов
+    *[other] Наши следующие { $number } ударов
 } наложат паратоксин!
 rmc-xeno-paratoxin-slashes-expire = Мы ждали слишком долго, наши удары больше не накладывают паратоксин!
 

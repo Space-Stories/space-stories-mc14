@@ -4,6 +4,7 @@
   name: rmc-job-name-weya-responder
   description: rmc-job-description-weya-responder
   playTimeTracker: CMJobWeYaResponder
+  whitelisted: true # Stories-FaxResponder
   requirements:
   - !type:RoleTimeRequirement
     role: CMJobLiaison

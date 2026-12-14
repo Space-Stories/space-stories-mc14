@@ -1,9 +1,9 @@
-using Content.Server._RMC14.Announce;
-using Content.Shared._RMC14.Announce;
+using Content.Server.Chat.Managers;
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Weapons.Ranged.IFF;
 using Content.Shared.Access.Systems;
+using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared.Interaction;
@@ -16,7 +16,7 @@ namespace Content.Server._RMC14.Dropship;
 
 public sealed partial class DropshipSystem
 {
-    [Dependency] private readonly AnnouncementRouterSystem _announcements = default!;
+    [Dependency] private IChatManager _chatManager = default!;
 
     private static readonly EntProtoId<IFFFactionComponent> AutopilotAnnouncementFaction = "FactionMarine";
 
@@ -343,21 +343,15 @@ public sealed partial class DropshipSystem
         if (computer.Comp.Faction != AutopilotAnnouncementFaction)
             return;
 
-        _announcements.Announce(new AnnouncementRequest
-        {
-            Message = message,
-            Route = new AnnouncementRoute
-            {
-                Target = AnnouncementTarget.Marines,
-                Source = dropship,
-                Channels = AnnouncementChannels.Chat,
-            },
-            Chat = new AnnouncementChatOptions
-            {
-                Message = message,
-                WrappedMessage = _marineAnnounce.FormatARESStaging(null, message),
-            },
-        }, _marineAnnounce.GetMarineFilter());
+        _chatManager.ChatMessageToManyFiltered(
+            _marineAnnounce.GetMarineFilter(),
+            ChatChannel.Radio,
+            message,
+            _marineAnnounce.FormatARESStaging(null, message),
+            dropship,
+            false,
+            true,
+            null);
     }
 
     private void UpdateAutopilots(TimeSpan time)

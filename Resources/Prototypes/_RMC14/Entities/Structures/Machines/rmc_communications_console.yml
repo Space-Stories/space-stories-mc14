@@ -75,13 +75,12 @@
         type: DialogBui
   - type: GroundsideOperationsConsole
   - type: MarineCommunicationsComputer
-    # announcementOverlay: null # Stories-Announcements
+    announcementOverlay: RMCAnnouncementMarineCommand # Stories-Announcements
     canGiveMedals: true
     canInitiateEvac: true
   - type: MarineControlComputer
   - type: OverwatchConsole
     canMessageSquad: true
-    canOrbitalBombardment: false # Stories-InterfaceSecurity
   - type: SupplyDropComputer
   - type: TacticalMapComputer
     canDraw: true

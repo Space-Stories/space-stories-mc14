@@ -177,11 +177,11 @@ public sealed partial class XenoToggleChargingSystem : EntitySystem
             if (damage.Comp.StageMultipliers != null &&
                 damage.Comp.StageMultipliers.TryGetValue(stage, out var stageMult))
             {
-                stage = stageMult * stageMult;
+                stage *= stageMult;
             }
             else if (damage.Comp.DefaultMultiplier != 0)
             {
-                stage = damage.Comp.DefaultMultiplier * damage.Comp.DefaultMultiplier;
+                stage *= damage.Comp.DefaultMultiplier;
             }
             else if (stage < damage.Comp.MinimumStage)
             {
@@ -189,7 +189,7 @@ public sealed partial class XenoToggleChargingSystem : EntitySystem
             }
 
             if (damage.Comp.Damage != null)
-                _damageable.TryChangeDamage(damage, damage.Comp.Damage * stage, damageable: damageable, shouldIgnoreClawLogic: true);
+                _damageable.TryChangeDamage(damage, damage.Comp.Damage * stage, damageable: damageable, shouldIgnoreClawLogic: true, origin: args.Charger, tool: args.Charger);
 
             if (damage.Comp.ArmorPiercingDamage != null)
             {
@@ -198,7 +198,9 @@ public sealed partial class XenoToggleChargingSystem : EntitySystem
                     damage.Comp.ArmorPiercingDamage * stage,
                     damageable: damageable,
                     armorPiercing: damage.Comp.ArmorPiercing,
-                    shouldIgnoreClawLogic: true
+                    shouldIgnoreClawLogic: true,
+                    origin: args.Charger,
+                    tool: args.Charger
                 );
             }
 
@@ -207,7 +209,7 @@ public sealed partial class XenoToggleChargingSystem : EntitySystem
             {
                 var bluntDamage = new DamageSpecifier();
                 bluntDamage.DamageDict[_blunt] = destroyed.Value * damage.Comp.PercentageDamage * stage;
-                _damageable.TryChangeDamage(damage, bluntDamage, damageable: damageable, shouldIgnoreClawLogic: true);
+                _damageable.TryChangeDamage(damage, bluntDamage, damageable: damageable, shouldIgnoreClawLogic: true, origin: args.Charger, tool: args.Charger);
             }
         }
 
@@ -268,7 +270,7 @@ public sealed partial class XenoToggleChargingSystem : EntitySystem
 
         _throwing.TryThrow(ent, diff, compensateFriction: true);
         _rmcCameraShake.ShakeCamera(ent.Owner, 1, 3); // Stories-CrusherCharger
-        IncrementStages(args.Charger, -1);
+        IncrementStages(args.Charger, -ent.Comp.StageLoss);
 
         // Stories-CrusherCharger-Start
         if (args.Charger.Comp.Stage <= 0)
@@ -674,7 +676,7 @@ public sealed partial class XenoToggleChargingSystem : EntitySystem
             var popupString = Loc.GetString("rmc-xeno-charge-smashes", ("xeno", crusher), ("target", target));
             var popupFallbackLocation = Transform(target).Coordinates;
 
-            _damageable.TryChangeDamage(target, damage * stage * mult, shouldIgnoreClawLogic: true);
+            _damageable.TryChangeDamage(target, damage * stage * mult, shouldIgnoreClawLogic: true, origin: crusher, tool: crusher);
 
             // Target may have been deleted by the damage call
             if (!TerminatingOrDeleted(target))

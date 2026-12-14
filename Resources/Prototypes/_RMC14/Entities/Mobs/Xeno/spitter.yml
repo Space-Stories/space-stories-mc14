@@ -182,7 +182,7 @@
   suffix: Dissolver
   components:
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Spitter/dissolver_spitter.rsi
+    sprite: _Stories/Mobs/Xenos/Spitter/dissolver_spitter.rsi
   - type: Xeno
     actionIds:
     - ActionXenoRest
@@ -223,5 +223,6 @@
   - type: XenoPlasma
     plasmaRegenOnWeeds: 4.5
   - type: XenoDissolverBombard
+    acidIconResPath: /Textures/_Stories/Actions/xeno_actions.rsi
   - type: VentCrawler
     ventCrawlIcon: dissolver_spitter

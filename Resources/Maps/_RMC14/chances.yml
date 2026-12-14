@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/06/2026 18:20:28
-  entityCount: 30886
+  entityCount: 30890
 maps:
 - 1
 grids:
@@ -146,18 +146,29 @@ entities:
       data: {}
     - type: RMCWeatherCycle
       weatherEvents:
-      - weatherType: RMCStrataStormVeryLight
-        screenOverlay: Low
-        name: Light Rain
+      - weatherType: STWeatherSnow
+        screenOverlay: None
+        name: Snow
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
-        lightningChance: 0.04
-        fireSmotheringStrength: 2
-        duration: 180
-        displayName: rmc-weather-name-light-rain
+        duration: 600
+        displayName: rmc-weather-name-snow
+        cleansDecals: False
+      - weatherType: STWeatherSnowstorm
+        screenOverlay: High
+        name: Snowstorm
+        lightningSound: !type:SoundCollectionSpecifier
+          collection: RMCThunder
+        lightningEffects:
+        - RMCColorSequenceLightningSharpPeak
+        - RMCColorSequenceLightningFlicker
+        fireSmotheringStrength: 1
+        duration: 360
+        displayName: rmc-weather-name-snowstorm
+        cleansDecals: False
       warnTime: 60
       minTimeBetweenEvents: 1800
       minTimeBetweenChecks: 0
@@ -213506,4 +213517,26 @@ entities:
     - type: Transform
       parent: 1
       pos: -44.5,52.5
+- proto: STHunterTeleportDestination
+  entities:
+  - uid: 30976
+    components:
+    - type: Transform
+      pos: -77.5,13.5
+      parent: 1
+  - uid: 30977
+    components:
+    - type: Transform
+      pos: 90.5,35.5
+      parent: 1
+  - uid: 30978
+    components:
+    - type: Transform
+      pos: -52.5,40.5
+      parent: 1
+  - uid: 30979
+    components:
+    - type: Transform
+      pos: 75.5,-14.5
+      parent: 1
 ...

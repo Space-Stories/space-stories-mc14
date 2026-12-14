@@ -1,7 +1,7 @@
 - type: gameMap
   id: RMCAdminFax
   mapName: We-Ya Office
-  mapPath: /Maps/_RMC14/admin_fax.yml
+  mapPath: /Maps/_Stories/admin_fax.yml # Stories-AdminFax
   minPlayers: 10
   maxRandomOffset: 0
   randomRotation: false

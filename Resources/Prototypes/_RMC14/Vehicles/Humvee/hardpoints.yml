@@ -275,6 +275,7 @@
     repairRate: 0.0125
   - type: HardpointIntegrity
     maxIntegrity: 100
+  - type: VehicleSnowplowAttachment # Stories-Snowfall
   - type: HardpointVisual
     vehicleState: snowplow_0
     damagedVehicleState: snowplow_1
@@ -317,6 +318,7 @@
     repairRate: 0.0125
   - type: HardpointIntegrity
     maxIntegrity: 100
+  - type: VehicleSnowplowAttachment # Stories-Snowfall
   - type: HardpointVisual
     vehicleState: humveehatch_0
 

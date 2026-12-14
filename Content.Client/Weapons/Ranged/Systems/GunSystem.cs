@@ -10,7 +10,6 @@ using Content.Client.Items;
 using Content.Client.Weapons.Ranged.Components;
 using Content.Shared._RMC14.Weapons.Ranged;
 using Content.Shared._RMC14.Weapons.Ranged.Prediction;
-using Content.Shared._Stories.Weapons.Guns;
 using Content.Shared.CCVar;
 using Content.Shared.Hands.Components;
 using Content.Shared.CombatMode;
@@ -219,15 +218,6 @@ public sealed partial class GunSystem : SharedGunSystem
         // RMC14
         if (!AnyGunReady(guns))
             return;
-
-        // Stories-Akimbo-Start
-        if (TryGetAkimboGuns(gunUid, out _, out _) &&
-            TryComp<AkimboUserComponent>(entity, out var akimboUser) &&
-            akimboUser.NextFire > Timing.CurTime)
-        {
-            return;
-        }
-        // Stories-Akimbo-End
 
         var mousePos = _eyeManager.PixelToMap(_inputManager.MouseScreenPosition);
 

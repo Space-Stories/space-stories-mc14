@@ -20,7 +20,6 @@
     - suitStorage
     - belt
   - type: Wieldable
-  - type: Akimbo # Stories-Balance
   - type: GunClickToFire
   - type: WieldDelay
     baseDelay: 0.2

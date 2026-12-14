@@ -16,6 +16,12 @@ ui-options-function-cm-holster-tertiary = Снять с хранения тре�
 ui-options-function-cm-holster-quaternary = Снять с хранения четвертичный
 ui-options-function-rmc-pick-up-dropped-items = Подобрать упавший предмет
 ui-options-function-rmc-interact-with-other-hand = Взаимодействие с другой рукой
+ui-options-function-rmc-overwatch-camera-adjustment = Сдвиг камеры наблюдения
+ui-options-function-rmc-camera-adjust-north = Сдвиг север
+ui-options-function-rmc-camera-adjust-west = Сдвиг запад
+ui-options-function-rmc-camera-adjust-south = Сдвиг юг
+ui-options-function-rmc-camera-adjust-east = Сдвиг восток
+ui-options-function-rmc-camera-reset = Сбросить сдвиг
 ui-options-function-rmc-pushup = Отжаться
 ui-options-function-rmc-pushup-routine = Начать серию отжиманий
 ui-options-function-rmc-rest = Отдыхать
@@ -35,6 +41,8 @@ ui-options-function-rmc-quick-equip-inventory = Быстро экипирова�
 rmc-keybind-auto-eject-enabled = Автоматическое извлечение магазина включено.
 rmc-keybind-auto-eject-disabled = Автоматическое извлечение магазина выключено.
 ui-options-function-rmc-weak-pushup = Отжаться с колен
+ui-options-function-rmc-open-language-menu = Открыть меню языков
+ui-options-function-rmc-cycle-language = Сменить разговорный язык
 
 ui-options-header-rmc-xeno = Ксеноморфы
 
@@ -104,6 +112,13 @@ ui-options-description-rmc-xeno-tail-stab = Использовать досту�
 ui-options-description-rmc-xeno-hide = Переключить действие «Скрыться».
 ui-options-description-rmc-xeno-evolve = Открыть меню эволюции и штаммов.
 ui-options-description-rmc-xeno-purchase-strain = Открыть меню эволюции и штаммов.
+
+ui-options-header-rmc-vehicle = Транспортные средства
+
+ui-options-function-rmc-vehicle-horn = Посигналить
+ui-options-function-rmc-vehicle-overcharge = Ускорение
+ui-options-function-rmc-vehicle-spotlight = Переключить прожектор
+ui-options-function-rmc-vehicle-safety = Переключить предохранитель
 
 ui-options-function-smart-equip-uniform = Быстрая экипировка в униформу
 ui-options-function-smart-equip-armor = Быстрая экипировка в броню

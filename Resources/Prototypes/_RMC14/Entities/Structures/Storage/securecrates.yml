@@ -9,12 +9,13 @@
     sprite: _RMC14/Markers/landmarks.rsi
     layers:
     - state: random_toolbox
-  - type: EntityTableSpawner
-    deleteSpawnerAfterSpawn: false
-    offset: 0
-    table: !type:EntSelector
-      id: RMCBlackMarketHackingDevice
-      prob: 0.0001
+  # - type: EntityTableSpawner # Stories-BlackMarketBalance
+  #   deleteSpawnerAfterSpawn: false # Stories-BlackMarketBalance
+  #   offset: 0 # Stories-BlackMarketBalance
+  #   table: !type:EntSelector # Stories-BlackMarketBalance
+  #     id: RMCBlackMarketHackingDevice # Stories-BlackMarketBalance
+  #     prob: 0.0208203 # Stories-BlackMarketBalance
+  - type: BlackMarketHackingSpawnPoint # Stories-BlackMarketBalance
   - type: RandomSpawner
     offset: 0
     chance: 1.0

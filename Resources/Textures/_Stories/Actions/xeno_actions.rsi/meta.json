@@ -473,16 +473,16 @@
             "name": "plant_gardener_weeds"
         },
         {
-            "name": "\u002Bempowered"
+            "name": "+empowered"
         },
         {
-            "name": "\u002Bstack_1"
+            "name": "+stack_1"
         },
         {
-            "name": "\u002Bstack_2"
+            "name": "+stack_2"
         },
         {
-            "name": "\u002Bstack_3"
+            "name": "+stack_3"
         },
         {
             "name": "queen_award"
@@ -501,7 +501,12 @@
         },
         {
             "name": "christmas festivizer",
-            "delays": [[0.4, 0.4]]
+            "delays": [
+                [
+                    0.4,
+                    0.4
+                ]
+            ]
         },
         {
             "name": "headbite"
@@ -538,6 +543,51 @@
         },
         {
             "name": "skin"
+        },
+        {
+            "name": "volley"
+        },
+        {
+            "name": "embrace"
+        },
+        {
+            "name": "oozing_wounds"
+        },
+        {
+            "name": "catalyze"
+        },
+        {
+            "name": "acid_glob"
+        },
+        {
+            "name": "breath"
+        },
+        {
+            "name": "neurotoxin_spit"
+        },
+        {
+            "name": "para_slash"
+        },
+        {
+            "name": "draining_bite"
+        },
+        {
+            "name": "store_acid_0"
+        },
+        {
+            "name": "store_acid_1"
+        },
+        {
+            "name": "store_acid_2"
+        },
+        {
+            "name": "store_acid_3"
+        },
+        {
+            "name": "store_acid_4"
+        },
+        {
+            "name": "store_acid_5"
         }
     ]
 }

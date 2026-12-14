@@ -149,3 +149,12 @@ rmc-hardpoint-category-tank-armor = Броня
 rmc-hardpoint-category-tank-support = Поддержка
 rmc-hardpoint-category-tank-treads = Гусеницы
 rmc-hardpoint-category-tank-general = Общее
+
+rmc-vehicle-xeno-halt-others = { CAPITALIZE($mob) } вгрызается когтями в землю, закрепляясь на месте и останавливая { $vehicle } на ходу!
+rmc-vehicle-xeno-halt-self = Вы вгрызаетесь когтями в землю, останавливая { $vehicle } на ходу!
+rmc-vehicle-xeno-slow-others = { CAPITALIZE($mob) } вгрызается когтями в землю, замедляя движение { $vehicle }!
+rmc-vehicle-xeno-slow-self = Вы вгрызаетесь когтями в землю, замедляя движение { $vehicle }!
+rmc-vehicle-xeno-fortified-push-others = { CAPITALIZE($vehicle) } таранит укреплённого { $mob }, отталкивая его!
+rmc-vehicle-xeno-fortified-push-self = Вы не можете помешать { $vehicle } оттолкнуть вас, когда он таранит вас!
+rmc-vehicle-mob-ram-others = { CAPITALIZE($vehicle) } таранит { $mob }!
+rmc-vehicle-mob-ram-self = { CAPITALIZE($vehicle) } таранит вас! Прочь с дороги!

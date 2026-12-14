@@ -16,5 +16,9 @@
   - CMMessTech
   - CMWeYaresponder
   - CMFreePressResponder
+  # Stories-FaxResponder-Start
+  - CMProvostResponder
+  - CMCMBResponder
+  # Stories-FaxResponder-End
   departmentRadio: null
   headOfDepartment: null

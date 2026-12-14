@@ -63,6 +63,11 @@ public sealed partial class CMDistressSignalRuleSystem
         if (!InitializeXenoMap(rule.Value, comp))
             return;
 
+        // Stories-BlackMarketBalance-Start
+        _blackMarketBalance.BalanceColonyCash(rule.Value);
+        _blackMarketBalance.SpawnBlackMarketHackingDevices(rule.Value);
+        // Stories-BlackMarketBalance-End
+
         var roundInfoEnt = Spawn(null, MapCoordinates.Nullspace);
         var roundInfo = EnsureComp<RMCRoundInfoComponent>(roundInfoEnt);
         roundInfo.OperationName = OperationName ?? string.Empty;
