@@ -171,7 +171,7 @@ cm-xeno-paralyzing-slash-immune = { $target } невосприимчив к не
 # Crippling Strike
 cm-xeno-crippling-strike-activate = Следующий удар будет нанесен нейротоксином!
 cm-xeno-crippling-strike-expire = Вы слишком долго ждали, ваш слэш больше не будет наносить нейротоксин!
-cm-xeno-crippling-strike-hit = Мы значительно усиливаем нашу атаку, замедляя { THE($target) }!
+cm-xeno-crippling-strike-hit = Мы значительно усиливаем нашу атаку, замедляя { $target }!
 
 # Pheromones
 rmc-xeno-pheromones-help =
