@@ -1,0 +1,68 @@
+- type: entity
+  id: STSnowDrift
+  name: snowdrift
+  description: A thick layer of snow that slows movement and prevents xenomorph weeds from spreading.
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wall
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        layer:
+        - SlipLayer
+        mask:
+        - ItemMask
+        density: 1000
+        hard: false
+  - type: Clickable
+  - type: BlockWeeds
+  - type: FloorOccluder
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepSnow
+  - type: SnowDrift
+  - type: Sprite
+    sprite: _Stories/Structures/Environment/snow.rsi
+    drawdepth: FloorTiles
+    layers:
+    - state: snow0
+  - type: IconSmooth
+    key: stories_snow
+    additionalKeys:
+    - walls
+    - xeno_structure
+    base: snow_dir
+    mode: CardinalFlags
+  - type: CMIconSmooth
+    smooth: true
+  - type: IconSmoothRandom
+    overrides:
+    - snow_dir15
+  - type: RandomSprite
+    available:
+    - 0:
+        snow0: ""
+    - 0:
+        snow1: ""
+    - 0:
+        snow2: ""
+    - 0:
+        snow3: ""
+    - 0:
+        snow4: ""
+    - 0:
+        snow5: ""
+    - 0:
+        snow6: ""
+    - 0:
+        snow7: ""
+  - type: XenoChargeDontHit

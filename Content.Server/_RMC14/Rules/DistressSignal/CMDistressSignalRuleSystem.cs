@@ -6,6 +6,7 @@ using Content.Server._RMC14.Power;
 using Content.Server._RMC14.Stations;
 using Content.Server._RMC14.Xenonids.Hive;
 using Content.Server._Stories.BlackMarket;
+using Content.Server._Stories.Snowfall;
 using Content.Server._Stories.ZLevels.Core;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
@@ -162,6 +163,7 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
     [Dependency] private SharedXenoConstructionSystem _xenoConstruction = default!;
     [Dependency] private SharedRoleSystem _roles = default!;
     [Dependency] private LarvaQueueSystem _larvaQueue = default!;
+    [Dependency] private SnowfallSystem _snowfall = default!; // Stories-Snowfall
     [Dependency] private PvsOverrideSystem _pvs = default!;
     [Dependency] private BlackMarketBalanceSystem _blackMarketBalance = default!; // Stories-BlackMarketBalance
 

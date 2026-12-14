@@ -3,6 +3,19 @@
   sprite:
     sprite: /Textures/Effects/weather.rsi
     state: ashfall
+  # Stories-Snowfall-Start
+  parallaxLayers:
+  - sprite: /Textures/_Stories/Parallaxes/ash_flakes.png
+    scrolling: -0.9, -1.6
+    scale: 0.55
+    slowness: 0.03
+    color: "#D8D4D0CC"
+  - sprite: /Textures/_Stories/Parallaxes/ash_flakes.png
+    scrolling: -1.4, -2.4
+    scale: 0.69
+    slowness: 0.06
+    color: "#ECE6E0CC"
+  # Stories-Snowfall-End
   sound:
     path: /Audio/Effects/Weather/snowstorm_weak.ogg
     params:
@@ -14,6 +27,14 @@
   sprite:
     sprite: /Textures/Effects/weather.rsi
     state: ashfall_light
+  # Stories-Snowfall-Start
+  parallaxLayers:
+  - sprite: /Textures/_Stories/Parallaxes/ash_flakes.png
+    scrolling: -0.6, -1.2
+    scale: 0.55
+    slowness: 0.03
+    color: "#D8D4D088"
+  # Stories-Snowfall-End
   sound:
     path: /Audio/Effects/Weather/snowstorm_weak.ogg
     params:
@@ -25,6 +46,25 @@
   sprite:
     sprite: /Textures/Effects/weather.rsi
     state: ashfall_heavy
+  # Stories-Snowfall-Start
+  parallaxLayers:
+  - sprite: /Textures/_Stories/Parallaxes/blizzard_gust.png
+    scrolling: -2.4, -1.5
+    scale: 0.85
+    slowness: 0.02
+    color: "#68626099"
+    indoorAlphaMultiplier: 0.12
+  - sprite: /Textures/_Stories/Parallaxes/ash_flakes.png
+    scrolling: -1.6, -2.6
+    scale: 0.55
+    slowness: 0.04
+    color: "#E0DAD4DD"
+  - sprite: /Textures/_Stories/Parallaxes/ash_flakes.png
+    scrolling: -2.4, -3.6
+    scale: 0.72
+    slowness: 0.07
+    color: "#F0EAE4EE"
+  # Stories-Snowfall-End
   sound:
     path: /Audio/Effects/Weather/snowstorm.ogg
     params:
@@ -36,6 +76,20 @@
   sprite:
     sprite: /Textures/Effects/weather.rsi
     state: fallout
+  # Stories-Snowfall-Start
+  parallaxLayers:
+  - sprite: /Textures/_Stories/Parallaxes/blizzard_gust.png
+    scrolling: -1.6, -1.0
+    scale: 0.90
+    slowness: 0.02
+    color: "#A8C86888"
+    indoorAlphaMultiplier: 0.12
+  - sprite: /Textures/_Stories/Parallaxes/ash_flakes.png
+    scrolling: -0.8, -1.5
+    scale: 0.55
+    slowness: 0.04
+    color: "#C4E088CC"
+  # Stories-Snowfall-End
   sound:
     path: /Audio/Effects/Weather/snowstorm_weak.ogg
     params:
@@ -47,6 +101,19 @@
   sprite:
     sprite: /Textures/Effects/weather.rsi
     state: hail
+  # Stories-Snowfall-Start
+  parallaxLayers:
+  - sprite: /Textures/_Stories/Parallaxes/rain_light.png
+    scrolling: -1.6, -5.5
+    scale: 0.55
+    slowness: 0.03
+    color: "#D0E8FFAA"
+  - sprite: /Textures/_Stories/Parallaxes/hail_stones.png
+    scrolling: -2.4, -7.8
+    scale: 0.63
+    slowness: 0.07
+    color: "#F0F8FFEE"
+  # Stories-Snowfall-End
   sound:
     path:
       /Audio/Effects/Weather/rain.ogg
@@ -59,6 +126,19 @@
   sprite:
     sprite: /Textures/Effects/weather.rsi
     state: rain
+  # Stories-Snowfall-Start
+  parallaxLayers:
+  - sprite: /Textures/_Stories/Parallaxes/rain_light.png
+    scrolling: -1.4, -5.0
+    scale: 0.55
+    slowness: 0.03
+    color: "#C8E0FFAA"
+  - sprite: /Textures/_Stories/Parallaxes/rain_heavy.png
+    scrolling: -2.0, -7.2
+    scale: 0.58
+    slowness: 0.06
+    color: "#DCEBFFAA"
+  # Stories-Snowfall-End
   sound:
     collection: Rain
     params:
@@ -76,6 +156,20 @@
   sprite:
     sprite: /Textures/Effects/weather.rsi
     state: sandstorm
+  # Stories-Snowfall-Start
+  parallaxLayers:
+  - sprite: /Textures/_Stories/Parallaxes/sand_dust.png
+    scrolling: -4.0, -1.3
+    scale: 0.80
+    slowness: 0.03
+    color: "#E8BC7ECC"
+    indoorAlphaMultiplier: 0.12
+  - sprite: /Textures/_Stories/Parallaxes/sand_streaks.png
+    scrolling: -6.2, -2.0
+    scale: 0.58
+    slowness: 0.06
+    color: "#F4CE98CC"
+  # Stories-Snowfall-End
   sound:
     path: /Audio/Effects/Weather/snowstorm_weak.ogg
     params:
@@ -87,6 +181,25 @@
   sprite:
     sprite: /Textures/Effects/weather.rsi
     state: sandstorm_heavy
+  # Stories-Snowfall-Start
+  parallaxLayers:
+  - sprite: /Textures/_Stories/Parallaxes/sand_dust.png
+    scrolling: -6.0, -1.8
+    scale: 0.90
+    slowness: 0.04
+    color: "#E5B472EE"
+    indoorAlphaMultiplier: 0.12
+  - sprite: /Textures/_Stories/Parallaxes/sand_streaks.png
+    scrolling: -8.6, -2.6
+    scale: 0.61
+    slowness: 0.07
+    color: "#F8D49CE6"
+  - sprite: /Textures/_Stories/Parallaxes/sand_rocks.png
+    scrolling: -10.5, -3.2
+    scale: 0.66
+    slowness: 0.08
+    color: "#FFFFFFFF"
+  # Stories-Snowfall-End
   sound:
     path: /Audio/Effects/Weather/snowstorm.ogg
     params:
@@ -98,6 +211,19 @@
   sprite:
     sprite: /Textures/Effects/weather.rsi
     state: snowfall_light
+  # Stories-Snowfall-Start
+  parallaxLayers:
+  - sprite: /Textures/_Stories/Parallaxes/snow_far.png
+    scrolling: -0.6, -1.1
+    scale: 0.55
+    slowness: 0.02
+    color: "#DCEBFF99"
+  - sprite: /Textures/_Stories/Parallaxes/snow_mid.png
+    scrolling: -1.0, -1.8
+    scale: 0.55
+    slowness: 0.04
+    color: "#E8F2FFBB"
+  # Stories-Snowfall-End
   sound:
     path: /Audio/Effects/Weather/snowstorm_weak.ogg
     params:
@@ -109,6 +235,24 @@
   sprite:
     sprite: /Textures/Effects/weather.rsi
     state: snowfall_med
+  # Stories-Snowfall-Start
+  parallaxLayers:
+  - sprite: /Textures/_Stories/Parallaxes/snow_far.png
+    scrolling: -1.2, -2.0
+    scale: 0.55
+    slowness: 0.02
+    color: "#DCEBFFBB"
+  - sprite: /Textures/_Stories/Parallaxes/snow_mid.png
+    scrolling: -2.0, -3.2
+    scale: 0.58
+    slowness: 0.05
+    color: "#EDF5FFDD"
+  - sprite: /Textures/_Stories/Parallaxes/snow_near.png
+    scrolling: -2.8, -4.4
+    scale: 0.63
+    slowness: 0.08
+    color: "#FFFFFFEE"
+  # Stories-Snowfall-End
   sound:
     path: /Audio/Effects/Weather/snowstorm_weak.ogg
     params:
@@ -120,6 +264,31 @@
   sprite:
     sprite: /Textures/Effects/weather.rsi
     state: snowfall_heavy
+  # Stories-Snowfall-Start
+  parallaxLayers:
+  - sprite: /Textures/_Stories/Parallaxes/blizzard_whiteout.png
+    scrolling: -4.8, -2.8
+    scale: 1.00
+    slowness: 0.03
+    color: "#E8F2FFDD"
+    indoorAlphaMultiplier: 0.12
+  - sprite: /Textures/_Stories/Parallaxes/blizzard_gust.png
+    scrolling: -3.4, -2.0
+    scale: 0.80
+    slowness: 0.04
+    color: "#D8E8FFCC"
+    indoorAlphaMultiplier: 0.12
+  - sprite: /Textures/_Stories/Parallaxes/blizzard_streaks.png
+    scrolling: -6.8, -5.0
+    scale: 0.63
+    slowness: 0.07
+    color: "#F4F9FFFF"
+  - sprite: /Textures/_Stories/Parallaxes/snow_near.png
+    scrolling: -8.2, -6.2
+    scale: 0.69
+    slowness: 0.08
+    color: "#FFFFFFFF"
+  # Stories-Snowfall-End
   sound:
     path: /Audio/Effects/Weather/snowstorm.ogg
     params:
@@ -131,6 +300,25 @@
   sprite:
     sprite: /Textures/Effects/weather.rsi
     state: storm
+  # Stories-Snowfall-Start
+  parallaxLayers:
+  - sprite: /Textures/_Stories/Parallaxes/rain_mist.png
+    scrolling: -2.4, -3.2
+    scale: 0.80
+    slowness: 0.02
+    color: "#9EB4CEAA"
+    indoorAlphaMultiplier: 0.12
+  - sprite: /Textures/_Stories/Parallaxes/rain_light.png
+    scrolling: -2.0, -6.5
+    scale: 0.55
+    slowness: 0.04
+    color: "#CDE2FFCC"
+  - sprite: /Textures/_Stories/Parallaxes/rain_heavy.png
+    scrolling: -3.2, -9.5
+    scale: 0.63
+    slowness: 0.07
+    color: "#E6F2FFEE"
+  # Stories-Snowfall-End
   sound:
     path: /Audio/Effects/Weather/rain_heavy.ogg
     params:

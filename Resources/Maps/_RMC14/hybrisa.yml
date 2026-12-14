@@ -19041,29 +19041,29 @@ entities:
     - type: RadiationGridResistance
     - type: RMCWeatherCycle
       weatherEvents:
-      - weatherType: RMCHybrisaRainLight
-        screenOverlay: Low
-        name: Hybrisa Light Rain
+      - weatherType: STWeatherSnow
+        screenOverlay: None
+        name: Snow
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
-        lightningChance: 0.04
+        duration: 600
+        displayName: rmc-weather-name-snow
+        cleansDecals: False
+      - weatherType: STWeatherSnowstorm
+        screenOverlay: High
+        name: Snowstorm
+        lightningSound: !type:SoundCollectionSpecifier
+          collection: RMCThunder
+        lightningEffects:
+        - RMCColorSequenceLightningSharpPeak
+        - RMCColorSequenceLightningFlicker
         fireSmotheringStrength: 1
-        duration: 900
-        displayName: rmc-weather-name-light-rain
-      - weatherType: RMCHybrisaRainVeryLight
-        screenOverlay: Low
-        name: Hybrisa Very Light Rain
-        lightningSound: !type:SoundCollectionSpecifier
-          collection: RMCThunder
-        lightningEffects:
-        - RMCColorSequenceLightningSharpPeak
-        - RMCColorSequenceLightningFlicker
-        lightningChance: 0.02
-        duration: 900
-        displayName: rmc-weather-name-very-light-rain
+        duration: 360
+        displayName: rmc-weather-name-snowstorm
+        cleansDecals: False
       warnTime: 60
       minTimeBetweenEvents: 720
       minTimeBetweenChecks: 0

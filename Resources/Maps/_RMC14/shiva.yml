@@ -145,8 +145,8 @@ entities:
       data: {}
     - type: RMCWeatherCycle
       weatherEvents:
-      - weatherType: RMCStrataClearsky
-        screenOverlay: Low
+      - weatherType: STWeatherSnow
+        screenOverlay: None
         name: Snow
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -156,8 +156,8 @@ entities:
         duration: 600
         displayName: rmc-weather-name-snow
         cleansDecals: False
-      - weatherType: RMCStrataSnowing
-        screenOverlay: Medium
+      - weatherType: STWeatherSnowstorm
+        screenOverlay: High
         name: Snowstorm
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
