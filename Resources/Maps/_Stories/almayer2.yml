@@ -4,7 +4,7 @@ meta:
   engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 12/15/2026 10:00:12
+  time: 12/15/2026 10:13:07
   entityCount: 14123
 maps:
 - 1
@@ -30312,7 +30312,8 @@ entities:
     components:
     - type: Transform
       parent: 1
-      pos: -125.5,13.5
+      pos: -125.5,13.3
+      anchored: False
     - type: FaxMachine
       name: Офис Главы ВП
   - uid: 2387
@@ -39713,9 +39714,7 @@ entities:
     components:
     - type: Transform
       parent: 1
-      pos: -54.123272,-9.456843
-    - type: Physics
-      bodyType: Dynamic
+      pos: -54.5,-9.5
   - uid: 4057
     components:
     - type: Transform
@@ -60229,7 +60228,8 @@ entities:
     components:
     - type: Transform
       parent: 1
-      pos: -18.5,-19.5
+      pos: -18.5,-19.9
+      anchored: False
 - proto: ColMarTechIntelEquipment
   entities:
   - uid: 8043
@@ -60367,14 +60367,16 @@ entities:
     components:
     - type: Transform
       parent: 1
-      pos: -8.5,-20.5
+      pos: -8.5,-20.8
+      anchored: False
 - proto: ColMarTechWardrobeExecutiveBodyguard
   entities:
   - uid: 8066
     components:
     - type: Transform
       parent: 1
-      pos: -19.5,-19.5
+      pos: -19.5,-19.9
+      anchored: False
 - proto: DisposalBend
   entities:
   - uid: 8067
@@ -73020,7 +73022,7 @@ entities:
       pos: 0.5,-10.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -232174.89
+      secondsUntilStateChange: -232523.98
   - uid: 10230
     components:
     - type: MetaData
