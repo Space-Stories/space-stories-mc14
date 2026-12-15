@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared._Stories.Hunter.Bracer;
 using Content.Shared._Stories.Hunter.CannonPack.Components;
+using Content.Shared._Stories.Hunter.Marking.Components;
 using Content.Shared.Actions;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Hands.Components;
@@ -43,13 +44,10 @@ public sealed partial class CannonPackSystem
             _popup.PopupEntity(Loc.GetString("st-cannonpack-already-deployed"), user, user);
             return;
         }
-        if (_net.IsServer && HasComp<ActorComponent>(user))
+        if (_net.IsServer && HasComp<ActorComponent>(user) && !HasComp<HunterComponent>(user))
         {
-            if (CompOrNull<MetaDataComponent>(user)?.EntityPrototype?.ID != "STMobHunter")
-            {
-                PunishHumanUser(user, pack);
-                return;
-            }
+            PunishHumanUser(user, pack);
+            return;
         }
         if (!TryDrainPower(user, pack, packComp.DeployCost))
             return;
@@ -148,7 +146,7 @@ public sealed partial class CannonPackSystem
         var cannonsToRetract = new List<EntityUid>();
         foreach (var held in _hands.EnumerateHeld(user))
         {
-            if (TryComp<DualPlasmaCannonComponent>(held, out var cannonComp)
+            if (!TerminatingOrDeleted(held) && TryComp<DualPlasmaCannonComponent>(held, out var cannonComp)
                 && GetEntity(cannonComp.Pack) == packUid)
             {
                 cannonsToRetract.Add(held);
@@ -181,10 +179,11 @@ public sealed partial class CannonPackSystem
             }
             else
             {
-                EnsureComp<UnremoveableComponent>(firstCannon);
-                foreach (var cannon in cannonsToRetract.Skip(1))
-                    if (Exists(cannon))
+                foreach (var cannon in cannonsToRetract)
+                {
+                    if (!TerminatingOrDeleted(cannon))
                         EnsureComp<UnremoveableComponent>(cannon);
+                }
             }
         }
         finally
@@ -196,7 +195,7 @@ public sealed partial class CannonPackSystem
     private void OnCannonDropped(Entity<DualPlasmaCannonComponent> ent, ref DroppedEvent args)
     {
         var packUid = GetEntity(ent.Comp.Pack);
-        if (!packUid.HasValue)
+        if (!packUid.HasValue || TerminatingOrDeleted(packUid.Value))
             return;
         if (!TryComp<CannonPackComponent>(packUid.Value, out var packComp))
             return;
@@ -228,11 +227,24 @@ public sealed partial class CannonPackSystem
 
     private void OnPackUnequipped(Entity<CannonPackComponent> ent, ref GotUnequippedEvent args)
     {
-        if (args.Slot == "back" && _net.IsServer)
+        var wearer = args.Equipee;
+        if (_net.IsClient || args.Slot != "back" || TerminatingOrDeleted(wearer))
+            return;
+
+        if (TerminatingOrDeleted(ent))
         {
-            if (ent.Comp.CannonsDeployed)
-                RetractDualPlasmaCannons(args.Equipee, ent);
-            _alerts.ClearAlert(args.Equipee, ent.Comp.PackPowerAlert);
+            foreach (var held in _hands.EnumerateHeld(wearer))
+            {
+                if (!TerminatingOrDeleted(held) && TryComp<DualPlasmaCannonComponent>(held, out var cannon)
+                    && GetEntity(cannon.Pack) == ent.Owner)
+                    QueueDel(held);
+            }
         }
+        else if (ent.Comp.CannonsDeployed)
+        {
+            RetractDualPlasmaCannons(wearer, ent);
+        }
+
+        _alerts.ClearAlert(wearer, ent.Comp.PackPowerAlert);
     }
 }

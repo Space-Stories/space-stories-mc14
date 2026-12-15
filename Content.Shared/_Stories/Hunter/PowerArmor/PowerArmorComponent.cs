@@ -1,4 +1,3 @@
-using Content.Shared.Actions;
 using Content.Shared.Alert;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
@@ -23,7 +22,6 @@ public sealed partial class PowerArmorComponent : Component
     [DataField]
     public float ApBoostTickInterval = 2f;
 
-    [DataField] [AutoNetworkedField]
     public float ApBoostTickTimer;
 
     [DataField]

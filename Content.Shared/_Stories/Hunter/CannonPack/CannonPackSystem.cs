@@ -47,7 +47,6 @@ public sealed partial class CannonPackSystem : EntitySystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
@@ -56,12 +55,12 @@ public sealed partial class CannonPackSystem : EntitySystem
         base.Initialize();
         InitializePower();
         InitializeDeployRetract();
-        InitializeShooting();
 
         SubscribeLocalEvent<CannonPackComponent, ToggleDualPlasmaCannonsEvent>(OnToggleDualPlasmaCannons);
         SubscribeLocalEvent<DualPlasmaCannonComponent, DroppedEvent>(OnCannonDropped);
         SubscribeLocalEvent<DualPlasmaCannonComponent, AttemptShootEvent>(OnCannonAttemptShoot);
         SubscribeLocalEvent<DualPlasmaCannonComponent, TakeAmmoEvent>(OnCannonTakeAmmo);
+        SubscribeLocalEvent<DualPlasmaCannonComponent, GetAmmoCountEvent>(OnCannonAmmoCount);
         SubscribeLocalEvent<CannonPackComponent, GetItemActionsEvent>(OnGetActions);
         SubscribeLocalEvent<CannonPackComponent, GotEquippedEvent>(OnPackEquipped);
         SubscribeLocalEvent<CannonPackComponent, GotUnequippedEvent>(OnPackUnequipped);
