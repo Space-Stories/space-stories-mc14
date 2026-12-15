@@ -25,6 +25,9 @@ public sealed partial class OrdnanceCasingComponent : Component
     [DataField, AutoNetworkedField]
     public string TriggerSlotId = "ordnance_trigger_slot";
 
+    [DataField]
+    public List<string> AdditionalTriggerSlotIds = new();
+
     [DataField, AutoNetworkedField]
     public string BeakerSlot1Id = "beaker_1";
 
