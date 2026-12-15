@@ -1,8 +1,4 @@
-using Content.Shared._Stories.Hunter.Bracer;
 using Content.Shared._Stories.Hunter.CannonPack.Components;
-using Content.Shared.Alert;
-using Content.Shared.Popups;
-using Content.Shared.Rounding;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
@@ -11,83 +7,66 @@ namespace Content.Shared._Stories.Hunter.CannonPack;
 
 public sealed partial class CannonPackSystem
 {
-    private void InitializeShooting() { }
-
     private void OnCannonAttemptShoot(Entity<DualPlasmaCannonComponent> ent, ref AttemptShootEvent args)
     {
-        var packUid = GetEntity(ent.Comp.Pack);
-        if (!packUid.HasValue || !TryComp<CannonPackComponent>(packUid.Value, out var packComp))
-        {
-            args.Cancelled = true;
+        if (TryGetFiringPack(ent, args.User, out _))
             return;
-        }
-        if (!packComp.CannonsDeployed)
-        {
-            args.Cancelled = true;
-            _popup.PopupClient(Loc.GetString("st-cannonpack-not-deployed"), args.User, args.User, PopupType.SmallCaution);
-            return;
-        }
-        var packXform = Transform(packUid.Value);
-        var wearer = packXform.ParentUid;
-        if (!wearer.IsValid() || wearer != args.User)
-            args.Cancelled = true;
+
+        args.Cancelled = true;
+        args.Message = Loc.GetString("st-cannonpack-not-deployed");
     }
 
     private void OnCannonTakeAmmo(Entity<DualPlasmaCannonComponent> ent, ref TakeAmmoEvent args)
     {
-        var packUid = GetEntity(ent.Comp.Pack);
-        if (!packUid.HasValue || args.User is not { } user)
-            return;
-        if (!TryComp<CannonPackComponent>(packUid.Value, out var packComp))
-        {
-            args.Reason = Loc.GetString("st-cannonpack-no-power");
-            return;
-        }
-        if (!packComp.CannonsDeployed)
+        if (args.User is not { } user || !TryGetFiringPack(ent, user, out var pack))
         {
             args.Reason = Loc.GetString("st-cannonpack-not-deployed");
             return;
         }
-        var costPerShot = packComp.ShotCost;
-        if (costPerShot <= 0)
+
+        if (args.Shots <= 0 || !TryComp<BasicEntityAmmoProviderComponent>(ent, out var ammoProvider))
             return;
 
-        // Check total energy needed for all cannons
-        var totalShots = args.Shots;
-        var totalCost = totalShots * costPerShot;
-        if (packComp.Charge < totalCost)
+        var cost = pack.Comp.ShotCost;
+        if (cost <= 0 || pack.Comp.Charge < args.Shots * cost)
         {
             args.Reason = Loc.GetString("st-cannonpack-no-power");
             return;
         }
 
-        // Drain charge only on server (client prediction doesn't drain)
-        if (_net.IsServer)
-        {
-            packComp.Charge -= totalCost;
-            Dirty(packUid.Value, packComp);
-        }
+        if (!TryDrainPower(user, pack, args.Shots * cost))
+            return;
 
-        // Spawn projectile manually (OnBasicEntityTakeAmmo skips dual plasma cannons)
-        // Both client and server spawn for prediction consistency
-        var ammoProvider = Comp<BasicEntityAmmoProviderComponent>(ent);
         for (var i = 0; i < args.Shots; i++)
         {
             var projectile = SpawnAttachedTo(ammoProvider.Proto, args.Coordinates);
             args.Ammo.Add((projectile, _gunSystem.EnsureShootable(projectile)));
         }
-        ammoProvider.Count--;
-        _appearance.SetData(ent.Owner, AmmoVisuals.HasAmmo, ammoProvider.Count != 0);
-        _appearance.SetData(ent.Owner, AmmoVisuals.AmmoCount, ammoProvider.Count ?? 0);
-        _appearance.SetData(ent.Owner, AmmoVisuals.AmmoMax, ammoProvider.Capacity ?? 0);
-        Dirty(ent, ammoProvider);
+    }
 
-        // Update power alert for wearer
-        var wearer = Transform(packUid.Value).ParentUid;
-        if (wearer.IsValid())
+    private void OnCannonAmmoCount(Entity<DualPlasmaCannonComponent> ent, ref GetAmmoCountEvent args)
+    {
+        var packUid = GetEntity(ent.Comp.Pack);
+        if (!TryComp<CannonPackComponent>(packUid, out var pack) || !pack.CannonsDeployed || pack.ShotCost <= 0)
+            return;
+
+        args.Capacity = (int) (pack.MaxCharge / pack.ShotCost);
+        args.Count = (int) (pack.Charge / pack.ShotCost);
+    }
+
+    private bool TryGetFiringPack(Entity<DualPlasmaCannonComponent> cannon, EntityUid user,
+        out Entity<CannonPackComponent> pack)
+    {
+        if (HasCannonPack(user, out var equipped)
+            && equipped.Value.Owner == GetEntity(cannon.Comp.Pack)
+            && equipped.Value.Comp.CannonsDeployed
+            && _hands.IsHolding(user, cannon))
         {
-            var severity = ContentHelpers.RoundToLevels(MathF.Max(0f, packComp.Charge), packComp.MaxCharge, 10);
-            _alerts.ShowAlert(wearer, packComp.PackPowerAlert, (short)severity);
+            pack = equipped.Value;
+            return true;
         }
+
+        pack = default;
+        return false;
     }
 }

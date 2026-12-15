@@ -1,12 +1,8 @@
 using Content.Shared._RMC14.Rules;
 using Content.Shared._Stories.Hunter.Bracer.Components;
-using Content.Shared._Stories.Hunter.Marking;
-using Content.Shared._Stories.Hunter.Marking.Components;
 using Content.Shared.Database;
 using Content.Shared.Hands.Components;
-using Content.Shared.Mobs;
 using Content.Shared.NPC.Prototypes;
-using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Stories.Hunter.Bracer;
@@ -19,7 +15,6 @@ public sealed partial class BracerSystem
     {
         SubscribeLocalEvent<HunterBracerComponent, RequestSelfDestructEvent>(OnRequestSelfDestruct);
         SubscribeLocalEvent<BracerSelfDestructingComponent, ComponentRemove>(OnSelfDestructComponentRemove);
-        SubscribeLocalEvent<HunterBracerComponent, MobStateChangedEvent>(OnHunterMobStateChanged);
     }
 
     private void OnRequestSelfDestruct(Entity<HunterBracerComponent> ent, ref RequestSelfDestructEvent args)
@@ -124,34 +119,14 @@ public sealed partial class BracerSystem
         _audio.Stop(ent.Comp.CountdownSoundStream);
     }
 
-    private void OnHunterMobStateChanged(Entity<HunterBracerComponent> ent, ref MobStateChangedEvent args)
+    internal void HandleWearerDeath(EntityUid wearer)
     {
-        if (_net.IsClient)
+        if (_net.IsClient || !IsHunterWithBracer(wearer, out var equipped) || !equipped.Value.Comp.DeathExplosion)
             return;
 
-        if (args.NewMobState != MobState.Dead)
-            return;
-
-        var bracerWearer = Transform(ent.Owner).ParentUid;
-        if (!bracerWearer.IsValid())
-            return;
-
-        if (CompOrNull<MetaDataComponent>(bracerWearer)?.EntityPrototype?.ID == "STMobHunter")
-        {
-            if (_inventory.TryGetSlotEntity(bracerWearer, "gloves", out var gloves) && gloves.HasValue && Exists(gloves.Value))
-            {
-                if (TryComp<HunterBracerComponent>(gloves.Value, out var gloveBracer) && gloveBracer.DeathExplosion)
-                {
-                    Explode(gloves.Value, gloveBracer);
-                }
-            }
-            return;
-        }
-
-        if (ent.Comp.DeathExplosion)
-        {
-            Explode(ent.Owner, ent.Comp);
-        }
+        var bracer = equipped.Value;
+        RemComp<BracerSelfDestructingComponent>(bracer);
+        Explode(bracer, bracer.Comp);
     }
 
     private void UpdateSelfDestruct()
@@ -173,7 +148,7 @@ public sealed partial class BracerSystem
     private void Explode(EntityUid bracerUid, HunterBracerComponent bracer)
     {
         var xform = Transform(bracerUid);
-        var coords = xform.Coordinates;
+        var coords = _transform.GetMapCoordinates(bracerUid);
         var wearer = xform.ParentUid;
         var mapUid = xform.MapUid;
 
