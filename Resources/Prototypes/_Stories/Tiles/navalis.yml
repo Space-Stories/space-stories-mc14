@@ -17,7 +17,7 @@
   parent: RMCFloorPlatingNoBuild
   id: STFloorCatwalkHybrisa
   name: st-tiles-catwalk-hybrisa
-  sprite: /Textures/_RMC14/Structures/catwalk.rsi/solidgrate1.png
+  sprite: /Textures/_Stories/Tiles/Navalis/catwalk_grate.png
   transparent: true
   isSubfloor: false
   weather: true
