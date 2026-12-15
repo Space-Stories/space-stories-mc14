@@ -552,7 +552,7 @@ public sealed partial class XenoProjectileSystem : EntitySystem
                 }
                 else if (!lookUp && _zLevels.TryMapDown(originMapUid, out var mapBelow))
                 {
-                    if (_zLevels.IsTileTransparentOrEmpty(originMapUid, targetMap.Position))
+                    if (_zLevels.IsTileOpenDrop(originMapUid, targetMap.Position))
                     {
                         zOffset = -1;
                         targetMapUid = mapBelow.Owner;
@@ -563,7 +563,7 @@ public sealed partial class XenoProjectileSystem : EntitySystem
                         for (var step = 1; step <= 3; step++)
                         {
                             var checkPos = origin.Position + flightDir * step;
-                            if (_zLevels.IsTileTransparentOrEmpty(originMapUid, checkPos))
+                            if (_zLevels.IsTileOpenDrop(originMapUid, checkPos))
                             {
                                 zOffset = -1;
                                 targetMapUid = mapBelow.Owner;

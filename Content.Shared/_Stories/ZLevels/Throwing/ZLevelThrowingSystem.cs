@@ -48,7 +48,7 @@ public sealed partial class ZLevelThrowingSystem : EntitySystem
         {
             var userWorldPos = _transform.GetWorldPosition(userXform);
             // Only drop the thrown item immediately if the thrower is standing over an opening or chasm
-            if (_zLevels.IsTileTransparentOrEmpty(mapUid, userWorldPos))
+            if (_zLevels.IsTileOpenDrop(mapUid, userWorldPos))
             {
                 _zLevels.TryMoveDown(args.Thrown);
             }

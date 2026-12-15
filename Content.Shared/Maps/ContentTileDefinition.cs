@@ -126,6 +126,9 @@ namespace Content.Shared.Maps
         [DataField]
         public bool BlocksWeather = true;
 
+        [DataField]
+        public bool BlocksZDrop;
+
         /// <summary>
         /// Whether this tile is a sloped roof that causes entities to slide down in the direction of the slope.
         /// </summary>

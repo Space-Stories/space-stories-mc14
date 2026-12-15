@@ -19,6 +19,7 @@
   name: st-tiles-catwalk-hybrisa
   sprite: /Textures/_Stories/Tiles/Navalis/catwalk_grate.png
   transparent: true
+  blocksZDrop: true
   isSubfloor: false
   weather: true
 
@@ -28,6 +29,7 @@
   name: st-tiles-catwalk-hybrisa
   sprite: /Textures/_Stories/Tiles/Navalis/catwalk_grate_alt.png
   transparent: true
+  blocksZDrop: true
   isSubfloor: false
   weather: true
 
@@ -37,6 +39,7 @@
   name: st-tiles-catwalk-prison-dark
   sprite: /Textures/_Stories/Tiles/Navalis/prison_catwalk_dark.png
   transparent: true
+  blocksZDrop: true
   isSubfloor: false
   weather: true
 

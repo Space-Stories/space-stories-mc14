@@ -196,7 +196,7 @@ namespace Content.Client.Gameplay
                 }
 
                 // If no entity on current map, check if tile is open/empty/transparent, and check map below
-                if (zLevels.TryMapDown(playerMapUid, out var mapBelow) && zLevels.IsTileTransparentOrEmpty(playerMapUid, coordinates.Position) && mapQuery.TryComp(mapBelow.Owner, out var mapCompBelow))
+                if (zLevels.TryMapDown(playerMapUid, out var mapBelow) && zLevels.IsTileOpenDrop(playerMapUid, coordinates.Position) && mapQuery.TryComp(mapBelow.Owner, out var mapCompBelow))
                 {
                     var lowerEntities = QueryClickableEntitiesForMap(mapCompBelow.MapId, coordinates.Position, eye, excludeFaded, ignoreInteractionTransparency, spriteTree, clickQuery, clickables);
                     if (lowerEntities.Count > 0)
