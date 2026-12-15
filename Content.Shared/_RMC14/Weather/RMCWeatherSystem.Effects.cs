@@ -54,10 +54,13 @@ public sealed partial class RMCWeatherSystem
         for (var count = 0; count < GameplayBatchSize && work.Gameplay.TryDequeue(out var job); count++)
         {
             var (uid, effect) = job;
+            // Stories-ZLevels-Start
+            var entMapId = Transform(uid).MapID;
             if (TerminatingOrDeleted(uid) ||
                 Paused(uid) ||
-                Transform(uid).MapID != mapId ||
-                !IsWeatherExposed(uid, mapId))
+                !IsSameMapOrZNetwork(entMapId, mapId) ||
+                !IsWeatherExposed(uid, entMapId))
+            // Stories-ZLevels-End
             {
                 continue;
             }

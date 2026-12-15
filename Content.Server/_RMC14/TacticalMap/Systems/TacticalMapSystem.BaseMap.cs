@@ -190,7 +190,7 @@ public sealed partial class TacticalMapSystem
         TacticalMapSystem system,
         CancellationToken cancellation) : Job<bool>(JobTime, cancellation)
     {
-        private const int TilesPerTimeCheck = 64;
+        private const int TilesPerTimeCheck = 512; // Stories-TacticalMapZLevels
 
         private readonly Dictionary<Vector2i, BakeChunk> _chunks = new();
 

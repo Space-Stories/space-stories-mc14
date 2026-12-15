@@ -16,3 +16,6 @@ rmc-black-market-clf-super-trap = It's full of armed mines! RUN!
 
 rmc-black-market-nailgun-kit = Nailgun with holster
 rmc-black-market-nailgun-kit-description = Includes a loaded nailgun, a holster, and two spare magazines.
+
+rmc-requisitions-black-market-stock = In stock: { $amount }
+rmc-requisitions-black-market-insufficient-stock = Not enough items in stock.

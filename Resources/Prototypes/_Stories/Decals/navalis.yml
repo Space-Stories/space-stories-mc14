@@ -1,0 +1,34 @@
+- type: decal
+  parent: CMDecalBase
+  id: STDecalWeYaHugeLogo
+  sprite:
+    sprite: _Stories/Decals/we-ya_huge_logo.rsi
+    state: wy_huge_logo
+
+- type: decal
+  parent: CMDecalBase
+  id: STDecalDirt
+  sprite:
+    sprite: _Stories/Decals/navalis_effects.rsi
+    state: dirt
+
+- type: decal
+  parent: CMDecalBase
+  id: STDecalShards
+  sprite:
+    sprite: _Stories/Decals/navalis_effects.rsi
+    state: shards
+
+- type: decal
+  parent: CMDecalBase
+  id: STDecalScorch
+  sprite:
+    sprite: _Stories/Decals/navalis_effects.rsi
+    state: scorch
+
+- type: decal
+  parent: CMDecalBase
+  id: STDecalLightScorch
+  sprite:
+    sprite: _Stories/Decals/navalis_effects.rsi
+    state: light_scorch

@@ -460,6 +460,10 @@ public sealed partial class QueenEyeSystem : EntitySystem
         _singleTiles.Clear();
         _job.Grid = (grid.Owner, grid.Comp2);
         _job.VisibleTiles = _singleTiles;
+        // Stories-QueenEyePerf-Start
+        _job.InvMatrix = _transform.GetInvWorldMatrix(grid);
+        _job.LocalViewportBounds = localBounds;
+        // Stories-QueenEyePerf-End
         _parallel.ProcessNow(_job, _job.Data.Count);
 
         return _job.VisibleTiles.Contains(tile);

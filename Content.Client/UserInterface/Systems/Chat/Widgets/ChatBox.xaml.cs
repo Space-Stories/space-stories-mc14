@@ -28,6 +28,7 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
 
     private readonly ISawmill _sawmill;
     private readonly ChatUIController _controller;
+    private readonly Button? _scrollDownButton; // Stories-ChatScrollDown
 
     public bool Main { get; set; }
 
@@ -56,6 +57,7 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         _controller.MessageAdded += OnMessageAdded;
         _controller.HighlightsUpdated += OnHighlightsUpdated;
         _controller.RegisterChat(this);
+        _scrollDownButton = Contents.Children.OfType<Button>().FirstOrDefault(); // Stories-ChatScrollDown
     }
 
     private void OnTextEntered(LineEditEventArgs args)
@@ -171,7 +173,10 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         // RMC14
         formatted = FilterProblematicTags(formatted);
         if (_entManager.SystemOrNull<RMCChatSystem>()?.TryRepetition(this, Contents, formatted, sender, unwrapped, channel, repeatCheckSender, languageIcon) ?? false)
+        {
+            _scrollDownButton?.SetPositionLast(); // Stories-ChatScrollDown
             return;
+        }
 
         var childCount = Contents.ChildCount; // RMC14
         Contents.AddMessage(formatted, tagsAllowed: null);
@@ -179,6 +184,8 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         // RMC14
         if (RepeatQueue.Count > 0 && RepeatQueue.Last().Index == Contents.EntryCount - 1)
             RepeatQueue.Last().TagControls = Contents.Children.Skip(childCount).ToList();
+
+        _scrollDownButton?.SetPositionLast(); // Stories-ChatScrollDown
     }
 
     // RMC14

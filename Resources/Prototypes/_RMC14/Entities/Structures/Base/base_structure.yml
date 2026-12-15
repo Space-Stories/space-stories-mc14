@@ -255,7 +255,7 @@
     key: walls
   - type: Occluder
     enabled: false
-  - type: Airtight
+  # - type: Airtight # Stories-ZLevels
   - type: Fixtures
     fixtures:
       fix1:

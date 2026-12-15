@@ -3,7 +3,6 @@ using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._RMC14.Pulling;
 using Content.Shared._RMC14.Sprite;
 using Content.Shared._RMC14.Xenonids;
-using Content.Shared._Stories.Synth; // Stories-SynthGrip
 using Content.Shared._Stories.ZLevels.Pulling;
 using Content.Shared.ActionBlocker;
 using Content.Shared.DoAfter;
@@ -281,11 +280,6 @@ public sealed partial class FiremanCarrySystem : EntitySystem
 
         if (!ent.Comp.BeingCarried && !IsBeingAggressivelyGrabbed(ent))
             return;
-
-        // Stories-SynthGrip-Start
-        if (HasComp<STSynthGrippedComponent>(ent))
-            return;
-        // Stories-SynthGrip-End
 
         var ev = new BreakFiremanCarryDoAfterEvent();
         var doAfter = new DoAfterArgs(EntityManager, ent, ent.Comp.Delay, ev, ent);

@@ -39,7 +39,7 @@ public sealed class RMCPlanetServerSystem : EntitySystem
         var planetNetwork = _zLevels.CreateMapNetwork();
         var dict = new Dictionary<EntityUid, int> { { args.MapUid, 0 } };
 
-        var depth = -planetComp.MapsBelow.Count;
+        var depth = -1;
         foreach (var mapBelow in planetComp.MapsBelow)
         {
             if (_mapLoader.TryLoadMap(mapBelow, out var mapEnt, out _, options) && mapEnt is { } map)
@@ -48,7 +48,7 @@ public sealed class RMCPlanetServerSystem : EntitySystem
                 EnsureComp<TacticalMapComponent>(map.Owner);
                 dict.Add(map.Owner, depth);
             }
-            depth++;
+            depth--;
         }
 
         depth = 1;

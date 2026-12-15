@@ -124,7 +124,9 @@ public sealed class RMCWeatherFullscreenOverlay : Overlay
             !_entity.HasComponent<MobStateComponent>(player) ||
             !_entity.TryGetComponent(player, out TransformComponent? playerXform) ||
             !_entity.TryGetComponent(player, out EyeComponent? eye) ||
-            args.Viewport.Eye != eye.Eye ||
+            // Stories-ZLevels-Start
+            (args.Viewport.Eye != eye.Eye && (args.Viewport.Eye is not Content.Client.Viewport.ScalingViewport.ZEye zEye || zEye.Depth != 0)) ||
+            // Stories-ZLevels-End
             playerXform.MapUid is not { } mapUid || // Stories-ZLevels
             playerXform.MapID != args.MapId)
         {

@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared._RMC14.PayloadDeployment.Components;
+using Content.Shared._RMC14.Sentry;
 using Content.Shared._RMC14.SupplyDrop;
 using Content.Shared.Coordinates;
 using Content.Shared.Popups;
@@ -73,18 +74,27 @@ public abstract partial class SharedRMCOrbitalDeploySystem : EntitySystem
             }
             // Stories-SentryDeploy-End
 
-            foreach (var defense in _entityLookup.GetEntitiesInRange(mapCoords, deployable.DefenseExclusionRange, LookupFlags.Uncontained))
+        foreach (var defense in _entityLookup.GetEntitiesInRange(mapCoords, deployable.DefenseExclusionRange, LookupFlags.Uncontained))
+        {
+            // Stories-SentryDeploy-Start
+            if (TryComp<SentryComponent>(defense, out var sentryComp))
             {
-                if (!Transform(defense).Anchored)
+                if (sentryComp.Mode != SentryMode.On)
                     continue;
-
-                if (!_whitelist.IsValid(blacklist, defense))
-                    continue;
-
-                var msg = Loc.GetString("rmc-sentry-too-close", ("defense", defense));
-                _popup.PopupPredictedCursor(msg, user, PopupType.SmallCaution);
-                return false;
             }
+            else if (!Transform(defense).Anchored)
+            {
+                continue;
+            }
+            // Stories-SentryDeploy-End
+
+            if (!_whitelist.IsValid(blacklist, defense))
+                continue;
+
+            var msg = Loc.GetString("rmc-sentry-too-close", ("defense", defense));
+            _popup.PopupPredictedCursor(msg, user, PopupType.SmallCaution);
+            return false;
+        }
         }
 
         var deploying = deployableEnt;
@@ -101,6 +111,14 @@ public abstract partial class SharedRMCOrbitalDeploySystem : EntitySystem
 
             deployable.RemainingDeployCount--;
             Dirty(deployableEnt, deployable);
+
+            // Stories-SentryDeploy-Start
+            if (_net.IsServer && deployable.RemainingDeployCount <= 0)
+            {
+                Container.Remove(deployableEnt, container);
+                QueueDel(deployableEnt);
+            }
+            // Stories-SentryDeploy-End
         }
 
         var landingDamage = deployable.LandingDamage;

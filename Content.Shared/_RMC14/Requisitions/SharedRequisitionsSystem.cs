@@ -166,6 +166,11 @@ public abstract partial class SharedRequisitionsSystem : EntitySystem
         computer.Comp.BlackMarketHeatWarning = !computer.Comp.RequestOnly && computer.Comp.BlackMarketUnlocked &&
             blackMarketStatus == RequisitionsBlackMarketStatus.Available && account != null &&
             account.BlackMarketHeat >= account.BlackMarketHeatWarningThreshold;
+        // Stories-BlackMarketStock-Start
+        computer.Comp.BlackMarketStock = computer.Comp.RequestOnly || account == null
+            ? new Dictionary<EntProtoId, int>()
+            : new Dictionary<EntProtoId, int>(account.BlackMarketStock);
+        // Stories-BlackMarketStock-End
         computer.Comp.PendingOrders = computer.Comp.RequestOnly ? new List<RequisitionsPendingOrder>() : pendingOrders;
         computer.Comp.Requests = computer.Comp.RequestOnly || account == null
             ? new List<RequisitionsRequest>()
@@ -314,6 +319,10 @@ public abstract partial class SharedRequisitionsSystem : EntitySystem
         {
             account.Requests.Clear();
             account.NextRequestNumber = 1;
+            // Stories-BlackMarketStock-Start
+            account.BlackMarketStockInitialized = false;
+            account.BlackMarketStock.Clear();
+            // Stories-BlackMarketStock-End
         }
         var computers = EntityQueryEnumerator<RequisitionsComputerComponent>();
         while (computers.MoveNext(out var uid, out var computer))
@@ -323,6 +332,7 @@ public abstract partial class SharedRequisitionsSystem : EntitySystem
             computer.OrderCount = 0;
             computer.InsertedRequests.Clear();
             computer.Stock.Clear();
+            computer.BlackMarketStock.Clear(); // Stories-BlackMarketStock
             Dirty(uid, computer);
         }
         var elevators = EntityQueryEnumerator<RequisitionsElevatorComponent>();

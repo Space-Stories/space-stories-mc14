@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA 3.0",
+  "copyright": "Taken from cmss13 at https://github.com/cmss13-devs/cmss13/blob/0dc289232a0b8223d5b54dd5520b68f62951b3b3/icons/obj/items/lighting.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "lightstick_red1"
+    },
+    {
+      "name": "lightstick_blue1"
+    }
+  ]
+}

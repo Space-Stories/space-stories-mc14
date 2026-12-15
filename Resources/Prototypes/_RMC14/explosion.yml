@@ -23,10 +23,12 @@
 - type: explosion
   id: RMCLTBCannon
   damagePerIntensity:
+    # Stories-TankLTB-Start
     types:
-      Blunt: 20
-      Heat: 20
-      Structural: 400
+      Blunt: 4.5
+      Heat: 4.5
+      Structural: 300
+    # Stories-TankLTB-End
   tileBreakChance: [0, 0.5, 1]
   tileBreakIntensity: [0, 8, 20]
   tileBreakRerollReduction: 20

@@ -118,12 +118,17 @@
       components:
       - Xeno
   - type: RMCDeployableEquipment
+    # Stories-SentryExclusion-Start
     placementRestrictions:
-    - radius: 0
+    - radius: 5
       blacklist:
         components:
         - WeaponMount
+    - radius: 2
+      blacklist:
+        components:
         - RMCDeployableEquipment
+    # Stories-SentryExclusion-End
 
 - type: entity
   parent: RMCBaseTesla

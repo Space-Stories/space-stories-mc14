@@ -150,3 +150,59 @@
       CMPaperBin30: CMPaperBin5
       CMPaperBin20: CMPaperBin5
       CMPaperBin10: CMPaperBin5
+
+- type: entity
+  id: STPlanetNavalis
+  name: Платформа Навалис
+  components:
+  - type: SnowfallPlanet
+    ignoredTileSubstrings:
+    - Ocean
+    - Water
+    - River
+    - Transparent
+    - Invisible
+  - type: RMCPlanetMapPrototype
+    map: /Maps/_Stories/navalis0.yml
+    mapsBelow:
+    - /Maps/_Stories/navalis-1.yml
+    - /Maps/_Stories/navalis-2.yml
+    mapsAbove:
+    - /Maps/_Stories/navalis1.yml
+    camouflage: Snow
+    announcements:
+    - text: st-announcement-planet-navalis
+    smallHostVariants:
+    - RMCMobSmallHostYiren
+    survivorJobs:
+    - RMCSyntheticColony: 1
+    - CMSurvivorEngineer: 4
+    - CMSurvivorDoctor: 3
+    - CMSurvivorSecurity: 2
+    - CMSurvivorCorporate: 2
+    - CMSurvivorScientist: 2
+    - CMSurvivor: -1
+    survivorJobVariants:
+      RMCSyntheticColony:
+      - STSyntheticColonyGeneral: 1
+      CMSurvivorCorporate:
+      - RMCSurvivorShivasCorporateLiaison: -1
+      CMSurvivorDoctor:
+      - RMCSurvivorShivasDoctor: -1
+      CMSurvivorEngineer:
+      - RMCSurvivorShivasEngineer: -1
+      CMSurvivorSecurity:
+      - RMCSurvivorShivasCMBDeputy: -1
+      - RMCSurvivorShivasILRCPeacekeeper: -1
+      CMSurvivorScientist:
+      - RMCSurvivorShivasResearcher: -1
+    replacements:
+      RMCWeaponMar50LMG: RMCSpawnerRandomGunRifleMed
+      RMCMagazineMar50LMG: null
+      RMCBoxShotgunIncendiaryBuckshot: RMCBoxShotgunBuckshot
+      RMCBoxShotgunIncendiary: RMCBoxShotgunBuckshot
+      CMShellShotgunIncendiaryBuckshot: CMShellShotgunBuckshot
+      CMShellShotgunIncendiary: CMShellShotgunBuckshot
+      CMPaperBin30: CMPaperBin5
+      CMPaperBin20: CMPaperBin5
+      CMPaperBin10: CMPaperBin5
