@@ -157,12 +157,11 @@
     head: STHelmetHunterEnforcer
     ears: STHeadsetHunterEnforcer
     gloves: STBracerHunterEnforcer
-    back: STDeviceEnforcerCannonPack
-    belt: STHunterPouch
+    back: STWeaponPlasmaRifle
+    belt: STHunterPouchFilledEnforcer
     pocket1: STPouchMediCompFilled
     pocket2: STPouchMediCompFilled
-  inhand:
-    - STWeaponDefoliator
+    suitstorage: STWeaponPlasmaCarbine
 
 - type: startingGear
   id: STHunterEnforcerGear
@@ -174,11 +173,10 @@
     ears: STHeadsetHunterEnforcer
     gloves: STBracerHunterEnforcer
     back: STDeviceEnforcerCannonPack
-    belt: STHunterPouch
+    belt: STHunterPouchFilledEnforcer
     pocket1: STPouchMediCompFilled
     pocket2: STPouchMediCompFilled
-  inhand:
-    - STWeaponDefoliator
+    suitstorage: STWeaponDefoliator
 
 - type: jobIcon
   parent: CMJobIconBase

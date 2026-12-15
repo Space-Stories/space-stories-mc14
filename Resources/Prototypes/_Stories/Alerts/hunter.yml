@@ -221,3 +221,13 @@
   description: alerts-bracer-power-desc
   minSeverity: 0
   maxSeverity: 9
+
+- type: alert
+  id: STPowerArmorApBoost
+  icons:
+  - sprite: /Textures/_Stories/Interface/Alerts/Energy/base.rsi
+    state: powerbar_empty
+  - sprite: /Textures/_Stories/Interface/Alerts/Energy/base.rsi
+    state: powerbar_full
+  name: alerts-power-armor-ap-boost-name
+  description: alerts-power-armor-ap-boost-desc
