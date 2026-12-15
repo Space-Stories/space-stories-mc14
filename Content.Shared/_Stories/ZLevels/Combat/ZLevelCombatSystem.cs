@@ -38,7 +38,7 @@ public sealed class ZLevelCombatSystem : EntitySystem
 
             if (traj.ZOffset < 0)
             {
-                if (distTraveled >= 0.2f && _zLevels.IsTileTransparentOrEmpty(currentMapUid, currentPos))
+                if (distTraveled >= 0.2f && _zLevels.IsTileOpenDrop(currentMapUid, currentPos))
                 {
                     if (_zLevels.TryMoveDown(uid))
                     {
@@ -111,6 +111,7 @@ public sealed class ZLevelCombatSystem : EntitySystem
 
         var targetMapUid = (EntityUid?) null;
         var zOffset = 0;
+        var sameLevelTarget = false;
         var lookUp = TryComp<ZLevelViewerComponent>(shooter, out var viewer) && viewer.LookUp;
 
         if (TryComp<TargetedProjectileComponent>(proj, out var targeted) &&
@@ -118,14 +119,21 @@ public sealed class ZLevelCombatSystem : EntitySystem
         {
             targetWorldPos = _transform.GetWorldPosition(targetUid);
             var tMapUid = Transform(targetUid).MapUid;
-            for (var offset = -2; offset <= 2; offset++)
+            if (tMapUid == shooterMapUid)
             {
-                if (offset == 0) continue;
-                if (_zLevels.TryMapOffset(shooterMapUid, offset, out var targetMap) && tMapUid == targetMap.Owner)
+                sameLevelTarget = true;
+            }
+            else
+            {
+                for (var offset = -2; offset <= 2; offset++)
                 {
-                    targetMapUid = targetMap.Owner;
-                    zOffset = offset;
-                    break;
+                    if (offset == 0) continue;
+                    if (_zLevels.TryMapOffset(shooterMapUid, offset, out var targetMap) && tMapUid == targetMap.Owner)
+                    {
+                        targetMapUid = targetMap.Owner;
+                        zOffset = offset;
+                        break;
+                    }
                 }
             }
         }
@@ -155,7 +163,7 @@ public sealed class ZLevelCombatSystem : EntitySystem
             }
         }
 
-        if (zOffset == 0 && !lookUp)
+        if (zOffset == 0 && !lookUp && !sameLevelTarget)
         {
             if (_zLevels.TryMapOffset(shooterMapUid, -1, out var mapBelow))
             {
@@ -163,14 +171,14 @@ public sealed class ZLevelCombatSystem : EntitySystem
                 for (var step = 1; step <= 3; step++)
                 {
                     var checkPos = shooterWorldPos + dir * step;
-                    if (_zLevels.IsTileTransparentOrEmpty(shooterMapUid, checkPos))
+                    if (_zLevels.IsTileOpenDrop(shooterMapUid, checkPos))
                     {
                         hasLedgeAhead = true;
                         break;
                     }
                 }
 
-                if (hasLedgeAhead || _zLevels.IsTileTransparentOrEmpty(shooterMapUid, targetWorldPos))
+                if (hasLedgeAhead || _zLevels.IsTileOpenDrop(shooterMapUid, targetWorldPos))
                 {
                     zOffset = -1;
                     targetMapUid = mapBelow.Owner;

@@ -12,6 +12,7 @@ using Content.Shared.Maps;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Popups;
+using Content.Shared.Tag;
 using JetBrains.Annotations;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
@@ -41,12 +42,14 @@ public abstract partial class SharedZLevelsSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly PullingSystem _pulling = default!;
     [Dependency] private readonly SharedRoofSystem _roof = default!;
+    [Dependency] private readonly TagSystem _tag = default!;
     [Dependency] private readonly ITileDefinitionManager _tileDef = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
 
     public static readonly ProtoId<AlertPrototype> LookUpAlert = "STZLayerLookUp";
+    private static readonly ProtoId<TagPrototype> CatwalkTag = "Catwalk";
 
     protected EntityQuery<ZPhysicsComponent> ZPhysicsQuery;
 

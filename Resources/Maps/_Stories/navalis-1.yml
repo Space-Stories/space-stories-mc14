@@ -711,174 +711,174 @@ entities:
       areas:
         100,-28: STAreaNavalisOutOfBounds
         100,-29: STAreaNavalisOutOfBounds
-        100,78: STAreaNavalisOutOfBounds
-        100,79: STAreaNavalisOutOfBounds
-        100,80: STAreaNavalisOutOfBounds
-        100,81: STAreaNavalisOutOfBounds
-        100,82: STAreaNavalisOutOfBounds
-        100,83: STAreaNavalisOutOfBounds
-        100,84: STAreaNavalisOutOfBounds
-        100,85: STAreaNavalisOutOfBounds
-        100,86: STAreaNavalisOutOfBounds
-        100,87: STAreaNavalisOutOfBounds
-        100,88: STAreaNavalisOutOfBounds
-        100,89: STAreaNavalisOutOfBounds
-        100,90: STAreaNavalisOutOfBounds
-        101,78: STAreaNavalisOutOfBounds
-        101,79: STAreaNavalisOutOfBounds
-        101,80: STAreaNavalisOutOfBounds
-        101,81: STAreaNavalisOutOfBounds
-        101,82: STAreaNavalisOutOfBounds
-        101,83: STAreaNavalisOutOfBounds
-        101,84: STAreaNavalisOutOfBounds
-        101,85: STAreaNavalisOutOfBounds
-        101,86: STAreaNavalisOutOfBounds
-        101,87: STAreaNavalisOutOfBounds
-        101,88: STAreaNavalisOutOfBounds
-        101,89: STAreaNavalisOutOfBounds
-        101,90: STAreaNavalisOutOfBounds
-        102,78: STAreaNavalisOutOfBounds
-        102,79: STAreaNavalisOutOfBounds
-        102,80: STAreaNavalisOutOfBounds
-        102,81: STAreaNavalisOutOfBounds
-        102,82: STAreaNavalisOutOfBounds
-        102,83: STAreaNavalisOutOfBounds
-        102,84: STAreaNavalisOutOfBounds
-        102,85: STAreaNavalisOutOfBounds
-        102,86: STAreaNavalisOutOfBounds
-        102,87: STAreaNavalisOutOfBounds
-        102,88: STAreaNavalisOutOfBounds
-        102,89: STAreaNavalisOutOfBounds
-        102,90: STAreaNavalisOutOfBounds
-        103,78: STAreaNavalisOutOfBounds
-        103,79: STAreaNavalisOutOfBounds
-        103,80: STAreaNavalisOutOfBounds
-        103,81: STAreaNavalisOutOfBounds
-        103,82: STAreaNavalisOutOfBounds
-        103,83: STAreaNavalisOutOfBounds
-        103,84: STAreaNavalisOutOfBounds
-        103,85: STAreaNavalisOutOfBounds
-        103,86: STAreaNavalisOutOfBounds
-        103,87: STAreaNavalisOutOfBounds
-        103,88: STAreaNavalisOutOfBounds
-        103,89: STAreaNavalisOutOfBounds
-        103,90: STAreaNavalisOutOfBounds
-        104,78: STAreaNavalisOutOfBounds
-        104,79: STAreaNavalisOutOfBounds
-        104,80: STAreaNavalisOutOfBounds
-        104,81: STAreaNavalisOutOfBounds
-        104,82: STAreaNavalisOutOfBounds
-        104,83: STAreaNavalisOutOfBounds
-        104,84: STAreaNavalisOutOfBounds
-        104,85: STAreaNavalisOutOfBounds
-        104,86: STAreaNavalisOutOfBounds
-        104,87: STAreaNavalisOutOfBounds
-        104,88: STAreaNavalisOutOfBounds
-        104,89: STAreaNavalisOutOfBounds
-        104,90: STAreaNavalisOutOfBounds
-        105,78: STAreaNavalisOutOfBounds
-        105,79: STAreaNavalisOutOfBounds
-        105,80: STAreaNavalisOutOfBounds
-        105,81: STAreaNavalisOutOfBounds
-        105,82: STAreaNavalisOutOfBounds
-        105,83: STAreaNavalisOutOfBounds
-        105,84: STAreaNavalisOutOfBounds
-        105,85: STAreaNavalisOutOfBounds
-        105,86: STAreaNavalisOutOfBounds
-        105,87: STAreaNavalisOutOfBounds
-        105,88: STAreaNavalisOutOfBounds
-        105,89: STAreaNavalisOutOfBounds
-        105,90: STAreaNavalisOutOfBounds
-        106,78: STAreaNavalisOutOfBounds
-        106,79: STAreaNavalisOutOfBounds
-        106,80: STAreaNavalisOutOfBounds
-        106,81: STAreaNavalisOutOfBounds
-        106,82: STAreaNavalisOutOfBounds
-        106,83: STAreaNavalisOutOfBounds
-        106,84: STAreaNavalisOutOfBounds
-        106,85: STAreaNavalisOutOfBounds
-        106,86: STAreaNavalisOutOfBounds
-        106,87: STAreaNavalisOutOfBounds
-        106,88: STAreaNavalisOutOfBounds
-        106,89: STAreaNavalisOutOfBounds
-        106,90: STAreaNavalisOutOfBounds
-        107,78: STAreaNavalisOutOfBounds
-        107,79: STAreaNavalisOutOfBounds
-        107,80: STAreaNavalisOutOfBounds
-        107,81: STAreaNavalisOutOfBounds
-        107,82: STAreaNavalisOutOfBounds
-        107,83: STAreaNavalisOutOfBounds
-        107,84: STAreaNavalisOutOfBounds
-        107,85: STAreaNavalisOutOfBounds
-        107,86: STAreaNavalisOutOfBounds
-        107,87: STAreaNavalisOutOfBounds
-        107,88: STAreaNavalisOutOfBounds
-        107,89: STAreaNavalisOutOfBounds
-        107,90: STAreaNavalisOutOfBounds
-        108,78: STAreaNavalisOutOfBounds
-        108,79: STAreaNavalisOutOfBounds
-        108,80: STAreaNavalisOutOfBounds
-        108,81: STAreaNavalisOutOfBounds
-        108,82: STAreaNavalisOutOfBounds
-        108,83: STAreaNavalisOutOfBounds
-        108,84: STAreaNavalisOutOfBounds
-        108,85: STAreaNavalisOutOfBounds
-        108,86: STAreaNavalisOutOfBounds
-        108,87: STAreaNavalisOutOfBounds
-        108,88: STAreaNavalisOutOfBounds
-        108,89: STAreaNavalisOutOfBounds
-        108,90: STAreaNavalisOutOfBounds
-        108,91: STAreaNavalisOutOfBounds
-        109,78: STAreaNavalisOutOfBounds
-        109,79: STAreaNavalisOutOfBounds
-        109,80: STAreaNavalisOutOfBounds
-        109,81: STAreaNavalisOutOfBounds
-        109,82: STAreaNavalisOutOfBounds
-        109,83: STAreaNavalisOutOfBounds
-        109,84: STAreaNavalisOutOfBounds
-        109,85: STAreaNavalisOutOfBounds
-        109,86: STAreaNavalisOutOfBounds
-        109,87: STAreaNavalisOutOfBounds
-        109,88: STAreaNavalisOutOfBounds
-        109,89: STAreaNavalisOutOfBounds
-        109,90: STAreaNavalisOutOfBounds
-        109,91: STAreaNavalisOutOfBounds
+        100,78: STAreaNavalisIceCavern
+        100,79: STAreaNavalisIceCavern
+        100,80: STAreaNavalisIceCavern
+        100,81: STAreaNavalisIceCavern
+        100,82: STAreaNavalisIceCavern
+        100,83: STAreaNavalisIceCavern
+        100,84: STAreaNavalisIceCavern
+        100,85: STAreaNavalisIceCavern
+        100,86: STAreaNavalisIceCavern
+        100,87: STAreaNavalisIceCavern
+        100,88: STAreaNavalisIceCavern
+        100,89: STAreaNavalisIceCavern
+        100,90: STAreaNavalisIceCavern
+        101,78: STAreaNavalisIceCavern
+        101,79: STAreaNavalisIceCavern
+        101,80: STAreaNavalisIceCavern
+        101,81: STAreaNavalisIceCavern
+        101,82: STAreaNavalisIceCavern
+        101,83: STAreaNavalisIceCavern
+        101,84: STAreaNavalisIceCavern
+        101,85: STAreaNavalisIceCavern
+        101,86: STAreaNavalisIceCavern
+        101,87: STAreaNavalisIceCavern
+        101,88: STAreaNavalisIceCavern
+        101,89: STAreaNavalisIceCavern
+        101,90: STAreaNavalisIceCavern
+        102,78: STAreaNavalisIceCavern
+        102,79: STAreaNavalisIceCavern
+        102,80: STAreaNavalisIceCavern
+        102,81: STAreaNavalisIceCavern
+        102,82: STAreaNavalisIceCavern
+        102,83: STAreaNavalisIceCavern
+        102,84: STAreaNavalisIceCavern
+        102,85: STAreaNavalisIceCavern
+        102,86: STAreaNavalisIceCavern
+        102,87: STAreaNavalisIceCavern
+        102,88: STAreaNavalisIceCavern
+        102,89: STAreaNavalisIceCavern
+        102,90: STAreaNavalisIceCavern
+        103,78: STAreaNavalisIceCavern
+        103,79: STAreaNavalisIceCavern
+        103,80: STAreaNavalisIceCavern
+        103,81: STAreaNavalisIceCavern
+        103,82: STAreaNavalisIceCavern
+        103,83: STAreaNavalisIceCavern
+        103,84: STAreaNavalisIceCavern
+        103,85: STAreaNavalisIceCavern
+        103,86: STAreaNavalisIceCavern
+        103,87: STAreaNavalisIceCavern
+        103,88: STAreaNavalisIceCavern
+        103,89: STAreaNavalisIceCavern
+        103,90: STAreaNavalisIceCavern
+        104,78: STAreaNavalisIceCavern
+        104,79: STAreaNavalisIceCavern
+        104,80: STAreaNavalisIceCavern
+        104,81: STAreaNavalisIceCavern
+        104,82: STAreaNavalisIceCavern
+        104,83: STAreaNavalisIceCavern
+        104,84: STAreaNavalisIceCavern
+        104,85: STAreaNavalisIceCavern
+        104,86: STAreaNavalisIceCavern
+        104,87: STAreaNavalisIceCavern
+        104,88: STAreaNavalisIceCavern
+        104,89: STAreaNavalisIceCavern
+        104,90: STAreaNavalisIceCavern
+        105,78: STAreaNavalisIceCavern
+        105,79: STAreaNavalisIceCavern
+        105,80: STAreaNavalisIceCavern
+        105,81: STAreaNavalisIceCavern
+        105,82: STAreaNavalisIceCavern
+        105,83: STAreaNavalisIceCavern
+        105,84: STAreaNavalisIceCavern
+        105,85: STAreaNavalisIceCavern
+        105,86: STAreaNavalisIceCavern
+        105,87: STAreaNavalisIceCavern
+        105,88: STAreaNavalisIceCavern
+        105,89: STAreaNavalisIceCavern
+        105,90: STAreaNavalisIceCavern
+        106,78: STAreaNavalisIceCavern
+        106,79: STAreaNavalisIceCavern
+        106,80: STAreaNavalisIceCavern
+        106,81: STAreaNavalisIceCavern
+        106,82: STAreaNavalisIceCavern
+        106,83: STAreaNavalisIceCavern
+        106,84: STAreaNavalisIceCavern
+        106,85: STAreaNavalisIceCavern
+        106,86: STAreaNavalisIceCavern
+        106,87: STAreaNavalisIceCavern
+        106,88: STAreaNavalisIceCavern
+        106,89: STAreaNavalisIceCavern
+        106,90: STAreaNavalisIceCavern
+        107,78: STAreaNavalisIceCavern
+        107,79: STAreaNavalisIceCavern
+        107,80: STAreaNavalisIceCavern
+        107,81: STAreaNavalisIceCavern
+        107,82: STAreaNavalisIceCavern
+        107,83: STAreaNavalisIceCavern
+        107,84: STAreaNavalisIceCavern
+        107,85: STAreaNavalisIceCavern
+        107,86: STAreaNavalisIceCavern
+        107,87: STAreaNavalisIceCavern
+        107,88: STAreaNavalisIceCavern
+        107,89: STAreaNavalisIceCavern
+        107,90: STAreaNavalisIceCavern
+        108,78: STAreaNavalisIceCavern
+        108,79: STAreaNavalisIceCavern
+        108,80: STAreaNavalisIceCavern
+        108,81: STAreaNavalisIceCavern
+        108,82: STAreaNavalisIceCavern
+        108,83: STAreaNavalisIceCavern
+        108,84: STAreaNavalisIceCavern
+        108,85: STAreaNavalisIceCavern
+        108,86: STAreaNavalisIceCavern
+        108,87: STAreaNavalisIceCavern
+        108,88: STAreaNavalisIceCavern
+        108,89: STAreaNavalisIceCavern
+        108,90: STAreaNavalisIceCavern
+        108,91: STAreaNavalisIceCavern
+        109,78: STAreaNavalisIceCavern
+        109,79: STAreaNavalisIceCavern
+        109,80: STAreaNavalisIceCavern
+        109,81: STAreaNavalisIceCavern
+        109,82: STAreaNavalisIceCavern
+        109,83: STAreaNavalisIceCavern
+        109,84: STAreaNavalisIceCavern
+        109,85: STAreaNavalisIceCavern
+        109,86: STAreaNavalisIceCavern
+        109,87: STAreaNavalisIceCavern
+        109,88: STAreaNavalisIceCavern
+        109,89: STAreaNavalisIceCavern
+        109,90: STAreaNavalisIceCavern
+        109,91: STAreaNavalisIceCavern
         110,-50: STAreaNavalisOutOfBounds
         110,-51: STAreaNavalisOutOfBounds
         110,-52: STAreaNavalisOutOfBounds
         110,-53: STAreaNavalisOutOfBounds
-        110,79: STAreaNavalisOutOfBounds
-        110,80: STAreaNavalisOutOfBounds
-        110,81: STAreaNavalisOutOfBounds
-        110,82: STAreaNavalisOutOfBounds
-        110,83: STAreaNavalisOutOfBounds
-        110,84: STAreaNavalisOutOfBounds
-        110,85: STAreaNavalisOutOfBounds
-        110,86: STAreaNavalisOutOfBounds
-        110,87: STAreaNavalisOutOfBounds
-        110,88: STAreaNavalisOutOfBounds
-        110,89: STAreaNavalisOutOfBounds
-        110,90: STAreaNavalisOutOfBounds
-        110,91: STAreaNavalisOutOfBounds
+        110,79: STAreaNavalisIceCavern
+        110,80: STAreaNavalisIceCavern
+        110,81: STAreaNavalisIceCavern
+        110,82: STAreaNavalisIceCavern
+        110,83: STAreaNavalisIceCavern
+        110,84: STAreaNavalisIceCavern
+        110,85: STAreaNavalisIceCavern
+        110,86: STAreaNavalisIceCavern
+        110,87: STAreaNavalisIceCavern
+        110,88: STAreaNavalisIceCavern
+        110,89: STAreaNavalisIceCavern
+        110,90: STAreaNavalisIceCavern
+        110,91: STAreaNavalisIceCavern
         111,-49: STAreaNavalisOutOfBounds
         111,-50: STAreaNavalisOutOfBounds
         111,-51: STAreaNavalisOutOfBounds
         111,-52: STAreaNavalisOutOfBounds
         111,-53: STAreaNavalisOutOfBounds
         111,-54: STAreaNavalisOutOfBounds
-        111,79: STAreaNavalisOutOfBounds
-        111,80: STAreaNavalisOutOfBounds
-        111,81: STAreaNavalisOutOfBounds
-        111,82: STAreaNavalisOutOfBounds
-        111,83: STAreaNavalisOutOfBounds
-        111,84: STAreaNavalisOutOfBounds
-        111,85: STAreaNavalisOutOfBounds
-        111,86: STAreaNavalisOutOfBounds
-        111,87: STAreaNavalisOutOfBounds
-        111,88: STAreaNavalisOutOfBounds
-        111,89: STAreaNavalisOutOfBounds
-        111,90: STAreaNavalisOutOfBounds
-        111,91: STAreaNavalisOutOfBounds
+        111,79: STAreaNavalisIceCavern
+        111,80: STAreaNavalisIceCavern
+        111,81: STAreaNavalisIceCavern
+        111,82: STAreaNavalisIceCavern
+        111,83: STAreaNavalisIceCavern
+        111,84: STAreaNavalisIceCavern
+        111,85: STAreaNavalisIceCavern
+        111,86: STAreaNavalisIceCavern
+        111,87: STAreaNavalisIceCavern
+        111,88: STAreaNavalisIceCavern
+        111,89: STAreaNavalisIceCavern
+        111,90: STAreaNavalisIceCavern
+        111,91: STAreaNavalisIceCavern
         112,-48: STAreaNavalisOutOfBounds
         112,-49: STAreaNavalisOutOfBounds
         112,-50: STAreaNavalisOutOfBounds
@@ -887,20 +887,20 @@ entities:
         112,-53: STAreaNavalisOutOfBounds
         112,-54: STAreaNavalisOutOfBounds
         112,-55: STAreaNavalisOutOfBounds
-        112,78: STAreaNavalisOutOfBounds
-        112,79: STAreaNavalisOutOfBounds
-        112,80: STAreaNavalisOutOfBounds
-        112,81: STAreaNavalisOutOfBounds
-        112,82: STAreaNavalisOutOfBounds
-        112,83: STAreaNavalisOutOfBounds
-        112,84: STAreaNavalisOutOfBounds
-        112,85: STAreaNavalisOutOfBounds
-        112,86: STAreaNavalisOutOfBounds
-        112,87: STAreaNavalisOutOfBounds
-        112,88: STAreaNavalisOutOfBounds
-        112,89: STAreaNavalisOutOfBounds
-        112,90: STAreaNavalisOutOfBounds
-        112,91: STAreaNavalisOutOfBounds
+        112,78: STAreaNavalisIceCavern
+        112,79: STAreaNavalisIceCavern
+        112,80: STAreaNavalisIceCavern
+        112,81: STAreaNavalisIceCavern
+        112,82: STAreaNavalisIceCavern
+        112,83: STAreaNavalisIceCavern
+        112,84: STAreaNavalisIceCavern
+        112,85: STAreaNavalisIceCavern
+        112,86: STAreaNavalisIceCavern
+        112,87: STAreaNavalisIceCavern
+        112,88: STAreaNavalisIceCavern
+        112,89: STAreaNavalisIceCavern
+        112,90: STAreaNavalisIceCavern
+        112,91: STAreaNavalisIceCavern
         113,-16: STAreaNavalisOutOfBounds
         113,-17: STAreaNavalisOutOfBounds
         113,-18: STAreaNavalisOutOfBounds
@@ -913,20 +913,20 @@ entities:
         113,-53: STAreaNavalisOutOfBounds
         113,-54: STAreaNavalisOutOfBounds
         113,-55: STAreaNavalisOutOfBounds
-        113,78: STAreaNavalisOutOfBounds
-        113,79: STAreaNavalisOutOfBounds
-        113,80: STAreaNavalisOutOfBounds
-        113,81: STAreaNavalisOutOfBounds
-        113,82: STAreaNavalisOutOfBounds
-        113,83: STAreaNavalisOutOfBounds
-        113,84: STAreaNavalisOutOfBounds
-        113,85: STAreaNavalisOutOfBounds
-        113,86: STAreaNavalisOutOfBounds
-        113,87: STAreaNavalisOutOfBounds
-        113,88: STAreaNavalisOutOfBounds
-        113,89: STAreaNavalisOutOfBounds
-        113,90: STAreaNavalisOutOfBounds
-        113,91: STAreaNavalisOutOfBounds
+        113,78: STAreaNavalisIceCavern
+        113,79: STAreaNavalisIceCavern
+        113,80: STAreaNavalisIceCavern
+        113,81: STAreaNavalisIceCavern
+        113,82: STAreaNavalisIceCavern
+        113,83: STAreaNavalisIceCavern
+        113,84: STAreaNavalisIceCavern
+        113,85: STAreaNavalisIceCavern
+        113,86: STAreaNavalisIceCavern
+        113,87: STAreaNavalisIceCavern
+        113,88: STAreaNavalisIceCavern
+        113,89: STAreaNavalisIceCavern
+        113,90: STAreaNavalisIceCavern
+        113,91: STAreaNavalisIceCavern
         114,-15: STAreaNavalisOutOfBounds
         114,-16: STAreaNavalisOutOfBounds
         114,-17: STAreaNavalisOutOfBounds
@@ -941,20 +941,20 @@ entities:
         114,-53: STAreaNavalisOutOfBounds
         114,-54: STAreaNavalisOutOfBounds
         114,-55: STAreaNavalisOutOfBounds
-        114,78: STAreaNavalisOutOfBounds
-        114,79: STAreaNavalisOutOfBounds
-        114,80: STAreaNavalisOutOfBounds
-        114,81: STAreaNavalisOutOfBounds
-        114,82: STAreaNavalisOutOfBounds
-        114,83: STAreaNavalisOutOfBounds
-        114,84: STAreaNavalisOutOfBounds
-        114,85: STAreaNavalisOutOfBounds
-        114,86: STAreaNavalisOutOfBounds
-        114,87: STAreaNavalisOutOfBounds
-        114,88: STAreaNavalisOutOfBounds
-        114,89: STAreaNavalisOutOfBounds
-        114,90: STAreaNavalisOutOfBounds
-        114,91: STAreaNavalisOutOfBounds
+        114,78: STAreaNavalisIceCavern
+        114,79: STAreaNavalisIceCavern
+        114,80: STAreaNavalisIceCavern
+        114,81: STAreaNavalisIceCavern
+        114,82: STAreaNavalisIceCavern
+        114,83: STAreaNavalisIceCavern
+        114,84: STAreaNavalisIceCavern
+        114,85: STAreaNavalisIceCavern
+        114,86: STAreaNavalisIceCavern
+        114,87: STAreaNavalisIceCavern
+        114,88: STAreaNavalisIceCavern
+        114,89: STAreaNavalisIceCavern
+        114,90: STAreaNavalisIceCavern
+        114,91: STAreaNavalisIceCavern
         115,-14: STAreaNavalisOutOfBounds
         115,-15: STAreaNavalisOutOfBounds
         115,-16: STAreaNavalisOutOfBounds
@@ -973,22 +973,22 @@ entities:
         115,-55: STAreaNavalisOutOfBounds
         115,55: STAreaNavalisOutOfBounds
         115,56: STAreaNavalisOutOfBounds
-        115,77: STAreaNavalisOutOfBounds
-        115,78: STAreaNavalisOutOfBounds
-        115,79: STAreaNavalisOutOfBounds
-        115,80: STAreaNavalisOutOfBounds
-        115,81: STAreaNavalisOutOfBounds
-        115,82: STAreaNavalisOutOfBounds
-        115,83: STAreaNavalisOutOfBounds
-        115,84: STAreaNavalisOutOfBounds
-        115,85: STAreaNavalisOutOfBounds
-        115,86: STAreaNavalisOutOfBounds
-        115,87: STAreaNavalisOutOfBounds
-        115,88: STAreaNavalisOutOfBounds
-        115,89: STAreaNavalisOutOfBounds
-        115,90: STAreaNavalisOutOfBounds
-        115,91: STAreaNavalisOutOfBounds
-        115,92: STAreaNavalisOutOfBounds
+        115,77: STAreaNavalisIceCavern
+        115,78: STAreaNavalisIceCavern
+        115,79: STAreaNavalisIceCavern
+        115,80: STAreaNavalisIceCavern
+        115,81: STAreaNavalisIceCavern
+        115,82: STAreaNavalisIceCavern
+        115,83: STAreaNavalisIceCavern
+        115,84: STAreaNavalisIceCavern
+        115,85: STAreaNavalisIceCavern
+        115,86: STAreaNavalisIceCavern
+        115,87: STAreaNavalisIceCavern
+        115,88: STAreaNavalisIceCavern
+        115,89: STAreaNavalisIceCavern
+        115,90: STAreaNavalisIceCavern
+        115,91: STAreaNavalisIceCavern
+        115,92: STAreaNavalisIceCavern
         116,-14: STAreaNavalisOutOfBounds
         116,-15: STAreaNavalisOutOfBounds
         116,-16: STAreaNavalisOutOfBounds
@@ -1007,22 +1007,22 @@ entities:
         116,55: STAreaNavalisOutOfBounds
         116,56: STAreaNavalisOutOfBounds
         116,57: STAreaNavalisOutOfBounds
-        116,77: STAreaNavalisOutOfBounds
-        116,78: STAreaNavalisOutOfBounds
-        116,79: STAreaNavalisOutOfBounds
-        116,80: STAreaNavalisOutOfBounds
-        116,81: STAreaNavalisOutOfBounds
-        116,82: STAreaNavalisOutOfBounds
-        116,83: STAreaNavalisOutOfBounds
-        116,84: STAreaNavalisOutOfBounds
-        116,85: STAreaNavalisOutOfBounds
-        116,86: STAreaNavalisOutOfBounds
-        116,87: STAreaNavalisOutOfBounds
-        116,88: STAreaNavalisOutOfBounds
-        116,89: STAreaNavalisOutOfBounds
-        116,90: STAreaNavalisOutOfBounds
-        116,91: STAreaNavalisOutOfBounds
-        116,92: STAreaNavalisOutOfBounds
+        116,77: STAreaNavalisIceCavern
+        116,78: STAreaNavalisIceCavern
+        116,79: STAreaNavalisIceCavern
+        116,80: STAreaNavalisIceCavern
+        116,81: STAreaNavalisIceCavern
+        116,82: STAreaNavalisIceCavern
+        116,83: STAreaNavalisIceCavern
+        116,84: STAreaNavalisIceCavern
+        116,85: STAreaNavalisIceCavern
+        116,86: STAreaNavalisIceCavern
+        116,87: STAreaNavalisIceCavern
+        116,88: STAreaNavalisIceCavern
+        116,89: STAreaNavalisIceCavern
+        116,90: STAreaNavalisIceCavern
+        116,91: STAreaNavalisIceCavern
+        116,92: STAreaNavalisIceCavern
         117,-14: STAreaNavalisOutOfBounds
         117,-15: STAreaNavalisOutOfBounds
         117,-16: STAreaNavalisOutOfBounds
@@ -1039,23 +1039,23 @@ entities:
         117,55: STAreaNavalisComExterior
         117,56: STAreaNavalisComExterior
         117,57: STAreaNavalisComExterior
-        117,76: STAreaNavalisOutOfBounds
-        117,77: STAreaNavalisOutOfBounds
-        117,78: STAreaNavalisOutOfBounds
-        117,79: STAreaNavalisOutOfBounds
-        117,80: STAreaNavalisOutOfBounds
-        117,81: STAreaNavalisOutOfBounds
-        117,82: STAreaNavalisOutOfBounds
-        117,83: STAreaNavalisOutOfBounds
-        117,84: STAreaNavalisOutOfBounds
-        117,85: STAreaNavalisOutOfBounds
-        117,86: STAreaNavalisOutOfBounds
-        117,87: STAreaNavalisOutOfBounds
-        117,88: STAreaNavalisOutOfBounds
-        117,89: STAreaNavalisOutOfBounds
-        117,90: STAreaNavalisOutOfBounds
-        117,91: STAreaNavalisOutOfBounds
-        117,92: STAreaNavalisOutOfBounds
+        117,76: STAreaNavalisIceCavern
+        117,77: STAreaNavalisIceCavern
+        117,78: STAreaNavalisIceCavern
+        117,79: STAreaNavalisIceCavern
+        117,80: STAreaNavalisIceCavern
+        117,81: STAreaNavalisIceCavern
+        117,82: STAreaNavalisIceCavern
+        117,83: STAreaNavalisIceCavern
+        117,84: STAreaNavalisIceCavern
+        117,85: STAreaNavalisIceCavern
+        117,86: STAreaNavalisIceCavern
+        117,87: STAreaNavalisIceCavern
+        117,88: STAreaNavalisIceCavern
+        117,89: STAreaNavalisIceCavern
+        117,90: STAreaNavalisIceCavern
+        117,91: STAreaNavalisIceCavern
+        117,92: STAreaNavalisIceCavern
         118,-14: STAreaNavalisOutOfBounds
         118,-15: STAreaNavalisOutOfBounds
         118,-16: STAreaNavalisOutOfBounds
@@ -1068,23 +1068,23 @@ entities:
         118,55: STAreaNavalisComExterior
         118,56: STAreaNavalisComExterior
         118,57: STAreaNavalisComExterior
-        118,76: STAreaNavalisOutOfBounds
-        118,77: STAreaNavalisOutOfBounds
-        118,78: STAreaNavalisOutOfBounds
-        118,79: STAreaNavalisOutOfBounds
-        118,80: STAreaNavalisOutOfBounds
-        118,81: STAreaNavalisOutOfBounds
-        118,82: STAreaNavalisOutOfBounds
-        118,83: STAreaNavalisOutOfBounds
-        118,84: STAreaNavalisOutOfBounds
-        118,85: STAreaNavalisOutOfBounds
-        118,86: STAreaNavalisOutOfBounds
-        118,87: STAreaNavalisOutOfBounds
-        118,88: STAreaNavalisOutOfBounds
-        118,89: STAreaNavalisOutOfBounds
-        118,90: STAreaNavalisOutOfBounds
-        118,91: STAreaNavalisOutOfBounds
-        118,92: STAreaNavalisOutOfBounds
+        118,76: STAreaNavalisIceCavern
+        118,77: STAreaNavalisIceCavern
+        118,78: STAreaNavalisIceCavern
+        118,79: STAreaNavalisIceCavern
+        118,80: STAreaNavalisIceCavern
+        118,81: STAreaNavalisIceCavern
+        118,82: STAreaNavalisIceCavern
+        118,83: STAreaNavalisIceCavern
+        118,84: STAreaNavalisIceCavern
+        118,85: STAreaNavalisIceCavern
+        118,86: STAreaNavalisIceCavern
+        118,87: STAreaNavalisIceCavern
+        118,88: STAreaNavalisIceCavern
+        118,89: STAreaNavalisIceCavern
+        118,90: STAreaNavalisIceCavern
+        118,91: STAreaNavalisIceCavern
+        118,92: STAreaNavalisIceCavern
         119,-15: STAreaNavalisOutOfBounds
         119,-16: STAreaNavalisOutOfBounds
         119,-17: STAreaNavalisOutOfBounds
@@ -1095,23 +1095,23 @@ entities:
         119,55: STAreaNavalisComExterior
         119,56: STAreaNavalisComExterior
         119,57: STAreaNavalisComExterior
-        119,76: STAreaNavalisOutOfBounds
-        119,77: STAreaNavalisOutOfBounds
-        119,78: STAreaNavalisOutOfBounds
-        119,79: STAreaNavalisOutOfBounds
-        119,80: STAreaNavalisOutOfBounds
-        119,81: STAreaNavalisOutOfBounds
-        119,82: STAreaNavalisOutOfBounds
-        119,83: STAreaNavalisOutOfBounds
-        119,84: STAreaNavalisOutOfBounds
-        119,85: STAreaNavalisOutOfBounds
-        119,86: STAreaNavalisOutOfBounds
-        119,87: STAreaNavalisOutOfBounds
-        119,88: STAreaNavalisOutOfBounds
-        119,89: STAreaNavalisOutOfBounds
-        119,90: STAreaNavalisOutOfBounds
-        119,91: STAreaNavalisOutOfBounds
-        119,92: STAreaNavalisOutOfBounds
+        119,76: STAreaNavalisIceCavern
+        119,77: STAreaNavalisIceCavern
+        119,78: STAreaNavalisIceCavern
+        119,79: STAreaNavalisIceCavern
+        119,80: STAreaNavalisIceCavern
+        119,81: STAreaNavalisIceCavern
+        119,82: STAreaNavalisIceCavern
+        119,83: STAreaNavalisIceCavern
+        119,84: STAreaNavalisIceCavern
+        119,85: STAreaNavalisIceCavern
+        119,86: STAreaNavalisIceCavern
+        119,87: STAreaNavalisIceCavern
+        119,88: STAreaNavalisIceCavern
+        119,89: STAreaNavalisIceCavern
+        119,90: STAreaNavalisIceCavern
+        119,91: STAreaNavalisIceCavern
+        119,92: STAreaNavalisIceCavern
         120,-16: STAreaNavalisOutOfBounds
         120,-17: STAreaNavalisOutOfBounds
         120,-18: STAreaNavalisOutOfBounds
@@ -1120,23 +1120,23 @@ entities:
         120,55: STAreaNavalisComExterior
         120,56: STAreaNavalisComExterior
         120,57: STAreaNavalisComExterior
-        120,76: STAreaNavalisOutOfBounds
-        120,77: STAreaNavalisOutOfBounds
-        120,78: STAreaNavalisOutOfBounds
-        120,79: STAreaNavalisOutOfBounds
-        120,80: STAreaNavalisOutOfBounds
-        120,81: STAreaNavalisOutOfBounds
-        120,82: STAreaNavalisOutOfBounds
-        120,83: STAreaNavalisOutOfBounds
-        120,84: STAreaNavalisOutOfBounds
-        120,85: STAreaNavalisOutOfBounds
-        120,86: STAreaNavalisOutOfBounds
-        120,87: STAreaNavalisOutOfBounds
-        120,88: STAreaNavalisOutOfBounds
-        120,89: STAreaNavalisOutOfBounds
-        120,90: STAreaNavalisOutOfBounds
-        120,91: STAreaNavalisOutOfBounds
-        120,92: STAreaNavalisOutOfBounds
+        120,76: STAreaNavalisIceCavern
+        120,77: STAreaNavalisIceCavern
+        120,78: STAreaNavalisIceCavern
+        120,79: STAreaNavalisIceCavern
+        120,80: STAreaNavalisIceCavern
+        120,81: STAreaNavalisIceCavern
+        120,82: STAreaNavalisIceCavern
+        120,83: STAreaNavalisIceCavern
+        120,84: STAreaNavalisIceCavern
+        120,85: STAreaNavalisIceCavern
+        120,86: STAreaNavalisIceCavern
+        120,87: STAreaNavalisIceCavern
+        120,88: STAreaNavalisIceCavern
+        120,89: STAreaNavalisIceCavern
+        120,90: STAreaNavalisIceCavern
+        120,91: STAreaNavalisIceCavern
+        120,92: STAreaNavalisIceCavern
         121,41: STAreaNavalisOutOfBounds
         121,42: STAreaNavalisOutOfBounds
         121,43: STAreaNavalisOutOfBounds
@@ -1146,23 +1146,23 @@ entities:
         121,55: STAreaNavalisComExterior
         121,56: STAreaNavalisComExterior
         121,57: STAreaNavalisComExterior
-        121,76: STAreaNavalisOutOfBounds
-        121,77: STAreaNavalisOutOfBounds
-        121,78: STAreaNavalisOutOfBounds
-        121,79: STAreaNavalisOutOfBounds
-        121,80: STAreaNavalisOutOfBounds
-        121,81: STAreaNavalisOutOfBounds
-        121,82: STAreaNavalisOutOfBounds
-        121,83: STAreaNavalisOutOfBounds
-        121,84: STAreaNavalisOutOfBounds
-        121,85: STAreaNavalisOutOfBounds
-        121,86: STAreaNavalisOutOfBounds
-        121,87: STAreaNavalisOutOfBounds
-        121,88: STAreaNavalisOutOfBounds
-        121,89: STAreaNavalisOutOfBounds
-        121,90: STAreaNavalisOutOfBounds
-        121,91: STAreaNavalisOutOfBounds
-        121,92: STAreaNavalisOutOfBounds
+        121,76: STAreaNavalisIceCavern
+        121,77: STAreaNavalisIceCavern
+        121,78: STAreaNavalisIceCavern
+        121,79: STAreaNavalisIceCavern
+        121,80: STAreaNavalisIceCavern
+        121,81: STAreaNavalisIceCavern
+        121,82: STAreaNavalisIceCavern
+        121,83: STAreaNavalisIceCavern
+        121,84: STAreaNavalisIceCavern
+        121,85: STAreaNavalisIceCavern
+        121,86: STAreaNavalisIceCavern
+        121,87: STAreaNavalisIceCavern
+        121,88: STAreaNavalisIceCavern
+        121,89: STAreaNavalisIceCavern
+        121,90: STAreaNavalisIceCavern
+        121,91: STAreaNavalisIceCavern
+        121,92: STAreaNavalisIceCavern
         122,40: STAreaNavalisOutOfBounds
         122,41: STAreaNavalisOutOfBounds
         122,42: STAreaNavalisRearDeck
@@ -1173,23 +1173,23 @@ entities:
         122,55: STAreaNavalisComExterior
         122,56: STAreaNavalisComExterior
         122,57: STAreaNavalisComExterior
-        122,76: STAreaNavalisOutOfBounds
-        122,77: STAreaNavalisOutOfBounds
-        122,78: STAreaNavalisOutOfBounds
-        122,79: STAreaNavalisOutOfBounds
-        122,80: STAreaNavalisOutOfBounds
-        122,81: STAreaNavalisOutOfBounds
-        122,82: STAreaNavalisOutOfBounds
-        122,83: STAreaNavalisOutOfBounds
-        122,84: STAreaNavalisOutOfBounds
-        122,85: STAreaNavalisOutOfBounds
-        122,86: STAreaNavalisOutOfBounds
-        122,87: STAreaNavalisOutOfBounds
-        122,88: STAreaNavalisOutOfBounds
-        122,89: STAreaNavalisOutOfBounds
-        122,90: STAreaNavalisOutOfBounds
-        122,91: STAreaNavalisOutOfBounds
-        122,92: STAreaNavalisOutOfBounds
+        122,76: STAreaNavalisIceCavern
+        122,77: STAreaNavalisIceCavern
+        122,78: STAreaNavalisIceCavern
+        122,79: STAreaNavalisIceCavern
+        122,80: STAreaNavalisIceCavern
+        122,81: STAreaNavalisIceCavern
+        122,82: STAreaNavalisIceCavern
+        122,83: STAreaNavalisIceCavern
+        122,84: STAreaNavalisIceCavern
+        122,85: STAreaNavalisIceCavern
+        122,86: STAreaNavalisIceCavern
+        122,87: STAreaNavalisIceCavern
+        122,88: STAreaNavalisIceCavern
+        122,89: STAreaNavalisIceCavern
+        122,90: STAreaNavalisIceCavern
+        122,91: STAreaNavalisIceCavern
+        122,92: STAreaNavalisIceCavern
         123,39: STAreaNavalisOutOfBounds
         123,40: STAreaNavalisOutOfBounds
         123,41: STAreaNavalisRearDeck
@@ -1223,24 +1223,24 @@ entities:
         123,69: STAreaNavalisMainDeck
         123,70: STAreaNavalisForecastleDeck
         123,71: STAreaNavalisForecastleDeck
-        123,75: STAreaNavalisOutOfBounds
-        123,76: STAreaNavalisOutOfBounds
-        123,77: STAreaNavalisOutOfBounds
-        123,78: STAreaNavalisOutOfBounds
-        123,79: STAreaNavalisOutOfBounds
-        123,80: STAreaNavalisOutOfBounds
-        123,81: STAreaNavalisOutOfBounds
-        123,82: STAreaNavalisOutOfBounds
-        123,83: STAreaNavalisOutOfBounds
-        123,84: STAreaNavalisOutOfBounds
-        123,85: STAreaNavalisOutOfBounds
-        123,86: STAreaNavalisOutOfBounds
-        123,87: STAreaNavalisOutOfBounds
-        123,88: STAreaNavalisOutOfBounds
-        123,89: STAreaNavalisOutOfBounds
-        123,90: STAreaNavalisOutOfBounds
-        123,91: STAreaNavalisOutOfBounds
-        123,92: STAreaNavalisOutOfBounds
+        123,75: STAreaNavalisIceCavern
+        123,76: STAreaNavalisIceCavern
+        123,77: STAreaNavalisIceCavern
+        123,78: STAreaNavalisIceCavern
+        123,79: STAreaNavalisIceCavern
+        123,80: STAreaNavalisIceCavern
+        123,81: STAreaNavalisIceCavern
+        123,82: STAreaNavalisIceCavern
+        123,83: STAreaNavalisIceCavern
+        123,84: STAreaNavalisIceCavern
+        123,85: STAreaNavalisIceCavern
+        123,86: STAreaNavalisIceCavern
+        123,87: STAreaNavalisIceCavern
+        123,88: STAreaNavalisIceCavern
+        123,89: STAreaNavalisIceCavern
+        123,90: STAreaNavalisIceCavern
+        123,91: STAreaNavalisIceCavern
+        123,92: STAreaNavalisIceCavern
         124,38: STAreaNavalisOutOfBounds
         124,39: STAreaNavalisOutOfBounds
         124,40: STAreaNavalisRearDeck
@@ -1277,25 +1277,25 @@ entities:
         124,71: STAreaNavalisForecastleDeck
         124,72: STAreaNavalisForecastleDeck
         124,73: STAreaNavalisForecastleDeck
-        124,74: STAreaNavalisOutOfBounds
-        124,75: STAreaNavalisOutOfBounds
-        124,76: STAreaNavalisOutOfBounds
-        124,77: STAreaNavalisOutOfBounds
-        124,78: STAreaNavalisOutOfBounds
-        124,79: STAreaNavalisOutOfBounds
-        124,80: STAreaNavalisOutOfBounds
-        124,81: STAreaNavalisOutOfBounds
-        124,82: STAreaNavalisOutOfBounds
-        124,83: STAreaNavalisOutOfBounds
-        124,84: STAreaNavalisOutOfBounds
-        124,85: STAreaNavalisOutOfBounds
-        124,86: STAreaNavalisOutOfBounds
-        124,87: STAreaNavalisOutOfBounds
-        124,88: STAreaNavalisOutOfBounds
-        124,89: STAreaNavalisOutOfBounds
-        124,90: STAreaNavalisOutOfBounds
-        124,91: STAreaNavalisOutOfBounds
-        124,92: STAreaNavalisOutOfBounds
+        124,74: STAreaNavalisIceCavern
+        124,75: STAreaNavalisIceCavern
+        124,76: STAreaNavalisIceCavern
+        124,77: STAreaNavalisIceCavern
+        124,78: STAreaNavalisIceCavern
+        124,79: STAreaNavalisIceCavern
+        124,80: STAreaNavalisIceCavern
+        124,81: STAreaNavalisIceCavern
+        124,82: STAreaNavalisIceCavern
+        124,83: STAreaNavalisIceCavern
+        124,84: STAreaNavalisIceCavern
+        124,85: STAreaNavalisIceCavern
+        124,86: STAreaNavalisIceCavern
+        124,87: STAreaNavalisIceCavern
+        124,88: STAreaNavalisIceCavern
+        124,89: STAreaNavalisIceCavern
+        124,90: STAreaNavalisIceCavern
+        124,91: STAreaNavalisIceCavern
+        124,92: STAreaNavalisIceCavern
         125,37: STAreaNavalisOutOfBounds
         125,38: STAreaNavalisOutOfBounds
         125,39: STAreaNavalisRearDeck
@@ -1336,23 +1336,23 @@ entities:
         125,74: STAreaNavalisForecastleDeck
         125,75: STAreaNavalisForecastleDeck
         125,76: STAreaNavalisForecastleDeck
-        125,77: STAreaNavalisOutOfBounds
-        125,78: STAreaNavalisOutOfBounds
-        125,79: STAreaNavalisOutOfBounds
-        125,80: STAreaNavalisOutOfBounds
-        125,81: STAreaNavalisOutOfBounds
-        125,82: STAreaNavalisOutOfBounds
-        125,83: STAreaNavalisOutOfBounds
-        125,84: STAreaNavalisOutOfBounds
-        125,85: STAreaNavalisOutOfBounds
-        125,86: STAreaNavalisOutOfBounds
-        125,87: STAreaNavalisOutOfBounds
-        125,88: STAreaNavalisOutOfBounds
-        125,89: STAreaNavalisOutOfBounds
-        125,90: STAreaNavalisOutOfBounds
-        125,91: STAreaNavalisOutOfBounds
-        125,92: STAreaNavalisOutOfBounds
-        125,93: STAreaNavalisOutOfBounds
+        125,77: STAreaNavalisIceCavern
+        125,78: STAreaNavalisIceCavern
+        125,79: STAreaNavalisIceCavern
+        125,80: STAreaNavalisIceCavern
+        125,81: STAreaNavalisIceCavern
+        125,82: STAreaNavalisIceCavern
+        125,83: STAreaNavalisIceCavern
+        125,84: STAreaNavalisIceCavern
+        125,85: STAreaNavalisIceCavern
+        125,86: STAreaNavalisIceCavern
+        125,87: STAreaNavalisIceCavern
+        125,88: STAreaNavalisIceCavern
+        125,89: STAreaNavalisIceCavern
+        125,90: STAreaNavalisIceCavern
+        125,91: STAreaNavalisIceCavern
+        125,92: STAreaNavalisIceCavern
+        125,93: STAreaNavalisIceCavern
         126,37: STAreaNavalisOutOfBounds
         126,38: STAreaNavalisRearDeck
         126,39: STAreaNavalisRearDeck
@@ -1394,21 +1394,21 @@ entities:
         126,75: STAreaNavalisForecastleDeck
         126,76: STAreaNavalisForecastleDeck
         126,77: STAreaNavalisForecastleDeck
-        126,78: STAreaNavalisOutOfBounds
-        126,79: STAreaNavalisOutOfBounds
-        126,80: STAreaNavalisOutOfBounds
-        126,81: STAreaNavalisOutOfBounds
-        126,82: STAreaNavalisOutOfBounds
-        126,83: STAreaNavalisOutOfBounds
-        126,84: STAreaNavalisOutOfBounds
-        126,85: STAreaNavalisOutOfBounds
-        126,86: STAreaNavalisOutOfBounds
-        126,87: STAreaNavalisOutOfBounds
-        126,88: STAreaNavalisOutOfBounds
-        126,89: STAreaNavalisOutOfBounds
-        126,90: STAreaNavalisOutOfBounds
-        126,91: STAreaNavalisOutOfBounds
-        126,92: STAreaNavalisOutOfBounds
+        126,78: STAreaNavalisIceCavern
+        126,79: STAreaNavalisIceCavern
+        126,80: STAreaNavalisIceCavern
+        126,81: STAreaNavalisIceCavern
+        126,82: STAreaNavalisIceCavern
+        126,83: STAreaNavalisIceCavern
+        126,84: STAreaNavalisIceCavern
+        126,85: STAreaNavalisIceCavern
+        126,86: STAreaNavalisIceCavern
+        126,87: STAreaNavalisIceCavern
+        126,88: STAreaNavalisIceCavern
+        126,89: STAreaNavalisIceCavern
+        126,90: STAreaNavalisIceCavern
+        126,91: STAreaNavalisIceCavern
+        126,92: STAreaNavalisIceCavern
         127,36: STAreaNavalisOutOfBounds
         127,37: STAreaNavalisOutOfBounds
         127,38: STAreaNavalisRearDeck
@@ -1452,20 +1452,20 @@ entities:
         127,76: STAreaNavalisForecastleDeck
         127,77: STAreaNavalisForecastleDeck
         127,78: STAreaNavalisForecastleDeck
-        127,79: STAreaNavalisOutOfBounds
-        127,80: STAreaNavalisOutOfBounds
-        127,81: STAreaNavalisOutOfBounds
-        127,82: STAreaNavalisOutOfBounds
-        127,83: STAreaNavalisOutOfBounds
-        127,84: STAreaNavalisOutOfBounds
-        127,85: STAreaNavalisOutOfBounds
-        127,86: STAreaNavalisOutOfBounds
-        127,87: STAreaNavalisOutOfBounds
-        127,88: STAreaNavalisOutOfBounds
-        127,89: STAreaNavalisOutOfBounds
-        127,90: STAreaNavalisOutOfBounds
-        127,91: STAreaNavalisOutOfBounds
-        127,92: STAreaNavalisOutOfBounds
+        127,79: STAreaNavalisIceCavern
+        127,80: STAreaNavalisIceCavern
+        127,81: STAreaNavalisIceCavern
+        127,82: STAreaNavalisIceCavern
+        127,83: STAreaNavalisIceCavern
+        127,84: STAreaNavalisIceCavern
+        127,85: STAreaNavalisIceCavern
+        127,86: STAreaNavalisIceCavern
+        127,87: STAreaNavalisIceCavern
+        127,88: STAreaNavalisIceCavern
+        127,89: STAreaNavalisIceCavern
+        127,90: STAreaNavalisIceCavern
+        127,91: STAreaNavalisIceCavern
+        127,92: STAreaNavalisIceCavern
         128,36: STAreaNavalisOutOfBounds
         128,37: STAreaNavalisRearDeck
         128,38: STAreaNavalisRearDeck
@@ -1510,19 +1510,19 @@ entities:
         128,77: STAreaNavalisForecastleDeck
         128,78: STAreaNavalisForecastleDeck
         128,79: STAreaNavalisForecastleDeck
-        128,80: STAreaNavalisOutOfBounds
-        128,81: STAreaNavalisOutOfBounds
-        128,82: STAreaNavalisOutOfBounds
-        128,83: STAreaNavalisOutOfBounds
-        128,84: STAreaNavalisOutOfBounds
-        128,85: STAreaNavalisOutOfBounds
-        128,86: STAreaNavalisOutOfBounds
-        128,87: STAreaNavalisOutOfBounds
-        128,88: STAreaNavalisOutOfBounds
-        128,89: STAreaNavalisOutOfBounds
-        128,90: STAreaNavalisOutOfBounds
-        128,91: STAreaNavalisOutOfBounds
-        128,92: STAreaNavalisOutOfBounds
+        128,80: STAreaNavalisIceCavern
+        128,81: STAreaNavalisIceCavern
+        128,82: STAreaNavalisIceCavern
+        128,83: STAreaNavalisIceCavern
+        128,84: STAreaNavalisIceCavern
+        128,85: STAreaNavalisIceCavern
+        128,86: STAreaNavalisIceCavern
+        128,87: STAreaNavalisIceCavern
+        128,88: STAreaNavalisIceCavern
+        128,89: STAreaNavalisIceCavern
+        128,90: STAreaNavalisIceCavern
+        128,91: STAreaNavalisIceCavern
+        128,92: STAreaNavalisIceCavern
         129,36: STAreaNavalisOutOfBounds
         129,37: STAreaNavalisRearDeck
         129,38: STAreaNavalisRearDeck
@@ -1567,19 +1567,19 @@ entities:
         129,77: STAreaNavalisForecastleDeck
         129,78: STAreaNavalisForecastleDeck
         129,79: STAreaNavalisForecastleDeck
-        129,80: STAreaNavalisOutOfBounds
-        129,81: STAreaNavalisOutOfBounds
-        129,82: STAreaNavalisOutOfBounds
-        129,83: STAreaNavalisOutOfBounds
-        129,84: STAreaNavalisOutOfBounds
-        129,85: STAreaNavalisOutOfBounds
-        129,86: STAreaNavalisOutOfBounds
-        129,87: STAreaNavalisOutOfBounds
-        129,88: STAreaNavalisOutOfBounds
-        129,89: STAreaNavalisOutOfBounds
-        129,90: STAreaNavalisOutOfBounds
-        129,91: STAreaNavalisOutOfBounds
-        129,92: STAreaNavalisOutOfBounds
+        129,80: STAreaNavalisIceCavern
+        129,81: STAreaNavalisIceCavern
+        129,82: STAreaNavalisIceCavern
+        129,83: STAreaNavalisIceCavern
+        129,84: STAreaNavalisIceCavern
+        129,85: STAreaNavalisIceCavern
+        129,86: STAreaNavalisIceCavern
+        129,87: STAreaNavalisIceCavern
+        129,88: STAreaNavalisIceCavern
+        129,89: STAreaNavalisIceCavern
+        129,90: STAreaNavalisIceCavern
+        129,91: STAreaNavalisIceCavern
+        129,92: STAreaNavalisIceCavern
         130,36: STAreaNavalisOutOfBounds
         130,37: STAreaNavalisRearDeck
         130,38: STAreaNavalisRearDeck
@@ -1624,19 +1624,19 @@ entities:
         130,77: STAreaNavalisForecastleDeck
         130,78: STAreaNavalisForecastleDeck
         130,79: STAreaNavalisForecastleDeck
-        130,80: STAreaNavalisOutOfBounds
-        130,81: STAreaNavalisOutOfBounds
-        130,82: STAreaNavalisOutOfBounds
-        130,83: STAreaNavalisOutOfBounds
-        130,84: STAreaNavalisOutOfBounds
-        130,85: STAreaNavalisOutOfBounds
-        130,86: STAreaNavalisOutOfBounds
-        130,87: STAreaNavalisOutOfBounds
-        130,88: STAreaNavalisOutOfBounds
-        130,89: STAreaNavalisOutOfBounds
-        130,90: STAreaNavalisOutOfBounds
-        130,91: STAreaNavalisOutOfBounds
-        130,92: STAreaNavalisOutOfBounds
+        130,80: STAreaNavalisIceCavern
+        130,81: STAreaNavalisIceCavern
+        130,82: STAreaNavalisIceCavern
+        130,83: STAreaNavalisIceCavern
+        130,84: STAreaNavalisIceCavern
+        130,85: STAreaNavalisIceCavern
+        130,86: STAreaNavalisIceCavern
+        130,87: STAreaNavalisIceCavern
+        130,88: STAreaNavalisIceCavern
+        130,89: STAreaNavalisIceCavern
+        130,90: STAreaNavalisIceCavern
+        130,91: STAreaNavalisIceCavern
+        130,92: STAreaNavalisIceCavern
         131,36: STAreaNavalisOutOfBounds
         131,37: STAreaNavalisRearDeck
         131,38: STAreaNavalisRearDeck
@@ -1681,19 +1681,19 @@ entities:
         131,77: STAreaNavalisForecastleDeck
         131,78: STAreaNavalisForecastleDeck
         131,79: STAreaNavalisForecastleDeck
-        131,80: STAreaNavalisOutOfBounds
-        131,81: STAreaNavalisOutOfBounds
-        131,82: STAreaNavalisOutOfBounds
-        131,83: STAreaNavalisOutOfBounds
-        131,84: STAreaNavalisOutOfBounds
-        131,85: STAreaNavalisOutOfBounds
-        131,86: STAreaNavalisOutOfBounds
-        131,87: STAreaNavalisOutOfBounds
-        131,88: STAreaNavalisOutOfBounds
-        131,89: STAreaNavalisOutOfBounds
-        131,90: STAreaNavalisOutOfBounds
-        131,91: STAreaNavalisOutOfBounds
-        131,92: STAreaNavalisOutOfBounds
+        131,80: STAreaNavalisIceCavern
+        131,81: STAreaNavalisIceCavern
+        131,82: STAreaNavalisIceCavern
+        131,83: STAreaNavalisIceCavern
+        131,84: STAreaNavalisIceCavern
+        131,85: STAreaNavalisIceCavern
+        131,86: STAreaNavalisIceCavern
+        131,87: STAreaNavalisIceCavern
+        131,88: STAreaNavalisIceCavern
+        131,89: STAreaNavalisIceCavern
+        131,90: STAreaNavalisIceCavern
+        131,91: STAreaNavalisIceCavern
+        131,92: STAreaNavalisIceCavern
         132,-32: STAreaNavalisOutOfBounds
         132,-33: STAreaNavalisOutOfBounds
         132,-34: STAreaNavalisOutOfBounds
@@ -1743,20 +1743,20 @@ entities:
         132,77: STAreaNavalisForecastleDeck
         132,78: STAreaNavalisForecastleDeck
         132,79: STAreaNavalisForecastleDeck
-        132,80: STAreaNavalisOutOfBounds
-        132,81: STAreaNavalisOutOfBounds
-        132,82: STAreaNavalisOutOfBounds
-        132,83: STAreaNavalisOutOfBounds
-        132,84: STAreaNavalisOutOfBounds
-        132,85: STAreaNavalisOutOfBounds
-        132,86: STAreaNavalisOutOfBounds
-        132,87: STAreaNavalisOutOfBounds
-        132,88: STAreaNavalisOutOfBounds
-        132,89: STAreaNavalisOutOfBounds
-        132,90: STAreaNavalisOutOfBounds
-        132,91: STAreaNavalisOutOfBounds
-        132,92: STAreaNavalisOutOfBounds
-        132,93: STAreaNavalisOutOfBounds
+        132,80: STAreaNavalisIceCavern
+        132,81: STAreaNavalisIceCavern
+        132,82: STAreaNavalisIceCavern
+        132,83: STAreaNavalisIceCavern
+        132,84: STAreaNavalisIceCavern
+        132,85: STAreaNavalisIceCavern
+        132,86: STAreaNavalisIceCavern
+        132,87: STAreaNavalisIceCavern
+        132,88: STAreaNavalisIceCavern
+        132,89: STAreaNavalisIceCavern
+        132,90: STAreaNavalisIceCavern
+        132,91: STAreaNavalisIceCavern
+        132,92: STAreaNavalisIceCavern
+        132,93: STAreaNavalisIceCavern
         133,-31: STAreaNavalisOutOfBounds
         133,-32: STAreaNavalisOutOfBounds
         133,-33: STAreaNavalisOutOfBounds
@@ -1806,22 +1806,22 @@ entities:
         133,75: STAreaNavalisForecastleDeck
         133,76: STAreaNavalisForecastleDeck
         133,77: STAreaNavalisForecastleDeck
-        133,78: STAreaNavalisOutOfBounds
-        133,79: STAreaNavalisOutOfBounds
-        133,80: STAreaNavalisOutOfBounds
-        133,81: STAreaNavalisOutOfBounds
-        133,82: STAreaNavalisOutOfBounds
-        133,83: STAreaNavalisOutOfBounds
-        133,84: STAreaNavalisOutOfBounds
-        133,85: STAreaNavalisOutOfBounds
-        133,86: STAreaNavalisOutOfBounds
-        133,87: STAreaNavalisOutOfBounds
-        133,88: STAreaNavalisOutOfBounds
-        133,89: STAreaNavalisOutOfBounds
-        133,90: STAreaNavalisOutOfBounds
-        133,91: STAreaNavalisOutOfBounds
-        133,92: STAreaNavalisOutOfBounds
-        133,93: STAreaNavalisOutOfBounds
+        133,78: STAreaNavalisIceCavern
+        133,79: STAreaNavalisIceCavern
+        133,80: STAreaNavalisIceCavern
+        133,81: STAreaNavalisIceCavern
+        133,82: STAreaNavalisIceCavern
+        133,83: STAreaNavalisIceCavern
+        133,84: STAreaNavalisIceCavern
+        133,85: STAreaNavalisIceCavern
+        133,86: STAreaNavalisIceCavern
+        133,87: STAreaNavalisIceCavern
+        133,88: STAreaNavalisIceCavern
+        133,89: STAreaNavalisIceCavern
+        133,90: STAreaNavalisIceCavern
+        133,91: STAreaNavalisIceCavern
+        133,92: STAreaNavalisIceCavern
+        133,93: STAreaNavalisIceCavern
         134,-31: STAreaNavalisOutOfBounds
         134,-32: STAreaNavalisOutOfBounds
         134,-33: STAreaNavalisOutOfBounds
@@ -1875,23 +1875,23 @@ entities:
         134,74: STAreaNavalisForecastleDeck
         134,75: STAreaNavalisForecastleDeck
         134,76: STAreaNavalisForecastleDeck
-        134,77: STAreaNavalisOutOfBounds
-        134,78: STAreaNavalisOutOfBounds
-        134,79: STAreaNavalisOutOfBounds
-        134,80: STAreaNavalisOutOfBounds
-        134,81: STAreaNavalisOutOfBounds
-        134,82: STAreaNavalisOutOfBounds
-        134,83: STAreaNavalisOutOfBounds
-        134,84: STAreaNavalisOutOfBounds
-        134,85: STAreaNavalisOutOfBounds
-        134,86: STAreaNavalisOutOfBounds
-        134,87: STAreaNavalisOutOfBounds
-        134,88: STAreaNavalisOutOfBounds
-        134,89: STAreaNavalisOutOfBounds
-        134,90: STAreaNavalisOutOfBounds
-        134,91: STAreaNavalisOutOfBounds
-        134,92: STAreaNavalisOutOfBounds
-        134,93: STAreaNavalisOutOfBounds
+        134,77: STAreaNavalisIceCavern
+        134,78: STAreaNavalisIceCavern
+        134,79: STAreaNavalisIceCavern
+        134,80: STAreaNavalisIceCavern
+        134,81: STAreaNavalisIceCavern
+        134,82: STAreaNavalisIceCavern
+        134,83: STAreaNavalisIceCavern
+        134,84: STAreaNavalisIceCavern
+        134,85: STAreaNavalisIceCavern
+        134,86: STAreaNavalisIceCavern
+        134,87: STAreaNavalisIceCavern
+        134,88: STAreaNavalisIceCavern
+        134,89: STAreaNavalisIceCavern
+        134,90: STAreaNavalisIceCavern
+        134,91: STAreaNavalisIceCavern
+        134,92: STAreaNavalisIceCavern
+        134,93: STAreaNavalisIceCavern
         135,-31: STAreaNavalisOutOfBounds
         135,-32: STAreaNavalisOutOfBounds
         135,-33: STAreaNavalisOutOfBounds
@@ -1948,24 +1948,24 @@ entities:
         135,73: STAreaNavalisForecastleDeck
         135,74: STAreaNavalisForecastleDeck
         135,75: STAreaNavalisForecastleDeck
-        135,76: STAreaNavalisOutOfBounds
-        135,77: STAreaNavalisOutOfBounds
-        135,78: STAreaNavalisOutOfBounds
-        135,79: STAreaNavalisOutOfBounds
-        135,80: STAreaNavalisOutOfBounds
-        135,81: STAreaNavalisOutOfBounds
-        135,82: STAreaNavalisOutOfBounds
-        135,83: STAreaNavalisOutOfBounds
-        135,84: STAreaNavalisOutOfBounds
-        135,85: STAreaNavalisOutOfBounds
-        135,86: STAreaNavalisOutOfBounds
-        135,87: STAreaNavalisOutOfBounds
-        135,88: STAreaNavalisOutOfBounds
-        135,89: STAreaNavalisOutOfBounds
-        135,90: STAreaNavalisOutOfBounds
-        135,91: STAreaNavalisOutOfBounds
-        135,92: STAreaNavalisOutOfBounds
-        135,93: STAreaNavalisOutOfBounds
+        135,76: STAreaNavalisIceCavern
+        135,77: STAreaNavalisIceCavern
+        135,78: STAreaNavalisIceCavern
+        135,79: STAreaNavalisIceCavern
+        135,80: STAreaNavalisIceCavern
+        135,81: STAreaNavalisIceCavern
+        135,82: STAreaNavalisIceCavern
+        135,83: STAreaNavalisIceCavern
+        135,84: STAreaNavalisIceCavern
+        135,85: STAreaNavalisIceCavern
+        135,86: STAreaNavalisIceCavern
+        135,87: STAreaNavalisIceCavern
+        135,88: STAreaNavalisIceCavern
+        135,89: STAreaNavalisIceCavern
+        135,90: STAreaNavalisIceCavern
+        135,91: STAreaNavalisIceCavern
+        135,92: STAreaNavalisIceCavern
+        135,93: STAreaNavalisIceCavern
         136,-31: STAreaNavalisOutOfBounds
         136,-32: STAreaNavalisOutOfBounds
         136,-33: STAreaNavalisOutOfBounds
@@ -2023,25 +2023,25 @@ entities:
         136,72: STAreaNavalisForecastleDeck
         136,73: STAreaNavalisForecastleDeck
         136,74: STAreaNavalisForecastleDeck
-        136,75: STAreaNavalisOutOfBounds
-        136,76: STAreaNavalisOutOfBounds
-        136,77: STAreaNavalisOutOfBounds
-        136,78: STAreaNavalisOutOfBounds
-        136,79: STAreaNavalisOutOfBounds
-        136,80: STAreaNavalisOutOfBounds
-        136,81: STAreaNavalisOutOfBounds
-        136,82: STAreaNavalisOutOfBounds
-        136,83: STAreaNavalisOutOfBounds
-        136,84: STAreaNavalisOutOfBounds
-        136,85: STAreaNavalisOutOfBounds
-        136,86: STAreaNavalisOutOfBounds
-        136,87: STAreaNavalisOutOfBounds
-        136,88: STAreaNavalisOutOfBounds
-        136,89: STAreaNavalisOutOfBounds
-        136,90: STAreaNavalisOutOfBounds
-        136,91: STAreaNavalisOutOfBounds
-        136,92: STAreaNavalisOutOfBounds
-        136,93: STAreaNavalisOutOfBounds
+        136,75: STAreaNavalisIceCavern
+        136,76: STAreaNavalisIceCavern
+        136,77: STAreaNavalisIceCavern
+        136,78: STAreaNavalisIceCavern
+        136,79: STAreaNavalisIceCavern
+        136,80: STAreaNavalisIceCavern
+        136,81: STAreaNavalisIceCavern
+        136,82: STAreaNavalisIceCavern
+        136,83: STAreaNavalisIceCavern
+        136,84: STAreaNavalisIceCavern
+        136,85: STAreaNavalisIceCavern
+        136,86: STAreaNavalisIceCavern
+        136,87: STAreaNavalisIceCavern
+        136,88: STAreaNavalisIceCavern
+        136,89: STAreaNavalisIceCavern
+        136,90: STAreaNavalisIceCavern
+        136,91: STAreaNavalisIceCavern
+        136,92: STAreaNavalisIceCavern
+        136,93: STAreaNavalisIceCavern
         137,-31: STAreaNavalisOutOfBounds
         137,-32: STAreaNavalisOutOfBounds
         137,-33: STAreaNavalisOutOfBounds
@@ -2096,29 +2096,29 @@ entities:
         137,68: STAreaNavalisMainDeck
         137,69: STAreaNavalisMainDeck
         137,70: STAreaNavalisForecastleDeck
-        137,71: STAreaNavalisOutOfBounds
-        137,72: STAreaNavalisOutOfBounds
-        137,73: STAreaNavalisOutOfBounds
-        137,74: STAreaNavalisOutOfBounds
-        137,75: STAreaNavalisOutOfBounds
-        137,76: STAreaNavalisOutOfBounds
-        137,77: STAreaNavalisOutOfBounds
-        137,78: STAreaNavalisOutOfBounds
-        137,79: STAreaNavalisOutOfBounds
-        137,80: STAreaNavalisOutOfBounds
-        137,81: STAreaNavalisOutOfBounds
-        137,82: STAreaNavalisOutOfBounds
-        137,83: STAreaNavalisOutOfBounds
-        137,84: STAreaNavalisOutOfBounds
-        137,85: STAreaNavalisOutOfBounds
-        137,86: STAreaNavalisOutOfBounds
-        137,87: STAreaNavalisOutOfBounds
-        137,88: STAreaNavalisOutOfBounds
-        137,89: STAreaNavalisOutOfBounds
-        137,90: STAreaNavalisOutOfBounds
-        137,91: STAreaNavalisOutOfBounds
-        137,92: STAreaNavalisOutOfBounds
-        137,93: STAreaNavalisOutOfBounds
+        137,71: STAreaNavalisIceCavern
+        137,72: STAreaNavalisIceCavern
+        137,73: STAreaNavalisIceCavern
+        137,74: STAreaNavalisIceCavern
+        137,75: STAreaNavalisIceCavern
+        137,76: STAreaNavalisIceCavern
+        137,77: STAreaNavalisIceCavern
+        137,78: STAreaNavalisIceCavern
+        137,79: STAreaNavalisIceCavern
+        137,80: STAreaNavalisIceCavern
+        137,81: STAreaNavalisIceCavern
+        137,82: STAreaNavalisIceCavern
+        137,83: STAreaNavalisIceCavern
+        137,84: STAreaNavalisIceCavern
+        137,85: STAreaNavalisIceCavern
+        137,86: STAreaNavalisIceCavern
+        137,87: STAreaNavalisIceCavern
+        137,88: STAreaNavalisIceCavern
+        137,89: STAreaNavalisIceCavern
+        137,90: STAreaNavalisIceCavern
+        137,91: STAreaNavalisIceCavern
+        137,92: STAreaNavalisIceCavern
+        137,93: STAreaNavalisIceCavern
         138,-32: STAreaNavalisOutOfBounds
         138,-33: STAreaNavalisOutOfBounds
         138,-34: STAreaNavalisOutOfBounds
@@ -2170,30 +2170,30 @@ entities:
         138,67: STAreaNavalisOutOfBounds
         138,68: STAreaNavalisMainDeck
         138,69: STAreaNavalisMainDeck
-        138,70: STAreaNavalisOutOfBounds
-        138,71: STAreaNavalisOutOfBounds
-        138,72: STAreaNavalisOutOfBounds
-        138,73: STAreaNavalisOutOfBounds
-        138,74: STAreaNavalisOutOfBounds
-        138,75: STAreaNavalisOutOfBounds
-        138,76: STAreaNavalisOutOfBounds
-        138,77: STAreaNavalisOutOfBounds
-        138,78: STAreaNavalisOutOfBounds
-        138,79: STAreaNavalisOutOfBounds
-        138,80: STAreaNavalisOutOfBounds
-        138,81: STAreaNavalisOutOfBounds
-        138,82: STAreaNavalisOutOfBounds
-        138,83: STAreaNavalisOutOfBounds
-        138,84: STAreaNavalisOutOfBounds
-        138,85: STAreaNavalisOutOfBounds
-        138,86: STAreaNavalisOutOfBounds
-        138,87: STAreaNavalisOutOfBounds
-        138,88: STAreaNavalisOutOfBounds
-        138,89: STAreaNavalisOutOfBounds
-        138,90: STAreaNavalisOutOfBounds
-        138,91: STAreaNavalisOutOfBounds
-        138,92: STAreaNavalisOutOfBounds
-        138,93: STAreaNavalisOutOfBounds
+        138,70: STAreaNavalisIceCavern
+        138,71: STAreaNavalisIceCavern
+        138,72: STAreaNavalisIceCavern
+        138,73: STAreaNavalisIceCavern
+        138,74: STAreaNavalisIceCavern
+        138,75: STAreaNavalisIceCavern
+        138,76: STAreaNavalisIceCavern
+        138,77: STAreaNavalisIceCavern
+        138,78: STAreaNavalisIceCavern
+        138,79: STAreaNavalisIceCavern
+        138,80: STAreaNavalisIceCavern
+        138,81: STAreaNavalisIceCavern
+        138,82: STAreaNavalisIceCavern
+        138,83: STAreaNavalisIceCavern
+        138,84: STAreaNavalisIceCavern
+        138,85: STAreaNavalisIceCavern
+        138,86: STAreaNavalisIceCavern
+        138,87: STAreaNavalisIceCavern
+        138,88: STAreaNavalisIceCavern
+        138,89: STAreaNavalisIceCavern
+        138,90: STAreaNavalisIceCavern
+        138,91: STAreaNavalisIceCavern
+        138,92: STAreaNavalisIceCavern
+        138,93: STAreaNavalisIceCavern
         139,14: STAreaNavalisOutOfBounds
         139,15: STAreaNavalisOutOfBounds
         139,16: STAreaNavalisOutOfBounds
@@ -2217,30 +2217,30 @@ entities:
         139,44: STAreaNavalisXenoResidential
         139,45: STAreaNavalisOutOfBounds
         139,46: STAreaNavalisOutOfBounds
-        139,70: STAreaNavalisOutOfBounds
-        139,71: STAreaNavalisOutOfBounds
-        139,72: STAreaNavalisOutOfBounds
-        139,73: STAreaNavalisOutOfBounds
-        139,74: STAreaNavalisOutOfBounds
-        139,75: STAreaNavalisOutOfBounds
-        139,76: STAreaNavalisOutOfBounds
-        139,77: STAreaNavalisOutOfBounds
-        139,78: STAreaNavalisOutOfBounds
-        139,79: STAreaNavalisOutOfBounds
-        139,80: STAreaNavalisOutOfBounds
-        139,81: STAreaNavalisOutOfBounds
-        139,82: STAreaNavalisOutOfBounds
-        139,83: STAreaNavalisOutOfBounds
-        139,84: STAreaNavalisOutOfBounds
-        139,85: STAreaNavalisOutOfBounds
-        139,86: STAreaNavalisOutOfBounds
-        139,87: STAreaNavalisOutOfBounds
-        139,88: STAreaNavalisOutOfBounds
-        139,89: STAreaNavalisOutOfBounds
-        139,90: STAreaNavalisOutOfBounds
-        139,91: STAreaNavalisOutOfBounds
-        139,92: STAreaNavalisOutOfBounds
-        139,93: STAreaNavalisOutOfBounds
+        139,70: STAreaNavalisIceCavern
+        139,71: STAreaNavalisIceCavern
+        139,72: STAreaNavalisIceCavern
+        139,73: STAreaNavalisIceCavern
+        139,74: STAreaNavalisIceCavern
+        139,75: STAreaNavalisIceCavern
+        139,76: STAreaNavalisIceCavern
+        139,77: STAreaNavalisIceCavern
+        139,78: STAreaNavalisIceCavern
+        139,79: STAreaNavalisIceCavern
+        139,80: STAreaNavalisIceCavern
+        139,81: STAreaNavalisIceCavern
+        139,82: STAreaNavalisIceCavern
+        139,83: STAreaNavalisIceCavern
+        139,84: STAreaNavalisIceCavern
+        139,85: STAreaNavalisIceCavern
+        139,86: STAreaNavalisIceCavern
+        139,87: STAreaNavalisIceCavern
+        139,88: STAreaNavalisIceCavern
+        139,89: STAreaNavalisIceCavern
+        139,90: STAreaNavalisIceCavern
+        139,91: STAreaNavalisIceCavern
+        139,92: STAreaNavalisIceCavern
+        139,93: STAreaNavalisIceCavern
         140,14: STAreaNavalisOutOfBounds
         140,15: STAreaNavalisOutOfBounds
         140,16: STAreaNavalisOutOfBounds
@@ -2264,31 +2264,31 @@ entities:
         140,44: STAreaNavalisXenoResidential
         140,45: STAreaNavalisOutOfBounds
         140,46: STAreaNavalisOutOfBounds
-        140,68: STAreaNavalisOutOfBounds
-        140,69: STAreaNavalisOutOfBounds
-        140,70: STAreaNavalisOutOfBounds
-        140,71: STAreaNavalisOutOfBounds
-        140,72: STAreaNavalisOutOfBounds
-        140,73: STAreaNavalisOutOfBounds
-        140,74: STAreaNavalisOutOfBounds
-        140,75: STAreaNavalisOutOfBounds
-        140,76: STAreaNavalisOutOfBounds
-        140,77: STAreaNavalisOutOfBounds
-        140,78: STAreaNavalisOutOfBounds
-        140,79: STAreaNavalisOutOfBounds
-        140,80: STAreaNavalisOutOfBounds
-        140,81: STAreaNavalisOutOfBounds
-        140,82: STAreaNavalisOutOfBounds
-        140,83: STAreaNavalisOutOfBounds
-        140,84: STAreaNavalisOutOfBounds
-        140,85: STAreaNavalisOutOfBounds
-        140,86: STAreaNavalisOutOfBounds
-        140,87: STAreaNavalisOutOfBounds
-        140,88: STAreaNavalisOutOfBounds
-        140,89: STAreaNavalisOutOfBounds
-        140,90: STAreaNavalisOutOfBounds
-        140,91: STAreaNavalisOutOfBounds
-        140,92: STAreaNavalisOutOfBounds
+        140,68: STAreaNavalisIceCavern
+        140,69: STAreaNavalisIceCavern
+        140,70: STAreaNavalisIceCavern
+        140,71: STAreaNavalisIceCavern
+        140,72: STAreaNavalisIceCavern
+        140,73: STAreaNavalisIceCavern
+        140,74: STAreaNavalisIceCavern
+        140,75: STAreaNavalisIceCavern
+        140,76: STAreaNavalisIceCavern
+        140,77: STAreaNavalisIceCavern
+        140,78: STAreaNavalisIceCavern
+        140,79: STAreaNavalisIceCavern
+        140,80: STAreaNavalisIceCavern
+        140,81: STAreaNavalisIceCavern
+        140,82: STAreaNavalisIceCavern
+        140,83: STAreaNavalisIceCavern
+        140,84: STAreaNavalisIceCavern
+        140,85: STAreaNavalisIceCavern
+        140,86: STAreaNavalisIceCavern
+        140,87: STAreaNavalisIceCavern
+        140,88: STAreaNavalisIceCavern
+        140,89: STAreaNavalisIceCavern
+        140,90: STAreaNavalisIceCavern
+        140,91: STAreaNavalisIceCavern
+        140,92: STAreaNavalisIceCavern
         141,15: STAreaNavalisOutOfBounds
         141,16: STAreaNavalisOutOfBounds
         141,17: STAreaNavalisOutOfBounds
@@ -2311,30 +2311,30 @@ entities:
         141,45: STAreaNavalisOutOfBounds
         141,46: STAreaNavalisOutOfBounds
         141,47: STAreaNavalisOutOfBounds
-        141,69: STAreaNavalisOutOfBounds
-        141,70: STAreaNavalisOutOfBounds
-        141,71: STAreaNavalisOutOfBounds
-        141,72: STAreaNavalisOutOfBounds
-        141,73: STAreaNavalisOutOfBounds
-        141,74: STAreaNavalisOutOfBounds
-        141,75: STAreaNavalisOutOfBounds
-        141,76: STAreaNavalisOutOfBounds
-        141,77: STAreaNavalisOutOfBounds
-        141,78: STAreaNavalisOutOfBounds
-        141,79: STAreaNavalisOutOfBounds
-        141,80: STAreaNavalisOutOfBounds
-        141,81: STAreaNavalisOutOfBounds
-        141,82: STAreaNavalisOutOfBounds
-        141,83: STAreaNavalisOutOfBounds
-        141,84: STAreaNavalisOutOfBounds
-        141,85: STAreaNavalisOutOfBounds
-        141,86: STAreaNavalisOutOfBounds
-        141,87: STAreaNavalisOutOfBounds
-        141,88: STAreaNavalisOutOfBounds
-        141,89: STAreaNavalisOutOfBounds
-        141,90: STAreaNavalisOutOfBounds
-        141,91: STAreaNavalisOutOfBounds
-        141,92: STAreaNavalisOutOfBounds
+        141,69: STAreaNavalisIceCavern
+        141,70: STAreaNavalisIceCavern
+        141,71: STAreaNavalisIceCavern
+        141,72: STAreaNavalisIceCavern
+        141,73: STAreaNavalisIceCavern
+        141,74: STAreaNavalisIceCavern
+        141,75: STAreaNavalisIceCavern
+        141,76: STAreaNavalisIceCavern
+        141,77: STAreaNavalisIceCavern
+        141,78: STAreaNavalisIceCavern
+        141,79: STAreaNavalisIceCavern
+        141,80: STAreaNavalisIceCavern
+        141,81: STAreaNavalisIceCavern
+        141,82: STAreaNavalisIceCavern
+        141,83: STAreaNavalisIceCavern
+        141,84: STAreaNavalisIceCavern
+        141,85: STAreaNavalisIceCavern
+        141,86: STAreaNavalisIceCavern
+        141,87: STAreaNavalisIceCavern
+        141,88: STAreaNavalisIceCavern
+        141,89: STAreaNavalisIceCavern
+        141,90: STAreaNavalisIceCavern
+        141,91: STAreaNavalisIceCavern
+        141,92: STAreaNavalisIceCavern
         142,16: STAreaNavalisOutOfBounds
         142,17: STAreaNavalisOutOfBounds
         142,18: STAreaNavalisOutOfBounds
@@ -2356,31 +2356,31 @@ entities:
         142,46: STAreaNavalisXenoResidential
         142,47: STAreaNavalisOutOfBounds
         142,48: STAreaNavalisOutOfBounds
-        142,68: STAreaNavalisOutOfBounds
-        142,69: STAreaNavalisOutOfBounds
-        142,70: STAreaNavalisOutOfBounds
-        142,71: STAreaNavalisOutOfBounds
-        142,72: STAreaNavalisOutOfBounds
-        142,73: STAreaNavalisOutOfBounds
-        142,74: STAreaNavalisOutOfBounds
-        142,75: STAreaNavalisOutOfBounds
-        142,76: STAreaNavalisOutOfBounds
-        142,77: STAreaNavalisOutOfBounds
-        142,78: STAreaNavalisOutOfBounds
-        142,79: STAreaNavalisOutOfBounds
-        142,80: STAreaNavalisOutOfBounds
-        142,81: STAreaNavalisOutOfBounds
-        142,82: STAreaNavalisOutOfBounds
-        142,83: STAreaNavalisOutOfBounds
-        142,84: STAreaNavalisOutOfBounds
-        142,85: STAreaNavalisOutOfBounds
-        142,86: STAreaNavalisOutOfBounds
-        142,87: STAreaNavalisOutOfBounds
-        142,88: STAreaNavalisOutOfBounds
-        142,89: STAreaNavalisOutOfBounds
-        142,90: STAreaNavalisOutOfBounds
-        142,91: STAreaNavalisOutOfBounds
-        142,92: STAreaNavalisOutOfBounds
+        142,68: STAreaNavalisIceCavern
+        142,69: STAreaNavalisIceCavern
+        142,70: STAreaNavalisIceCavern
+        142,71: STAreaNavalisIceCavern
+        142,72: STAreaNavalisIceCavern
+        142,73: STAreaNavalisIceCavern
+        142,74: STAreaNavalisIceCavern
+        142,75: STAreaNavalisIceCavern
+        142,76: STAreaNavalisIceCavern
+        142,77: STAreaNavalisIceCavern
+        142,78: STAreaNavalisIceCavern
+        142,79: STAreaNavalisIceCavern
+        142,80: STAreaNavalisIceCavern
+        142,81: STAreaNavalisIceCavern
+        142,82: STAreaNavalisIceCavern
+        142,83: STAreaNavalisIceCavern
+        142,84: STAreaNavalisIceCavern
+        142,85: STAreaNavalisIceCavern
+        142,86: STAreaNavalisIceCavern
+        142,87: STAreaNavalisIceCavern
+        142,88: STAreaNavalisIceCavern
+        142,89: STAreaNavalisIceCavern
+        142,90: STAreaNavalisIceCavern
+        142,91: STAreaNavalisIceCavern
+        142,92: STAreaNavalisIceCavern
         143,33: STAreaNavalisOutOfBounds
         143,34: STAreaNavalisOutOfBounds
         143,35: STAreaNavalisXenoResidential
@@ -2397,32 +2397,32 @@ entities:
         143,46: STAreaNavalisXenoResidential
         143,47: STAreaNavalisXenoResidential
         143,48: STAreaNavalisOutOfBounds
-        143,67: STAreaNavalisOutOfBounds
-        143,68: STAreaNavalisOutOfBounds
-        143,69: STAreaNavalisOutOfBounds
-        143,70: STAreaNavalisOutOfBounds
-        143,71: STAreaNavalisOutOfBounds
-        143,72: STAreaNavalisOutOfBounds
-        143,73: STAreaNavalisOutOfBounds
-        143,74: STAreaNavalisOutOfBounds
-        143,75: STAreaNavalisOutOfBounds
-        143,76: STAreaNavalisOutOfBounds
-        143,77: STAreaNavalisOutOfBounds
-        143,78: STAreaNavalisOutOfBounds
-        143,79: STAreaNavalisOutOfBounds
-        143,80: STAreaNavalisOutOfBounds
-        143,81: STAreaNavalisOutOfBounds
-        143,82: STAreaNavalisOutOfBounds
-        143,83: STAreaNavalisOutOfBounds
-        143,84: STAreaNavalisOutOfBounds
-        143,85: STAreaNavalisOutOfBounds
-        143,86: STAreaNavalisOutOfBounds
-        143,87: STAreaNavalisOutOfBounds
-        143,88: STAreaNavalisOutOfBounds
-        143,89: STAreaNavalisOutOfBounds
-        143,90: STAreaNavalisOutOfBounds
-        143,91: STAreaNavalisOutOfBounds
-        143,92: STAreaNavalisOutOfBounds
+        143,67: STAreaNavalisIceCavern
+        143,68: STAreaNavalisIceCavern
+        143,69: STAreaNavalisIceCavern
+        143,70: STAreaNavalisIceCavern
+        143,71: STAreaNavalisIceCavern
+        143,72: STAreaNavalisIceCavern
+        143,73: STAreaNavalisIceCavern
+        143,74: STAreaNavalisIceCavern
+        143,75: STAreaNavalisIceCavern
+        143,76: STAreaNavalisIceCavern
+        143,77: STAreaNavalisIceCavern
+        143,78: STAreaNavalisIceCavern
+        143,79: STAreaNavalisIceCavern
+        143,80: STAreaNavalisIceCavern
+        143,81: STAreaNavalisIceCavern
+        143,82: STAreaNavalisIceCavern
+        143,83: STAreaNavalisIceCavern
+        143,84: STAreaNavalisIceCavern
+        143,85: STAreaNavalisIceCavern
+        143,86: STAreaNavalisIceCavern
+        143,87: STAreaNavalisIceCavern
+        143,88: STAreaNavalisIceCavern
+        143,89: STAreaNavalisIceCavern
+        143,90: STAreaNavalisIceCavern
+        143,91: STAreaNavalisIceCavern
+        143,92: STAreaNavalisIceCavern
         144,33: STAreaNavalisOutOfBounds
         144,34: STAreaNavalisOutOfBounds
         144,35: STAreaNavalisXenoResidential
@@ -2439,34 +2439,34 @@ entities:
         144,46: STAreaNavalisXenoResidential
         144,47: STAreaNavalisXenoResidential
         144,48: STAreaNavalisOutOfBounds
-        144,65: STAreaNavalisOutOfBounds
-        144,66: STAreaNavalisOutOfBounds
-        144,67: STAreaNavalisOutOfBounds
-        144,68: STAreaNavalisOutOfBounds
-        144,69: STAreaNavalisOutOfBounds
-        144,70: STAreaNavalisOutOfBounds
-        144,71: STAreaNavalisOutOfBounds
-        144,72: STAreaNavalisOutOfBounds
-        144,73: STAreaNavalisOutOfBounds
-        144,74: STAreaNavalisOutOfBounds
-        144,75: STAreaNavalisOutOfBounds
-        144,76: STAreaNavalisOutOfBounds
-        144,77: STAreaNavalisOutOfBounds
-        144,78: STAreaNavalisOutOfBounds
-        144,79: STAreaNavalisOutOfBounds
-        144,80: STAreaNavalisOutOfBounds
-        144,81: STAreaNavalisOutOfBounds
-        144,82: STAreaNavalisOutOfBounds
-        144,83: STAreaNavalisOutOfBounds
-        144,84: STAreaNavalisOutOfBounds
-        144,85: STAreaNavalisOutOfBounds
-        144,86: STAreaNavalisOutOfBounds
-        144,87: STAreaNavalisOutOfBounds
-        144,88: STAreaNavalisOutOfBounds
-        144,89: STAreaNavalisOutOfBounds
-        144,90: STAreaNavalisOutOfBounds
-        144,91: STAreaNavalisOutOfBounds
-        144,92: STAreaNavalisOutOfBounds
+        144,65: STAreaNavalisIceCavern
+        144,66: STAreaNavalisIceCavern
+        144,67: STAreaNavalisIceCavern
+        144,68: STAreaNavalisIceCavern
+        144,69: STAreaNavalisIceCavern
+        144,70: STAreaNavalisIceCavern
+        144,71: STAreaNavalisIceCavern
+        144,72: STAreaNavalisIceCavern
+        144,73: STAreaNavalisIceCavern
+        144,74: STAreaNavalisIceCavern
+        144,75: STAreaNavalisIceCavern
+        144,76: STAreaNavalisIceCavern
+        144,77: STAreaNavalisIceCavern
+        144,78: STAreaNavalisIceCavern
+        144,79: STAreaNavalisIceCavern
+        144,80: STAreaNavalisIceCavern
+        144,81: STAreaNavalisIceCavern
+        144,82: STAreaNavalisIceCavern
+        144,83: STAreaNavalisIceCavern
+        144,84: STAreaNavalisIceCavern
+        144,85: STAreaNavalisIceCavern
+        144,86: STAreaNavalisIceCavern
+        144,87: STAreaNavalisIceCavern
+        144,88: STAreaNavalisIceCavern
+        144,89: STAreaNavalisIceCavern
+        144,90: STAreaNavalisIceCavern
+        144,91: STAreaNavalisIceCavern
+        144,92: STAreaNavalisIceCavern
         145,33: STAreaNavalisOutOfBounds
         145,34: STAreaNavalisOutOfBounds
         145,35: STAreaNavalisXenoResidential
@@ -2483,34 +2483,34 @@ entities:
         145,46: STAreaNavalisXenoResidential
         145,47: STAreaNavalisXenoResidential
         145,48: STAreaNavalisOutOfBounds
-        145,65: STAreaNavalisOutOfBounds
-        145,66: STAreaNavalisOutOfBounds
-        145,67: STAreaNavalisOutOfBounds
-        145,68: STAreaNavalisOutOfBounds
-        145,69: STAreaNavalisOutOfBounds
-        145,70: STAreaNavalisOutOfBounds
-        145,71: STAreaNavalisOutOfBounds
-        145,72: STAreaNavalisOutOfBounds
-        145,73: STAreaNavalisOutOfBounds
-        145,74: STAreaNavalisOutOfBounds
-        145,75: STAreaNavalisOutOfBounds
-        145,76: STAreaNavalisOutOfBounds
-        145,77: STAreaNavalisOutOfBounds
-        145,78: STAreaNavalisOutOfBounds
-        145,79: STAreaNavalisOutOfBounds
-        145,80: STAreaNavalisOutOfBounds
-        145,81: STAreaNavalisOutOfBounds
-        145,82: STAreaNavalisOutOfBounds
-        145,83: STAreaNavalisOutOfBounds
-        145,84: STAreaNavalisOutOfBounds
-        145,85: STAreaNavalisOutOfBounds
-        145,86: STAreaNavalisOutOfBounds
-        145,87: STAreaNavalisOutOfBounds
-        145,88: STAreaNavalisOutOfBounds
-        145,89: STAreaNavalisOutOfBounds
-        145,90: STAreaNavalisOutOfBounds
-        145,91: STAreaNavalisOutOfBounds
-        145,92: STAreaNavalisOutOfBounds
+        145,65: STAreaNavalisIceCavern
+        145,66: STAreaNavalisIceCavern
+        145,67: STAreaNavalisIceCavern
+        145,68: STAreaNavalisIceCavern
+        145,69: STAreaNavalisIceCavern
+        145,70: STAreaNavalisIceCavern
+        145,71: STAreaNavalisIceCavern
+        145,72: STAreaNavalisIceCavern
+        145,73: STAreaNavalisIceCavern
+        145,74: STAreaNavalisIceCavern
+        145,75: STAreaNavalisIceCavern
+        145,76: STAreaNavalisIceCavern
+        145,77: STAreaNavalisIceCavern
+        145,78: STAreaNavalisIceCavern
+        145,79: STAreaNavalisIceCavern
+        145,80: STAreaNavalisIceCavern
+        145,81: STAreaNavalisIceCavern
+        145,82: STAreaNavalisIceCavern
+        145,83: STAreaNavalisIceCavern
+        145,84: STAreaNavalisIceCavern
+        145,85: STAreaNavalisIceCavern
+        145,86: STAreaNavalisIceCavern
+        145,87: STAreaNavalisIceCavern
+        145,88: STAreaNavalisIceCavern
+        145,89: STAreaNavalisIceCavern
+        145,90: STAreaNavalisIceCavern
+        145,91: STAreaNavalisIceCavern
+        145,92: STAreaNavalisIceCavern
         146,33: STAreaNavalisOutOfBounds
         146,34: STAreaNavalisOutOfBounds
         146,35: STAreaNavalisXenoResidential
@@ -2527,38 +2527,38 @@ entities:
         146,46: STAreaNavalisXenoResidential
         146,47: STAreaNavalisXenoResidential
         146,48: STAreaNavalisOutOfBounds
-        146,61: STAreaNavalisOutOfBounds
-        146,62: STAreaNavalisOutOfBounds
-        146,63: STAreaNavalisOutOfBounds
-        146,64: STAreaNavalisOutOfBounds
-        146,65: STAreaNavalisOutOfBounds
-        146,66: STAreaNavalisOutOfBounds
-        146,67: STAreaNavalisOutOfBounds
-        146,68: STAreaNavalisOutOfBounds
-        146,69: STAreaNavalisOutOfBounds
-        146,70: STAreaNavalisOutOfBounds
-        146,71: STAreaNavalisOutOfBounds
-        146,72: STAreaNavalisOutOfBounds
-        146,73: STAreaNavalisOutOfBounds
-        146,74: STAreaNavalisOutOfBounds
-        146,75: STAreaNavalisOutOfBounds
-        146,76: STAreaNavalisOutOfBounds
-        146,77: STAreaNavalisOutOfBounds
-        146,78: STAreaNavalisOutOfBounds
-        146,79: STAreaNavalisOutOfBounds
-        146,80: STAreaNavalisOutOfBounds
-        146,81: STAreaNavalisOutOfBounds
-        146,82: STAreaNavalisOutOfBounds
-        146,83: STAreaNavalisOutOfBounds
-        146,84: STAreaNavalisOutOfBounds
-        146,85: STAreaNavalisOutOfBounds
-        146,86: STAreaNavalisOutOfBounds
-        146,87: STAreaNavalisOutOfBounds
-        146,88: STAreaNavalisOutOfBounds
-        146,89: STAreaNavalisOutOfBounds
-        146,90: STAreaNavalisOutOfBounds
-        146,91: STAreaNavalisOutOfBounds
-        146,92: STAreaNavalisOutOfBounds
+        146,61: STAreaNavalisIceCavern
+        146,62: STAreaNavalisIceCavern
+        146,63: STAreaNavalisIceCavern
+        146,64: STAreaNavalisIceCavern
+        146,65: STAreaNavalisIceCavern
+        146,66: STAreaNavalisIceCavern
+        146,67: STAreaNavalisIceCavern
+        146,68: STAreaNavalisIceCavern
+        146,69: STAreaNavalisIceCavern
+        146,70: STAreaNavalisIceCavern
+        146,71: STAreaNavalisIceCavern
+        146,72: STAreaNavalisIceCavern
+        146,73: STAreaNavalisIceCavern
+        146,74: STAreaNavalisIceCavern
+        146,75: STAreaNavalisIceCavern
+        146,76: STAreaNavalisIceCavern
+        146,77: STAreaNavalisIceCavern
+        146,78: STAreaNavalisIceCavern
+        146,79: STAreaNavalisIceCavern
+        146,80: STAreaNavalisIceCavern
+        146,81: STAreaNavalisIceCavern
+        146,82: STAreaNavalisIceCavern
+        146,83: STAreaNavalisIceCavern
+        146,84: STAreaNavalisIceCavern
+        146,85: STAreaNavalisIceCavern
+        146,86: STAreaNavalisIceCavern
+        146,87: STAreaNavalisIceCavern
+        146,88: STAreaNavalisIceCavern
+        146,89: STAreaNavalisIceCavern
+        146,90: STAreaNavalisIceCavern
+        146,91: STAreaNavalisIceCavern
+        146,92: STAreaNavalisIceCavern
         147,33: STAreaNavalisOutOfBounds
         147,34: STAreaNavalisOutOfBounds
         147,35: STAreaNavalisOutOfBounds
@@ -2575,38 +2575,38 @@ entities:
         147,46: STAreaNavalisXenoResidential
         147,47: STAreaNavalisOutOfBounds
         147,48: STAreaNavalisOutOfBounds
-        147,61: STAreaNavalisOutOfBounds
-        147,62: STAreaNavalisOutOfBounds
-        147,63: STAreaNavalisOutOfBounds
-        147,64: STAreaNavalisOutOfBounds
-        147,65: STAreaNavalisOutOfBounds
-        147,66: STAreaNavalisOutOfBounds
-        147,67: STAreaNavalisOutOfBounds
-        147,68: STAreaNavalisOutOfBounds
-        147,69: STAreaNavalisOutOfBounds
-        147,70: STAreaNavalisOutOfBounds
-        147,71: STAreaNavalisOutOfBounds
-        147,72: STAreaNavalisOutOfBounds
-        147,73: STAreaNavalisOutOfBounds
-        147,74: STAreaNavalisOutOfBounds
-        147,75: STAreaNavalisOutOfBounds
-        147,76: STAreaNavalisOutOfBounds
-        147,77: STAreaNavalisOutOfBounds
-        147,78: STAreaNavalisOutOfBounds
-        147,79: STAreaNavalisOutOfBounds
-        147,80: STAreaNavalisOutOfBounds
-        147,81: STAreaNavalisOutOfBounds
-        147,82: STAreaNavalisOutOfBounds
-        147,83: STAreaNavalisOutOfBounds
-        147,84: STAreaNavalisOutOfBounds
-        147,85: STAreaNavalisOutOfBounds
-        147,86: STAreaNavalisOutOfBounds
-        147,87: STAreaNavalisOutOfBounds
-        147,88: STAreaNavalisOutOfBounds
-        147,89: STAreaNavalisOutOfBounds
-        147,90: STAreaNavalisOutOfBounds
-        147,91: STAreaNavalisOutOfBounds
-        147,92: STAreaNavalisOutOfBounds
+        147,61: STAreaNavalisIceCavern
+        147,62: STAreaNavalisIceCavern
+        147,63: STAreaNavalisIceCavern
+        147,64: STAreaNavalisIceCavern
+        147,65: STAreaNavalisIceCavern
+        147,66: STAreaNavalisIceCavern
+        147,67: STAreaNavalisIceCavern
+        147,68: STAreaNavalisIceCavern
+        147,69: STAreaNavalisIceCavern
+        147,70: STAreaNavalisIceCavern
+        147,71: STAreaNavalisIceCavern
+        147,72: STAreaNavalisIceCavern
+        147,73: STAreaNavalisIceCavern
+        147,74: STAreaNavalisIceCavern
+        147,75: STAreaNavalisIceCavern
+        147,76: STAreaNavalisIceCavern
+        147,77: STAreaNavalisIceCavern
+        147,78: STAreaNavalisIceCavern
+        147,79: STAreaNavalisIceCavern
+        147,80: STAreaNavalisIceCavern
+        147,81: STAreaNavalisIceCavern
+        147,82: STAreaNavalisIceCavern
+        147,83: STAreaNavalisIceCavern
+        147,84: STAreaNavalisIceCavern
+        147,85: STAreaNavalisIceCavern
+        147,86: STAreaNavalisIceCavern
+        147,87: STAreaNavalisIceCavern
+        147,88: STAreaNavalisIceCavern
+        147,89: STAreaNavalisIceCavern
+        147,90: STAreaNavalisIceCavern
+        147,91: STAreaNavalisIceCavern
+        147,92: STAreaNavalisIceCavern
         148,34: STAreaNavalisOutOfBounds
         148,35: STAreaNavalisOutOfBounds
         148,36: STAreaNavalisOutOfBounds
@@ -2622,38 +2622,38 @@ entities:
         148,46: STAreaNavalisXenoResidential
         148,47: STAreaNavalisOutOfBounds
         148,48: STAreaNavalisOutOfBounds
-        148,61: STAreaNavalisOutOfBounds
-        148,62: STAreaNavalisOutOfBounds
-        148,63: STAreaNavalisOutOfBounds
-        148,64: STAreaNavalisOutOfBounds
-        148,65: STAreaNavalisOutOfBounds
-        148,66: STAreaNavalisOutOfBounds
-        148,67: STAreaNavalisOutOfBounds
-        148,68: STAreaNavalisOutOfBounds
-        148,69: STAreaNavalisOutOfBounds
-        148,70: STAreaNavalisOutOfBounds
-        148,71: STAreaNavalisOutOfBounds
-        148,72: STAreaNavalisOutOfBounds
-        148,73: STAreaNavalisOutOfBounds
-        148,74: STAreaNavalisOutOfBounds
-        148,75: STAreaNavalisOutOfBounds
-        148,76: STAreaNavalisOutOfBounds
-        148,77: STAreaNavalisOutOfBounds
-        148,78: STAreaNavalisOutOfBounds
-        148,79: STAreaNavalisOutOfBounds
-        148,80: STAreaNavalisOutOfBounds
-        148,81: STAreaNavalisOutOfBounds
-        148,82: STAreaNavalisOutOfBounds
-        148,83: STAreaNavalisOutOfBounds
-        148,84: STAreaNavalisOutOfBounds
-        148,85: STAreaNavalisOutOfBounds
-        148,86: STAreaNavalisOutOfBounds
-        148,87: STAreaNavalisOutOfBounds
-        148,88: STAreaNavalisOutOfBounds
-        148,89: STAreaNavalisOutOfBounds
-        148,90: STAreaNavalisOutOfBounds
-        148,91: STAreaNavalisOutOfBounds
-        148,92: STAreaNavalisOutOfBounds
+        148,61: STAreaNavalisIceCavern
+        148,62: STAreaNavalisIceCavern
+        148,63: STAreaNavalisIceCavern
+        148,64: STAreaNavalisIceCavern
+        148,65: STAreaNavalisIceCavern
+        148,66: STAreaNavalisIceCavern
+        148,67: STAreaNavalisIceCavern
+        148,68: STAreaNavalisIceCavern
+        148,69: STAreaNavalisIceCavern
+        148,70: STAreaNavalisIceCavern
+        148,71: STAreaNavalisIceCavern
+        148,72: STAreaNavalisIceCavern
+        148,73: STAreaNavalisIceCavern
+        148,74: STAreaNavalisIceCavern
+        148,75: STAreaNavalisIceCavern
+        148,76: STAreaNavalisIceCavern
+        148,77: STAreaNavalisIceCavern
+        148,78: STAreaNavalisIceCavern
+        148,79: STAreaNavalisIceCavern
+        148,80: STAreaNavalisIceCavern
+        148,81: STAreaNavalisIceCavern
+        148,82: STAreaNavalisIceCavern
+        148,83: STAreaNavalisIceCavern
+        148,84: STAreaNavalisIceCavern
+        148,85: STAreaNavalisIceCavern
+        148,86: STAreaNavalisIceCavern
+        148,87: STAreaNavalisIceCavern
+        148,88: STAreaNavalisIceCavern
+        148,89: STAreaNavalisIceCavern
+        148,90: STAreaNavalisIceCavern
+        148,91: STAreaNavalisIceCavern
+        148,92: STAreaNavalisIceCavern
         149,36: STAreaNavalisOutOfBounds
         149,37: STAreaNavalisOutOfBounds
         149,38: STAreaNavalisOutOfBounds
@@ -2666,196 +2666,196 @@ entities:
         149,45: STAreaNavalisOutOfBounds
         149,46: STAreaNavalisOutOfBounds
         149,47: STAreaNavalisOutOfBounds
-        149,61: STAreaNavalisOutOfBounds
-        149,62: STAreaNavalisOutOfBounds
-        149,63: STAreaNavalisOutOfBounds
-        149,64: STAreaNavalisOutOfBounds
-        149,65: STAreaNavalisOutOfBounds
-        149,66: STAreaNavalisOutOfBounds
-        149,67: STAreaNavalisOutOfBounds
-        149,68: STAreaNavalisOutOfBounds
-        149,69: STAreaNavalisOutOfBounds
-        149,70: STAreaNavalisOutOfBounds
-        149,71: STAreaNavalisOutOfBounds
-        149,72: STAreaNavalisOutOfBounds
-        149,73: STAreaNavalisOutOfBounds
-        149,74: STAreaNavalisOutOfBounds
-        149,75: STAreaNavalisOutOfBounds
-        149,76: STAreaNavalisOutOfBounds
-        149,77: STAreaNavalisOutOfBounds
-        149,78: STAreaNavalisOutOfBounds
-        149,79: STAreaNavalisOutOfBounds
-        149,80: STAreaNavalisOutOfBounds
-        149,81: STAreaNavalisOutOfBounds
-        149,82: STAreaNavalisOutOfBounds
-        149,83: STAreaNavalisOutOfBounds
-        149,84: STAreaNavalisOutOfBounds
-        149,85: STAreaNavalisOutOfBounds
-        149,86: STAreaNavalisOutOfBounds
-        149,87: STAreaNavalisOutOfBounds
-        149,88: STAreaNavalisOutOfBounds
-        149,89: STAreaNavalisOutOfBounds
-        149,90: STAreaNavalisOutOfBounds
-        149,91: STAreaNavalisOutOfBounds
-        150,61: STAreaNavalisOutOfBounds
-        150,62: STAreaNavalisOutOfBounds
-        150,63: STAreaNavalisOutOfBounds
-        150,64: STAreaNavalisOutOfBounds
-        150,65: STAreaNavalisOutOfBounds
-        150,66: STAreaNavalisOutOfBounds
-        150,67: STAreaNavalisOutOfBounds
-        150,68: STAreaNavalisOutOfBounds
-        150,69: STAreaNavalisOutOfBounds
-        150,70: STAreaNavalisOutOfBounds
-        150,71: STAreaNavalisOutOfBounds
-        150,72: STAreaNavalisOutOfBounds
-        150,73: STAreaNavalisOutOfBounds
-        150,74: STAreaNavalisOutOfBounds
-        150,75: STAreaNavalisOutOfBounds
-        150,76: STAreaNavalisOutOfBounds
-        150,77: STAreaNavalisOutOfBounds
-        150,78: STAreaNavalisOutOfBounds
-        150,79: STAreaNavalisOutOfBounds
-        150,80: STAreaNavalisOutOfBounds
-        150,81: STAreaNavalisOutOfBounds
-        150,82: STAreaNavalisOutOfBounds
-        150,83: STAreaNavalisOutOfBounds
-        150,84: STAreaNavalisOutOfBounds
-        150,85: STAreaNavalisOutOfBounds
-        150,86: STAreaNavalisOutOfBounds
-        150,87: STAreaNavalisOutOfBounds
-        150,88: STAreaNavalisOutOfBounds
-        150,89: STAreaNavalisOutOfBounds
-        150,90: STAreaNavalisOutOfBounds
-        150,91: STAreaNavalisOutOfBounds
-        151,61: STAreaNavalisOutOfBounds
-        151,62: STAreaNavalisOutOfBounds
-        151,63: STAreaNavalisOutOfBounds
-        151,64: STAreaNavalisOutOfBounds
-        151,65: STAreaNavalisOutOfBounds
-        151,66: STAreaNavalisOutOfBounds
-        151,67: STAreaNavalisOutOfBounds
-        151,68: STAreaNavalisOutOfBounds
-        151,69: STAreaNavalisOutOfBounds
-        151,70: STAreaNavalisOutOfBounds
-        151,71: STAreaNavalisOutOfBounds
-        151,72: STAreaNavalisOutOfBounds
-        151,73: STAreaNavalisOutOfBounds
-        151,74: STAreaNavalisOutOfBounds
-        151,75: STAreaNavalisOutOfBounds
-        151,76: STAreaNavalisOutOfBounds
-        151,77: STAreaNavalisOutOfBounds
-        151,78: STAreaNavalisOutOfBounds
-        151,79: STAreaNavalisOutOfBounds
-        151,80: STAreaNavalisOutOfBounds
-        151,81: STAreaNavalisOutOfBounds
-        151,82: STAreaNavalisOutOfBounds
-        151,83: STAreaNavalisOutOfBounds
-        151,84: STAreaNavalisOutOfBounds
-        151,85: STAreaNavalisOutOfBounds
-        151,86: STAreaNavalisOutOfBounds
-        151,87: STAreaNavalisOutOfBounds
-        151,88: STAreaNavalisOutOfBounds
-        151,89: STAreaNavalisOutOfBounds
-        151,90: STAreaNavalisOutOfBounds
-        151,91: STAreaNavalisOutOfBounds
-        152,61: STAreaNavalisOutOfBounds
-        152,62: STAreaNavalisOutOfBounds
-        152,63: STAreaNavalisOutOfBounds
-        152,64: STAreaNavalisOutOfBounds
-        152,65: STAreaNavalisOutOfBounds
-        152,66: STAreaNavalisOutOfBounds
-        152,67: STAreaNavalisOutOfBounds
-        152,68: STAreaNavalisOutOfBounds
-        152,69: STAreaNavalisOutOfBounds
-        152,70: STAreaNavalisOutOfBounds
-        152,71: STAreaNavalisOutOfBounds
-        152,72: STAreaNavalisOutOfBounds
-        152,73: STAreaNavalisOutOfBounds
-        152,74: STAreaNavalisOutOfBounds
-        152,75: STAreaNavalisOutOfBounds
-        152,76: STAreaNavalisOutOfBounds
-        152,77: STAreaNavalisOutOfBounds
-        152,78: STAreaNavalisOutOfBounds
-        152,79: STAreaNavalisOutOfBounds
-        152,80: STAreaNavalisOutOfBounds
-        152,81: STAreaNavalisOutOfBounds
-        152,82: STAreaNavalisOutOfBounds
-        152,83: STAreaNavalisOutOfBounds
-        152,84: STAreaNavalisOutOfBounds
-        152,85: STAreaNavalisOutOfBounds
-        152,86: STAreaNavalisOutOfBounds
-        152,87: STAreaNavalisOutOfBounds
-        152,88: STAreaNavalisOutOfBounds
-        152,89: STAreaNavalisOutOfBounds
-        152,90: STAreaNavalisOutOfBounds
-        152,91: STAreaNavalisOutOfBounds
-        153,61: STAreaNavalisOutOfBounds
-        153,62: STAreaNavalisOutOfBounds
-        153,63: STAreaNavalisOutOfBounds
-        153,64: STAreaNavalisOutOfBounds
-        153,65: STAreaNavalisOutOfBounds
-        153,66: STAreaNavalisOutOfBounds
-        153,67: STAreaNavalisOutOfBounds
-        153,68: STAreaNavalisOutOfBounds
-        153,69: STAreaNavalisOutOfBounds
-        153,70: STAreaNavalisOutOfBounds
-        153,71: STAreaNavalisOutOfBounds
-        153,72: STAreaNavalisOutOfBounds
-        153,73: STAreaNavalisOutOfBounds
-        153,74: STAreaNavalisOutOfBounds
-        153,75: STAreaNavalisOutOfBounds
-        153,76: STAreaNavalisOutOfBounds
-        153,77: STAreaNavalisOutOfBounds
-        153,78: STAreaNavalisOutOfBounds
-        153,79: STAreaNavalisOutOfBounds
-        153,80: STAreaNavalisOutOfBounds
-        153,81: STAreaNavalisOutOfBounds
-        153,82: STAreaNavalisOutOfBounds
-        153,83: STAreaNavalisOutOfBounds
-        153,84: STAreaNavalisOutOfBounds
-        153,85: STAreaNavalisOutOfBounds
-        153,86: STAreaNavalisOutOfBounds
-        153,87: STAreaNavalisOutOfBounds
-        153,88: STAreaNavalisOutOfBounds
-        153,89: STAreaNavalisOutOfBounds
-        153,90: STAreaNavalisOutOfBounds
-        153,91: STAreaNavalisOutOfBounds
+        149,61: STAreaNavalisIceCavern
+        149,62: STAreaNavalisIceCavern
+        149,63: STAreaNavalisIceCavern
+        149,64: STAreaNavalisIceCavern
+        149,65: STAreaNavalisIceCavern
+        149,66: STAreaNavalisIceCavern
+        149,67: STAreaNavalisIceCavern
+        149,68: STAreaNavalisIceCavern
+        149,69: STAreaNavalisIceCavern
+        149,70: STAreaNavalisIceCavern
+        149,71: STAreaNavalisIceCavern
+        149,72: STAreaNavalisIceCavern
+        149,73: STAreaNavalisIceCavern
+        149,74: STAreaNavalisIceCavern
+        149,75: STAreaNavalisIceCavern
+        149,76: STAreaNavalisIceCavern
+        149,77: STAreaNavalisIceCavern
+        149,78: STAreaNavalisIceCavern
+        149,79: STAreaNavalisIceCavern
+        149,80: STAreaNavalisIceCavern
+        149,81: STAreaNavalisIceCavern
+        149,82: STAreaNavalisIceCavern
+        149,83: STAreaNavalisIceCavern
+        149,84: STAreaNavalisIceCavern
+        149,85: STAreaNavalisIceCavern
+        149,86: STAreaNavalisIceCavern
+        149,87: STAreaNavalisIceCavern
+        149,88: STAreaNavalisIceCavern
+        149,89: STAreaNavalisIceCavern
+        149,90: STAreaNavalisIceCavern
+        149,91: STAreaNavalisIceCavern
+        150,61: STAreaNavalisIceCavern
+        150,62: STAreaNavalisIceCavern
+        150,63: STAreaNavalisIceCavern
+        150,64: STAreaNavalisIceCavern
+        150,65: STAreaNavalisIceCavern
+        150,66: STAreaNavalisIceCavern
+        150,67: STAreaNavalisIceCavern
+        150,68: STAreaNavalisIceCavern
+        150,69: STAreaNavalisIceCavern
+        150,70: STAreaNavalisIceCavern
+        150,71: STAreaNavalisIceCavern
+        150,72: STAreaNavalisIceCavern
+        150,73: STAreaNavalisIceCavern
+        150,74: STAreaNavalisIceCavern
+        150,75: STAreaNavalisIceCavern
+        150,76: STAreaNavalisIceCavern
+        150,77: STAreaNavalisIceCavern
+        150,78: STAreaNavalisIceCavern
+        150,79: STAreaNavalisIceCavern
+        150,80: STAreaNavalisIceCavern
+        150,81: STAreaNavalisIceCavern
+        150,82: STAreaNavalisIceCavern
+        150,83: STAreaNavalisIceCavern
+        150,84: STAreaNavalisIceCavern
+        150,85: STAreaNavalisIceCavern
+        150,86: STAreaNavalisIceCavern
+        150,87: STAreaNavalisIceCavern
+        150,88: STAreaNavalisIceCavern
+        150,89: STAreaNavalisIceCavern
+        150,90: STAreaNavalisIceCavern
+        150,91: STAreaNavalisIceCavern
+        151,61: STAreaNavalisIceCavern
+        151,62: STAreaNavalisIceCavern
+        151,63: STAreaNavalisIceCavern
+        151,64: STAreaNavalisIceCavern
+        151,65: STAreaNavalisIceCavern
+        151,66: STAreaNavalisIceCavern
+        151,67: STAreaNavalisIceCavern
+        151,68: STAreaNavalisIceCavern
+        151,69: STAreaNavalisIceCavern
+        151,70: STAreaNavalisIceCavern
+        151,71: STAreaNavalisIceCavern
+        151,72: STAreaNavalisIceCavern
+        151,73: STAreaNavalisIceCavern
+        151,74: STAreaNavalisIceCavern
+        151,75: STAreaNavalisIceCavern
+        151,76: STAreaNavalisIceCavern
+        151,77: STAreaNavalisIceCavern
+        151,78: STAreaNavalisIceCavern
+        151,79: STAreaNavalisIceCavern
+        151,80: STAreaNavalisIceCavern
+        151,81: STAreaNavalisIceCavern
+        151,82: STAreaNavalisIceCavern
+        151,83: STAreaNavalisIceCavern
+        151,84: STAreaNavalisIceCavern
+        151,85: STAreaNavalisIceCavern
+        151,86: STAreaNavalisIceCavern
+        151,87: STAreaNavalisIceCavern
+        151,88: STAreaNavalisIceCavern
+        151,89: STAreaNavalisIceCavern
+        151,90: STAreaNavalisIceCavern
+        151,91: STAreaNavalisIceCavern
+        152,61: STAreaNavalisIceCavern
+        152,62: STAreaNavalisIceCavern
+        152,63: STAreaNavalisIceCavern
+        152,64: STAreaNavalisIceCavern
+        152,65: STAreaNavalisIceCavern
+        152,66: STAreaNavalisIceCavern
+        152,67: STAreaNavalisIceCavern
+        152,68: STAreaNavalisIceCavern
+        152,69: STAreaNavalisIceCavern
+        152,70: STAreaNavalisIceCavern
+        152,71: STAreaNavalisIceCavern
+        152,72: STAreaNavalisIceCavern
+        152,73: STAreaNavalisIceCavern
+        152,74: STAreaNavalisIceCavern
+        152,75: STAreaNavalisIceCavern
+        152,76: STAreaNavalisIceCavern
+        152,77: STAreaNavalisIceCavern
+        152,78: STAreaNavalisIceCavern
+        152,79: STAreaNavalisIceCavern
+        152,80: STAreaNavalisIceCavern
+        152,81: STAreaNavalisIceCavern
+        152,82: STAreaNavalisIceCavern
+        152,83: STAreaNavalisIceCavern
+        152,84: STAreaNavalisIceCavern
+        152,85: STAreaNavalisIceCavern
+        152,86: STAreaNavalisIceCavern
+        152,87: STAreaNavalisIceCavern
+        152,88: STAreaNavalisIceCavern
+        152,89: STAreaNavalisIceCavern
+        152,90: STAreaNavalisIceCavern
+        152,91: STAreaNavalisIceCavern
+        153,61: STAreaNavalisIceCavern
+        153,62: STAreaNavalisIceCavern
+        153,63: STAreaNavalisIceCavern
+        153,64: STAreaNavalisIceCavern
+        153,65: STAreaNavalisIceCavern
+        153,66: STAreaNavalisIceCavern
+        153,67: STAreaNavalisIceCavern
+        153,68: STAreaNavalisIceCavern
+        153,69: STAreaNavalisIceCavern
+        153,70: STAreaNavalisIceCavern
+        153,71: STAreaNavalisIceCavern
+        153,72: STAreaNavalisIceCavern
+        153,73: STAreaNavalisIceCavern
+        153,74: STAreaNavalisIceCavern
+        153,75: STAreaNavalisIceCavern
+        153,76: STAreaNavalisIceCavern
+        153,77: STAreaNavalisIceCavern
+        153,78: STAreaNavalisIceCavern
+        153,79: STAreaNavalisIceCavern
+        153,80: STAreaNavalisIceCavern
+        153,81: STAreaNavalisIceCavern
+        153,82: STAreaNavalisIceCavern
+        153,83: STAreaNavalisIceCavern
+        153,84: STAreaNavalisIceCavern
+        153,85: STAreaNavalisIceCavern
+        153,86: STAreaNavalisIceCavern
+        153,87: STAreaNavalisIceCavern
+        153,88: STAreaNavalisIceCavern
+        153,89: STAreaNavalisIceCavern
+        153,90: STAreaNavalisIceCavern
+        153,91: STAreaNavalisIceCavern
         154,-48: STAreaNavalisOutOfBounds
         154,-49: STAreaNavalisOutOfBounds
         154,-50: STAreaNavalisOutOfBounds
         154,-51: STAreaNavalisOutOfBounds
-        154,61: STAreaNavalisOutOfBounds
-        154,62: STAreaNavalisOutOfBounds
-        154,63: STAreaNavalisOutOfBounds
-        154,64: STAreaNavalisOutOfBounds
-        154,65: STAreaNavalisOutOfBounds
-        154,66: STAreaNavalisOutOfBounds
-        154,67: STAreaNavalisOutOfBounds
-        154,68: STAreaNavalisOutOfBounds
-        154,69: STAreaNavalisOutOfBounds
-        154,70: STAreaNavalisOutOfBounds
-        154,71: STAreaNavalisOutOfBounds
-        154,72: STAreaNavalisOutOfBounds
-        154,73: STAreaNavalisOutOfBounds
-        154,74: STAreaNavalisOutOfBounds
-        154,75: STAreaNavalisOutOfBounds
-        154,76: STAreaNavalisOutOfBounds
-        154,77: STAreaNavalisOutOfBounds
-        154,78: STAreaNavalisOutOfBounds
-        154,79: STAreaNavalisOutOfBounds
-        154,80: STAreaNavalisOutOfBounds
-        154,81: STAreaNavalisOutOfBounds
-        154,82: STAreaNavalisOutOfBounds
-        154,83: STAreaNavalisOutOfBounds
-        154,84: STAreaNavalisOutOfBounds
-        154,85: STAreaNavalisOutOfBounds
-        154,86: STAreaNavalisOutOfBounds
-        154,87: STAreaNavalisOutOfBounds
-        154,88: STAreaNavalisOutOfBounds
-        154,89: STAreaNavalisOutOfBounds
-        154,90: STAreaNavalisOutOfBounds
-        154,91: STAreaNavalisOutOfBounds
+        154,61: STAreaNavalisIceCavern
+        154,62: STAreaNavalisIceCavern
+        154,63: STAreaNavalisIceCavern
+        154,64: STAreaNavalisIceCavern
+        154,65: STAreaNavalisIceCavern
+        154,66: STAreaNavalisIceCavern
+        154,67: STAreaNavalisIceCavern
+        154,68: STAreaNavalisIceCavern
+        154,69: STAreaNavalisIceCavern
+        154,70: STAreaNavalisIceCavern
+        154,71: STAreaNavalisIceCavern
+        154,72: STAreaNavalisIceCavern
+        154,73: STAreaNavalisIceCavern
+        154,74: STAreaNavalisIceCavern
+        154,75: STAreaNavalisIceCavern
+        154,76: STAreaNavalisIceCavern
+        154,77: STAreaNavalisIceCavern
+        154,78: STAreaNavalisIceCavern
+        154,79: STAreaNavalisIceCavern
+        154,80: STAreaNavalisIceCavern
+        154,81: STAreaNavalisIceCavern
+        154,82: STAreaNavalisIceCavern
+        154,83: STAreaNavalisIceCavern
+        154,84: STAreaNavalisIceCavern
+        154,85: STAreaNavalisIceCavern
+        154,86: STAreaNavalisIceCavern
+        154,87: STAreaNavalisIceCavern
+        154,88: STAreaNavalisIceCavern
+        154,89: STAreaNavalisIceCavern
+        154,90: STAreaNavalisIceCavern
+        154,91: STAreaNavalisIceCavern
         155,-15: STAreaNavalisOutOfBounds
         155,-16: STAreaNavalisOutOfBounds
         155,-17: STAreaNavalisOutOfBounds
@@ -2866,36 +2866,36 @@ entities:
         155,-50: STAreaNavalisOutOfBounds
         155,-51: STAreaNavalisOutOfBounds
         155,-52: STAreaNavalisOutOfBounds
-        155,61: STAreaNavalisOutOfBounds
-        155,62: STAreaNavalisOutOfBounds
-        155,63: STAreaNavalisOutOfBounds
-        155,64: STAreaNavalisOutOfBounds
-        155,65: STAreaNavalisOutOfBounds
-        155,66: STAreaNavalisOutOfBounds
-        155,67: STAreaNavalisOutOfBounds
-        155,68: STAreaNavalisOutOfBounds
-        155,69: STAreaNavalisOutOfBounds
-        155,70: STAreaNavalisOutOfBounds
-        155,71: STAreaNavalisOutOfBounds
-        155,72: STAreaNavalisOutOfBounds
-        155,73: STAreaNavalisOutOfBounds
-        155,74: STAreaNavalisOutOfBounds
-        155,75: STAreaNavalisOutOfBounds
-        155,76: STAreaNavalisOutOfBounds
-        155,77: STAreaNavalisOutOfBounds
-        155,78: STAreaNavalisOutOfBounds
-        155,79: STAreaNavalisOutOfBounds
-        155,80: STAreaNavalisOutOfBounds
-        155,81: STAreaNavalisOutOfBounds
-        155,82: STAreaNavalisOutOfBounds
-        155,83: STAreaNavalisOutOfBounds
-        155,84: STAreaNavalisOutOfBounds
-        155,85: STAreaNavalisOutOfBounds
-        155,86: STAreaNavalisOutOfBounds
-        155,87: STAreaNavalisOutOfBounds
-        155,88: STAreaNavalisOutOfBounds
-        155,89: STAreaNavalisOutOfBounds
-        155,90: STAreaNavalisOutOfBounds
+        155,61: STAreaNavalisIceCavern
+        155,62: STAreaNavalisIceCavern
+        155,63: STAreaNavalisIceCavern
+        155,64: STAreaNavalisIceCavern
+        155,65: STAreaNavalisIceCavern
+        155,66: STAreaNavalisIceCavern
+        155,67: STAreaNavalisIceCavern
+        155,68: STAreaNavalisIceCavern
+        155,69: STAreaNavalisIceCavern
+        155,70: STAreaNavalisIceCavern
+        155,71: STAreaNavalisIceCavern
+        155,72: STAreaNavalisIceCavern
+        155,73: STAreaNavalisIceCavern
+        155,74: STAreaNavalisIceCavern
+        155,75: STAreaNavalisIceCavern
+        155,76: STAreaNavalisIceCavern
+        155,77: STAreaNavalisIceCavern
+        155,78: STAreaNavalisIceCavern
+        155,79: STAreaNavalisIceCavern
+        155,80: STAreaNavalisIceCavern
+        155,81: STAreaNavalisIceCavern
+        155,82: STAreaNavalisIceCavern
+        155,83: STAreaNavalisIceCavern
+        155,84: STAreaNavalisIceCavern
+        155,85: STAreaNavalisIceCavern
+        155,86: STAreaNavalisIceCavern
+        155,87: STAreaNavalisIceCavern
+        155,88: STAreaNavalisIceCavern
+        155,89: STAreaNavalisIceCavern
+        155,90: STAreaNavalisIceCavern
         156,-14: STAreaNavalisOutOfBounds
         156,-15: STAreaNavalisOutOfBounds
         156,-16: STAreaNavalisOutOfBounds
@@ -2910,36 +2910,36 @@ entities:
         156,-51: STAreaNavalisOutOfBounds
         156,-52: STAreaNavalisOutOfBounds
         156,-53: STAreaNavalisOutOfBounds
-        156,61: STAreaNavalisOutOfBounds
-        156,62: STAreaNavalisOutOfBounds
-        156,63: STAreaNavalisOutOfBounds
-        156,64: STAreaNavalisOutOfBounds
-        156,65: STAreaNavalisOutOfBounds
-        156,66: STAreaNavalisOutOfBounds
-        156,67: STAreaNavalisOutOfBounds
-        156,68: STAreaNavalisOutOfBounds
-        156,69: STAreaNavalisOutOfBounds
-        156,70: STAreaNavalisOutOfBounds
-        156,71: STAreaNavalisOutOfBounds
-        156,72: STAreaNavalisOutOfBounds
-        156,73: STAreaNavalisOutOfBounds
-        156,74: STAreaNavalisOutOfBounds
-        156,75: STAreaNavalisOutOfBounds
-        156,76: STAreaNavalisOutOfBounds
-        156,77: STAreaNavalisOutOfBounds
-        156,78: STAreaNavalisOutOfBounds
-        156,79: STAreaNavalisOutOfBounds
-        156,80: STAreaNavalisOutOfBounds
-        156,81: STAreaNavalisOutOfBounds
-        156,82: STAreaNavalisOutOfBounds
-        156,83: STAreaNavalisOutOfBounds
-        156,84: STAreaNavalisOutOfBounds
-        156,85: STAreaNavalisOutOfBounds
-        156,86: STAreaNavalisOutOfBounds
-        156,87: STAreaNavalisOutOfBounds
-        156,88: STAreaNavalisOutOfBounds
-        156,89: STAreaNavalisOutOfBounds
-        156,90: STAreaNavalisOutOfBounds
+        156,61: STAreaNavalisIceCavern
+        156,62: STAreaNavalisIceCavern
+        156,63: STAreaNavalisIceCavern
+        156,64: STAreaNavalisIceCavern
+        156,65: STAreaNavalisIceCavern
+        156,66: STAreaNavalisIceCavern
+        156,67: STAreaNavalisIceCavern
+        156,68: STAreaNavalisIceCavern
+        156,69: STAreaNavalisIceCavern
+        156,70: STAreaNavalisIceCavern
+        156,71: STAreaNavalisIceCavern
+        156,72: STAreaNavalisIceCavern
+        156,73: STAreaNavalisIceCavern
+        156,74: STAreaNavalisIceCavern
+        156,75: STAreaNavalisIceCavern
+        156,76: STAreaNavalisIceCavern
+        156,77: STAreaNavalisIceCavern
+        156,78: STAreaNavalisIceCavern
+        156,79: STAreaNavalisIceCavern
+        156,80: STAreaNavalisIceCavern
+        156,81: STAreaNavalisIceCavern
+        156,82: STAreaNavalisIceCavern
+        156,83: STAreaNavalisIceCavern
+        156,84: STAreaNavalisIceCavern
+        156,85: STAreaNavalisIceCavern
+        156,86: STAreaNavalisIceCavern
+        156,87: STAreaNavalisIceCavern
+        156,88: STAreaNavalisIceCavern
+        156,89: STAreaNavalisIceCavern
+        156,90: STAreaNavalisIceCavern
         157,-13: STAreaNavalisOutOfBounds
         157,-14: STAreaNavalisOutOfBounds
         157,-15: STAreaNavalisOutOfBounds
@@ -2956,35 +2956,35 @@ entities:
         157,-51: STAreaNavalisOutOfBounds
         157,-52: STAreaNavalisOutOfBounds
         157,-53: STAreaNavalisOutOfBounds
-        157,61: STAreaNavalisOutOfBounds
-        157,62: STAreaNavalisOutOfBounds
-        157,63: STAreaNavalisOutOfBounds
-        157,64: STAreaNavalisOutOfBounds
-        157,65: STAreaNavalisOutOfBounds
-        157,66: STAreaNavalisOutOfBounds
-        157,67: STAreaNavalisOutOfBounds
-        157,68: STAreaNavalisOutOfBounds
-        157,69: STAreaNavalisOutOfBounds
-        157,70: STAreaNavalisOutOfBounds
-        157,71: STAreaNavalisOutOfBounds
-        157,72: STAreaNavalisOutOfBounds
-        157,73: STAreaNavalisOutOfBounds
-        157,74: STAreaNavalisOutOfBounds
-        157,75: STAreaNavalisOutOfBounds
-        157,76: STAreaNavalisOutOfBounds
-        157,77: STAreaNavalisOutOfBounds
-        157,78: STAreaNavalisOutOfBounds
-        157,79: STAreaNavalisOutOfBounds
-        157,80: STAreaNavalisOutOfBounds
-        157,81: STAreaNavalisOutOfBounds
-        157,82: STAreaNavalisOutOfBounds
-        157,83: STAreaNavalisOutOfBounds
-        157,84: STAreaNavalisOutOfBounds
-        157,85: STAreaNavalisOutOfBounds
-        157,86: STAreaNavalisOutOfBounds
-        157,87: STAreaNavalisOutOfBounds
-        157,88: STAreaNavalisOutOfBounds
-        157,89: STAreaNavalisOutOfBounds
+        157,61: STAreaNavalisIceCavern
+        157,62: STAreaNavalisIceCavern
+        157,63: STAreaNavalisIceCavern
+        157,64: STAreaNavalisIceCavern
+        157,65: STAreaNavalisIceCavern
+        157,66: STAreaNavalisIceCavern
+        157,67: STAreaNavalisIceCavern
+        157,68: STAreaNavalisIceCavern
+        157,69: STAreaNavalisIceCavern
+        157,70: STAreaNavalisIceCavern
+        157,71: STAreaNavalisIceCavern
+        157,72: STAreaNavalisIceCavern
+        157,73: STAreaNavalisIceCavern
+        157,74: STAreaNavalisIceCavern
+        157,75: STAreaNavalisIceCavern
+        157,76: STAreaNavalisIceCavern
+        157,77: STAreaNavalisIceCavern
+        157,78: STAreaNavalisIceCavern
+        157,79: STAreaNavalisIceCavern
+        157,80: STAreaNavalisIceCavern
+        157,81: STAreaNavalisIceCavern
+        157,82: STAreaNavalisIceCavern
+        157,83: STAreaNavalisIceCavern
+        157,84: STAreaNavalisIceCavern
+        157,85: STAreaNavalisIceCavern
+        157,86: STAreaNavalisIceCavern
+        157,87: STAreaNavalisIceCavern
+        157,88: STAreaNavalisIceCavern
+        157,89: STAreaNavalisIceCavern
         158,-13: STAreaNavalisOutOfBounds
         158,-14: STAreaNavalisOutOfBounds
         158,-15: STAreaNavalisOutOfBounds
@@ -3001,33 +3001,33 @@ entities:
         158,-51: STAreaNavalisOutOfBounds
         158,-52: STAreaNavalisOutOfBounds
         158,-53: STAreaNavalisOutOfBounds
-        158,63: STAreaNavalisOutOfBounds
-        158,64: STAreaNavalisOutOfBounds
-        158,65: STAreaNavalisOutOfBounds
-        158,66: STAreaNavalisOutOfBounds
-        158,67: STAreaNavalisOutOfBounds
-        158,68: STAreaNavalisOutOfBounds
-        158,69: STAreaNavalisOutOfBounds
-        158,70: STAreaNavalisOutOfBounds
-        158,71: STAreaNavalisOutOfBounds
-        158,72: STAreaNavalisOutOfBounds
-        158,73: STAreaNavalisOutOfBounds
-        158,74: STAreaNavalisOutOfBounds
-        158,75: STAreaNavalisOutOfBounds
-        158,76: STAreaNavalisOutOfBounds
-        158,77: STAreaNavalisOutOfBounds
-        158,78: STAreaNavalisOutOfBounds
-        158,79: STAreaNavalisOutOfBounds
-        158,80: STAreaNavalisOutOfBounds
-        158,81: STAreaNavalisOutOfBounds
-        158,82: STAreaNavalisOutOfBounds
-        158,83: STAreaNavalisOutOfBounds
-        158,84: STAreaNavalisOutOfBounds
-        158,85: STAreaNavalisOutOfBounds
-        158,86: STAreaNavalisOutOfBounds
-        158,87: STAreaNavalisOutOfBounds
-        158,88: STAreaNavalisOutOfBounds
-        158,89: STAreaNavalisOutOfBounds
+        158,63: STAreaNavalisIceCavern
+        158,64: STAreaNavalisIceCavern
+        158,65: STAreaNavalisIceCavern
+        158,66: STAreaNavalisIceCavern
+        158,67: STAreaNavalisIceCavern
+        158,68: STAreaNavalisIceCavern
+        158,69: STAreaNavalisIceCavern
+        158,70: STAreaNavalisIceCavern
+        158,71: STAreaNavalisIceCavern
+        158,72: STAreaNavalisIceCavern
+        158,73: STAreaNavalisIceCavern
+        158,74: STAreaNavalisIceCavern
+        158,75: STAreaNavalisIceCavern
+        158,76: STAreaNavalisIceCavern
+        158,77: STAreaNavalisIceCavern
+        158,78: STAreaNavalisIceCavern
+        158,79: STAreaNavalisIceCavern
+        158,80: STAreaNavalisIceCavern
+        158,81: STAreaNavalisIceCavern
+        158,82: STAreaNavalisIceCavern
+        158,83: STAreaNavalisIceCavern
+        158,84: STAreaNavalisIceCavern
+        158,85: STAreaNavalisIceCavern
+        158,86: STAreaNavalisIceCavern
+        158,87: STAreaNavalisIceCavern
+        158,88: STAreaNavalisIceCavern
+        158,89: STAreaNavalisIceCavern
         159,-13: STAreaNavalisOutOfBounds
         159,-14: STAreaNavalisOutOfBounds
         159,-15: STAreaNavalisOutOfBounds
@@ -3044,32 +3044,32 @@ entities:
         159,-51: STAreaNavalisOutOfBounds
         159,-52: STAreaNavalisOutOfBounds
         159,-53: STAreaNavalisOutOfBounds
-        159,64: STAreaNavalisOutOfBounds
-        159,65: STAreaNavalisOutOfBounds
-        159,66: STAreaNavalisOutOfBounds
-        159,67: STAreaNavalisOutOfBounds
-        159,68: STAreaNavalisOutOfBounds
-        159,69: STAreaNavalisOutOfBounds
-        159,70: STAreaNavalisOutOfBounds
-        159,71: STAreaNavalisOutOfBounds
-        159,72: STAreaNavalisOutOfBounds
-        159,73: STAreaNavalisOutOfBounds
-        159,74: STAreaNavalisOutOfBounds
-        159,75: STAreaNavalisOutOfBounds
-        159,76: STAreaNavalisOutOfBounds
-        159,77: STAreaNavalisOutOfBounds
-        159,78: STAreaNavalisOutOfBounds
-        159,79: STAreaNavalisOutOfBounds
-        159,80: STAreaNavalisOutOfBounds
-        159,81: STAreaNavalisOutOfBounds
-        159,82: STAreaNavalisOutOfBounds
-        159,83: STAreaNavalisOutOfBounds
-        159,84: STAreaNavalisOutOfBounds
-        159,85: STAreaNavalisOutOfBounds
-        159,86: STAreaNavalisOutOfBounds
-        159,87: STAreaNavalisOutOfBounds
-        159,88: STAreaNavalisOutOfBounds
-        159,89: STAreaNavalisOutOfBounds
+        159,64: STAreaNavalisIceCavern
+        159,65: STAreaNavalisIceCavern
+        159,66: STAreaNavalisIceCavern
+        159,67: STAreaNavalisIceCavern
+        159,68: STAreaNavalisIceCavern
+        159,69: STAreaNavalisIceCavern
+        159,70: STAreaNavalisIceCavern
+        159,71: STAreaNavalisIceCavern
+        159,72: STAreaNavalisIceCavern
+        159,73: STAreaNavalisIceCavern
+        159,74: STAreaNavalisIceCavern
+        159,75: STAreaNavalisIceCavern
+        159,76: STAreaNavalisIceCavern
+        159,77: STAreaNavalisIceCavern
+        159,78: STAreaNavalisIceCavern
+        159,79: STAreaNavalisIceCavern
+        159,80: STAreaNavalisIceCavern
+        159,81: STAreaNavalisIceCavern
+        159,82: STAreaNavalisIceCavern
+        159,83: STAreaNavalisIceCavern
+        159,84: STAreaNavalisIceCavern
+        159,85: STAreaNavalisIceCavern
+        159,86: STAreaNavalisIceCavern
+        159,87: STAreaNavalisIceCavern
+        159,88: STAreaNavalisIceCavern
+        159,89: STAreaNavalisIceCavern
         160,-13: STAreaNavalisOutOfBounds
         160,-14: STAreaNavalisOutOfBounds
         160,-15: STAreaNavalisOutOfBounds
@@ -3084,31 +3084,31 @@ entities:
         160,-50: STAreaNavalisOutOfBounds
         160,-51: STAreaNavalisOutOfBounds
         160,-52: STAreaNavalisOutOfBounds
-        160,64: STAreaNavalisOutOfBounds
-        160,65: STAreaNavalisOutOfBounds
-        160,66: STAreaNavalisOutOfBounds
-        160,67: STAreaNavalisOutOfBounds
-        160,68: STAreaNavalisOutOfBounds
-        160,69: STAreaNavalisOutOfBounds
-        160,70: STAreaNavalisOutOfBounds
-        160,71: STAreaNavalisOutOfBounds
-        160,72: STAreaNavalisOutOfBounds
-        160,73: STAreaNavalisOutOfBounds
-        160,74: STAreaNavalisOutOfBounds
-        160,75: STAreaNavalisOutOfBounds
-        160,76: STAreaNavalisOutOfBounds
-        160,77: STAreaNavalisOutOfBounds
-        160,78: STAreaNavalisOutOfBounds
-        160,79: STAreaNavalisOutOfBounds
-        160,80: STAreaNavalisOutOfBounds
-        160,81: STAreaNavalisOutOfBounds
-        160,82: STAreaNavalisOutOfBounds
-        160,83: STAreaNavalisOutOfBounds
-        160,84: STAreaNavalisOutOfBounds
-        160,85: STAreaNavalisOutOfBounds
-        160,86: STAreaNavalisOutOfBounds
-        160,87: STAreaNavalisOutOfBounds
-        160,88: STAreaNavalisOutOfBounds
+        160,64: STAreaNavalisIceCavern
+        160,65: STAreaNavalisIceCavern
+        160,66: STAreaNavalisIceCavern
+        160,67: STAreaNavalisIceCavern
+        160,68: STAreaNavalisIceCavern
+        160,69: STAreaNavalisIceCavern
+        160,70: STAreaNavalisIceCavern
+        160,71: STAreaNavalisIceCavern
+        160,72: STAreaNavalisIceCavern
+        160,73: STAreaNavalisIceCavern
+        160,74: STAreaNavalisIceCavern
+        160,75: STAreaNavalisIceCavern
+        160,76: STAreaNavalisIceCavern
+        160,77: STAreaNavalisIceCavern
+        160,78: STAreaNavalisIceCavern
+        160,79: STAreaNavalisIceCavern
+        160,80: STAreaNavalisIceCavern
+        160,81: STAreaNavalisIceCavern
+        160,82: STAreaNavalisIceCavern
+        160,83: STAreaNavalisIceCavern
+        160,84: STAreaNavalisIceCavern
+        160,85: STAreaNavalisIceCavern
+        160,86: STAreaNavalisIceCavern
+        160,87: STAreaNavalisIceCavern
+        160,88: STAreaNavalisIceCavern
         161,-14: STAreaNavalisOutOfBounds
         161,-15: STAreaNavalisOutOfBounds
         161,-16: STAreaNavalisOutOfBounds
@@ -3119,80 +3119,80 @@ entities:
         161,-49: STAreaNavalisOutOfBounds
         161,-50: STAreaNavalisOutOfBounds
         161,-51: STAreaNavalisOutOfBounds
-        161,65: STAreaNavalisOutOfBounds
-        161,69: STAreaNavalisOutOfBounds
-        161,70: STAreaNavalisOutOfBounds
-        161,71: STAreaNavalisOutOfBounds
-        161,72: STAreaNavalisOutOfBounds
-        161,73: STAreaNavalisOutOfBounds
-        161,74: STAreaNavalisOutOfBounds
-        161,75: STAreaNavalisOutOfBounds
-        161,76: STAreaNavalisOutOfBounds
-        161,77: STAreaNavalisOutOfBounds
-        161,78: STAreaNavalisOutOfBounds
-        161,79: STAreaNavalisOutOfBounds
-        161,80: STAreaNavalisOutOfBounds
-        161,81: STAreaNavalisOutOfBounds
-        161,82: STAreaNavalisOutOfBounds
-        161,83: STAreaNavalisOutOfBounds
-        161,84: STAreaNavalisOutOfBounds
-        161,85: STAreaNavalisOutOfBounds
-        161,86: STAreaNavalisOutOfBounds
-        161,87: STAreaNavalisOutOfBounds
-        161,88: STAreaNavalisOutOfBounds
+        161,65: STAreaNavalisIceCavern
+        161,69: STAreaNavalisIceCavern
+        161,70: STAreaNavalisIceCavern
+        161,71: STAreaNavalisIceCavern
+        161,72: STAreaNavalisIceCavern
+        161,73: STAreaNavalisIceCavern
+        161,74: STAreaNavalisIceCavern
+        161,75: STAreaNavalisIceCavern
+        161,76: STAreaNavalisIceCavern
+        161,77: STAreaNavalisIceCavern
+        161,78: STAreaNavalisIceCavern
+        161,79: STAreaNavalisIceCavern
+        161,80: STAreaNavalisIceCavern
+        161,81: STAreaNavalisIceCavern
+        161,82: STAreaNavalisIceCavern
+        161,83: STAreaNavalisIceCavern
+        161,84: STAreaNavalisIceCavern
+        161,85: STAreaNavalisIceCavern
+        161,86: STAreaNavalisIceCavern
+        161,87: STAreaNavalisIceCavern
+        161,88: STAreaNavalisIceCavern
         162,-15: STAreaNavalisOutOfBounds
         162,-16: STAreaNavalisOutOfBounds
         162,-17: STAreaNavalisOutOfBounds
         162,-18: STAreaNavalisOutOfBounds
-        162,70: STAreaNavalisOutOfBounds
-        162,71: STAreaNavalisOutOfBounds
-        162,72: STAreaNavalisOutOfBounds
-        162,73: STAreaNavalisOutOfBounds
-        162,74: STAreaNavalisOutOfBounds
-        162,75: STAreaNavalisOutOfBounds
-        162,76: STAreaNavalisOutOfBounds
-        162,77: STAreaNavalisOutOfBounds
-        162,78: STAreaNavalisOutOfBounds
-        162,79: STAreaNavalisOutOfBounds
-        162,80: STAreaNavalisOutOfBounds
-        162,81: STAreaNavalisOutOfBounds
-        162,82: STAreaNavalisOutOfBounds
-        162,83: STAreaNavalisOutOfBounds
-        162,84: STAreaNavalisOutOfBounds
-        162,85: STAreaNavalisOutOfBounds
-        162,86: STAreaNavalisOutOfBounds
-        162,87: STAreaNavalisOutOfBounds
-        163,74: STAreaNavalisOutOfBounds
-        163,75: STAreaNavalisOutOfBounds
-        163,76: STAreaNavalisOutOfBounds
-        163,77: STAreaNavalisOutOfBounds
-        163,78: STAreaNavalisOutOfBounds
-        163,79: STAreaNavalisOutOfBounds
-        163,80: STAreaNavalisOutOfBounds
-        163,81: STAreaNavalisOutOfBounds
-        163,82: STAreaNavalisOutOfBounds
-        163,83: STAreaNavalisOutOfBounds
-        163,84: STAreaNavalisOutOfBounds
-        163,85: STAreaNavalisOutOfBounds
-        163,86: STAreaNavalisOutOfBounds
-        164,75: STAreaNavalisOutOfBounds
-        164,76: STAreaNavalisOutOfBounds
-        164,77: STAreaNavalisOutOfBounds
-        164,78: STAreaNavalisOutOfBounds
-        164,79: STAreaNavalisOutOfBounds
-        164,80: STAreaNavalisOutOfBounds
-        164,81: STAreaNavalisOutOfBounds
-        164,82: STAreaNavalisOutOfBounds
-        164,83: STAreaNavalisOutOfBounds
-        164,84: STAreaNavalisOutOfBounds
-        164,85: STAreaNavalisOutOfBounds
-        165,75: STAreaNavalisOutOfBounds
-        165,76: STAreaNavalisOutOfBounds
-        165,77: STAreaNavalisOutOfBounds
-        165,78: STAreaNavalisOutOfBounds
-        165,79: STAreaNavalisOutOfBounds
-        165,80: STAreaNavalisOutOfBounds
-        165,81: STAreaNavalisOutOfBounds
+        162,70: STAreaNavalisIceCavern
+        162,71: STAreaNavalisIceCavern
+        162,72: STAreaNavalisIceCavern
+        162,73: STAreaNavalisIceCavern
+        162,74: STAreaNavalisIceCavern
+        162,75: STAreaNavalisIceCavern
+        162,76: STAreaNavalisIceCavern
+        162,77: STAreaNavalisIceCavern
+        162,78: STAreaNavalisIceCavern
+        162,79: STAreaNavalisIceCavern
+        162,80: STAreaNavalisIceCavern
+        162,81: STAreaNavalisIceCavern
+        162,82: STAreaNavalisIceCavern
+        162,83: STAreaNavalisIceCavern
+        162,84: STAreaNavalisIceCavern
+        162,85: STAreaNavalisIceCavern
+        162,86: STAreaNavalisIceCavern
+        162,87: STAreaNavalisIceCavern
+        163,74: STAreaNavalisIceCavern
+        163,75: STAreaNavalisIceCavern
+        163,76: STAreaNavalisIceCavern
+        163,77: STAreaNavalisIceCavern
+        163,78: STAreaNavalisIceCavern
+        163,79: STAreaNavalisIceCavern
+        163,80: STAreaNavalisIceCavern
+        163,81: STAreaNavalisIceCavern
+        163,82: STAreaNavalisIceCavern
+        163,83: STAreaNavalisIceCavern
+        163,84: STAreaNavalisIceCavern
+        163,85: STAreaNavalisIceCavern
+        163,86: STAreaNavalisIceCavern
+        164,75: STAreaNavalisIceCavern
+        164,76: STAreaNavalisIceCavern
+        164,77: STAreaNavalisIceCavern
+        164,78: STAreaNavalisIceCavern
+        164,79: STAreaNavalisIceCavern
+        164,80: STAreaNavalisIceCavern
+        164,81: STAreaNavalisIceCavern
+        164,82: STAreaNavalisIceCavern
+        164,83: STAreaNavalisIceCavern
+        164,84: STAreaNavalisIceCavern
+        164,85: STAreaNavalisIceCavern
+        165,75: STAreaNavalisIceCavern
+        165,76: STAreaNavalisIceCavern
+        165,77: STAreaNavalisIceCavern
+        165,78: STAreaNavalisIceCavern
+        165,79: STAreaNavalisIceCavern
+        165,80: STAreaNavalisIceCavern
+        165,81: STAreaNavalisIceCavern
         174,1: STAreaNavalisOutOfBounds
         174,2: STAreaNavalisOutOfBounds
         174,3: STAreaNavalisOutOfBounds
@@ -4108,16 +4108,16 @@ entities:
         97,-39: STAreaNavalisLandingZone2
         97,-40: STAreaNavalisLandingZone2
         97,-41: STAreaNavalisLandingZone2
-        97,79: STAreaNavalisOutOfBounds
-        97,80: STAreaNavalisOutOfBounds
-        97,81: STAreaNavalisOutOfBounds
-        97,82: STAreaNavalisOutOfBounds
-        97,83: STAreaNavalisOutOfBounds
-        97,84: STAreaNavalisOutOfBounds
-        97,85: STAreaNavalisOutOfBounds
-        97,86: STAreaNavalisOutOfBounds
-        97,87: STAreaNavalisOutOfBounds
-        97,88: STAreaNavalisOutOfBounds
+        97,79: STAreaNavalisIceCavern
+        97,80: STAreaNavalisIceCavern
+        97,81: STAreaNavalisIceCavern
+        97,82: STAreaNavalisIceCavern
+        97,83: STAreaNavalisIceCavern
+        97,84: STAreaNavalisIceCavern
+        97,85: STAreaNavalisIceCavern
+        97,86: STAreaNavalisIceCavern
+        97,87: STAreaNavalisIceCavern
+        97,88: STAreaNavalisIceCavern
         98,-19: STAreaNavalisLandingZone2
         98,-20: STAreaNavalisLandingZone2
         98,-21: STAreaNavalisLandingZone2
@@ -4141,18 +4141,18 @@ entities:
         98,-39: STAreaNavalisLandingZone2
         98,-40: STAreaNavalisLandingZone2
         98,-41: STAreaNavalisLandingZone2
-        98,79: STAreaNavalisOutOfBounds
-        98,80: STAreaNavalisOutOfBounds
-        98,81: STAreaNavalisOutOfBounds
-        98,82: STAreaNavalisOutOfBounds
-        98,83: STAreaNavalisOutOfBounds
-        98,84: STAreaNavalisOutOfBounds
-        98,85: STAreaNavalisOutOfBounds
-        98,86: STAreaNavalisOutOfBounds
-        98,87: STAreaNavalisOutOfBounds
-        98,88: STAreaNavalisOutOfBounds
-        98,89: STAreaNavalisOutOfBounds
-        98,90: STAreaNavalisOutOfBounds
+        98,79: STAreaNavalisIceCavern
+        98,80: STAreaNavalisIceCavern
+        98,81: STAreaNavalisIceCavern
+        98,82: STAreaNavalisIceCavern
+        98,83: STAreaNavalisIceCavern
+        98,84: STAreaNavalisIceCavern
+        98,85: STAreaNavalisIceCavern
+        98,86: STAreaNavalisIceCavern
+        98,87: STAreaNavalisIceCavern
+        98,88: STAreaNavalisIceCavern
+        98,89: STAreaNavalisIceCavern
+        98,90: STAreaNavalisIceCavern
         99,-19: STAreaNavalisLandingZone2
         99,-20: STAreaNavalisLandingZone2
         99,-21: STAreaNavalisLandingZone2
@@ -4176,19 +4176,19 @@ entities:
         99,-39: STAreaNavalisLandingZone2
         99,-40: STAreaNavalisLandingZone2
         99,-41: STAreaNavalisLandingZone2
-        99,78: STAreaNavalisOutOfBounds
-        99,79: STAreaNavalisOutOfBounds
-        99,80: STAreaNavalisOutOfBounds
-        99,81: STAreaNavalisOutOfBounds
-        99,82: STAreaNavalisOutOfBounds
-        99,83: STAreaNavalisOutOfBounds
-        99,84: STAreaNavalisOutOfBounds
-        99,85: STAreaNavalisOutOfBounds
-        99,86: STAreaNavalisOutOfBounds
-        99,87: STAreaNavalisOutOfBounds
-        99,88: STAreaNavalisOutOfBounds
-        99,89: STAreaNavalisOutOfBounds
-        99,90: STAreaNavalisOutOfBounds
+        99,78: STAreaNavalisIceCavern
+        99,79: STAreaNavalisIceCavern
+        99,80: STAreaNavalisIceCavern
+        99,81: STAreaNavalisIceCavern
+        99,82: STAreaNavalisIceCavern
+        99,83: STAreaNavalisIceCavern
+        99,84: STAreaNavalisIceCavern
+        99,85: STAreaNavalisIceCavern
+        99,86: STAreaNavalisIceCavern
+        99,87: STAreaNavalisIceCavern
+        99,88: STAreaNavalisIceCavern
+        99,89: STAreaNavalisIceCavern
+        99,90: STAreaNavalisIceCavern
       areaEntities: {}
     - type: ChunkContainer
       chunkEntities:

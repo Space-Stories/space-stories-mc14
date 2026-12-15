@@ -520,6 +520,7 @@
   - type: Sprite
     state: eta_xeno
   - type: Area
+    xenoHiveSetupRestriction: null
     CAS: true
     fulton: false
     mortarPlacement: false
@@ -573,6 +574,7 @@
   - type: Sprite
     state: medbay3
   - type: Area
+    xenoHiveSetupRestriction: null
     CAS: false
     fulton: false
     mortarPlacement: false
@@ -592,6 +594,7 @@
   - type: Sprite
     state: fitness
   - type: Area
+    xenoHiveSetupRestriction: null
     CAS: false
     fulton: false
     mortarPlacement: false

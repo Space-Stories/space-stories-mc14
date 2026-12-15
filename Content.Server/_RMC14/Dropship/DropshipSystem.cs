@@ -25,6 +25,7 @@ using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Vehicle;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Announce;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Buckle.Components; // Stories-DropshipLaunchEffects
 using Content.Shared.CCVar;
@@ -80,6 +81,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
     [Dependency] private SharedRMCExplosionSystem _rmcExplosion = default!;
     [Dependency] private RMCPvsSystem _rmcPvs = default!;
     [Dependency] private AreaSystem _area = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!; // Stories-ZLevels
 
     private EntityQuery<DockingComponent> _dockingQuery;
     private EntityQuery<DoorComponent> _doorQuery;
