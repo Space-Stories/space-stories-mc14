@@ -5,6 +5,7 @@
   minPlayers: 0 # TODO RMC14 74
   maxRandomOffset: 0
   randomRotation: false
+  fallback: true
   stations:
     Almayer:
       stationProto: StandardUNMCWarship

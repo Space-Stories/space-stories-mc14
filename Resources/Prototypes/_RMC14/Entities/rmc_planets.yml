@@ -136,6 +136,7 @@
   - type: RMCPlanetMapPrototype
     map: /Maps/_RMC14/solaris.yml
     camouflage: Desert
+    inRotation: false # Stories-ZLevels
     announcements:
     - text: rmc-announcement-planet-solaris
     specialFaxes:
