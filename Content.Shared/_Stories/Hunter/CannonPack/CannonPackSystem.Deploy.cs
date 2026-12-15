@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared._Stories.Hunter.Bracer;
 using Content.Shared._Stories.Hunter.CannonPack.Components;
+using Content.Shared._Stories.Hunter.Marking.Components;
 using Content.Shared.Actions;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Hands.Components;
@@ -43,13 +44,10 @@ public sealed partial class CannonPackSystem
             _popup.PopupEntity(Loc.GetString("st-cannonpack-already-deployed"), user, user);
             return;
         }
-        if (_net.IsServer && HasComp<ActorComponent>(user))
+        if (_net.IsServer && HasComp<ActorComponent>(user) && !HasComp<HunterComponent>(user))
         {
-            if (CompOrNull<MetaDataComponent>(user)?.EntityPrototype?.ID != "STMobHunter")
-            {
-                PunishHumanUser(user, pack);
-                return;
-            }
+            PunishHumanUser(user, pack);
+            return;
         }
         if (!TryDrainPower(user, pack, packComp.DeployCost))
             return;
