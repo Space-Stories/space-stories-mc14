@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Rules;
@@ -38,15 +39,22 @@ public sealed partial class DropshipSystem
 
         Entity<DropshipDestinationComponent>? closestLandingZone = null;
         var closestDistance = 0f;
+        // Stories-ZLevels-Start
+        var consolePos = _transform.GetWorldPosition(consoleTransform);
         var destinations = EntityQueryEnumerator<DropshipDestinationComponent, TransformComponent>();
         while (destinations.MoveNext(out var uid, out var destination, out var transform))
         {
-            if (transform.MapID != consoleTransform.MapID ||
-                ResolveDestinationKind((uid, destination)) != DropshipDestinationKind.LandingZone ||
-                !consoleTransform.Coordinates.TryDistance(EntityManager, transform.Coordinates, out var distance))
+            if (transform.MapID != consoleTransform.MapID &&
+                !_zLevels.AreInSameNetwork(consoleTransform.MapUid, transform.MapUid))
             {
                 continue;
             }
+
+            if (ResolveDestinationKind((uid, destination)) != DropshipDestinationKind.LandingZone)
+                continue;
+
+            var distance = Vector2.Distance(consolePos, _transform.GetWorldPosition(transform));
+        // Stories-ZLevels-End
 
             if (closestLandingZone == null || distance < closestDistance)
             {

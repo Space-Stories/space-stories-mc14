@@ -4,8 +4,8 @@ meta:
   engineVersion: 264.0.2-fix-physics
   forkId: ""
   forkVersion: ""
-  time: 12/15/2026 04:22:28
-  entityCount: 14118
+  time: 12/15/2026 06:47:38
+  entityCount: 14119
 maps:
 - 1
 grids:
@@ -18926,8 +18926,8 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 14.5,-5.5
-    - type: Physics
-      canCollide: False
+    - type: ZPhysics
+      currentZLevel: 2
 - proto: CMBeaker
   entities:
   - uid: 333
@@ -67874,6 +67874,14 @@ entities:
     - type: Transform
       parent: 1
       pos: -19.5,2.5
+- proto: RMCChemStorageGround
+  entities:
+  - uid: 14073
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 0,-2
 - proto: RMCChemStorageMedbay
   entities:
   - uid: 9276
@@ -73002,7 +73010,7 @@ entities:
       pos: 0.5,-10.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -230039.72
+      secondsUntilStateChange: -231399.38
   - uid: 10230
     components:
     - type: MetaData
@@ -86253,8 +86261,8 @@ entities:
       - OT
       - Nurse
       - CombatTech
-      - FTL
       - MarineMain
+      - FTL
       - QuarterMaster
       - DropshipCrewChief
       - Pilot
@@ -86358,8 +86366,8 @@ entities:
       - OT
       - Nurse
       - CombatTech
-      - FTL
       - MarineMain
+      - FTL
       - QuarterMaster
       - DropshipCrewChief
       - Pilot
@@ -86463,8 +86471,8 @@ entities:
       - OT
       - Nurse
       - CombatTech
-      - FTL
       - MarineMain
+      - FTL
       - QuarterMaster
       - DropshipCrewChief
       - Pilot
@@ -86567,8 +86575,8 @@ entities:
       - OT
       - Nurse
       - CombatTech
-      - FTL
       - MarineMain
+      - FTL
       - QuarterMaster
       - DropshipCrewChief
       - Pilot
@@ -95579,7 +95587,7 @@ entities:
       parent: 1
       pos: -17.835716,1.4120005
     - type: RMCDoorButton
-      id: lab5
+      id: lab4
     - type: Fixtures
       fixtures: {}
 - proto: RMCPodDoorButtonShip
