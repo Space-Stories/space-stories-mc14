@@ -47,8 +47,6 @@ public sealed partial class GunSystem
 
     private void UpdateAmmoCount(EntityUid uid, AmmoCounterComponent component, int artificialIncrease = 0)
     {
-        UpdateHunterBatteryVisuals(uid); // Stories-HunterBatteryVisuals
-
         if (component.Control == null)
             return;
 

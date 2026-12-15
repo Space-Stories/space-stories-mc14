@@ -50,6 +50,12 @@
     autoRecharge: true
     autoRechargeRate: 0.5
   - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.AmmoVisuals.HasAmmo:
+        enum.GunVisualLayers.Base:
+          True: { state: plasma-pistol }
+          False: { state: empty }
   - type: GunUserWhitelist
     whitelist:
       components:
@@ -109,6 +115,13 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 1
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.AmmoVisuals.HasAmmo:
+        enum.GunVisualLayers.Base:
+          True: { state: plasma-carbine }
+          False: { state: empty }
   - type: GunUserWhitelist
     whitelist:
       components:
@@ -157,6 +170,13 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 2.5
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.AmmoVisuals.HasAmmo:
+        enum.GunVisualLayers.Base:
+          True: { state: plasma-rifle }
+          False: { state: empty }
   - type: GunUserWhitelist
     whitelist:
       components:
@@ -204,6 +224,13 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 0.4
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.AmmoVisuals.HasAmmo:
+        enum.GunVisualLayers.Base:
+          True: { state: spike-launcher }
+          False: { state: empty }
   - type: GunUserWhitelist
     whitelist:
       components:
