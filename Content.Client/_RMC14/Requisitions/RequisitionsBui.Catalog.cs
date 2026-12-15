@@ -12,6 +12,7 @@ public sealed partial class RequisitionsBui
 
     private readonly CatalogIndex _supplyCatalog = new();
     private readonly CatalogIndex _blackMarketCatalog = new();
+    private readonly Dictionary<EntProtoId, int> _blackMarketStockSnapshot = new(); // Stories-BlackMarketStock
     private CatalogIndex? _renderedCatalog;
     private int _renderedFilter = -1;
     private int _renderedPage = -1;
@@ -52,7 +53,13 @@ public sealed partial class RequisitionsBui
             }
         }
         if (matches && ordinal == index.Items.Count)
+        {
+            // Stories-BlackMarketStock-Start
+            if (_blackMarketMode)
+                SyncBlackMarketStockChanges();
+            // Stories-BlackMarketStock-End
             return;
+        }
 
         var cart = GetCurrentCart();
         foreach (var key in cart.Keys.ToArray())
@@ -82,7 +89,57 @@ public sealed partial class RequisitionsBui
         index.Invalid = false;
         index.Revision++;
         index.FilteredRevision = -1;
+        // Stories-BlackMarketStock-Start
+        if (_blackMarketMode)
+            SyncBlackMarketStockChanges();
+        // Stories-BlackMarketStock-End
     }
+
+    // Stories-BlackMarketStock-Start
+    private void SyncBlackMarketStockChanges()
+    {
+        if (_state == null)
+            return;
+
+        var changed = _blackMarketStockSnapshot.Count != _state.BlackMarketStock.Count;
+        if (!changed)
+        {
+            foreach (var (proto, amount) in _state.BlackMarketStock)
+            {
+                if (!_blackMarketStockSnapshot.TryGetValue(proto, out var prev) || prev != amount)
+                {
+                    changed = true;
+                    break;
+                }
+            }
+        }
+
+        if (!changed)
+            return;
+
+        _blackMarketStockSnapshot.Clear();
+        foreach (var (proto, amount) in _state.BlackMarketStock)
+        {
+            _blackMarketStockSnapshot[proto] = amount;
+        }
+
+        foreach (var key in _blackMarketCart.Keys.ToArray())
+        {
+            if (!TryGetEntry(key, out var entry) ||
+                !TryGetBlackMarketStock(entry, out var stock))
+            {
+                continue;
+            }
+
+            if (stock <= 0)
+                _blackMarketCart.Remove(key);
+            else if (_blackMarketCart[key] > stock)
+                _blackMarketCart[key] = stock;
+        }
+
+        _blackMarketCatalog.FilteredRevision = -1;
+    }
+    // Stories-BlackMarketStock-End
 
     private void FilterCatalog()
     {
@@ -99,6 +156,16 @@ public sealed partial class RequisitionsBui
         index.Filtered.Clear();
         foreach (var item in index.Items)
         {
+            // Stories-BlackMarketStock-Start
+            if (_blackMarketMode &&
+                TryGetEntry(item.Key, out var entry) &&
+                TryGetBlackMarketStock(entry, out var bmStock) &&
+                bmStock <= 0)
+            {
+                continue;
+            }
+            // Stories-BlackMarketStock-End
+
             if ((SelectedCategory == null || item.Key.Category == SelectedCategory) &&
                 MatchesSearch(item.Name, search))
                 index.Filtered.Add(item);

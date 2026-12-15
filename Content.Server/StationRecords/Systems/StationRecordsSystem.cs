@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.Access.Systems;
 using Content.Server.Forensics;
+using Content.Server._RMC14.FaxResponder;
 using Content.Shared._RMC14.Marines.Squads;
 using Content.Shared.Access.Components;
 using Content.Shared.Forensics.Components;
@@ -42,6 +43,7 @@ public sealed partial class StationRecordsSystem : SharedStationRecordsSystem
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IdCardSystem _idCard = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private FaxResponderSystem _faxResponder = default!; // Stories-FaxResponderManifest
 
     public override void Initialize()
     {
@@ -53,6 +55,11 @@ public sealed partial class StationRecordsSystem : SharedStationRecordsSystem
 
     private void OnPlayerSpawn(PlayerSpawnCompleteEvent args)
     {
+        // Stories-FaxResponderManifest-Start
+        if (args.JobId is { } jobId && _faxResponder.IsFaxResponderJob(jobId))
+            return;
+        // Stories-FaxResponderManifest-End
+
         if (!TryComp<StationRecordsComponent>(args.Station, out var stationRecords))
             return;
 

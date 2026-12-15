@@ -1,0 +1,118 @@
+- type: entity
+  id: STCatwalkUnderstroyable
+  name: catwalk
+  suffix: Navalis
+  description: A catwalk for easier EVA maneuvering and cable placement.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Sprite
+    sprite: _RMC14/Structures/catwalk.rsi
+    drawdepth: FloorTiles
+    state: catwalk
+    noRot: false
+  - type: Icon
+    sprite: _RMC14/Structures/catwalk.rsi
+    state: catwalk
+  - type: Transform
+    anchored: true
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepCatwalk
+      params:
+        volume: 8
+  - type: Tag
+    tags:
+    - Catwalk
+
+- type: entity
+  parent: STCatwalkUnderstroyable
+  id: STCatwalkAI
+  components:
+  - type: Sprite
+    state: ai_catwalk
+
+- type: entity
+  parent: STCatwalkUnderstroyable
+  id: STCatwalkAIWhite
+  components:
+  - type: Sprite
+    state: w_ai_catwalk
+
+- type: entity
+  parent: STCatwalkUnderstroyable
+  id: STCatwalkShiva
+  components:
+  - type: Sprite
+    state: shiva_catwalk
+
+- type: entity
+  parent: STCatwalkUnderstroyable
+  id: STCatwalkPrison
+  components:
+  - type: Sprite
+    state: prison_catwalk
+
+- type: entity
+  parent: STCatwalkUnderstroyable
+  id: STCatwalkKutjevo
+  components:
+  - type: Sprite
+    state: kutjevo_catwalk
+
+- type: entity
+  parent: STCatwalkUnderstroyable
+  id: STCatwalkStrata
+  components:
+  - type: Sprite
+    state: strata_catwalk
+
+- type: entity
+  parent: STCatwalkUnderstroyable
+  id: STCatwalkHybrisa
+  name: solid metal grate
+  components:
+  - type: Sprite
+    state: solidgrate1
+
+- type: entity
+  parent: STCatwalkUnderstroyable
+  id: STCatwalkHybrisaLattice
+  name: structural lattice
+  components:
+  - type: Sprite
+    state: latticefull
+
+- type: entity
+  parent: STCatwalkUnderstroyable
+  id: STCatwalkHybrisaElevator
+  name: solid metal grate
+  components:
+  - type: Sprite
+    state: solidgrate5
+
+- type: entity
+  parent: STCatwalkUnderstroyable
+  id: STCatwalkHybrisaNet
+  name: safety net
+  description: Special net intended to catch anyone, or anything, that falls off the rig.
+  components:
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/safety_net.rsi
+    state: soil_grid
+  - type: Icon
+    sprite: _Stories/Structures/Props/Navalis/safety_net.rsi
+    state: soil_grid
+
+- type: entity
+  parent: STCatwalkUnderstroyable
+  id: STCatwalkRusted
+  name: rusted catwalk
+  components:
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/catwalk_rusted.rsi
+    state: grate
+  - type: Icon
+    sprite: _Stories/Structures/Props/Navalis/catwalk_rusted.rsi
+    state: grate

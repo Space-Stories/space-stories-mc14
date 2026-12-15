@@ -1,0 +1,682 @@
+- type: entity
+  parent: RMCAreaBase
+  id: STAreaNavalis
+  name: Navalis Platform
+  suffix: Navalis Area
+  components:
+  - type: Sprite
+    sprite: _Stories/Areas/navalis_area.rsi
+    state: medbay3
+  - type: Area
+    buildSpecial: true
+    CAS: true
+    fulton: true
+    mortarPlacement: true
+    mortarFire: true
+    lasing: true
+    medevac: true
+    OB: true
+    supplyDrop: true
+    minimapColor: '#6C6767D8'
+    weatherEnabled: true
+
+- type: entity
+  parent: STAreaNavalis
+  id: STAreaNavalisOutOfBounds
+  name: Navalis - Out Of Bounds
+  components:
+  - type: Sprite
+    state: unknown
+  - type: Area
+    CAS: false
+    fulton: false
+    lasing: false
+    mortarPlacement: false
+    mortarFire: false
+    medevac: false
+    OB: false
+    supplyDrop: false
+    resinAllowed: false
+    avoidBioscan: false
+    noTunnel: true
+    unweedable: true
+
+- type: entity
+  parent: STAreaNavalisOutOfBounds
+  id: STAreaNavalisOutOfBoundsInterior
+  name: Navalis - Out Of Bounds Interior
+  components:
+  - type: Area
+    weatherEnabled: false
+
+- type: entity
+  parent: STAreaNavalis
+  id: STAreaNavalisExterior
+  name: Navalis - Exterior
+  components:
+  - type: Sprite
+    state: eva
+
+- type: entity
+  parent: STAreaNavalis
+  id: STAreaNavalisInterior
+  name: Navalis - Interior
+  components:
+  - type: Sprite
+    state: eva
+  - type: Area
+    CAS: true
+    fulton: true
+    mortarPlacement: true
+    mortarFire: true
+    lasing: true
+    medevac: true
+    OB: true
+    supplyDrop: true
+    weatherEnabled: false
+
+- type: entity
+  parent: STAreaNavalis
+  id: STAreaNavalisLandingZone1
+  name: Navalis - LZ1
+  components:
+  - type: Sprite
+    state: medbay3
+  - type: Area
+    CAS: true
+    fulton: true
+    mortarPlacement: true
+    mortarFire: true
+    lasing: true
+    medevac: true
+    OB: true
+    supplyDrop: true
+    landingZone: true
+    minimapColor: '#EBE5E5E3'
+    weatherEnabled: true
+
+    linkedLz: dropship_lz1
+- type: entity
+  parent: STAreaNavalis
+  id: STAreaNavalisLandingZone2
+  name: Navalis - LZ2
+  components:
+  - type: Sprite
+    state: bunker01_engineering
+  - type: Area
+    CAS: true
+    fulton: true
+    mortarPlacement: true
+    mortarFire: true
+    lasing: true
+    medevac: true
+    OB: true
+    supplyDrop: true
+    landingZone: true
+    minimapColor: '#EBE5E5E3'
+    weatherEnabled: true
+
+    linkedLz: dropship_lz2
+- type: entity
+  parent: STAreaNavalisInterior
+  id: STAreaNavalisMedSciFoyer
+  name: Navalis - MedSci Foyer
+  components:
+  - type: Sprite
+    state: medbay
+  - type: Area
+    minimapColor: "#086600ec"
+
+    linkedLz: dropship_lz1
+- type: entity
+  parent: STAreaNavalisMedSciFoyer
+  id: STAreaNavalisMedSciBreakRoom
+  name: Navalis - MedSci Break Room
+  components:
+  - type: Sprite
+    state: medbay
+
+  - type: Area
+    linkedLz: dropship_lz1
+- type: entity
+  parent: STAreaNavalisMedSciFoyer
+  id: STAreaNavalisMedSciMainFloor
+  name: Navalis - MedSci Main Floor
+  components:
+  - type: Sprite
+    state: medbay
+
+  - type: Area
+    linkedLz: dropship_lz1
+- type: entity
+  parent: STAreaNavalisMedSciFoyer
+  id: STAreaNavalisMedSciSurgOne
+  name: Navalis - MedSci Surgery One
+  components:
+  - type: Sprite
+    state: medbay
+
+  - type: Area
+    linkedLz: dropship_lz1
+- type: entity
+  parent: STAreaNavalisMedSciSurgOne
+  id: STAreaNavalisMedSciSurgTwo
+  name: Navalis - MedSci Surgery Two
+  components:
+  - type: Sprite
+    state: medbay
+
+- type: entity
+  parent: STAreaNavalisMedSciFoyer
+  id: STAreaNavalisMedSciPharmacy
+  name: Navalis - MedSci Pharmacy
+  components:
+  - type: Sprite
+    state: medbay
+
+  - type: Area
+    linkedLz: dropship_lz1
+- type: entity
+  parent: STAreaNavalisMedSciFoyer
+  id: STAreaNavalisMedSciStorage
+  name: Navalis - MedSci Storage
+  components:
+  - type: Sprite
+    state: medbay
+
+  - type: Area
+    linkedLz: dropship_lz1
+- type: entity
+  parent: STAreaNavalisMedSciFoyer
+  id: STAreaNavalisMedSciRecordsRoom
+  name: Navalis - MedSci Records Room
+  components:
+  - type: Sprite
+    state: medbay
+
+- type: entity
+  parent: STAreaNavalisMedSciFoyer
+  id: STAreaNavalisMedSciCorridor
+  name: Navalis - MedSci Corridor
+  components:
+  - type: Sprite
+    state: medbay
+
+- type: entity
+  parent: STAreaNavalisMedSciFoyer
+  id: STAreaNavalisMedSciChemicalStore
+  name: Navalis - MedSci Chemical Store
+  components:
+  - type: Sprite
+    state: medbay
+
+- type: entity
+  parent: STAreaNavalisMedSciFoyer
+  id: STAreaNavalisMedScienceLowerEntrance
+  name: Navalis - Med Science Lower Entrance
+  components:
+  - type: Sprite
+    state: medbay
+
+- type: entity
+  parent: STAreaNavalisMedSciFoyer
+  id: STAreaNavalisMedSciMaintenancePort
+  name: Navalis - MedSci Maintenance Port
+  components:
+  - type: Sprite
+    state: medbay
+
+  - type: Area
+    linkedLz: dropship_lz1
+- type: entity
+  parent: STAreaNavalisMedSciFoyer
+  id: STAreaNavalisMedSciMaintenanceStarboard
+  name: Navalis - MedSci Maintenance Starboard
+  components:
+  - type: Sprite
+    state: medbay
+
+  - type: Area
+    linkedLz: dropship_lz1
+- type: entity
+  parent: STAreaNavalisExterior
+  id: STAreaNavalisMedExt
+  name: Navalis - MedSci Exterior
+  components:
+  - type: Sprite
+    state: eva
+
+  - type: Area
+    linkedLz: dropship_lz1
+- type: entity
+  parent: STAreaNavalisInterior
+  id: STAreaNavalisCommandHallway
+  name: Navalis - Command Hallway
+  components:
+  - type: Sprite
+    state: bridge
+  - type: Area
+    minimapColor: "#f447faec"
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisCommandStarboardHallway
+  name: Navalis - Command Starboard Hallway
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisCommandPortHallway
+  name: Navalis - Command Port Hallway
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisTertiaryComms
+  name: Navalis - Command Tertiary Communications
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisCommandOffice
+  name: Navalis - Command Office
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisCommandBathroom
+  name: Navalis - Command Bathroom
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisCommandConferance
+  name: Navalis - Command Conferance
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisCommandDirectorOffice
+  name: Navalis - Command Director Office
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisCommandCentCom
+  name: Navalis - Command Center Communications
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisCommandKitchen
+  name: Navalis - Command Kitchen
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisCommandOffDutyRoom
+  name: Navalis - Command Off Duty Room
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisCommandSecurity
+  name: Navalis - Command Security
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisCommandServerRoom
+  name: Navalis - Command Server Room
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisCommandMeetingHall
+  name: Navalis - Command Meeting Hall
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisCommandMaintenanceStarboard
+  name: Navalis - Command Maintenance Starboard
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisCommandHallway
+  id: STAreaNavalisCommandMaintenancePort
+  name: Navalis - Command Maintenance Port
+  components:
+  - type: Sprite
+    state: bridge
+
+- type: entity
+  parent: STAreaNavalisExterior
+  id: STAreaNavalisComExterior
+  name: Navalis - Command Exterior
+  components:
+  - type: Sprite
+    state: eva
+
+- type: entity
+  parent: STAreaNavalisInterior
+  id: STAreaNavalisLogisticPortHallway
+  name: Navalis - Logistic Port Hallway
+  components:
+  - type: Sprite
+    state: quartstorage
+  - type: Area
+    minimapColor: "#9b9b9beb"
+
+- type: entity
+  parent: STAreaNavalisLogisticPortHallway
+  id: STAreaNavalisLogisticPrimaryStorage
+  name: Navalis - Logistic Primary Storage
+  components:
+  - type: Sprite
+    state: quartstorage
+
+  - type: Area
+    linkedLz: dropship_lz2
+- type: entity
+  parent: STAreaNavalisLogisticPortHallway
+  id: STAreaNavalisLogisticMechBay
+  name: Navalis - Logistic Mech Bay
+  components:
+  - type: Sprite
+    state: quartstorage
+
+- type: entity
+  parent: STAreaNavalisLogisticPortHallway
+  id: STAreaNavalisLogisticWorkshop
+  name: Navalis - Logistic Workshop
+  components:
+  - type: Sprite
+    state: quartstorage
+
+- type: entity
+  parent: STAreaNavalisLogisticPortHallway
+  id: STAreaNavalisLogisticMaintenancePort
+  name: Navalis - Logistic Maintenance Port
+  components:
+  - type: Sprite
+    state: quartstorage
+
+- type: entity
+  parent: STAreaNavalisLogisticMaintenancePort
+  id: STAreaNavalisLogisticMaintenanceStarboard
+  name: Navalis - Logistic Maintenance Starboard
+  components:
+  - type: Sprite
+    state: quartstorage
+
+  - type: Area
+    linkedLz: dropship_lz2
+- type: entity
+  parent: STAreaNavalisExterior
+  id: STAreaNavalisLogExterior
+  name: Navalis - Logistic Exterior
+  components:
+  - type: Sprite
+    state: eva
+
+  - type: Area
+    linkedLz: dropship_lz2
+- type: entity
+  parent: STAreaNavalisInterior
+  id: STAreaNavalisIndustrialAccessWay
+  name: Navalis - Industrial Access Way
+  components:
+  - type: Sprite
+    state: mining_production
+  - type: Area
+    minimapColor: "#ffaf46ec"
+
+    linkedLz: dropship_lz2
+- type: entity
+  parent: STAreaNavalisIndustrialAccessWay
+  id: STAreaNavalisIndustrialPower
+  name: Navalis - Industrial Power
+  components:
+  - type: Sprite
+    state: mining_production
+
+  - type: Area
+    linkedLz: dropship_lz2
+- type: entity
+  parent: STAreaNavalisIndustrialAccessWay
+  id: STAreaNavalisIndustrialRefinery
+  name: Navalis - Industrial Refinery
+  components:
+  - type: Sprite
+    state: mining_production
+
+  - type: Area
+    linkedLz: dropship_lz2
+- type: entity
+  parent: STAreaNavalisIndustrialAccessWay
+  id: STAreaNavalisIndustrialMining
+  name: Navalis - Industrial Mining
+  components:
+  - type: Sprite
+    state: mining_production
+  - type: Area
+    minimapColor: "#8f3400ed"
+
+    linkedLz: dropship_lz2
+- type: entity
+  parent: STAreaNavalisExterior
+  id: STAreaNavalisIndExterior
+  name: Navalis - Industrial Exterior
+  components:
+  - type: Sprite
+    state: eva
+
+  - type: Area
+    linkedLz: dropship_lz2
+- type: entity
+  parent: STAreaNavalisExterior
+  id: STAreaNavalisCommOne
+  name: Navalis - Communications One
+  components:
+  - type: Sprite
+    state: medbay3
+
+  - type: Area
+    linkedLz: dropship_lz2
+- type: entity
+  parent: STAreaNavalisExterior
+  id: STAreaNavalisXenoGrowth
+  name: Navalis - Xeno Growth
+  components:
+  - type: Sprite
+    state: eta_xeno
+  - type: Area
+    CAS: true
+    fulton: false
+    mortarPlacement: false
+    mortarFire: false
+    lasing: true
+    medevac: false
+    OB: true
+    supplyDrop: false
+    minimapColor: "#97009c"
+    weatherEnabled: false
+
+- type: entity
+  parent: STAreaNavalisXenoGrowth
+  id: STAreaNavalisXenoResidential
+  name: Navalis - Xeno Residential
+  components:
+  - type: Sprite
+    state: eta_xeno
+
+- type: entity
+  parent: STAreaNavalisExterior
+  id: STAreaNavalisForecastleDeck
+  name: Navalis - Forecast Deck
+  components:
+  - type: Sprite
+    state: syndie-ship
+  - type: Area
+    minimapColor: "#940000eb"
+
+- type: entity
+  parent: STAreaNavalisForecastleDeck
+  id: STAreaNavalisMainDeck
+  name: Navalis - Main Deck
+  components:
+  - type: Sprite
+    state: syndie-ship
+
+- type: entity
+  parent: STAreaNavalisForecastleDeck
+  id: STAreaNavalisRearDeck
+  name: Navalis - Rear Deck
+  components:
+  - type: Sprite
+    state: syndie-ship
+
+- type: entity
+  parent: STAreaNavalisInterior
+  id: STAreaNavalisIceCavern
+  name: Navalis - Ice Cavern
+  components:
+  - type: Sprite
+    state: medbay3
+  - type: Area
+    CAS: false
+    fulton: false
+    mortarPlacement: false
+    mortarFire: false
+    lasing: true
+    medevac: false
+    OB: true
+    supplyDrop: false
+    minimapColor: "#00ffea"
+    weatherEnabled: false
+
+- type: entity
+  parent: STAreaNavalisInterior
+  id: STAreaNavalisResidentialAccessway
+  name: Navalis - Residential Access Way
+  components:
+  - type: Sprite
+    state: fitness
+  - type: Area
+    CAS: false
+    fulton: false
+    mortarPlacement: false
+    mortarFire: false
+    lasing: true
+    medevac: false
+    OB: true
+    supplyDrop: false
+    minimapColor: "#00beafeb"
+    weatherEnabled: false
+
+- type: entity
+  parent: STAreaNavalisResidentialAccessway
+  id: STAreaNavalisResidentialStarboard
+  name: Navalis - Residential Starboard
+  components:
+  - type: Sprite
+    state: fitness
+
+- type: entity
+  parent: STAreaNavalisResidentialAccessway
+  id: STAreaNavalisResidentialPort
+  name: Navalis - Residential Port
+  components:
+  - type: Sprite
+    state: fitness
+
+- type: entity
+  parent: STAreaNavalisResidentialAccessway
+  id: STAreaNavalisResidentialKitchen
+  name: Navalis - Residential Kitchen
+  components:
+  - type: Sprite
+    state: fitness
+
+- type: entity
+  parent: STAreaNavalisResidentialAccessway
+  id: STAreaNavalisResidentialLandingPad
+  name: Navalis - Residential Landing Pad
+  components:
+  - type: Sprite
+    state: fitness
+
+- type: entity
+  parent: STAreaNavalisExterior
+  id: STAreaNavalisXenoExteriorOnly
+  name: Navalis - Xeno Exterior
+  components:
+  - type: Sprite
+    state: red2
+  - type: Area
+    CAS: true
+    fulton: false
+    lasing: true
+    mortarPlacement: false
+    mortarFire: true
+    medevac: false
+    OB: true
+    supplyDrop: false
+    minimapColor: "#cccccc"
+    resinAllowed: false
+    avoidBioscan: false
+    noTunnel: true
+    unweedable: true
+
+- type: entity
+  parent: STAreaNavalisXenoExteriorOnly
+  id: STAreaNavalisXenoExteriorLZ1
+  name: Navalis - Xeno Exterior LZ1
+  components:
+  - type: Sprite
+    state: red2
+
+- type: entity
+  parent: STAreaNavalisXenoExteriorOnly
+  id: STAreaNavalisXenoExteriorLZ2
+  name: Navalis - Xeno Exterior LZ2
+  components:
+  - type: Sprite
+    state: red2
+
+- type: entity
+  parent: STAreaNavalisXenoExteriorOnly
+  id: STAreaNavalisXenoExteriorMining
+  name: Navalis - Xeno Exterior Mining
+  components:
+  - type: Sprite
+    state: red2

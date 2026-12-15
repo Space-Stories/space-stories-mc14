@@ -21,4 +21,6 @@ public sealed class TacticalMapCanvasLayer
     public IReadOnlyDictionary<SquadObjectiveType, string>? Objectives;
 }
 
-public readonly record struct TacticalMapMapOption(EntityUid Map, string Name);
+// Stories-TacticalMapZLevels-Start
+public readonly record struct TacticalMapMapOption(EntityUid Map, string Name, EntityUid? NetworkUid = null, int Depth = 0);
+// Stories-TacticalMapZLevels-End

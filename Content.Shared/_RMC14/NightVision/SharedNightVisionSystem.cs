@@ -201,7 +201,10 @@ public abstract partial class SharedNightVisionSystem : EntitySystem
 
         if (_inventory.InSlotWithFlags(args.CycleableVisor.Owner, comp.SlotFlags) && args.User != null)
         {
-            EnableNightVisionItem((args.CycleableVisor, comp), args.User.Value);
+            // Stories-NVGFilterFix-Start
+            if (comp.User != args.User.Value)
+                EnableNightVisionItem((args.CycleableVisor, comp), args.User.Value);
+            // Stories-NVGFilterFix-End
             _audio.PlayLocal(ent.Comp.SoundOn, ent, args.User);
         }
     }
@@ -301,7 +304,10 @@ public abstract partial class SharedNightVisionSystem : EntitySystem
         if (!_timing.ApplyingState)
         {
             var defaultState = item.Comp.DefaultState;
-            if (TryComp(user, out NightVisionComponent? nightVision))
+            // Stories-NVGFilterFix-Start
+            if (TryComp(user, out NightVisionComponent? nightVision) &&
+                nightVision.LifeStage <= ComponentLifeStage.Running)
+            // Stories-NVGFilterFix-End
             {
                 nightVision = EnsureComp<NightVisionComponent>(user);
                 if (nightVision.OnlyHalf && defaultState == NightVisionState.Full)
@@ -317,6 +323,9 @@ public abstract partial class SharedNightVisionSystem : EntitySystem
                 nightVision.Mesons = item.Comp.Mesons;
                 nightVision.BlockScopes = item.Comp.BlockScopes;
                 Dirty(user, nightVision);
+                // Stories-NVGFilterFix-Start
+                NightVisionChanged((user, nightVision));
+                // Stories-NVGFilterFix-End
             }
             else
             {

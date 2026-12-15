@@ -381,12 +381,17 @@
     repeat: true
     range: 15
     checkCanAccess: false
+  # Stories-SpitTargeting-Start
   - type: EntityTargetAction
+    whitelist:
+      components:
+      - MobState
   - type: WorldTargetAction
     event: !type:XenoSlowingSpitActionEvent
   - type: ActionBlockIfResting
   - type: ActionTargetHiveAlly
-    defer: true
+    skip: true
+  # Stories-SpitTargeting-End
 
 - type: entity
   id: ActionXenoParatoxinSpit
@@ -425,12 +430,17 @@
     repeat: true
     range: 15
     checkCanAccess: false
+  # Stories-SpitTargeting-Start
   - type: EntityTargetAction
+    whitelist:
+      components:
+      - MobState
   - type: WorldTargetAction
     event: !type:XenoScatteredSpitActionEvent
   - type: ActionBlockIfResting
   - type: ActionTargetHiveAlly
-    defer: true
+    skip: true
+  # Stories-SpitTargeting-End
 
 - type: entity
   parent: CMGuidebookActionXenoBase
@@ -456,13 +466,18 @@
     repeat: true
     range: 15
     checkCanAccess: false
+  # Stories-SpitTargeting-Start
   - type: EntityTargetAction
     targetCheckCanInteract: false
+    whitelist:
+      components:
+      - MobState
   - type: WorldTargetAction
     event: !type:XenoSpitActionEvent
   - type: ActionBlockIfResting
   - type: ActionTargetHiveAlly
-    defer: true
+    skip: true
+  # Stories-SpitTargeting-End
 
 - type: entity
   id: ActionXenoQueenSpitAcid

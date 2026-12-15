@@ -3,4 +3,4 @@ ent-MuzzleFlashEffectVehicleOver = { ent-MuzzleFlashEffect }
 ent-MuzzleFlashEffectVehicleOverLarge = { ent-MuzzleFlashEffectVehicleOver }
     .desc = { ent-MuzzleFlashEffectVehicleOver.desc }
 ent-RMCProjectileLTBCannon = снаряд ЛТБ
-    .desc = { ent-RMCProjectileRocket84mm.desc }
+    .desc = { ent-RMCBaseProjectileRocket84mm.desc }

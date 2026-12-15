@@ -478,10 +478,15 @@ public sealed partial class XenoProjectileSystem : EntitySystem
 
         var origin = _transform.GetMapCoordinates(xeno);
         var targetMap = _transform.ToMapCoordinates(targetCoords);
-        if (target != null && Exists(target.Value))
+        // Stories-SpitTargeting-Start
+        if (target != null &&
+            Exists(target.Value) &&
+            HasComp<MobStateComponent>(target.Value) &&
+            _xeno.CanAbilityAttackTarget(xeno, target.Value))
         {
             targetMap = _transform.GetMapCoordinates(target.Value);
         }
+        // Stories-SpitTargeting-End
 
         if ((origin.MapId != targetMap.MapId && !_zLevels.AreInSameNetwork(origin.MapId, targetMap.MapId)) ||
             origin.Position == targetMap.Position)

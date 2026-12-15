@@ -715,18 +715,22 @@ public abstract partial class SharedGunSystem : EntitySystem
                             var uid = SpawnAttachedTo(cartridge.Prototype, fromEnt);
                             CreateAndFireProjectiles(uid, cartridge);
 
+                            // Stories-SpentAmmoPrediction-Start
                             if (_netManager.IsClient && HasComp<GunIgnorePredictionComponent>(gunUid))
                             {
                                 predictedProjectiles?.RemoveAll(i => i == uid.Id);
                                 QueueDel(uid);
+                            }
+                            else
+                            {
+                                SetCartridgeSpent(ent!.Value, cartridge, true);
                             }
 
                             RaiseLocalEvent(ent!.Value, new AmmoShotEvent()
                             {
                                 FiredProjectiles = shotProjectiles,
                             });
-
-                            SetCartridgeSpent(ent.Value, cartridge, true);
+                            // Stories-SpentAmmoPrediction-End
 
                             if (cartridge.DeleteOnSpawn &&
                                 (_netManager.IsServer || IsClientSide(ent.Value)))
@@ -748,9 +752,15 @@ public abstract partial class SharedGunSystem : EntitySystem
 
                     Recoil(user, mapDirection, gun.CameraRecoilScalarModified);
 
+                    // Stories-SpentAmmoPrediction-Start
                     // Something like ballistic might want to leave it in the container still
-                    if (!cartridge.DeleteOnSpawn && !Containers.IsEntityInContainer(ent!.Value))
+                    if (!cartridge.DeleteOnSpawn &&
+                        !Containers.IsEntityInContainer(ent!.Value) &&
+                        (!_netManager.IsClient || !HasComp<GunIgnorePredictionComponent>(gunUid)))
+                    {
                         EjectCartridge(ent.Value, angle);
+                    }
+                    // Stories-SpentAmmoPrediction-End
 
                     if (IsClientSide(ent!.Value))
                         Del(ent.Value);

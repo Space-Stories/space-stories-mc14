@@ -1,0 +1,477 @@
+- type: entity
+  parent: RMCPropVehicle2Base #Use East and West
+  id: STPropVehicleDiggerGray
+  suffix: Navalis
+  name: Gray Digger
+  description: An old We-Ya digger.
+  components:
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/diggers.rsi
+    state: digger_gray
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-3.6,-2.9,0.1,3.6"
+        density: 190
+        layer:
+        - MobMask
+
+- type: entity
+  parent: STPropVehicleDiggerGray
+  id: STPropVehicleDiggerOrange
+  suffix: Navalis
+  name: Orange Digger
+  description: An old We-Ya digger.
+  components:
+  - type: Sprite
+    state: digger_orange
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-3.6,-2.9,0.1,3.6"
+        density: 190
+        layer:
+        - MobMask
+
+- type: entity
+  parent: RMCBaseRockDestructible
+  id: STCrystalLarge
+  suffix: Navalis
+  name: ice crystal
+  description: A large ice crystal. It's not cooking anything.
+  placement:
+    mode: SnapgridBorder
+  components:
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/ice_crystal.rsi
+    state: ice_crystal
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: BaseSign
+  id: STBaseFlag
+  abstract: true
+  components:
+  - type: WallMount
+    arc: 360
+  - type: Sprite
+    drawdepth: WallMountedItems
+    sprite: _Stories/Structures/Props/Navalis/uaflag.rsi
+
+- type: entity
+  parent: STBaseFlag
+  id: STUAFlag
+  suffix: Navalis
+  name: United America Flag
+  description: Colorfur and greatful flag of United America.
+  components:
+  - type: Sprite
+    state: uaflag
+
+- type: entity
+  parent: STBaseFlag
+  id: STUAFlagWorn
+  suffix: Navalis
+  name: Worn United America Flag
+  description: Worn flag of United America.
+  components:
+  - type: Sprite
+    state: uaflag_worn
+
+- type: entity
+  id: STPropRope
+  suffix: Navalis
+  name: rope
+  description: A secure rope looks like someone might've been hiding out on those rocks.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/rope.rsi
+    state: rope
+    drawdepth: FloorObjects
+
+- type: entity
+  parent: BaseStructure
+  id: STPropCargoTrolley
+  suffix: Navalis
+  name: cargo train trolley
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/cargo_trailer.rsi
+    state: cargo_trailer
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 190
+        layer:
+        - MobMask
+
+- type: entity
+  id: STPropHybrisaGrate3
+  suffix: Navalis
+  name: solid metal grate
+  description: A metal grate.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/grate3.rsi
+    state: zhalfgrate1
+    drawdepth: FloorTiles
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepCatwalk
+      params:
+        volume: 8
+
+- type: entity
+  parent: STPropHybrisaGrate3
+  id: STPropHybrisaGrate4
+  components:
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/grate4.rsi
+    state: zhalfgrate2
+
+- type: entity
+  parent: BaseStructure
+  id: STPropOilrigSupportBeamBrown
+  suffix: Navalis
+  name: support beam
+  description: Marval of human engineering, keeping a metal platform afloat on the seas of a distant alien world.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/support_beam.rsi
+    state: support_beam_brown
+    drawdepth: Objects
+    offset: 0.5,0.5
+
+- type: entity
+  parent: STPropOilrigSupportBeamBrown
+  id: STPropOilrigSupportBeamRed
+  components:
+  - type: Sprite
+    state: support_beam_red
+
+- type: entity
+  id: STPlatformAlmayerCorner
+  suffix: Navalis
+  name: platform
+  description: A square metal surface resting on four legs.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/almayer_platform_deco.rsi
+    state: platform_deco
+    drawdepth: Overdoors
+
+- type: entity
+  parent: STPropHybrisaGrate3
+  id: STPropNavalisPlateEdgeDarker
+  components:
+  - type: Sprite
+    color: "#ABA39D"
+
+- type: entity
+  id: STPropRobotRemains
+  suffix: Navalis
+  name: remains
+  description: They look like the remains of something mechanical.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/robots_remains.rsi
+    state: remainsrobot
+    drawdepth: FloorObjects
+
+- type: entity
+  id: STPropHybrisaColorableRug
+  suffix: Navalis
+  name: rug
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/colorable_rug.rsi
+    state: colorable_rug
+    drawdepth: FloorTiles
+
+- type: entity
+  parent: BaseStructure
+  id: STPropBeerKeg
+  suffix: Navalis
+  name: beer keg
+  description: A beer keg.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/beerkeg.rsi
+    state: beertankTEMP
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        layer:
+        - MobMask
+
+- type: entity
+  parent: BaseStructure
+  id: STPropReagentAnalyzer
+  suffix: Navalis
+  name: XRF scanner
+  description: A spectrometer that bombards a sample in high energy radiation to detect emitted fluorescent x-ray patterns.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/reagent_analyzer.rsi
+    state: reagent_analyzer
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        layer:
+        - MobMask
+
+- type: entity
+  parent: BaseSign
+  id: STPropNewscaster
+  suffix: Navalis
+  name: newscaster
+  description: A standard Weyland-Yutani-licensed newsfeed handler.
+  components:
+  - type: WallMount
+    arc: 360
+  - type: Sprite
+    drawdepth: WallMountedItems
+    sprite: _Stories/Structures/Props/Navalis/newscaster.rsi
+    state: newscaster_normal
+
+- type: entity
+  parent: BaseSign
+  id: STPropBrokenElevatorButton
+  suffix: Navalis
+  name: broken elevator button
+  components:
+  - type: WallMount
+    arc: 360
+  - type: Sprite
+    drawdepth: WallMountedItems
+    sprite: _Stories/Structures/Props/Navalis/elevator_button.rsi
+    state: broken_elevator_button
+
+- type: entity
+  parent: BaseStructure
+  id: STPropBrokenPiano
+  suffix: Navalis
+  name: broken vintage piano
+  description: What a shame. This piano looks like it'll never play again.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/broken_piano.rsi
+    state: pianobroken
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 190
+        layer:
+        - MobMask
+
+- type: entity
+  parent: BaseSign
+  id: STPropColonyFloodlightSwitch
+  suffix: Navalis
+  name: colony floodlight switch
+  description: This switch controls the floodlights surrounding the complex.
+  components:
+  - type: WallMount
+    arc: 360
+  - type: Sprite
+    drawdepth: WallMountedItems
+    sprite: _Stories/Structures/Props/Navalis/floodlight_switch.rsi
+    state: panelnopower
+
+- type: entity
+  parent: CMWirecutter
+  id: STTacticalWirecutter
+  suffix: Navalis
+  name: tactical wirecutters
+  description: This heavy-duty pair seems more fit for cutting barbed wire, but it'll work splendidly on electrical wires.
+  components:
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/navalis_tools.rsi
+    layers:
+    - state: tac_cutters
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        tac_cutters: ""
+
+- type: entity
+  parent: BaseItem
+  id: STCarpentersHammer
+  suffix: Navalis
+  name: carpenter's hammer
+  description: Can be used to thwack nails into wooden objects to repair them.
+  components:
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/navalis_tools.rsi
+    state: carpenters_hammer
+
+- type: entity
+  parent: STPlatformAlmayerCorner
+  id: STPlatformKutjevoSmoothCorner
+  suffix: Navalis
+  name: raised metal corner
+  components:
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/kutjevo_smooth_deco.rsi
+    state: kutjevo_platform_sm_deco
+
+- type: entity
+  parent: RMCPlatformHybrisa
+  id: STPlatformHybrisa4
+  suffix: Navalis
+  components:
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/hybrisa_platform4.rsi
+    state: hybrisaplatform
+
+- type: entity
+  id: STLightstickRedPlanted
+  suffix: Navalis
+  name: red lightstick
+  description: You can stick them in the ground.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/lightsticks.rsi
+    state: lightstick_red1
+    drawdepth: FloorObjects
+  - type: PointLight
+    radius: 2.5
+    energy: 1.5
+    color: "#FF3333"
+
+- type: entity
+  parent: STLightstickRedPlanted
+  id: STLightstickBluePlanted
+  name: blue lightstick
+  components:
+  - type: Sprite
+    state: lightstick_blue1
+  - type: PointLight
+    radius: 2.5
+    energy: 1.5
+    color: "#3388FF"
+
+- type: entity
+  parent: BaseSign
+  id: STPropHighVoltageSignSmall
+  suffix: Navalis
+  name: warning sign
+  components:
+  - type: WallMount
+    arc: 360
+  - type: Sprite
+    drawdepth: WallMountedItems
+    sprite: _Stories/Structures/Props/Navalis/high_voltage_small.rsi
+    state: shockyTiny
+
+- type: entity
+  id: STPropUrinal
+  suffix: Navalis
+  name: urinal
+  description: A urinal.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/urinal.rsi
+    state: small_urinal
+    drawdepth: WallMountedItems
+
+- type: entity
+  parent: STPlatformAlmayerCorner
+  id: STPlatformHybrisaDeco2
+  suffix: Navalis
+  name: raised metal corner
+  components:
+  - type: Sprite
+    sprite: _Stories/Structures/Props/Navalis/hybrisa_platform_deco2.rsi
+    state: strata_metalplatform_deco2

@@ -1,0 +1,9 @@
+st-tiles-navalis-ocean = ocean
+st-tiles-zlevel-transparent = open space
+st-tiles-catwalk-hybrisa = solid metal grate
+st-tiles-catwalk-prison-dark = dark catwalk
+st-tiles-half-plate-dark-yellow = dark yellow plate
+st-tiles-half-plate-green = green plate
+st-tiles-prison-ramptop = prison ramp top
+st-tiles-almayer-greenfull2 = green deck floor
+st-tiles-prison-darkyellowfull2 = dark yellow prison floor
