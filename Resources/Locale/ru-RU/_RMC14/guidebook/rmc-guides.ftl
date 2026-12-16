@@ -79,6 +79,7 @@ rmc-guide-entry-xenonid-structures = Постройки ксеноморфов
 rmc-guide-entry-hive-structures = Постройки улья
 rmc-guide-entry-resin-holes = Смоляные ловушки
 rmc-guide-entry-xenonid-map-icons = Значки карты ксеноморфов
+rmc-guide-entry-xenocult = Ксенокульт
 rmc-guide-entry-cooking-recipes = Кулинарные рецепты
 rmc-guide-entry-drink-recipes = Рецепты напитков
 rmc-guide-entry-ot-chemicals = Химия оружейного техника

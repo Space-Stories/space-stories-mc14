@@ -79,6 +79,7 @@ rmc-guide-entry-xenonid-structures = Xenonid Structures
 rmc-guide-entry-hive-structures = Hive Structures Guide
 rmc-guide-entry-resin-holes = Resin Holes Guide
 rmc-guide-entry-xenonid-map-icons = Xenonid Map Icons
+rmc-guide-entry-xenocult = Xenocult
 rmc-guide-entry-cooking-recipes = Cooking Recipes
 rmc-guide-entry-drink-recipes = Drink Recipes
 rmc-guide-entry-ot-chemicals = OT Chemicals
