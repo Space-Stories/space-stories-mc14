@@ -21,5 +21,5 @@ stamp-component-stamped-name-cm-cl = Корпоративный связной
 stamp-component-stamped-name-cm-mw = Военный Надзиратель
 stamp-component-stamped-name-cm-pvi = Провост-инспектор
 
-stamp-component-stamped-name-cm-approve = ОДОБРЕННО
+stamp-component-stamped-name-cm-approve = ОДОБРЕНО
 stamp-component-stamped-name-cm-deny = ОТКАЗАНО
