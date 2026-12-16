@@ -1,3 +1,4 @@
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.CCVar;
 using Content.Shared.Drugs;
 using Content.Shared.StatusEffectNew;
@@ -55,7 +56,9 @@ public sealed partial class RainbowOverlay : Overlay
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
-        var playerEntity = _playerManager.LocalEntity;
+        // Stories-GhostSpectate-Start
+        var playerEntity = _entityManager.System<SharedGhostSpectateSystem>().GetViewedEntity(_playerManager.LocalEntity);
+        // Stories-GhostSpectate-End
 
         if (playerEntity == null)
             return;
@@ -82,8 +85,11 @@ public sealed partial class RainbowOverlay : Overlay
         if (!_entityManager.TryGetComponent(_playerManager.LocalEntity, out EyeComponent? eyeComp))
             return false;
 
-        if (args.Viewport.Eye != eyeComp.Eye)
+        // Stories-ZLevels-Start
+        if (args.Viewport.Eye != eyeComp.Eye &&
+            (args.Viewport.Eye is not Content.Client.Viewport.ScalingViewport.ZEye zEye || zEye.Depth != zEye.HighestDepth))
             return false;
+        // Stories-ZLevels-End
 
         return EffectScale > 0;
     }

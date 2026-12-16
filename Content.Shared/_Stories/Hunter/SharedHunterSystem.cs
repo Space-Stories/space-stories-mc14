@@ -1,4 +1,5 @@
 using Content.Shared._RMC14.StatusEffect;
+using Content.Shared._Stories.Hunter.Bracer;
 using Content.Shared._Stories.Hunter.Marking;
 using Content.Shared._Stories.Hunter.Marking.Components;
 using Content.Shared.Actions;
@@ -14,6 +15,7 @@ public abstract class SharedHunterSystem : EntitySystem
 {
     [Dependency] private readonly SharedActionsSystem _actions = default!;
     [Dependency] private readonly SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] private readonly BracerSystem _bracer = default!;
     [Dependency] private readonly IEntityManager _entityManager = default!;
     [Dependency] private readonly ILogManager _logManager = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
@@ -56,6 +58,7 @@ public abstract class SharedHunterSystem : EntitySystem
         ent.Comp.Prey = null;
         ent.Comp.Thrall = null;
         Dirty(ent);
+        _bracer.HandleWearerDeath(ent);
     }
 
     private void OnUpdateHunterMark(Entity<HunterComponent> hunter, ref UpdateHunterMarkEvent args)

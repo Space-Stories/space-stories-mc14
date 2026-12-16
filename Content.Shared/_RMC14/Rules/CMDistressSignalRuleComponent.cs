@@ -399,4 +399,12 @@ public sealed partial class CMDistressSignalRuleComponent : Component
     [DataField]
     public float BlackMarketHackingDeviceAlmayerChance = 0.5f;
     // Stories-BlackMarketBalance-End
+
+    // Stories-AutoBalance-Start
+    [DataField]
+    public int RoundstartPlayerCount;
+
+    [DataField]
+    public float? EffectiveMarinesPerXeno;
+    // Stories-AutoBalance-End
 }

@@ -26,7 +26,9 @@ public sealed partial class XenoDespoilerBarrageInputSystem : EntitySystem
     private EntityQuery<XenoDespoilerArmedBarrageComponent> _armedQuery;
     private EntityQuery<XenoDespoilerChargingBarrageComponent> _chargingQuery;
 
-    private Queue<(XenoDespoilerBarrageStartChargeRequest? ChargeRequest, XenoDespoilerBarrageFireRequest? FireRequest)> _queuedRequests = [];
+    // Stories-DespoilerCancel-Start
+    private Queue<(XenoDespoilerBarrageStartChargeRequest? ChargeRequest, XenoDespoilerBarrageFireRequest? FireRequest, XenoDespoilerBarrageCancelRequest? CancelRequest)> _queuedRequests = [];
+    // Stories-DespoilerCancel-End
 
     public override void Initialize()
     {
@@ -35,9 +37,12 @@ public sealed partial class XenoDespoilerBarrageInputSystem : EntitySystem
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnCleanup);
 
+        // Stories-DespoilerCancel-Start
         CommandBinds.Builder
             .Bind(EngineKeyFunctions.Use, new PointerInputCmdHandler(OnUse, ignoreUp: false, outsidePrediction: true))
+            .Bind(EngineKeyFunctions.UIRightClick, new PointerInputCmdHandler(OnCancel, ignoreUp: true, outsidePrediction: true))
             .Register<XenoDespoilerBarrageInputSystem>();
+        // Stories-DespoilerCancel-End
 
         UpdatesOutsidePrediction = true;
         UpdatesBefore.Add(typeof(SharedPhysicsSystem));
@@ -69,7 +74,7 @@ public sealed partial class XenoDespoilerBarrageInputSystem : EntitySystem
             if (!TryGetCursorCoords(out var coords))
                 return false;
 
-            _queuedRequests.Enqueue((new XenoDespoilerBarrageStartChargeRequest(GetNetCoordinates(coords)), null));
+            _queuedRequests.Enqueue((new XenoDespoilerBarrageStartChargeRequest(GetNetCoordinates(coords)), null, null));
             return true;
         }
 
@@ -81,12 +86,26 @@ public sealed partial class XenoDespoilerBarrageInputSystem : EntitySystem
             if (!TryGetCursorCoords(out var coords))
                 return false;
 
-            _queuedRequests.Enqueue((null, new XenoDespoilerBarrageFireRequest(GetNetCoordinates(coords))));
+            _queuedRequests.Enqueue((null, new XenoDespoilerBarrageFireRequest(GetNetCoordinates(coords)), null));
             return true;
         }
 
         return false;
     }
+
+    // Stories-DespoilerCancel-Start
+    private bool OnCancel(in PointerInputCmdHandler.PointerInputCmdArgs args)
+    {
+        if (args.State != BoundKeyState.Down || _player.LocalEntity is not { } ent)
+            return false;
+
+        if (!_armedQuery.HasComp(ent) && !_chargingQuery.HasComp(ent))
+            return false;
+
+        _queuedRequests.Enqueue((null, null, new XenoDespoilerBarrageCancelRequest()));
+        return true;
+    }
+    // Stories-DespoilerCancel-End
 
     private bool TryGetCursorCoords(out EntityCoordinates coords)
     {
@@ -119,6 +138,10 @@ public sealed partial class XenoDespoilerBarrageInputSystem : EntitySystem
                 RaisePredictiveEvent(chargeRequest);
             if (request.FireRequest is { } fireRequest)
                 RaisePredictiveEvent(fireRequest);
+            // Stories-DespoilerCancel-Start
+            if (request.CancelRequest is { } cancelRequest)
+                RaisePredictiveEvent(cancelRequest);
+            // Stories-DespoilerCancel-End
         }
     }
 }

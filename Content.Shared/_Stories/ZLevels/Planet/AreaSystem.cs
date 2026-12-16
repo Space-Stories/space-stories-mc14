@@ -36,4 +36,32 @@ public sealed partial class AreaSystem
         var indices = _map.CoordinatesToTile(main, grid, _transform.ToCoordinates(projected));
         return TryGetArea((main, grid, areas), indices, out area, out areaPrototype);
     }
+
+    public void EnsureInheritedAreaGrid(EntityUid upperMap, EntityUid mainMap)
+    {
+        if (HasComp<AreaGridComponent>(upperMap) ||
+            !_areaGridQuery.TryComp(mainMap, out var mainAreaGrid) ||
+            !_mapGridQuery.TryComp(upperMap, out var upperGrid))
+        {
+            return;
+        }
+
+        var upperAreaGrid = EnsureComp<AreaGridComponent>(upperMap);
+        var tiles = _map.GetAllTiles(upperMap, upperGrid);
+        while (tiles.MoveNext(out var tileRef))
+        {
+            var pos = tileRef.Value.GridIndices;
+            if (!mainAreaGrid.Areas.TryGetValue(pos, out var areaProto))
+                continue;
+
+            upperAreaGrid.Areas[pos] = areaProto;
+            EnsureAreaEntityExists(upperAreaGrid, areaProto);
+        }
+
+        if (upperAreaGrid.Areas.Count == 0)
+            return;
+
+        _toRender.Add(upperMap);
+        Dirty(upperMap, upperAreaGrid);
+    }
 }

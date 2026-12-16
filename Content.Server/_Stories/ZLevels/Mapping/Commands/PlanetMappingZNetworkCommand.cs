@@ -93,8 +93,8 @@ public class PlanetMappingZNetworkCommand : LocalizedEntityCommands
 
         var loadFailed = false;
 
-        // Loading maps below first
-        var depth = planetComp.MapsBelow.Count * -1;
+        // Loading maps below first (-1, -2, ...)
+        var depth = -1;
         foreach (var path in planetComp.MapsBelow)
         {
             if (!_mapLoader.TryLoadMap(path, out var mapEnt, out _, opts) || mapEnt == null)
@@ -107,7 +107,7 @@ public class PlanetMappingZNetworkCommand : LocalizedEntityCommands
             dict.Add(mapEnt.Value, depth);
             createdMaps.Add(mapEnt.Value.Comp.MapId);
             _meta.SetEntityName(mapEnt.Value, $"Mapping {planetName} [{depth}]");
-            depth++;
+            depth--;
         }
 
         if (!loadFailed)

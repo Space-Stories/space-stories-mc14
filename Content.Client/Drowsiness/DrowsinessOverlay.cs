@@ -1,3 +1,4 @@
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Drowsiness;
 using Content.Shared.StatusEffectNew;
 using Robust.Client.Graphics;
@@ -18,6 +19,7 @@ public sealed partial class DrowsinessOverlay : Overlay
     [Dependency] private IEntitySystemManager _sysMan = default!;
     [Dependency] private IGameTiming _timing = default!;
     private readonly SharedStatusEffectsSystem _statusEffects = default!;
+    private readonly SharedGhostSpectateSystem _ghostSpectate = default!; // Stories-GhostSpectate
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     public override bool RequestScreenTexture => true;
@@ -34,13 +36,16 @@ public sealed partial class DrowsinessOverlay : Overlay
         IoCManager.InjectDependencies(this);
 
         _statusEffects = _sysMan.GetEntitySystem<SharedStatusEffectsSystem>();
+        _ghostSpectate = _sysMan.GetEntitySystem<SharedGhostSpectateSystem>(); // Stories-GhostSpectate
 
         _drowsinessShader = _prototypeManager.Index(Shader).InstanceUnique();
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
-        var playerEntity = _playerManager.LocalEntity;
+        // Stories-GhostSpectate-Start
+        var playerEntity = _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity);
+        // Stories-GhostSpectate-End
 
         if (playerEntity == null)
             return;
@@ -58,8 +63,11 @@ public sealed partial class DrowsinessOverlay : Overlay
         if (!_entityManager.TryGetComponent(_playerManager.LocalEntity, out EyeComponent? eyeComp))
             return false;
 
-        if (args.Viewport.Eye != eyeComp.Eye)
+        // Stories-ZLevels-Start
+        if (args.Viewport.Eye != eyeComp.Eye &&
+            (args.Viewport.Eye is not Content.Client.Viewport.ScalingViewport.ZEye zEye || zEye.Depth != zEye.HighestDepth))
             return false;
+        // Stories-ZLevels-End
 
         _visualScale = Math.Clamp(CurrentPower / PowerDivisor, 0.0f, 1.0f);
         return _visualScale > 0;

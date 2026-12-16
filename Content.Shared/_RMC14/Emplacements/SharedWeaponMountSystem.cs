@@ -248,7 +248,27 @@ public abstract partial class SharedWeaponMountSystem : EntitySystem
         if (TryComp(ent, out FoldableComponent? foldable) && foldable.IsFolded)
         {
             args.Cancel();
+            return;
         }
+
+        // Stories-SentryExclusion-Start
+        var coords = _transform.GetMoverCoordinates(ent);
+        if (_placement.TryFindBlocker(coords, ent.Comp.PlacementRestrictions, out var blockingEntity, ent))
+        {
+            var msg = Loc.GetString("emplacement-mount-too-close", ("mount", blockingEntity));
+            _popup.PopupClient(msg, args.User, args.User, PopupType.SmallCaution);
+            args.Cancel();
+            return;
+        }
+
+        var grid = _transform.GetGrid((ent, Transform(ent)));
+        if (TryComp(grid, out MapGridComponent? mapGrid) &&
+            ent.Comp.SentryExclusionAreaSize > 0 &&
+            HasSentryNearbyPopup((grid.Value, mapGrid), coords, ent.Comp.SentryExclusionAreaSize, args.User))
+        {
+            args.Cancel();
+        }
+        // Stories-SentryExclusion-End
     }
 
     private void OnUnanchorAttempt(Entity<WeaponMountComponent> ent, ref UnanchorAttemptEvent args)
@@ -870,14 +890,23 @@ public abstract partial class SharedWeaponMountSystem : EntitySystem
     /// <returns>True if the mount can be assembled</returns>
     private bool CanAssembleMount(Entity<WeaponMountComponent> ent, EntityUid user)
     {
-        if (!_placement.TryFindBlocker(_transform.GetMoverCoordinates(ent), ent.Comp.PlacementRestrictions, out var blockingEntity, ent))
-            return true;
+        var coords = _transform.GetMoverCoordinates(ent);
+        if (_placement.TryFindBlocker(coords, ent.Comp.PlacementRestrictions, out var blockingEntity, ent))
+        {
+            var msg = Loc.GetString("emplacement-mount-too-close", ("mount", blockingEntity));
+            _popup.PopupClient(msg, user, user, PopupType.SmallCaution);
+            return false;
+        }
 
-        var msg = Loc.GetString("emplacement-mount-too-close", ("mount", blockingEntity));
-        _popup.PopupClient(msg, user, user, PopupType.SmallCaution);
+        var grid = _transform.GetGrid((ent, Transform(ent)));
+        if (TryComp(grid, out MapGridComponent? mapGrid) &&
+            ent.Comp.SentryExclusionAreaSize > 0 &&
+            HasSentryNearbyPopup((grid.Value, mapGrid), coords, ent.Comp.SentryExclusionAreaSize, user))
+        {
+            return false;
+        }
 
-        return false;
-
+        return true;
     }
     // Stories-SentryExclusion-End
 

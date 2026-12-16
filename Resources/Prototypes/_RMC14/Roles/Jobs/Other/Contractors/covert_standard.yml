@@ -24,7 +24,9 @@
   suffix: Spawner, Player, Friendly, Covert, MAR40
   components:
   - type: RandomHumanoidSpawner
-    settings: RMCContractorCovertStandard
+    # Stories-ERTWeapons-Start
+    settings: RMCContractorCovertStandardMAR40
+    # Stories-ERTWeapons-End
 
 - type: entity
   parent: RMCRandomHumanoidContractorCovertStandard
@@ -66,6 +68,16 @@
     name: rmc-ghost-name-contractor-covert-standard
     job: RMCContractorCovertStandard
 
+# Stories-ERTWeapons-Start
+- type: randomHumanoidSettings
+  parent: RMCContractorCovertStandard
+  id: RMCContractorCovertStandardMAR40
+  components:
+  - type: GhostRole
+    name: rmc-ghost-name-contractor-covert-standard
+    job: RMCContractorCovertStandardMAR40
+# Stories-ERTWeapons-End
+
 - type: randomHumanoidSettings
   parent: RMCContractorCovertStandard
   id: RMCContractorCovertStandardL42A
@@ -98,6 +110,15 @@
     name: rmc-ghost-name-contractor-covert-standard
     job: RMCContractorCovertStandardM54CMK1
 
+# Stories-ERTWeapons-Start
+- type: job
+  parent: RMCContractorCovertStandard
+  id: RMCContractorCovertStandardMAR40
+  playTimeTracker: RMCJobContractorCovertStandard
+  startingGear: RMCGearContractorCovertStandardMAR40
+  spawnMenuRoleName: AEGIS Covert Contractor (MAR40)
+# Stories-ERTWeapons-End
+
 - type: job
   parent: RMCContractorCovertStandard
   id: RMCContractorCovertStandardL42A
@@ -125,6 +146,29 @@
   playTimeTracker: RMCJobContractorCovertStandard
   startingGear: RMCGearContractorCovertStandardM54CMK1
   spawnMenuRoleName: AEGIS Covert Contractor (M54C MK1)
+
+# Stories-ERTWeapons-Start
+- type: startingGear
+  parent: RMCGearContractorCovertBase
+  id: RMCGearContractorCovertStandardMAR40
+  equipment:
+    jumpsuit: RMCJumpsuitContractorWebbingGrenadeCovert
+  storage:
+    back:
+    - RMCExplosiveBreachingCharge
+    - CMGrenadeFragOld
+    - CMGrenadeFragOld
+    - CMMRE
+    - RMCTacticalPrybar
+    - RMCMagazineRifleMAR40Ext
+    pocket2:
+    - RMCMagazineRifleMAR40Ext
+    - RMCMagazineRifleMAR40Ext
+    - RMCMagazineRifleMAR40
+    - RMCMagazineRifleMAR40
+  inhand:
+  - WeaponRifleMAR40Tactical
+# Stories-ERTWeapons-End
 
 - type: startingGear
   parent: RMCGearContractorCovertBase

@@ -111,8 +111,8 @@ public sealed partial class GameMapMappingZNetworkCommand : LocalizedEntityComma
         createdMaps.Add(defaultMapEnt.Value.Comp.MapId);
         _meta.SetEntityName(defaultMapEnt.Value, $"Mapping {mapProto.MapName}");
 
-        //Loading maps below first
-        var depth = zNetwork.MapsBelow.Count * -1;
+        //Loading maps below first (-1, -2, ...)
+        var depth = -1;
         foreach (var path in zNetwork.MapsBelow)
         {
             if (!_mapLoader.TryLoadMap(path, out var mapEnt, out _, opts) || mapEnt == null)
@@ -124,7 +124,7 @@ public sealed partial class GameMapMappingZNetworkCommand : LocalizedEntityComma
             dict.Add(mapEnt.Value, depth);
             createdMaps.Add(mapEnt.Value.Comp.MapId);
             _meta.SetEntityName(mapEnt.Value, $"Mapping {mapProto.MapName} [{depth}]");
-            depth++;
+            depth--;
         }
 
         depth = 1;

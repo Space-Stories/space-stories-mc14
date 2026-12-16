@@ -14,3 +14,7 @@ ent-STHunterCapePoncho = пончо охотника
     .desc = { ent-STHunterCapeBase.desc }
 ent-STHunterCapeDamaged = повреждённый плащ охотника
     .desc = { ent-STHunterCapeBase.desc }
+ent-STHunterSkullAccessory = кулон из черепов
+    .desc = Уникальное ожерелье, созданное охотниками. Украшен маленькими черепами.
+ent-STHunterSkullAccessoriesAlt = кулон с черепом
+    .desc = Уникальное ожерелье, созданное охотниками. Украшен одним большим черепом.

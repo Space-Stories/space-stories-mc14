@@ -47,3 +47,19 @@
     items:
       tags:
       - RMCAmmoBox
+
+- type: entity
+  parent: STHunterPouch
+  id: STHunterPouchFilledEnforcer
+  suffix: Enforcer filled
+  components:
+  - type: StorageFill
+    contents:
+    - id: STWeaponPlasmaPistol
+    - id: STWeaponSpikeLauncher
+    - id: STBracerAttachmentWristblades
+    - id: STBracerAttachmentWristblades
+    - id: RMCHandcuffs
+    - id: RMCHandcuffs
+    - id: STStabilizingCrystal
+    - id: STStabilizingCrystal

@@ -119,6 +119,16 @@ public sealed partial class BracerSystem
         _audio.Stop(ent.Comp.CountdownSoundStream);
     }
 
+    internal void HandleWearerDeath(EntityUid wearer)
+    {
+        if (_net.IsClient || !IsHunterWithBracer(wearer, out var equipped) || !equipped.Value.Comp.DeathExplosion)
+            return;
+
+        var bracer = equipped.Value;
+        RemComp<BracerSelfDestructingComponent>(bracer);
+        Explode(bracer, bracer.Comp);
+    }
+
     private void UpdateSelfDestruct()
     {
         if (_net.IsClient)
@@ -138,7 +148,7 @@ public sealed partial class BracerSystem
     private void Explode(EntityUid bracerUid, HunterBracerComponent bracer)
     {
         var xform = Transform(bracerUid);
-        var coords = xform.Coordinates;
+        var coords = _transform.GetMapCoordinates(bracerUid);
         var wearer = xform.ParentUid;
         var mapUid = xform.MapUid;
 

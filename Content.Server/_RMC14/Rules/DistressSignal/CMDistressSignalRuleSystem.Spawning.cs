@@ -6,6 +6,7 @@ using Content.Server.GameTicking;
 using Content.Server.RandomMetadata;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
+using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.Bioscan;
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.Dropship;
@@ -18,6 +19,7 @@ using Content.Shared._RMC14.Marines.Squads;
 using Content.Shared._RMC14.Roles;
 using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Spawners;
+using Content.Shared._RMC14.TacticalMap;
 using Content.Shared._RMC14.Weapons.Ranged.IFF;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Parasite;
@@ -31,6 +33,7 @@ using Content.Shared.Nutrition.Components;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -77,6 +80,10 @@ public sealed partial class CMDistressSignalRuleSystem
         Log.Info($"RoundInfo set: op='{roundInfo.OperationName}' planet='{roundInfo.PlanetName}'");
 
         SetupSurvivorJobs(comp);
+        // Stories-AutoBalance-Start
+        comp.RoundstartPlayerCount = ev.PlayerPool.Count;
+        comp.EffectiveMarinesPerXeno = GetMarinesPerXenoForPop(comp.RoundstartPlayerCount);
+        // Stories-AutoBalance-End
         ApplyJobSlotScaling(comp, ev);
 
         var initialPlayerCount = ev.PlayerPool.Count;
@@ -148,12 +155,13 @@ public sealed partial class CMDistressSignalRuleSystem
 
         Log.Info($"""
             Round start player spawning info:
+              Roundstart players: {rule.Value.Comp.RoundstartPlayerCount}
               Marine count:       {marineCount}
               Marine role weight: {marineTotalRoleWeight:F2}
               Xeno count:         {xenoCount}
               Desired xeno count: {desiredXenoCount}
               Burrowed amount:    {desiredXenoCount - xenoCount}
-              CMMarinesPerXeno:   {_marinesPerXeno:F2}
+              CMMarinesPerXeno:   {GetActiveMarinesPerXeno():F2}
               Actual ratio:       {marineTotalRoleWeight / desiredXenoCount:F2}
             """);
     }
@@ -219,7 +227,10 @@ public sealed partial class CMDistressSignalRuleSystem
     private void ApplyJobSlotScaling(CMDistressSignalRuleComponent comp, RulePlayerSpawningEvent ev)
     {
         var totalPlayers = ev.PlayerPool.Count;
-        var totalXenos = (int) Math.Round(Math.Max(1, totalPlayers / _marinesPerXeno));
+        // Stories-AutoBalance-Start
+        var marinesPerXeno = comp.EffectiveMarinesPerXeno ?? _marinesPerXeno;
+        var totalXenos = (int) Math.Round(Math.Max(1, totalPlayers / marinesPerXeno));
+        // Stories-AutoBalance-End
         // TODO RMC14 dont count survivors
         var totalSurvivors = (int) Math.Clamp((int) Math.Round(totalPlayers / _marinesPerSurvivor), _minimumSurvivors, _maximumSurvivors);
         var marines = totalPlayers - totalXenos - totalSurvivors;
@@ -550,6 +561,27 @@ public sealed partial class CMDistressSignalRuleSystem
             var coordinates = _transform.GetMoverCoordinates(spawner);
             ev.SpawnResult = _stationSpawning.SpawnPlayerMob(coordinates, ev.Job, ev.HumanoidCharacterProfile, ev.Station);
         }
+
+        // Stories-TacticalMapZLevels-Start
+        if (TryComp(spawner, out TransformComponent? spawnerXform) &&
+            spawnerXform.GridUid is { } spawnerGrid &&
+            HasComp<AreaGridComponent>(spawnerGrid))
+        {
+            EnsureComp<TacticalMapComponent>(spawnerGrid);
+            if (_zLevels.TryGetMapNetwork(spawnerGrid, out var zNet))
+            {
+                foreach (var layerUidNullable in zNet.Comp.ZLevels.Values)
+                {
+                    if (layerUidNullable is { } layerUid &&
+                        HasComp<MapGridComponent>(layerUid) &&
+                        HasComp<AreaGridComponent>(layerUid))
+                    {
+                        EnsureComp<TacticalMapComponent>(layerUid);
+                    }
+                }
+            }
+        }
+        // Stories-TacticalMapZLevels-End
 
         if (squad != null)
         {

@@ -11,6 +11,8 @@
         blackMarket: true
         blackMarketCost: 35
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCrateBlackMarketShipsideAlcohol
         icon:
           entity: RMCDrinkAlcoholWhiskey
@@ -19,6 +21,8 @@
         blackMarket: true
         blackMarketCost: 25
         blackMarketHeat: 3
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCrateBlackMarketShipsideMedicine
         icon:
           entity: RMCPillCanisterHappy
@@ -27,6 +31,8 @@
         blackMarket: true
         blackMarketCost: 15
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCrateBlackMarketShipsideCuisine
         icon:
           entity: RMCFoodSnackHUNK
@@ -35,6 +41,8 @@
         blackMarket: true
         blackMarketCost: 45
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCrateBlackMarketShipsideNicotine
         icon:
           entity: RMCCigarettePackWeYaGold
@@ -43,6 +51,8 @@
         blackMarket: true
         blackMarketCost: 30
         blackMarketHeat: -2
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCrateBlackMarketShipsideMiscellaneous
         icon:
           entity: BikeHorn
@@ -52,6 +62,8 @@
         blackMarket: true
         blackMarketCost: 20
         blackMarketHeat: 3
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: STHollowCaneWithBayonet
         name: rmc-requisitions-black-market-cane-bayonet
 
@@ -60,6 +72,8 @@
         blackMarket: true
         blackMarketCost: 55
         blackMarketHeat: 9
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
         crate: RMCScabbardKatanaFilled
         name: rmc-requisitions-black-market-katana-scabbard
 
@@ -68,6 +82,8 @@
         blackMarket: true
         blackMarketCost: 25
         blackMarketHeat: -2
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCoatBomberRed
 
       - cost: 0
@@ -75,6 +91,8 @@
         blackMarket: true
         blackMarketCost: 25
         blackMarketHeat: 0
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCZippoGold
 
       - cost: 0
@@ -82,4 +100,6 @@
         blackMarket: true
         blackMarketCost: 50
         blackMarketHeat: 9
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
         crate: RMCM2100Machete

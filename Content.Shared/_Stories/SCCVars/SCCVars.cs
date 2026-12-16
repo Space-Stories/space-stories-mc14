@@ -302,4 +302,38 @@ public sealed class SCCVars
 
     public static readonly CVarDef<int> FunFactsMaxPerSide =
         CVarDef.Create("stories.fun_facts_max_per_side", 5, CVar.SERVERONLY);
+
+    /*
+     * Auto Balance
+     */
+
+    public static readonly CVarDef<bool> AutoBalancePopBracketsEnabled =
+        CVarDef.Create("stories.auto_balance_pop_brackets_enabled", true, CVar.SERVER | CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> AutoBalanceMidPopThreshold =
+        CVarDef.Create("stories.auto_balance_mid_pop_threshold", 100, CVar.SERVER | CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> AutoBalanceHighPopThreshold =
+        CVarDef.Create("stories.auto_balance_high_pop_threshold", 200, CVar.SERVER | CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> MarinesPerXenoLowPop =
+        CVarDef.Create("stories.marines_per_xeno_low_pop", 4.1f, CVar.SERVER | CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> MarinesPerXenoMidPop =
+        CVarDef.Create("stories.marines_per_xeno_mid_pop", 4.4f, CVar.SERVER | CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> MarinesPerXenoHighPop =
+        CVarDef.Create("stories.marines_per_xeno_high_pop", 3.65f, CVar.SERVER | CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> AutoBalanceTargetMarineWinrate =
+        CVarDef.Create("stories.auto_balance_target_marine_winrate", 0.55f, CVar.SERVER | CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> AutoBalanceShortRoundMinutes =
+        CVarDef.Create("stories.auto_balance_short_round_minutes", 60f, CVar.SERVER | CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> AutoBalanceShortRoundMultiplier =
+        CVarDef.Create("stories.auto_balance_short_round_multiplier", 1.5f, CVar.SERVER | CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> AutoBalanceMinorXenoWeight =
+        CVarDef.Create("stories.auto_balance_minor_xeno_weight", 1.0f, CVar.SERVER | CVar.SERVERONLY);
 }

@@ -27,3 +27,14 @@
   frequency: 1207
   color: "#5ed7aa"
   longRange: true
+
+- type: radioChannel
+  id: STHunterEnforcer
+  name: stories-chat-radio-enforcer
+  keycode: "хк"
+  frequency: 1208
+  color: "#5e110c"
+  longRange: true
+  planet: true
+  tower: false
+  ttsCategory: "stories-tts-category-radio-hunter"

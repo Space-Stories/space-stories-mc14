@@ -81,9 +81,11 @@
     centerRadius: 1
   - type: Explosive
     explosionType: RMCLTBCannon
-    maxIntensity: 40
-    intensitySlope: 18
-    totalIntensity: 650
+    # Stories-TankLTB-Start
+    maxIntensity: 30
+    intensitySlope: 12
+    totalIntensity: 320
+    # Stories-TankLTB-End
     tileBreakScale: 4
     maxTileBreak: 12
 

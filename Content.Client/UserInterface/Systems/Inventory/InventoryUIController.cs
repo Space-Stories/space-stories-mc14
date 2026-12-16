@@ -8,14 +8,18 @@ using Content.Client.Inventory;
 using Content.Client.Storage.Systems;
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.Gameplay;
+using Content.Client._Stories.GhostSpectate;
 using Content.Client.UserInterface.Systems.Inventory.Controls;
 using Content.Client.UserInterface.Systems.Inventory.Widgets;
 using Content.Client.UserInterface.Systems.Inventory.Windows;
+using Content.Client.UserInterface.Systems.Storage;
+using Content.Shared._RMC14.Webbing;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Input;
 using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Storage;
 using Robust.Client.GameObjects;
+using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Client.UserInterface.Controls;
@@ -31,12 +35,14 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
     IOnSystemChanged<ClientInventorySystem>, IOnSystemChanged<HandsSystem>, IOnSystemChanged<WebbingSystem>, IOnSystemChanged<UniformAccessorySystem>
 {
     [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IPlayerManager _player = default!; // Stories-GhostSpectate
 
     [UISystemDependency] private readonly ClientInventorySystem _inventorySystem = default!;
     [UISystemDependency] private readonly HandsSystem _handsSystem = default!;
     [UISystemDependency] private readonly ContainerSystem _container = default!;
     [UISystemDependency] private readonly SpriteSystem _sprite = default!;
     [UISystemDependency] private readonly WebbingSystem _webbing = default!;
+    [UISystemDependency] private readonly GhostSpectateSystem? _ghostSpectate; // Stories-GhostSpectate
 
     private EntityUid? _playerUid;
     private InventorySlotsComponent? _playerInventory;
@@ -152,7 +158,10 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
                 container.AddButton(button);
             }
 
-            var showStorage = _entities.HasComponent<StorageComponent>(data.HeldEntity);
+            var showStorage = _entities.HasComponent<StorageComponent>(data.HeldEntity) ||
+                              (_entities.TryGetComponent<WebbingClothingComponent>(data.HeldEntity, out var wc) &&
+                               wc.Webbing is { } w &&
+                               _entities.HasComponent<StorageComponent>(w)); // Stories-GhostSpectate
             var update = new SlotSpriteUpdate(data.HeldEntity, data.SlotGroup, data.SlotName, showStorage);
             SpriteUpdated(update);
         }
@@ -223,7 +232,10 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
                 _strippingWindow!.InventoryButtons.AddButton(button, data.ButtonOffset);
             }
 
-            var showStorage = _entities.HasComponent<StorageComponent>(data.HeldEntity);
+            var showStorage = _entities.HasComponent<StorageComponent>(data.HeldEntity) ||
+                              (_entities.TryGetComponent<WebbingClothingComponent>(data.HeldEntity, out var wc) &&
+                               wc.Webbing is { } w &&
+                               _entities.HasComponent<StorageComponent>(w)); // Stories-GhostSpectate
             var update = new SlotSpriteUpdate(data.HeldEntity, data.SlotGroup, data.SlotName, showStorage);
             SpriteUpdated(update);
         }
@@ -279,6 +291,30 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
     {
         var slot = control.SlotName;
 
+        // Stories-GhostSpectate-Start
+        if (_ghostSpectate?.IsSpectating(_player.LocalEntity) == true)
+        {
+            if (_playerUid == null)
+                return;
+
+            if (args.Function == ContentKeyFunctions.ExamineEntity)
+            {
+                _inventorySystem.UIInventoryExamine(slot, _playerUid.Value);
+                args.Handle();
+            }
+            else if ((args.Function == EngineKeyFunctions.UIClick ||
+                      args.Function == ContentKeyFunctions.ActivateItemInWorld ||
+                      args.Function == ContentKeyFunctions.AltActivateItemInWorld) &&
+                     TryGetSlotStorage(_playerUid.Value, slot, out var storageUid))
+            {
+                UIManager.GetUIController<StorageUIController>().OpenReadOnlyStorage(storageUid);
+                args.Handle();
+            }
+
+            return;
+        }
+        // Stories-GhostSpectate-End
+
         if (args.Function == EngineKeyFunctions.UIClick)
         {
             _inventorySystem.UIInventoryActivate(control.SlotName);
@@ -317,8 +353,46 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
 
     private void StoragePressed(GUIBoundKeyEventArgs args, SlotControl control)
     {
+        // Stories-GhostSpectate-Start
+        if (_ghostSpectate?.IsSpectating(_player.LocalEntity) == true)
+        {
+            if (_playerUid != null && TryGetSlotStorage(_playerUid.Value, control.SlotName, out var storageUid))
+            {
+                UIManager.GetUIController<StorageUIController>().OpenReadOnlyStorage(storageUid);
+                args.Handle();
+            }
+
+            return;
+        }
+        // Stories-GhostSpectate-End
+
         _inventorySystem.UIInventoryStorageActivate(control.SlotName);
     }
+
+    // Stories-GhostSpectate-Start
+    private bool TryGetSlotStorage(EntityUid entity, string slot, out EntityUid storageUid)
+    {
+        storageUid = default;
+        if (!_inventorySystem.TryGetSlotEntity(entity, slot, out var slotEnt))
+            return false;
+
+        if (_entities.HasComponent<StorageComponent>(slotEnt.Value))
+        {
+            storageUid = slotEnt.Value;
+            return true;
+        }
+
+        if (_entities.TryGetComponent<WebbingClothingComponent>(slotEnt.Value, out var webbingClothing) &&
+            webbingClothing.Webbing is { } webbing &&
+            _entities.HasComponent<StorageComponent>(webbing))
+        {
+            storageUid = webbing;
+            return true;
+        }
+
+        return false;
+    }
+    // Stories-GhostSpectate-End
 
     private void SlotButtonHovered(GUIMouseHoverEventArgs args, SlotControl control)
     {
@@ -328,6 +402,14 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
 
     public void UpdateHover(SlotControl control)
     {
+        // Stories-GhostSpectate-Start
+        if (_ghostSpectate?.IsSpectating(_player.LocalEntity) == true)
+        {
+            control.ClearHover();
+            return;
+        }
+        // Stories-GhostSpectate-End
+
         var player = _playerUid;
 
         if (!control.MouseIsHovering ||

@@ -1,5 +1,6 @@
 using Content.Shared._RMC14.Scaling;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -70,6 +71,16 @@ public sealed partial class RequisitionsAccountComponent : Component
     [DataField]
     [Access(typeof(SharedRequisitionsSystem), typeof(ScalingSystem))]
     public Dictionary<string, int> BlackMarketSoldItems = new();
+
+    // Stories-BlackMarketStock-Start
+    [DataField]
+    [Access(typeof(SharedRequisitionsSystem), typeof(ScalingSystem))]
+    public bool BlackMarketStockInitialized;
+
+    [DataField]
+    [Access(typeof(SharedRequisitionsSystem), typeof(ScalingSystem))]
+    public Dictionary<EntProtoId, int> BlackMarketStock = new();
+    // Stories-BlackMarketStock-End
 
     [DataField]
     public List<RequisitionsRandomCrates> RandomCrates = new();

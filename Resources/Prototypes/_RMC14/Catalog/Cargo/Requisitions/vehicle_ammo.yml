@@ -34,7 +34,9 @@
         unit: true
         crate: VehicleAmmoBoxLTAA
 
-      - cost: 500
+      # Stories-TankLTB-Start
+      - cost: 1200
+      # Stories-TankLTB-End
         unit: true
         crate: VehicleAmmoBoxLTBCannon
 

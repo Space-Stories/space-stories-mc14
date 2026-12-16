@@ -41,6 +41,17 @@ public sealed partial class TacticalMapView : Control
 
     private readonly SpriteSystem _sprite;
     private readonly List<TacticalMapMapOption> _maps = new();
+    // Stories-TacticalMapZLevels-Start
+    private sealed class MapGroup
+    {
+        public EntityUid? NetworkUid;
+        public string DisplayName = string.Empty;
+        public readonly List<TacticalMapMapOption> Levels = new();
+        public EntityUid? LastSelectedMap;
+    }
+
+    private readonly List<MapGroup> _mapGroups = new();
+    // Stories-TacticalMapZLevels-End
     private readonly Dictionary<TacticalMapButton, (string Text, float MinWidth)> _compactButtons = new();
 
     private TacticalMapTheme _theme = TacticalMapTheme.Marine;
@@ -94,14 +105,27 @@ public sealed partial class TacticalMapView : Control
         Map.UserInteraction += OnUserInteraction;
         Map.DraftChanged += RefreshDraft;
 
+        // Stories-TacticalMapZLevels-Start
         MapSelectButton.OnItemSelected += args =>
         {
-            if (_suppressMapSelection || args.Id < 0 || args.Id >= _maps.Count)
+            if (_suppressMapSelection || args.Id < 0 || args.Id >= _mapGroups.Count)
                 return;
 
             MapSelectButton.SelectId(args.Id);
-            SelectMap(_maps[args.Id].Map, true);
+            var group = _mapGroups[args.Id];
+            var target = group.LastSelectedMap;
+            if (target == null || !group.Levels.Any(l => l.Map == target))
+            {
+                var zero = group.Levels.FirstOrDefault(l => l.Depth == 0);
+                target = zero.Map != EntityUid.Invalid ? zero.Map : group.Levels[0].Map;
+            }
+
+            SelectMap(target, true);
         };
+
+        PrevMapButton.OnPressed += _ => StepMap(-1);
+        NextMapButton.OnPressed += _ => StepMap(1);
+        // Stories-TacticalMapZLevels-End
 
         LayerPanel.VisibilityToggled += channel => LayerVisibilityToggled?.Invoke(channel);
 
@@ -213,18 +237,60 @@ public sealed partial class TacticalMapView : Control
             _suppressMapSelection = true;
             _maps.Clear();
             _maps.AddRange(maps);
-            MapSelectButton.Clear();
-            for (var i = 0; i < _maps.Count; i++)
+
+            // Stories-TacticalMapZLevels-Start
+            var prevSelectionByKey = new Dictionary<string, EntityUid?>();
+            foreach (var g in _mapGroups)
             {
-                MapSelectButton.AddItem(_maps[i].Name, i);
+                var key = g.NetworkUid != null ? $"net:{g.NetworkUid.Value}" : $"map:{g.Levels[0].Map}";
+                prevSelectionByKey[key] = g.LastSelectedMap;
             }
+
+            _mapGroups.Clear();
+            foreach (var opt in _maps)
+            {
+                MapGroup? group = null;
+                if (opt.NetworkUid is { } netUid)
+                    group = _mapGroups.FirstOrDefault(g => g.NetworkUid == netUid);
+
+                if (group == null)
+                {
+                    group = new MapGroup
+                    {
+                        NetworkUid = opt.NetworkUid,
+                        DisplayName = StripZLevelSuffix(opt.Name),
+                    };
+                    _mapGroups.Add(group);
+                }
+
+                group.Levels.Add(opt);
+            }
+
+            foreach (var g in _mapGroups)
+            {
+                g.Levels.Sort(static (a, b) => a.Depth.CompareTo(b.Depth));
+                var key = g.NetworkUid != null ? $"net:{g.NetworkUid.Value}" : $"map:{g.Levels[0].Map}";
+                if (prevSelectionByKey.TryGetValue(key, out var prevMap) && prevMap != null && g.Levels.Any(l => l.Map == prevMap))
+                    g.LastSelectedMap = prevMap;
+            }
+
+            _mapGroups.Sort(static (a, b) => string.Compare(a.DisplayName, b.DisplayName, StringComparison.OrdinalIgnoreCase));
+
+            MapSelectButton.Clear();
+            for (var i = 0; i < _mapGroups.Count; i++)
+            {
+                MapSelectButton.AddItem(_mapGroups[i].DisplayName, i);
+            }
+            // Stories-TacticalMapZLevels-End
 
             _suppressMapSelection = false;
         }
 
-        MapSelectButton.Visible = _maps.Count > 1;
-        MapNameLabel.Visible = _maps.Count == 1;
-        MapNameLabel.Text = _maps.Count == 1 ? _maps[0].Name : string.Empty;
+        // Stories-TacticalMapZLevels-Start
+        MapSelectButton.Visible = _mapGroups.Count > 1;
+        MapNameLabel.Visible = _mapGroups.Count == 1;
+        MapNameLabel.Text = _mapGroups.Count == 1 ? _mapGroups[0].DisplayName : string.Empty;
+        // Stories-TacticalMapZLevels-End
 
         // keep the current map, else the one the viewer is on, else the first
         EntityUid? selected = null;
@@ -237,28 +303,102 @@ public sealed partial class TacticalMapView : Control
 
         if (selected is { } map)
         {
-            var index = _maps.FindIndex(m => m.Map == map);
-            if (index >= 0 && MapSelectButton.SelectedId != index)
+            var groupIndex = _mapGroups.FindIndex(g => g.Levels.Any(l => l.Map == map));
+            if (groupIndex >= 0 && MapSelectButton.SelectedId != groupIndex)
             {
                 _suppressMapSelection = true;
-                MapSelectButton.SelectId(index);
+                MapSelectButton.SelectId(groupIndex);
                 _suppressMapSelection = false;
             }
         }
 
         SelectMap(selected, false);
+        UpdateZLevelControls();
     }
+
+    // Stories-TacticalMapZLevels-Start
+    private static string StripZLevelSuffix(string name)
+    {
+        var idx = name.LastIndexOf(" [", StringComparison.Ordinal);
+        if (idx > 0 && name.EndsWith(']'))
+            return name[..idx];
+        return name;
+    }
+
+    private MapGroup? GetSelectedGroup()
+    {
+        if (_selectedMap is { } current)
+            return _mapGroups.FirstOrDefault(g => g.Levels.Any(l => l.Map == current));
+        return _mapGroups.Count > 0 ? _mapGroups[0] : null;
+    }
+
+    private void UpdateZLevelControls()
+    {
+        var group = GetSelectedGroup();
+        if (group == null || group.Levels.Count <= 1)
+        {
+            PrevMapButton.Visible = false;
+            ZLevelLabel.Visible = false;
+            NextMapButton.Visible = false;
+            return;
+        }
+
+        var levelIdx = _selectedMap is { } current ? group.Levels.FindIndex(l => l.Map == current) : 0;
+        if (levelIdx < 0)
+            levelIdx = 0;
+
+        PrevMapButton.Visible = true;
+        ZLevelLabel.Visible = true;
+        NextMapButton.Visible = true;
+        ZLevelLabel.Text = $"Z{levelIdx + 1}";
+        PrevMapButton.Disabled = levelIdx <= 0;
+        NextMapButton.Disabled = levelIdx >= group.Levels.Count - 1;
+    }
+
+    private void StepMap(int delta)
+    {
+        var group = GetSelectedGroup();
+        if (group == null || group.Levels.Count <= 1)
+            return;
+
+        var currentIndex = _selectedMap is { } current ? group.Levels.FindIndex(l => l.Map == current) : 0;
+        if (currentIndex < 0)
+            currentIndex = 0;
+
+        var nextIndex = Math.Clamp(currentIndex + delta, 0, group.Levels.Count - 1);
+        if (nextIndex == currentIndex)
+            return;
+
+        SelectMap(group.Levels[nextIndex].Map, true);
+    }
+    // Stories-TacticalMapZLevels-End
 
     private void SelectMap(EntityUid? map, bool fromUser)
     {
         if (_selectedMap == map)
             return;
 
-        SaveViewState();
+        // Stories-TacticalMapZLevels-Start
+        var prevGroup = _selectedMap is { } prev ? _mapGroups.FirstOrDefault(g => g.Levels.Any(l => l.Map == prev)) : null;
+        var nextGroup = map is { } next ? _mapGroups.FirstOrDefault(g => g.Levels.Any(l => l.Map == next)) : null;
+        var sameGroup = prevGroup != null && ReferenceEquals(prevGroup, nextGroup);
+
+        if (!sameGroup)
+            SaveViewState();
+
         _selectedMap = map;
+        if (nextGroup != null && map != null)
+            nextGroup.LastSelectedMap = map;
+
         Map.ClearMortarMarker();
-        Map.SetBaseMap(map);
-        LoadViewState();
+        var groupMaps = nextGroup?.Levels.Select(l => l.Map).ToList();
+        Map.SetBaseMap(map, groupMaps);
+
+        if (!sameGroup)
+            LoadViewState();
+
+        UpdateZLevelControls();
+        // Stories-TacticalMapZLevels-End
 
         if (fromUser && map != null)
             MapSelected?.Invoke(map.Value);

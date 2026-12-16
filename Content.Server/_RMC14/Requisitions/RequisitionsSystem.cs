@@ -101,6 +101,14 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
     {
         ent.Comp.Account = GetAccount();
         BuildUnitCatalog(ent);
+        // Stories-BlackMarketStock-Start
+        if (!ent.Comp.RequestOnly &&
+            ent.Comp.Account is { } accountUid &&
+            TryComp(accountUid, out RequisitionsAccountComponent? account))
+        {
+            EnsureBlackMarketStockInitialized((accountUid, account), ent.Comp);
+        }
+        // Stories-BlackMarketStock-End
         Dirty(ent);
     }
 
@@ -108,6 +116,14 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
     {
         BuildUnitCatalog(computer);
         RefreshUnitStock(computer);
+        // Stories-BlackMarketStock-Start
+        if (!computer.Comp.RequestOnly &&
+            computer.Comp.Account is { } accountUid &&
+            TryComp(accountUid, out RequisitionsAccountComponent? account))
+        {
+            EnsureBlackMarketStockInitialized((accountUid, account), computer.Comp);
+        }
+        // Stories-BlackMarketStock-End
         if (!computer.Comp.RequestOnly)
             SetUILastInteracted(computer);
         SendUIState(computer);

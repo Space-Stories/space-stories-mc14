@@ -48,6 +48,10 @@ public sealed partial class TacticalMapControl
     private static readonly Dictionary<EntityUid, BaseMapCache> BaseCache = new();
 
     private EntityUid? _map;
+    // Stories-TacticalMapZLevels-Start
+    private readonly List<EntityUid> _groupMaps = new();
+    private readonly List<(BaseMapCache Cache, int DepthBelow)> _lowerBases = new();
+    // Stories-TacticalMapZLevels-End
     private BaseMapCache? _base;
     private bool _hasBase;
     private Vector2i _min;
@@ -58,7 +62,8 @@ public sealed partial class TacticalMapControl
 
     public EntityUid? MapEntity => _map;
 
-    public void SetBaseMap(EntityUid? map)
+    // Stories-TacticalMapZLevels-Start
+    public void SetBaseMap(EntityUid? map, IReadOnlyList<EntityUid>? groupMaps = null)
     {
         if (_map != map)
         {
@@ -66,8 +71,15 @@ public sealed partial class TacticalMapControl
             _base = null;
         }
 
+        _groupMaps.Clear();
+        if (groupMaps != null)
+            _groupMaps.AddRange(groupMaps);
+        else if (map != null)
+            _groupMaps.Add(map.Value);
+
         RefreshBaseMap();
     }
+    // Stories-TacticalMapZLevels-End
 
     protected override void EnteredTree()
     {
@@ -96,24 +108,18 @@ public sealed partial class TacticalMapControl
             return;
         }
 
-        if (_map == map)
+        // Stories-TacticalMapZLevels-Start
+        if (_map == map || _groupMaps.Contains(map))
+        {
+            _base = null;
             RefreshBaseMap();
+        }
+        // Stories-TacticalMapZLevels-End
     }
 
-    private void RefreshBaseMap()
+    // Stories-TacticalMapZLevels-Start
+    private BaseMapCache GetOrBuildCache(EntityUid map, TacticalMapComponent comp)
     {
-        if (_map is not { } map || !_entMan.TryGetComponent(map, out TacticalMapComponent? comp) || !comp.HasBounds)
-        {
-            if (_base != null || _hasBase)
-                ClearBase();
-
-            return;
-        }
-
-        // new component instance means grid was recreated, version bumps on every state
-        if (_base != null && ReferenceEquals(_base.Component, comp) && _base.Version == comp.Version)
-            return;
-
         if (!BaseCache.TryGetValue(map, out var cached) ||
             !ReferenceEquals(cached.Component, comp) ||
             cached.Version != comp.Version)
@@ -127,6 +133,21 @@ public sealed partial class TacticalMapControl
             cached = rebuilt;
         }
 
+        return cached;
+    }
+    // Stories-TacticalMapZLevels-End
+
+    private void RefreshBaseMap()
+    {
+        if (_map is not { } map || !_entMan.TryGetComponent(map, out TacticalMapComponent? comp) || !comp.HasBounds)
+        {
+            if (_base != null || _hasBase)
+                ClearBase();
+
+            return;
+        }
+
+        var cached = GetOrBuildCache(map, comp);
         ApplyBase(cached);
     }
 
@@ -167,6 +188,7 @@ public sealed partial class TacticalMapControl
     private void ClearBase()
     {
         _base = null;
+        _lowerBases.Clear(); // Stories-TacticalMapZLevels
         _hasBase = false;
         _width = 0;
         _height = 0;
@@ -178,9 +200,35 @@ public sealed partial class TacticalMapControl
     {
         _base = cached;
         _hasBase = cached.Width > 0 && cached.Height > 0;
-        _min = cached.Min;
-        _width = cached.Width;
-        _height = cached.Height;
+        // Stories-TacticalMapZLevels-Start
+        var unifiedMin = cached.Min;
+        var unifiedMax = new Vector2i(cached.Min.X + cached.Width - 1, cached.Min.Y + cached.Height - 1);
+
+        _lowerBases.Clear();
+        var selectedIndex = _map is { } current ? _groupMaps.IndexOf(current) : -1;
+        for (var i = 0; i < _groupMaps.Count; i++)
+        {
+            var gMap = _groupMaps[i];
+            if (!_entMan.TryGetComponent(gMap, out TacticalMapComponent? gComp) || !gComp.HasBounds)
+                continue;
+
+            var gCache = GetOrBuildCache(gMap, gComp);
+            if (gCache.Width > 0 && gCache.Height > 0)
+            {
+                unifiedMin = new Vector2i(Math.Min(unifiedMin.X, gCache.Min.X), Math.Min(unifiedMin.Y, gCache.Min.Y));
+                unifiedMax = new Vector2i(
+                    Math.Max(unifiedMax.X, gCache.Min.X + gCache.Width - 1),
+                    Math.Max(unifiedMax.Y, gCache.Min.Y + gCache.Height - 1));
+            }
+
+            if (selectedIndex > 0 && i < selectedIndex)
+                _lowerBases.Add((gCache, selectedIndex - i));
+        }
+
+        _min = unifiedMin;
+        _width = unifiedMax.X - unifiedMin.X + 1;
+        _height = unifiedMax.Y - unifiedMin.Y + 1;
+        // Stories-TacticalMapZLevels-End
         _areaLabels = cached.AreaLabels;
         _areaLinkedLz = cached.AreaLinkedLz;
         ApplyPendingView();
@@ -499,9 +547,14 @@ public sealed partial class TacticalMapControl
         if (_base == null || !IsWithinMap(tile))
             return false;
 
-        var x = tile.X - _min.X;
-        var y = _height - 1 - (tile.Y - _min.Y);
-        var index = y * _width + x;
+        // Stories-TacticalMapZLevels-Start
+        var x = tile.X - _base.Min.X;
+        var y = _base.Height - 1 - (tile.Y - _base.Min.Y);
+        if (x < 0 || y < 0 || x >= _base.Width || y >= _base.Height)
+            return false;
+
+        var index = y * _base.Width + x;
+        // Stories-TacticalMapZLevels-End
 
         // inside the bounds but not a mapped tile
         if (!_base.Mask[index])

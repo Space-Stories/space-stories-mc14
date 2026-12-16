@@ -44,6 +44,30 @@ public sealed partial class DesignerNodeBindingSystem : EntitySystem
         CleanupNode(node.Owner, node.Comp);
     }
 
+    // Stories-FixDeletedEntityRef-Start
+    public void CleanupDesigner(Entity<DesignerStrainComponent> designer)
+    // Stories-FixDeletedEntityRef-End
+    {
+        if (!_net.IsServer)
+            return;
+
+        foreach (var nodeUid in designer.Comp.DesignNodes)
+        {
+            if (TerminatingOrDeleted(nodeUid) ||
+                !TryComp(nodeUid, out DesignNodeComponent? nodeComp) ||
+                nodeComp.BoundXeno != designer.Owner)
+            {
+                continue;
+            }
+
+            nodeComp.BoundXeno = null;
+            Dirty(nodeUid, nodeComp);
+        }
+
+        designer.Comp.DesignNodes.Clear();
+    }
+    // Stories-FixDeletedEntityRef-End
+
     public void CleanupNode(EntityUid uid, DesignNodeComponent nodeComp)
     {
         if (_net.IsClient)
@@ -82,6 +106,15 @@ public sealed partial class DesignerNodeBindingSystem : EntitySystem
 
         foreach (var node in nodes.ToArray())
         {
+            // Stories-FixDeletedEntityRef-Start
+            if (TryComp(node, out DesignNodeComponent? nodeComp) && nodeComp.BoundWeed == uid)
+            {
+                nodeComp.BoundWeed = null;
+                if (!TerminatingOrDeleted(node))
+                    Dirty(node, nodeComp);
+            }
+            // Stories-FixDeletedEntityRef-End
+
             if (Exists(node))
                 QueueDel(node);
         }

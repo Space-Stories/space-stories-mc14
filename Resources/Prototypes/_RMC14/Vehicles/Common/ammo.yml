@@ -176,8 +176,10 @@
           High: { state: ltbcannon_3, visible: true }
           Full: { state: ltbcannon_4, visible: true }
   - type: BulletBox
-    amount: 4
-    max: 4
+    # Stories-TankLTB-Start
+    amount: 3
+    max: 3
+    # Stories-TankLTB-End
     bulletType: VehicleAmmoBoxLTBCannon
     usedIn: Tank LTB cannon
 

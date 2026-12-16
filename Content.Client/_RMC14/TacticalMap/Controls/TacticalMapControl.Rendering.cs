@@ -84,15 +84,16 @@ public sealed partial class TacticalMapControl
         var scale = PixelsPerTile;
         var topLeft = GetTopLeft();
         var rect = UIBox2.FromDimensions(topLeft, new Vector2(_width, _height) * scale);
+        var activeRect = GetCacheRect(_base, scale); // Stories-TacticalMapZLevels
 
         // back to front, the order matters
-        DrawBase(handle, topLeft, rect, scale);
-        DrawOverlays(handle, rect);
+        DrawBase(handle, activeRect, scale); // Stories-TacticalMapZLevels
+        DrawOverlays(handle, activeRect); // Stories-TacticalMapZLevels
         DrawHeatmap(handle, rect);
         DrawTiles(handle, _mortarTiles, MortarRangeColor.WithAlpha(MortarOverlayFillAlpha));
 
         if (!CrtOverlay)
-            DrawGrid(handle, rect, scale);
+            DrawGrid(handle, activeRect, scale); // Stories-TacticalMapZLevels
 
         DrawStrokes(handle);
         _tool?.DrawPreview(this, handle);
@@ -110,10 +111,18 @@ public sealed partial class TacticalMapControl
         DrawBlipTooltip(handle, time);
     }
 
-    // glow, then the black outline, then the map on top
-    private void DrawBase(DrawingHandleScreen handle, Vector2 topLeft, UIBox2 rect, float scale)
+    // Stories-TacticalMapZLevels-Start
+    private UIBox2 GetCacheRect(BaseMapCache cache, float scale)
+    {
+        var topLeft = TileToPixel(new Vector2(cache.Min.X, cache.Min.Y + cache.Height));
+        return UIBox2.FromDimensions(topLeft, new Vector2(cache.Width, cache.Height) * scale);
+    }
+
+    // glow, then lower z-levels darkened, then the black outline, then the active map on top
+    private void DrawBase(DrawingHandleScreen handle, UIBox2 rect, float scale)
     {
         var crtOverlay = CrtOverlay ? _crtOverlayTexture : null;
+        var topLeft = rect.TopLeft;
         var glowPadding = new Vector2(GlowPadding, GlowPadding) * scale;
         if (crtOverlay != null)
             UseCrtShader(handle, _crtGlowShader, crtOverlay, GlowScale, GlowPadding, CrtGlowStrength, scale);
@@ -122,6 +131,18 @@ public sealed partial class TacticalMapControl
             new UIBox2(topLeft - glowPadding, rect.BottomRight + glowPadding),
             Color.White.WithAlpha(GlowAlpha));
         handle.UseShader(null);
+
+        foreach (var (lowerCache, depthBelow) in _lowerBases)
+        {
+            var lowerRect = GetCacheRect(lowerCache, scale);
+            var b = MathF.Max(0.22f, 0.55f - (depthBelow - 1) * 0.15f);
+            var tint = new Color(b, b, b, 1f);
+            if (crtOverlay != null)
+                UseCrtShader(handle, _crtShader, crtOverlay, 1, 0, CrtStrength, scale);
+
+            handle.DrawTextureRect(lowerCache.Map, lowerRect, tint);
+            handle.UseShader(null);
+        }
 
         var outlinePadding = new Vector2(OutlineTiles, OutlineTiles) * scale;
         handle.DrawTextureRect(_base.Backdrop, new UIBox2(topLeft - outlinePadding, rect.BottomRight + outlinePadding));
@@ -132,6 +153,7 @@ public sealed partial class TacticalMapControl
         handle.DrawTextureRect(_base.Map, rect);
         handle.UseShader(null);
     }
+    // Stories-TacticalMapZLevels-End
 
     private static void UseCrtShader(
         DrawingHandleScreen handle,

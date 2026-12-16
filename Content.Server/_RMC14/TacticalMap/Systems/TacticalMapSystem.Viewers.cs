@@ -271,9 +271,12 @@ public sealed partial class TacticalMapSystem
             {
                 _desiredBuffer.Add(channel);
 
-                // only live viewers get the feed
-                if (live && TryComp(channel, out TacticalMapChannelComponent? comp) && comp.LiveFeed is { } feed)
-                    _desiredBuffer.Add(feed);
+                if (TryComp(channel, out TacticalMapChannelComponent? comp))
+                {
+                    // only live viewers get the feed
+                    if (live && comp.LiveFeed is { } feed)
+                        _desiredBuffer.Add(feed);
+                }
             }
         }
 
