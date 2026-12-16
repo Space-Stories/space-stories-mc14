@@ -785,13 +785,14 @@
   id: LiaisonRoleSpecificRMC
   name: rmc-loadout-group-role-specific
   minLimit: 0
-  maxLimit: 5
+  maxLimit: 6
   loadouts:
   - RMCWeYaClipboard
   - RMCPatchWeYaCommsDivision
   - RMCWeYaThermos
   - WEYABagPhoneSatchel
   - RMCJacketWindbreakerWEYA
+  - STHeadBeretWeYa # Stories-Beret
 
 # Executive Bodyguard
 - type: loadoutGroup
