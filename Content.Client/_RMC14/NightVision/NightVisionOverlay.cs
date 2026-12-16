@@ -3,6 +3,7 @@ using Content.Client.Examine;
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.NightVision;
 using Content.Shared._RMC14.Xenonids;
+using Content.Shared._Stories.GhostSpectate;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -22,6 +23,7 @@ public sealed partial class NightVisionOverlay : Overlay
 
     private readonly ContainerSystem _container;
     private readonly ExamineSystem _examine;
+    private readonly SharedGhostSpectateSystem _ghostSpectate; // Stories-GhostSpectate
     private readonly TransformSystem _transform;
     private readonly EntityQuery<XenoComponent> _xenoQuery;
 
@@ -36,6 +38,7 @@ public sealed partial class NightVisionOverlay : Overlay
 
         _container = _entity.System<ContainerSystem>();
         _examine = _entity.System<ExamineSystem>();
+        _ghostSpectate = _entity.System<SharedGhostSpectateSystem>(); // Stories-GhostSpectate
         _transform = _entity.System<TransformSystem>();
         _xenoQuery = _entity.GetEntityQuery<XenoComponent>();
 
@@ -44,8 +47,11 @@ public sealed partial class NightVisionOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (!_entity.TryGetComponent(_players.LocalEntity, out NightVisionComponent? nightVision) ||
+        // Stories-GhostSpectate-Start
+        var viewed = _ghostSpectate.GetViewedEntity(_players.LocalEntity);
+        if (!_entity.TryGetComponent(viewed, out NightVisionComponent? nightVision) ||
             nightVision.State == NightVisionState.Off)
+        // Stories-GhostSpectate-End
         {
             return;
         }
@@ -77,7 +83,9 @@ public sealed partial class NightVisionOverlay : Overlay
                 entry.Transparency);
         }
 
-        if (_players.LocalEntity is { } player)
+        // Stories-GhostSpectate-Start
+        if (viewed is { } player)
+        // Stories-GhostSpectate-End
         {
             var inViewQuery = _entity.EntityQueryEnumerator<RMCNightVisionVisibleInViewComponent, SpriteComponent, TransformComponent>();
             while (inViewQuery.MoveNext(out var uid, out _, out var sprite, out var xform))

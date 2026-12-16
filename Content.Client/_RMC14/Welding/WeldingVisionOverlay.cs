@@ -1,4 +1,5 @@
 using Content.Shared._RMC14.Welding;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Inventory;
 using Content.Shared.Item.ItemToggle.Components;
 using Robust.Client.Graphics;
@@ -57,14 +58,24 @@ public sealed partial class WeldingVisionOverlay : Overlay
         if (!_entityManager.TryGetComponent(local.Value, out EyeComponent? eyeComp))
             return false;
 
-        if (args.Viewport.Eye != eyeComp.Eye)
+        // Stories-ZLevels-Start
+        if (args.Viewport.Eye != eyeComp.Eye &&
+            (args.Viewport.Eye is not Content.Client.Viewport.ScalingViewport.ZEye zEye || zEye.Depth != zEye.HighestDepth))
             return false;
+        // Stories-ZLevels-End
+
+        // Stories-GhostSpectate-Start
+        if (_entityManager.System<SharedGhostSpectateSystem>().GetViewedEntity(local) is not { } viewed)
+            return false;
+        // Stories-GhostSpectate-End
 
         _isSuperior = false;
 
-        _inventory.TryGetSlotEntity(local.Value, "eyes", out var eyes);
-        _inventory.TryGetSlotEntity(local.Value, "mask", out var mask);
-        _inventory.TryGetSlotEntity(local.Value, "head", out var head);
+        // Stories-GhostSpectate-Start
+        _inventory.TryGetSlotEntity(viewed, "eyes", out var eyes);
+        _inventory.TryGetSlotEntity(viewed, "mask", out var mask);
+        _inventory.TryGetSlotEntity(viewed, "head", out var head);
+        // Stories-GhostSpectate-End
 
         if (TryGetWeldingVision(eyes, out var eyesSuperior))
         {

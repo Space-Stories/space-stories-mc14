@@ -398,7 +398,6 @@
   id: RMCPlanetFiorina
   name: Научный Комплекс Фиорины # Stories-Translate
   components:
-  - type: SnowfallPlanet # Stories-Snowfall
   - type: RMCPlanetMapPrototype
     map: /Maps/_RMC14/prison.yml
     camouflage: Classic
