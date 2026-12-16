@@ -1,4 +1,4 @@
-# Armors for all factions that don't have their own file
+﻿# Armors for all factions that don't have their own file
 
 # MARSOC
 - type: entity
@@ -68,9 +68,11 @@
     bullet: 35 # CLOTHING_ARMOR_HIGHPLUS
     bio: 20
     explosionArmor: 30 # CLOTHING_ARMOR_HIGH
-  - type: ClothingSpeedModifier # SLOWDOWN_ARMOR_VERY_LIGHT
-    walkModifier: 0.897
-    sprintModifier: 0.897
+    # Stories-Balance-Start
+  - type: ClothingSpeedModifier # Stories-Armor-Balance
+    walkModifier: 0.65
+    sprintModifier: 0.65
+    # Stories-Balance-End
   - type: PointLight
     enabled: false
     radius: 7 # Higher light range
