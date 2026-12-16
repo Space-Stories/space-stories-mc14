@@ -1,10 +1,10 @@
-ent-RMCSynthGenOne = Первое поколение
+ent-RMCSynthGenOne = первого поколения
     .desc = { "" }
-ent-RMCSynthGenTwo = Второе поколение
+ent-RMCSynthGenTwo = второго поколения
     .desc = { "" }
-ent-RMCSynthGenThree = Третье поколение
+ent-RMCSynthGenThree = третьего поколения
     .desc = { "" }
-ent-RMCSynthWhiteout = Засекреченная программа
+ent-RMCSynthWhiteout = секретной программы
     .desc = { "" }
-ent-RMCARESWorker = ARES Worker
+ent-RMCARESWorker = рабочий АРЕС
     .desc = { "" }
