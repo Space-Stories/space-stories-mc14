@@ -149,3 +149,42 @@
   parent: BaseSpeciesDummy
   id: STMobHunterDummy
   categories: [ HideSpawnMenu ]
+
+- type: entity
+  abstract: true
+  parent: STMobHunter
+  id: STMobHunterMilitaryGhostRole
+  components:
+  - type: RandomHumanoidAppearance
+  - type: GhostTakeoverAvailable
+  - type: GhostRolePreventCryoSleep
+  - type: GhostRoleApplySpecial
+  - type: GhostRole
+    rules: ghost-role-information-nonantagonist-rules
+    reregister: false
+    raffle:
+      settings: default
+    requirements:
+    - !type:RoleTimeRequirement
+      role: STJobHunter
+      time: 1
+
+- type: entity
+  parent: STMobHunterMilitaryGhostRole
+  id: STMobHunterSoldier
+  name: Hunter Soldier Ghost Role
+  components:
+  - type: GhostRole
+    name: st-job-name-hunter-soldier
+    description: st-job-description-hunter-soldier
+    job: STJobHunterSoldier
+
+- type: entity
+  parent: STMobHunterMilitaryGhostRole
+  id: STMobHunterEnforcer
+  name: Hunter Enforcer Ghost Role
+  components:
+  - type: GhostRole
+    name: st-job-name-hunter-enforcer
+    description: st-job-description-hunter-enforcer
+    job: STJobHunterEnforcer

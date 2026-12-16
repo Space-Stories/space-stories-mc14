@@ -223,6 +223,12 @@ public sealed partial class HunterBracerComponent : Component
     public EntProtoId UncloakEffect = "RMCEffectUncloak";
 
     [DataField]
+    public bool DisableCloak;
+
+    [DataField]
+    public bool DeathExplosion;
+
+    [DataField]
     public TimeSpan UncloakWeaponLockDuration = TimeSpan.FromSeconds(1.0);
 
     [DataField]

@@ -163,7 +163,7 @@
       - id: STClanSwordAlt1
       - id: STClanSwordAlt2
       - id: STClanSwordAlt3
-      # - id: STWeaponTaruulanStaff
+      - id: STWeaponTaruulanStaff
       - id: STChainwhip
       - id: STDualWarScythe
       - id: STDoubleWarScythe
@@ -184,19 +184,22 @@
       choices: { STAdd: 2 }
       entries:
       # - id: STWeaponPlasmaCasterEbony
-      # - id: STWeaponPlasmaPistol
+      - id: STWeaponSpikeLauncher
+      - id: STWeaponPlasmaPistol
       # - id: STFalconDrone
       # - id: STSmartDisc
-      # - id: STWeaponShieldRiotHunter
+      - id: STWeaponShieldRiotHunter
       - id: STFullArmorClanHunterEbony
       - id: STQuiverHunterFilled
     - name: Clothing Accessory
-      choices: { STAccessories: 1 }
+      choices: { STAccessories: 2 }
       entries:
       - id: STHunterCapeThird
       - id: STHunterCapeHalf
       - id: STHunterCapeQuarter
       - id: STHunterCapePoncho
+      - id: STHunterSkullAccessory
+      - id: STHunterSkullAccessoriesAlt
 
 - type: entity
   parent: STHunterVendorEquipBase
@@ -267,7 +270,7 @@
       - id: STClanSwordAlt1
       - id: STClanSwordAlt2
       - id: STClanSwordAlt3
-      # - id: STWeaponTaruulanStaff
+      - id: STWeaponTaruulanStaff
       - id: STChainwhip
       - id: STDualWarScythe
       - id: STDoubleWarScythe
@@ -354,7 +357,7 @@
       - id: STClanSwordAlt1
       - id: STClanSwordAlt2
       - id: STClanSwordAlt3
-      # - id: STWeaponTaruulanStaff
+      - id: STWeaponTaruulanStaff
       - id: STChainwhip
       - id: STDualWarScythe
       - id: STDoubleWarScythe
@@ -375,16 +378,17 @@
       choices: { STAdd: 2 }
       entries:
       # - id: STWeaponPlasmaCasterEbony
-      # - id: STWeaponPlasmaPistol
+      - id: STWeaponSpikeLauncher
+      - id: STWeaponPlasmaPistol
       # - id: STFalconDrone
       # - id: STSmartDisc
-      # - id: STWeaponShieldRiotHunter
-      # - id: STWeaponShieldAncient
-      # - id: STWeaponShieldAncientAlt
+      - id: STWeaponShieldRiotHunter
+      - id: STWeaponAncientShield
+      - id: STWeaponAncientShieldAlt
       - id: STFullArmorClanHunterEbony
       - id: STQuiverHunterFilled
     - name: Clothing Accessory
-      choices: { STAccessories: 1 }
+      choices: { STAccessories: 2 }
       entries:
       - id: STHunterCapeThird
       - id: STHunterCapeHalf
@@ -393,6 +397,8 @@
       - id: STHunterCapeDamaged
       - id: STHunterCapeCeremonial
       - id: STHunterCapeFull
+      - id: STHunterSkullAccessory
+      - id: STHunterSkullAccessoriesAlt
 
 - type: entity
   parent: STHunterVendorElder

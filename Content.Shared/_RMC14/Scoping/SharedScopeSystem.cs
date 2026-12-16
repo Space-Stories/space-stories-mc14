@@ -136,7 +136,10 @@ public abstract partial class SharedScopeSystem : EntitySystem
         // Stories-Hunter-Start
         if (TryComp<HunterVisionMaskComponent>(ent, out var mask))
         {
-            if (!_inventory.TryGetSlotEntity(performer, "mask", out var equippedMask) || equippedMask != ent.Owner)
+            _inventory.TryGetSlotEntity(performer, "mask", out var equippedMask);
+            _inventory.TryGetSlotEntity(performer, "head", out var equippedHead);
+
+            if (equippedMask != ent.Owner && equippedHead != ent.Owner)
             {
                 args.Handled = true;
                 return;
