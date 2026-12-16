@@ -504,4 +504,20 @@ public abstract partial class SharedScopeSystem : EntitySystem
         RaiseLocalEvent(user, ref ev);
         _eye.SetOffset(user, ev.Offset);
     }
+
+    // Stories-GhostSpectate-Start
+    public bool TryGetScopeRelay(EntityUid user, out EntityUid? relay)
+    {
+        relay = null;
+        if (!TryComp<ScopingComponent>(user, out var scoping) ||
+            scoping.Scope is not { } scopeUid ||
+            !TryComp<ScopeComponent>(scopeUid, out var scope))
+        {
+            return false;
+        }
+
+        relay = scope.RelayEntity;
+        return relay != null;
+    }
+    // Stories-GhostSpectate-End
 }

@@ -409,13 +409,32 @@ public sealed partial class ScalingViewport
             _cvarHooked = true;
         }
 
-        _xformQuery ??= _entityManager.GetEntityQuery<TransformComponent>();
-        _mapQuery ??= _entityManager.GetEntityQuery<MapComponent>();
-        _occluderQuery ??= _entityManager.GetEntityQuery<OccluderComponent>();
-        _zLevels ??= _entityManager.System<ClientZLevelsSystem>();
-        _mapSystem ??= _entityManager.System<SharedMapSystem>();
-        _transformSystem ??= _entityManager.System<SharedTransformSystem>();
-        _physics ??= _entityManager.System<SharedPhysicsSystem>();
+        if (!_entityManager.EntitySysManager.TryGetEntitySystem<ClientZLevelsSystem>(out var zLevels))
+        {
+            viewport.Render();
+            return;
+        }
+
+        if (!ReferenceEquals(_zLevels, zLevels) ||
+            _mapSystem == null ||
+            _transformSystem == null ||
+            _physics == null ||
+            _xformQuery == null ||
+            _mapQuery == null ||
+            _occluderQuery == null)
+        {
+            _zLevels = zLevels;
+            _mapSystem = _entityManager.System<SharedMapSystem>();
+            _transformSystem = _entityManager.System<SharedTransformSystem>();
+            _physics = _entityManager.System<SharedPhysicsSystem>();
+            _xformQuery = _entityManager.GetEntityQuery<TransformComponent>();
+            _mapQuery = _entityManager.GetEntityQuery<MapComponent>();
+            _occluderQuery = _entityManager.GetEntityQuery<OccluderComponent>();
+            _cachedPlacementOverlay = null;
+            _placementOverlayResolved = false;
+            _cachePlayerMapUid = null;
+            InvalidateVisibilityCaches();
+        }
 
         var eyePos = _fallbackEye.Position;
         if (!_mapSystem.MapExists(eyePos.MapId))
@@ -569,7 +588,7 @@ public sealed partial class ScalingViewport
                             _overlayManager.RemoveOverlay(placementOverlay);
                     }
 
-                    var zeye = GetOrUpdateZEye(lowestDepth, 0, lookUp);
+                    var zeye = GetOrUpdateZEye(lowestDepth, 0, lookUp, _fallbackEye);
                     zeye.Position = _fallbackEye!.Position;
                     zeye.DrawFov = _fallbackEye.DrawFov;
                     zeye.DrawLight = _fallbackEye.DrawLight;
@@ -589,7 +608,7 @@ public sealed partial class ScalingViewport
                     if (!_mapQuery.Value.TryComp(targetMap, out var mapComp))
                         continue;
 
-                    var zeye = GetOrUpdateZEye(lowestDepth, depth, lookUp);
+                    var zeye = GetOrUpdateZEye(lowestDepth, depth, lookUp, _fallbackEye);
                     zeye.Position = new MapCoordinates(_fallbackEye!.Position.Position, mapComp.MapId);
                     // For lower levels (depth < 0), do not draw FOV mask from player eye as player is on a different map.
                     // This allows lighting and tiles on the lower level to be visible through openings without being blacked out.
@@ -622,24 +641,26 @@ public sealed partial class ScalingViewport
         }
     }
 
-    private ZEye GetOrUpdateZEye(int lowest, int depth, int high)
+    private ZEye GetOrUpdateZEye(int lowest, int depth, int high, IEye? sourceEye)
     {
         if (_reusableZEye == null)
         {
-            _reusableZEye = new ZEye(lowest, depth, high);
+            _reusableZEye = new ZEye(lowest, depth, high, sourceEye);
             return _reusableZEye;
         }
 
         _reusableZEye.LowestDepth = lowest;
         _reusableZEye.Depth = depth;
         _reusableZEye.HighestDepth = high;
+        _reusableZEye.SourceEye = sourceEye;
         return _reusableZEye;
     }
 
-    public sealed partial class ZEye(int lowest, int depth, int high) : Robust.Shared.Graphics.Eye
+    public sealed partial class ZEye(int lowest, int depth, int high, IEye? sourceEye = null) : Robust.Shared.Graphics.Eye
     {
         public int LowestDepth = lowest;
         public int Depth = depth;
         public int HighestDepth = high;
+        public IEye? SourceEye = sourceEye;
     }
 }

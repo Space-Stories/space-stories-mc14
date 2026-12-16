@@ -4,8 +4,8 @@ meta:
   engineVersion: 264.0.2-fix-physics
   forkId: ""
   forkVersion: ""
-  time: 12/15/2026 06:47:33
-  entityCount: 15000
+  time: 12/16/2026 05:03:42
+  entityCount: 14999
 maps:
 - 1
 grids:
@@ -11482,8 +11482,8 @@ entities:
         -2,8: RMCAreaAlmayerMedicalContainmentCell
         -2,7: RMCAreaAlmayerMedicalContainmentCell
         -2,6: RMCAreaAlmayerMedicalContainmentCell
-        -2,5: RMCAreaAlmayerMedicalContainment
-        -2,4: RMCAreaAlmayerMedicalContainment
+        -2,5: RMCAreaAlmayerMedicalContainmentCell
+        -2,4: RMCAreaAlmayerMedicalContainmentCell
         -2,3: RMCAreaAlmayerMedicalContainment
         -2,2: RMCAreaAlmayerMedicalContainment
         -2,1: RMCAreaAlmayerMedicalContainment
@@ -11501,7 +11501,7 @@ entities:
         -3,8: RMCAreaAlmayerMedicalContainmentCell
         -3,7: RMCAreaAlmayerMedicalContainmentCell
         -3,6: RMCAreaAlmayerMedicalContainmentCell
-        -3,5: RMCAreaAlmayerMedicalContainment
+        -3,5: RMCAreaAlmayerMedicalContainmentCell
         -3,4: RMCAreaAlmayerMedicalContainment
         -3,3: RMCAreaAlmayerMedicalContainment
         -3,2: RMCAreaAlmayerMedicalContainment
@@ -11520,7 +11520,7 @@ entities:
         -4,8: RMCAreaAlmayerMedicalContainmentCell
         -4,7: RMCAreaAlmayerMedicalContainmentCell
         -4,6: RMCAreaAlmayerMedicalContainmentCell
-        -4,5: RMCAreaAlmayerMedicalContainment
+        -4,5: RMCAreaAlmayerMedicalContainmentCell
         -4,4: RMCAreaAlmayerMedicalContainment
         -4,3: RMCAreaAlmayerMedicalContainment
         -4,2: RMCAreaAlmayerMedicalContainment
@@ -11539,7 +11539,7 @@ entities:
         -5,8: RMCAreaAlmayerMedicalContainmentCell
         -5,7: RMCAreaAlmayerMedicalContainmentCell
         -5,6: RMCAreaAlmayerMedicalContainmentCell
-        -5,5: RMCAreaAlmayerMedicalContainment
+        -5,5: RMCAreaAlmayerMedicalContainmentCell
         -5,4: RMCAreaAlmayerMedicalContainment
         -5,3: RMCAreaAlmayerMedicalContainment
         -5,2: RMCAreaAlmayerMedicalContainment
@@ -11558,7 +11558,7 @@ entities:
         -6,8: RMCAreaAlmayerMedicalContainmentCell
         -6,7: RMCAreaAlmayerMedicalContainmentCell
         -6,6: RMCAreaAlmayerMedicalContainmentCell
-        -6,5: RMCAreaAlmayerMedicalContainment
+        -6,5: RMCAreaAlmayerMedicalContainmentCell
         -6,4: RMCAreaAlmayerMedicalContainment
         -6,3: RMCAreaAlmayerMedicalContainment
         -6,2: RMCAreaAlmayerMedicalContainment
@@ -11577,7 +11577,7 @@ entities:
         -7,8: RMCAreaAlmayerMedicalContainmentCell
         -7,7: RMCAreaAlmayerMedicalContainmentCell
         -7,6: RMCAreaAlmayerMedicalContainmentCell
-        -7,5: RMCAreaAlmayerMedicalContainment
+        -7,5: RMCAreaAlmayerMedicalContainmentCell
         -7,4: RMCAreaAlmayerMedicalContainment
         -7,3: RMCAreaAlmayerMedicalContainment
         -7,2: RMCAreaAlmayerMedicalContainment
@@ -11597,7 +11597,7 @@ entities:
         -8,8: RMCAreaAlmayerMedicalContainmentCell
         -8,7: RMCAreaAlmayerMedicalContainmentCell
         -8,6: RMCAreaAlmayerMedicalContainmentCell
-        -8,5: RMCAreaAlmayerMedicalContainment
+        -8,5: RMCAreaAlmayerMedicalContainmentCell
         -7,9: RMCAreaAlmayerMedicalContainmentCell
         -6,9: RMCAreaAlmayerMedicalContainmentCell
         -5,9: RMCAreaAlmayerMedicalContainmentCell
@@ -20381,7 +20381,7 @@ entities:
         -9,8: RMCAreaAlmayerMedicalContainmentCell
         -9,7: RMCAreaAlmayerMedicalContainmentCell
         -9,6: RMCAreaAlmayerMedicalContainmentCell
-        -9,5: RMCAreaAlmayerMedicalContainment
+        -9,5: RMCAreaAlmayerMedicalContainmentCell
         -9,4: RMCAreaAlmayerMedicalContainment
         -30,97: RMCAreaAlmayerMedicalUpperMedical
         -30,96: RMCAreaAlmayerMedicalUpperMedical
@@ -35206,116 +35206,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -102.5,6.5
-  - uid: 23
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -104.5,3.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
-  - uid: 24
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -104.5,-2.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
-  - uid: 25
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -99.5,-3.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
-  - uid: 26
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -99.5,-1.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
-  - uid: 27
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -99.5,4.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
-  - uid: 28
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -99.5,2.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
-  - uid: 29
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -102.5,-5.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
-  - uid: 30
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -111.5,-0.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
-  - uid: 31
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -114.5,-0.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
-  - uid: 32
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -114.5,1.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
-  - uid: 33
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -111.5,1.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
   - uid: 34
     components:
     - type: Transform
@@ -35371,16 +35261,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -11.5,-18.5
-  - uid: 43
-    components:
-    - type: Transform
-      parent: 1
-      pos: -20.5,-17.5
-  - uid: 44
-    components:
-    - type: Transform
-      parent: 1
-      pos: -18.5,-17.5
 - proto: CMAirlockMaint
   entities:
   - uid: 45
@@ -36082,48 +35962,36 @@ entities:
     - type: Transform
       parent: 1
       pos: -102.5,17.5
+- proto: CMAirlockMaintEngineerLocked
+  entities:
   - uid: 166
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -118.5,6.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
+    - type: ZPhysics
+      currentZLevel: 1
   - uid: 167
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -125.5,11.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
+    - type: ZPhysics
+      currentZLevel: 1
   - uid: 168
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -125.5,-10.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
+    - type: ZPhysics
+      currentZLevel: 1
   - uid: 169
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
       pos: -118.5,-5.5
-    - type: AccessReader
-      access:
-      - - CMAccessBrig
-      - - RMCAccessCommand
-- proto: CMAirlockMaintEngineerLocked
-  entities:
+    - type: ZPhysics
+      currentZLevel: 1
   - uid: 170
     components:
     - type: Transform
@@ -45767,36 +45635,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -115.5,5.5
-- proto: CMDoubleDoorAlmayerSolid
-  entities:
-  - uid: 2045
-    components:
-    - type: Transform
-      parent: 1
-      pos: -23.5,-15.5
-    - type: AccessReader
-      access:
-      - - CMAccessCorp
-  - uid: 2046
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -15.5,-16.5
-  - uid: 2047
-    components:
-    - type: Transform
-      parent: 1
-      pos: -15.5,-15.5
-    - type: AccessReader
-      access:
-      - - CMAccessCorp
-  - uid: 2048
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -23.5,-16.5
 - proto: CMDoubleDoorEngineerSolidLocked
   entities:
   - uid: 2049
@@ -45878,14 +45716,6 @@ entities:
       pos: 18.5,13.5
     - type: FaxMachine
       name: Ядро ARES v3.2
-  - uid: 2062
-    components:
-    - type: Transform
-      parent: 1
-      pos: -22.616652,-18.145102
-      anchored: False
-    - type: Physics
-      bodyType: Dynamic
 - proto: CMFilingCabinet
   entities:
   - uid: 2063
@@ -46190,6 +46020,9 @@ entities:
     - type: Transform
       parent: 1
       pos: -102.5,8.5
+    - type: AccessReader
+      access:
+      - - CMAccessBrig
     - type: ContainerContainer
       containers:
         entity_storage: !type:Container
@@ -46209,6 +46042,9 @@ entities:
     - type: Transform
       parent: 1
       pos: -102.5,9.5
+    - type: AccessReader
+      access:
+      - - CMAccessBrig
     - type: ContainerContainer
       containers:
         entity_storage: !type:Container
@@ -46228,6 +46064,9 @@ entities:
     - type: Transform
       parent: 1
       pos: -113.5,13.5
+    - type: AccessReader
+      access:
+      - - CMAccessBrig
     - type: ZPhysics
       currentZLevel: 1
   - uid: 12283
@@ -46235,6 +46074,9 @@ entities:
     - type: Transform
       parent: 1
       pos: -113.5,14.5
+    - type: AccessReader
+      access:
+      - - CMAccessBrig
     - type: ZPhysics
       currentZLevel: 1
 - proto: CMMagazinePistolM1984
@@ -46342,7 +46184,9 @@ entities:
     components:
     - type: Transform
       parent: 1
-      pos: -20.49554,-20.451174
+      pos: -20.15818,-20.508999
+    - type: ZPhysics
+      currentZLevel: 1
   - uid: 2137
     components:
     - type: Transform
@@ -87495,6 +87339,118 @@ entities:
     - type: Transform
       parent: 1
       pos: 8.5,5.5
+- proto: RMCAirlockGlassBlack
+  entities:
+  - uid: 43
+    components:
+    - type: Transform
+      parent: 1
+      pos: -20.5,-17.5
+    - type: AccessReader
+      access:
+      - - RMCAccessWeYa
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 44
+    components:
+    - type: Transform
+      parent: 1
+      pos: -18.5,-17.5
+    - type: AccessReader
+      access:
+      - - RMCAccessWeYa
+    - type: ZPhysics
+      currentZLevel: 1
+- proto: RMCAirlockWeaponsNavigationLocked
+  entities:
+  - uid: 23
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -104.5,3.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 24
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -104.5,-2.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 25
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -99.5,-3.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 26
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -99.5,-1.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 27
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -99.5,4.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 28
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -99.5,2.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 29
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -102.5,-5.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 30
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -111.5,-0.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 31
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -114.5,-0.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 32
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -114.5,1.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 33
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -111.5,1.5
+    - type: ZPhysics
+      currentZLevel: 1
 - proto: RMCAirScrubberPortable
   entities:
   - uid: 9433
@@ -88055,66 +88011,91 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 78.5,-0.5
-- proto: RMCArmoryLockerBlueFilled
-  entities:
-  - uid: 9544
-    components:
-    - type: Transform
-      parent: 1
-      pos: -94.5,15.5
-  - uid: 9545
-    components:
-    - type: Transform
-      parent: 1
-      pos: -93.5,15.5
 - proto: RMCArmoryLockerRedM4SPRFilled
   entities:
-  - uid: 9546
-    components:
-    - type: Transform
-      parent: 1
-      pos: -93.5,19.5
-  - uid: 9547
+  - uid: 2062
     components:
     - type: Transform
       parent: 1
       pos: -95.5,19.5
-- proto: RMCArmoryLockerRedM63Filled
-  entities:
-  - uid: 9548
-    components:
-    - type: Transform
-      parent: 1
-      pos: -95.5,15.5
-  - uid: 9549
-    components:
-    - type: Transform
-      parent: 1
-      pos: -96.5,15.5
-- proto: RMCArmoryLockerRedM890Filled
-  entities:
-  - uid: 9550
-    components:
-    - type: Transform
-      parent: 1
-      pos: -92.5,19.5
-  - uid: 9551
-    components:
-    - type: Transform
-      parent: 1
-      pos: -94.5,19.5
+    - type: ZPhysics
+      currentZLevel: 1
   - uid: 9552
     components:
     - type: Transform
       parent: 1
-      pos: -96.5,19.5
-- proto: RMCArmoryLockerRedM890FilledSingle
+      pos: -94.5,19.5
+    - type: ZPhysics
+      currentZLevel: 1
+- proto: RMCArmoryLockerRedM54CMK1AP
   entities:
+  - uid: 9545
+    components:
+    - type: Transform
+      parent: 1
+      pos: -96.5,15.5
+    - type: ZPhysics
+      currentZLevel: 1
   - uid: 9553
     components:
     - type: Transform
       parent: 1
-      pos: -11.5,-14.5
+      pos: -96.5,19.5
+    - type: ZPhysics
+      currentZLevel: 1
+- proto: RMCArmoryLockerRedM63Filled
+  entities:
+  - uid: 9547
+    components:
+    - type: Transform
+      parent: 1
+      pos: -94.5,15.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 9550
+    components:
+    - type: Transform
+      parent: 1
+      pos: -95.5,15.5
+    - type: ZPhysics
+      currentZLevel: 1
+- proto: RMCArmoryLockerRedM890FilledSingle
+  entities:
+  - uid: 2048
+    components:
+    - type: Transform
+      parent: 1
+      pos: -92.5,15.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 9544
+    components:
+    - type: Transform
+      parent: 1
+      pos: -92.5,19.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 9546
+    components:
+    - type: Transform
+      parent: 1
+      pos: -93.5,15.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 9548
+    components:
+    - type: Transform
+      parent: 1
+      pos: -93.5,19.5
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 9549
+    components:
+    - type: Transform
+      parent: 1
+      pos: -91.5,19.5
+    - type: ZPhysics
+      currentZLevel: 1
 - proto: RMCAshtray
   entities:
   - uid: 9554
@@ -91149,6 +91130,18 @@ entities:
     - type: Transform
       parent: 1
       pos: -113.70937,5.5639863
+- proto: RMCBlockerVehicle
+  entities:
+  - uid: 13190
+    components:
+    - type: Transform
+      parent: 1
+      pos: -24.5,-19.5
+  - uid: 13219
+    components:
+    - type: Transform
+      parent: 1
+      pos: -25.5,-19.5
 - proto: RMCBookWEYA
   entities:
   - uid: 10097
@@ -104614,6 +104607,31 @@ entities:
     - type: Transform
       parent: 1
       pos: -2.5,-1.5
+- proto: RMCDoubleDoorAlmayerGlass
+  entities:
+  - uid: 2046
+    components:
+    - type: Transform
+      parent: 1
+      pos: -23.5,-16.5
+    - type: AccessReader
+      access:
+      - - RMCAccessWeYa
+    - type: ZPhysics
+      currentZLevel: 1
+- proto: RMCDoubleDoorAlmayerSolid
+  entities:
+  - uid: 2045
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -15.5,-15.5
+    - type: AccessReader
+      access:
+      - - RMCAccessWeYa
+    - type: ZPhysics
+      currentZLevel: 1
 - proto: RMCDrinkWEYABugJuice
   entities:
   - uid: 11837
@@ -104659,6 +104677,16 @@ entities:
     - type: Transform
       parent: 1
       pos: -15.5,-1.5
+- proto: RMCFaxLiaison
+  entities:
+  - uid: 2047
+    components:
+    - type: Transform
+      parent: 1
+      pos: -22.5,-18
+      anchored: False
+    - type: ZPhysics
+      currentZLevel: 1
 - proto: RMCFlashlight
   entities:
   - uid: 11843
@@ -108090,16 +108118,16 @@ entities:
       pos: 23.5,22.5
 - proto: RMCLockerGunRed
   entities:
-  - uid: 12277
+  - uid: 9551
     components:
     - type: Transform
       parent: 1
-      pos: -91.5,19.5
-  - uid: 12278
-    components:
-    - type: Transform
-      parent: 1
-      pos: -92.5,15.5
+      pos: -11.5,-14.5
+    - type: AccessReader
+      access:
+      - - RMCAccessWeYa
+    - type: ZPhysics
+      currentZLevel: 1
 - proto: RMCLockerSecureSafe
   entities:
   - uid: 12279
@@ -113553,26 +113581,36 @@ entities:
     - type: Transform
       parent: 1
       pos: -13.5,-17.5
+    - type: RMCPodDoor
+      id: CLRoomDivider
   - uid: 13119
     components:
     - type: Transform
       parent: 1
       pos: -12.5,-17.5
+    - type: RMCPodDoor
+      id: CLRoomDivider
   - uid: 13120
     components:
     - type: Transform
       parent: 1
       pos: -11.5,-17.5
+    - type: RMCPodDoor
+      id: CLRoomDivider
   - uid: 13121
     components:
     - type: Transform
       parent: 1
       pos: -10.5,-17.5
+    - type: RMCPodDoor
+      id: CLRoomDivider
   - uid: 13122
     components:
     - type: Transform
       parent: 1
       pos: -9.5,-17.5
+    - type: RMCPodDoor
+      id: CLRoomDivider
   - uid: 13123
     components:
     - type: Transform
@@ -113580,7 +113618,7 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -7.5,-15.5
     - type: RMCPodDoor
-      id: KS3
+      id: cl_quarter_maintenance_2
   - uid: 13124
     components:
     - type: Transform
@@ -113588,7 +113626,7 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -3.5,-15.5
     - type: RMCPodDoor
-      id: KS4
+      id: CLEvac
 - proto: RMCPodDoorAlmayerOpen
   entities:
   - uid: 13125
@@ -113926,42 +113964,6 @@ entities:
       id: Lab1
     - type: Fixtures
       fixtures: {}
-  - uid: 13187
-    components:
-    - type: Transform
-      parent: 1
-      pos: -8.6279,-14.521769
-    - type: RMCDoorButton
-      id: KS3
-    - type: Fixtures
-      fixtures: {}
-  - uid: 13188
-    components:
-    - type: Transform
-      parent: 1
-      pos: -8.2529,-14.521769
-    - type: RMCDoorButton
-      id: KS4
-    - type: Fixtures
-      fixtures: {}
-  - uid: 13189
-    components:
-    - type: Transform
-      parent: 1
-      pos: -8.436928,-14.296123
-    - type: RMCDoorButton
-      id: KS1
-    - type: Fixtures
-      fixtures: {}
-  - uid: 13190
-    components:
-    - type: Transform
-      parent: 1
-      pos: -19.8772,-20.267746
-    - type: RMCDoorButton
-      id: KS2
-    - type: Fixtures
-      fixtures: {}
   - uid: 13191
     components:
     - type: Transform
@@ -114025,6 +114027,53 @@ entities:
       pos: 11.471281,21.669212
     - type: RMCDoorButton
       id: AILockdown
+    - type: Fixtures
+      fixtures: {}
+- proto: RMCPodDoorButtonWeYa
+  entities:
+  - uid: 12277
+    components:
+    - type: Transform
+      parent: 1
+      pos: -8.5,-14.8
+    - type: RMCDoorButton
+      id: CL_Containment
+    - type: Fixtures
+      fixtures: {}
+  - uid: 12278
+    components:
+    - type: Transform
+      parent: 1
+      pos: -8.2,-14.8
+    - type: RMCDoorButton
+      id: CLEvac
+    - type: Fixtures
+      fixtures: {}
+  - uid: 13187
+    components:
+    - type: Transform
+      parent: 1
+      pos: -8.5,-14.5
+    - type: RMCDoorButton
+      id: CLRoomDivider
+    - type: Fixtures
+      fixtures: {}
+  - uid: 13262
+    components:
+    - type: Transform
+      parent: 1
+      pos: -8.2,-14.5
+    - type: RMCDoorButton
+      id: cl_quarter_maintenance_2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 13273
+    components:
+    - type: Transform
+      parent: 1
+      pos: -20.5,-20.3
+    - type: RMCDoorButton
+      id: WY_conference
     - type: Fixtures
       fixtures: {}
 - proto: RMCPortableGenerator
@@ -114161,13 +114210,15 @@ entities:
     - type: Transform
       parent: 1
       pos: 40.521133,-5.051629
-- proto: RMCRadioHandheldColonyOff
+- proto: RMCRadioHandheldAlmayer
   entities:
-  - uid: 13219
+  - uid: 13189
     components:
     - type: Transform
       parent: 1
-      pos: -53.070015,-7.231968
+      pos: -53.059334,-7.403963
+    - type: ZPhysics
+      currentZLevel: 1
 - proto: RMCRecharger
   entities:
   - uid: 13220
@@ -114499,22 +114550,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 12.5,10.5
-  - uid: 13262
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -13.5,-18.5
-    - type: RMCPodDoor
-      id: KS1
-  - uid: 13263
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -12.5,-18.5
-    - type: RMCPodDoor
-      id: KS1
   - uid: 13264
     components:
     - type: Transform
@@ -114522,23 +114557,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: -11.5,-18.5
     - type: RMCPodDoor
-      id: KS1
-  - uid: 13265
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -10.5,-18.5
-    - type: RMCPodDoor
-      id: KS1
-  - uid: 13266
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -9.5,-18.5
-    - type: RMCPodDoor
-      id: KS1
+      id: CL_Containment
   - uid: 13267
     components:
     - type: Transform
@@ -114581,46 +114600,51 @@ entities:
       pos: 14.5,12.5
 - proto: RMCShutterAlmayerOpen
   entities:
+  - uid: 13263
+    components:
+    - type: Transform
+      parent: 1
+      pos: -20.5,-17.5
+    - type: RMCPodDoor
+      id: WY_conference
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 13265
+    components:
+    - type: Transform
+      parent: 1
+      pos: -17.5,-17.5
+    - type: RMCPodDoor
+      id: WY_conference
+    - type: ZPhysics
+      currentZLevel: 1
+  - uid: 13266
+    components:
+    - type: Transform
+      parent: 1
+      pos: -18.5,-17.5
+    - type: RMCPodDoor
+      id: WY_conference
+    - type: ZPhysics
+      currentZLevel: 1
   - uid: 13270
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
-      pos: -17.5,-17.5
+      pos: -19.5,-17.5
     - type: RMCPodDoor
-      id: KS2
+      id: WY_conference
+    - type: ZPhysics
+      currentZLevel: 1
   - uid: 13271
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
-      pos: -18.5,-17.5
-    - type: RMCPodDoor
-      id: KS2
-  - uid: 13272
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -19.5,-17.5
-    - type: RMCPodDoor
-      id: KS2
-  - uid: 13273
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -20.5,-17.5
-    - type: RMCPodDoor
-      id: KS2
-  - uid: 13274
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
       pos: -21.5,-17.5
     - type: RMCPodDoor
-      id: KS2
+      id: WY_conference
+    - type: ZPhysics
+      currentZLevel: 1
 - proto: RMCSigintTerminal
   entities:
   - uid: 13275
@@ -114640,6 +114664,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 61.47244,-4.5216684
+- proto: RMCSpawnerEvacuationPodEastLiaison
+  entities:
+  - uid: 13188
+    components:
+    - type: Transform
+      parent: 1
+      pos: -2.5,-18.5
 - proto: RMCSpawnerRandomCrateLoot
   entities:
   - uid: 13278
@@ -115327,6 +115358,15 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -23.199131,-21.407562
+- proto: RMCTentUNMCExtendedMPFolded
+  entities:
+  - uid: 13272
+    components:
+    - type: Transform
+      parent: 1
+      pos: -93.5,17.5
+    - type: ZPhysics
+      currentZLevel: 1
 - proto: RMCToolboxEmergencyFilled
   entities:
   - uid: 13391
@@ -116107,7 +116147,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3850.3938
+      secondsUntilStateChange: -11748.278
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116126,7 +116166,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3868.8936
+      secondsUntilStateChange: -11766.778
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116145,7 +116185,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3864.6936
+      secondsUntilStateChange: -11762.578
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116164,7 +116204,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3877.827
+      secondsUntilStateChange: -11775.711
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116183,7 +116223,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3873.627
+      secondsUntilStateChange: -11771.512
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116202,7 +116242,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3855.3936
+      secondsUntilStateChange: -11753.278
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116221,7 +116261,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3860.2937
+      secondsUntilStateChange: -11758.178
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116240,7 +116280,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3888.927
+      secondsUntilStateChange: -11786.812
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116259,7 +116299,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3882.5603
+      secondsUntilStateChange: -11780.444
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116278,7 +116318,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3885.627
+      secondsUntilStateChange: -11783.512
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116298,7 +116338,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3895.6604
+      secondsUntilStateChange: -11793.545
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116318,7 +116358,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3901.1936
+      secondsUntilStateChange: -11799.078
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116338,7 +116378,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3892.227
+      secondsUntilStateChange: -11790.111
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True

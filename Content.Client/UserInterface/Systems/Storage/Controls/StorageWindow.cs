@@ -31,6 +31,7 @@ public sealed partial class StorageWindow : BaseWindow
     private readonly StorageUIController _storageController;
 
     public EntityUid? StorageEntity;
+    public bool ReadOnly; // Stories-GhostSpectate
 
     private readonly GridContainer _pieceGrid;
     private readonly GridContainer _backgroundGrid;
@@ -208,6 +209,11 @@ public sealed partial class StorageWindow : BaseWindow
 
     private void CloseParent()
     {
+        // Stories-GhostSpectate-Start
+        if (ReadOnly)
+            return;
+        // Stories-GhostSpectate-End
+
         if (StorageEntity == null)
             return;
 
@@ -301,6 +307,14 @@ public sealed partial class StorageWindow : BaseWindow
                     storage.Container.Contains(StorageEntity.Value))
                 {
                     Close();
+
+                    // Stories-GhostSpectate-Start
+                    if (ReadOnly)
+                    {
+                        _storageController.OpenReadOnlyStorage(container.Owner);
+                        return;
+                    }
+                    // Stories-GhostSpectate-End
 
                     if (_entity.System<SharedUserInterfaceSystem>()
                         .TryGetOpenUi<StorageBoundUserInterface>(container.Owner,
@@ -548,8 +562,10 @@ public sealed partial class StorageWindow : BaseWindow
     {
         base.FrameUpdate(args);
 
-        if (!IsOpen)
+        // Stories-GhostSpectate-Start
+        if (!IsOpen && (!ReadOnly || Parent == null))
             return;
+        // Stories-GhostSpectate-End
 
         if (_isDirty)
         {
@@ -589,6 +605,11 @@ public sealed partial class StorageWindow : BaseWindow
         {
             child.ModulateSelfOverride = null;
         }
+
+        // Stories-GhostSpectate-Start
+        if (ReadOnly)
+            return;
+        // Stories-GhostSpectate-End
 
         if (UserInterfaceManager.CurrentlyHovered is StorageWindow con && con != this)
             return;
@@ -738,6 +759,11 @@ public sealed partial class StorageWindow : BaseWindow
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
     {
         base.KeyBindDown(args);
+
+        // Stories-GhostSpectate-Start
+        if (ReadOnly)
+            return;
+        // Stories-GhostSpectate-End
 
         if (!IsOpen)
             return;

@@ -31,6 +31,9 @@ public abstract partial class SharedLadderSystem : EntitySystem
 
     private readonly HashSet<Entity<LadderComponent>> _toUpdate = new();
     private readonly Dictionary<string, HashSet<Entity<LadderComponent>>> _toUpdateIds = new();
+    // Stories-FixDeletedEntityRef-Start
+    private readonly Dictionary<EntityUid, EntityUid> _climberLadders = new();
+    // Stories-FixDeletedEntityRef-End
 
     private EntityQuery<ActorComponent> _actorQuery;
     private EntityQuery<LadderComponent> _ladderQuery;
@@ -60,6 +63,9 @@ public abstract partial class SharedLadderSystem : EntitySystem
     {
         _toUpdate.Clear();
         _toUpdateIds.Clear();
+        // Stories-FixDeletedEntityRef-Start
+        _climberLadders.Clear();
+        // Stories-FixDeletedEntityRef-End
     }
 
     private void OnLadderMapInit(Entity<LadderComponent> ent, ref MapInitEvent args)
@@ -99,6 +105,15 @@ public abstract partial class SharedLadderSystem : EntitySystem
 
     private void OnLadderRemove<T>(Entity<LadderComponent> ent, ref T args)
     {
+        // Stories-FixDeletedEntityRef-Start
+        if (ent.Comp.LastDoAfterEnt is { } climber &&
+            _climberLadders.TryGetValue(climber, out var tracked) &&
+            tracked == ent.Owner)
+        {
+            _climberLadders.Remove(climber);
+        }
+        // Stories-FixDeletedEntityRef-End
+
         foreach (var watching in ent.Comp.Watching)
         {
             if (TerminatingOrDeleted(watching))
@@ -156,10 +171,20 @@ public abstract partial class SharedLadderSystem : EntitySystem
         if (!_doAfter.TryStartDoAfter(doAfter, out var doAfterId))
             return;
 
+        // Stories-FixDeletedEntityRef-Start
+        if (ent.Comp.LastDoAfterEnt is { } prev &&
+            _climberLadders.TryGetValue(prev, out var prevLadder) &&
+            prevLadder == ent.Owner)
+        {
+            _climberLadders.Remove(prev);
+        }
+
         ent.Comp.LastDoAfterEnt = doAfterId.Value.Uid;
         ent.Comp.LastDoAfterId = doAfterId.Value.Index;
         ent.Comp.LastDoAfterTime = time;
+        _climberLadders[doAfterId.Value.Uid] = ent.Owner;
         Dirty(ent);
+        // Stories-FixDeletedEntityRef-End
 
         if (ent.Comp.Delay > TimeSpan.Zero)
         {
@@ -195,6 +220,19 @@ public abstract partial class SharedLadderSystem : EntitySystem
         if (_net.IsClient && user != _player.LocalEntity)
             return;
 
+        // Stories-FixDeletedEntityRef-Start
+        if (ent.Comp.LastDoAfterEnt == args.DoAfter.Id.Uid &&
+            ent.Comp.LastDoAfterId == args.DoAfter.Id.Index)
+        {
+            ent.Comp.LastDoAfterEnt = null;
+            ent.Comp.LastDoAfterId = null;
+            Dirty(ent);
+
+            if (_climberLadders.TryGetValue(args.DoAfter.Id.Uid, out var tracked) && tracked == ent.Owner)
+                _climberLadders.Remove(args.DoAfter.Id.Uid);
+        }
+        // Stories-FixDeletedEntityRef-End
+
         if (_actorQuery.TryComp(user, out var actor))
             RemoveViewer(ent, actor.PlayerSession);
 
@@ -226,10 +264,6 @@ public abstract partial class SharedLadderSystem : EntitySystem
         var selfMessage = Loc.GetString("rmc-ladder-finish-climbing-self");
         var othersMessage = Loc.GetString("rmc-ladder-finish-climbing-others", ("user", user));
         _popup.PopupPredicted(selfMessage, othersMessage, user, user);
-
-        ent.Comp.LastDoAfterEnt = null;
-        ent.Comp.LastDoAfterId = null;
-        Dirty(ent);
 
         _rmcTeleporter.HandlePulling(user, coordinates);
     }
@@ -381,4 +415,22 @@ public abstract partial class SharedLadderSystem : EntitySystem
             Dirty(toUpdate);
         }
     }
+
+    // Stories-FixDeletedEntityRef-Start
+    public void CleanupClimber(EntityUid climber)
+    {
+        if (!_net.IsServer ||
+            !_climberLadders.Remove(climber, out var ladder) ||
+            !TryComp(ladder, out LadderComponent? comp) ||
+            comp.LastDoAfterEnt != climber)
+        {
+            return;
+        }
+
+        comp.LastDoAfterEnt = null;
+        comp.LastDoAfterId = null;
+        if (!TerminatingOrDeleted(ladder))
+            Dirty(ladder, comp);
+    }
+    // Stories-FixDeletedEntityRef-End
 }

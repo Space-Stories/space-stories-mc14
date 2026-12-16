@@ -1,4 +1,5 @@
 using Content.Shared._RMC14.BlurredVision;
+using Content.Shared._Stories.GhostSpectate;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Enums;
@@ -29,10 +30,16 @@ public sealed partial class RMCBlurOverlay : Overlay
         if (!_entityManager.TryGetComponent(_playerManager.LocalEntity, out EyeComponent? eyeComp))
             return false;
 
-        if (!_entityManager.HasComponent<RMCBlindedComponent>(_playerManager.LocalEntity))
+        // Stories-GhostSpectate-Start
+        var viewed = _entityManager.System<SharedGhostSpectateSystem>().GetViewedEntity(_playerManager.LocalEntity);
+        if (!_entityManager.HasComponent<RMCBlindedComponent>(viewed))
+        // Stories-GhostSpectate-End
             return false;
 
-        return args.Viewport.Eye == eyeComp.Eye;
+        // Stories-ZLevels-Start
+        return args.Viewport.Eye == eyeComp.Eye ||
+               (args.Viewport.Eye is Content.Client.Viewport.ScalingViewport.ZEye zEye && zEye.Depth == zEye.HighestDepth);
+        // Stories-ZLevels-End
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -40,7 +47,9 @@ public sealed partial class RMCBlurOverlay : Overlay
         if (ScreenTexture == null)
             return;
 
-        var playerEntity = _playerManager.LocalEntity;
+        // Stories-GhostSpectate-Start
+        var playerEntity = _entityManager.System<SharedGhostSpectateSystem>().GetViewedEntity(_playerManager.LocalEntity);
+        // Stories-GhostSpectate-End
 
         if (playerEntity == null)
             return;

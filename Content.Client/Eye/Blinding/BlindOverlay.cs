@@ -3,6 +3,7 @@ using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Eye.Blinding;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Movement.Components;
@@ -38,10 +39,15 @@ namespace Content.Client.Eye.Blinding
             if (!_entityManager.TryGetComponent(_playerManager.LocalSession?.AttachedEntity, out EyeComponent? eyeComp))
                 return false;
 
-            if (args.Viewport.Eye != eyeComp.Eye)
+            // Stories-ZLevels-Start
+            if (args.Viewport.Eye != eyeComp.Eye &&
+                (args.Viewport.Eye is not Content.Client.Viewport.ScalingViewport.ZEye zEye || zEye.Depth != zEye.HighestDepth))
                 return false;
+            // Stories-ZLevels-End
 
-            var playerEntity = _playerManager.LocalSession?.AttachedEntity;
+            // Stories-GhostSpectate-Start
+            var playerEntity = _entityManager.System<SharedGhostSpectateSystem>().GetViewedEntity(_playerManager.LocalSession?.AttachedEntity);
+            // Stories-GhostSpectate-End
 
             if (playerEntity == null)
                 return false;
@@ -69,7 +75,9 @@ namespace Content.Client.Eye.Blinding
             if (ScreenTexture == null)
                 return;
 
-            var playerEntity = _playerManager.LocalSession?.AttachedEntity;
+            // Stories-GhostSpectate-Start
+            var playerEntity = _entityManager.System<SharedGhostSpectateSystem>().GetViewedEntity(_playerManager.LocalSession?.AttachedEntity);
+            // Stories-GhostSpectate-End
 
             if (playerEntity == null)
                 return;

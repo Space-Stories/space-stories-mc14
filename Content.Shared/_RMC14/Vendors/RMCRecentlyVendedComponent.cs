@@ -2,10 +2,14 @@
 
 namespace Content.Shared._RMC14.Vendors;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+// Stories-FixDeletedEntityRef-Start
+[RegisterComponent, NetworkedComponent]
+// Stories-FixDeletedEntityRef-End
 [Access(typeof(SharedCMAutomatedVendorSystem))]
 public sealed partial class RMCRecentlyVendedComponent : Component
 {
-    [DataField, AutoNetworkedField]
+    // Stories-FixDeletedEntityRef-Start
+    [DataField]
+    // Stories-FixDeletedEntityRef-End
     public HashSet<EntityUid> PreventCollide = new();
 }

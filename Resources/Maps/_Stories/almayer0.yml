@@ -4,8 +4,8 @@ meta:
   engineVersion: 264.0.2-fix-physics
   forkId: ""
   forkVersion: ""
-  time: 12/15/2026 06:47:25
-  entityCount: 15026
+  time: 12/16/2026 05:03:39
+  entityCount: 15060
 maps:
 - 1
 grids:
@@ -19731,18 +19731,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -41.5,39.5
-  - uid: 134
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -123.5,3.5
-  - uid: 135
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -123.5,-2.5
 - proto: CMAirlockGlassSecurity
   entities:
   - uid: 88
@@ -20043,19 +20031,19 @@ entities:
       pos: -65.5,21.5
 - proto: CMAirlockMaintEngineerLocked
   entities:
-  - uid: 90
+  - uid: 133
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: -125.5,11.5
-  - uid: 91
+  - uid: 134
     components:
     - type: Transform
       parent: 1
-      rot: 4.71238898038469 rad
+      rot: -1.5707963267948966 rad
       pos: -114.5,-8.5
-  - uid: 133
+  - uid: 135
     components:
     - type: Transform
       parent: 1
@@ -20466,30 +20454,6 @@ entities:
       powerLoad: 0
 - proto: CMAirlockSecurityLocked
   entities:
-  - uid: 202
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -100.5,1.5
-  - uid: 203
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -103.5,1.5
-  - uid: 204
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -103.5,-0.5
-  - uid: 205
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -100.5,-0.5
   - uid: 206
     components:
     - type: Transform
@@ -34729,7 +34693,7 @@ entities:
       lastOpeningAt: 10761.05
     - type: Door
       state: Opening
-      secondsUntilStateChange: -273010.56
+      secondsUntilStateChange: -280908.4
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -34748,7 +34712,7 @@ entities:
       lastOpeningAt: 10761.05
     - type: Door
       state: Opening
-      secondsUntilStateChange: -273010.56
+      secondsUntilStateChange: -280908.4
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -37998,6 +37962,26 @@ entities:
     - type: Transform
       parent: 1
       pos: -20.5,9.5
+  - uid: 15057
+    components:
+    - type: Transform
+      parent: 1
+      pos: -48.5,-6.5
+  - uid: 15058
+    components:
+    - type: Transform
+      parent: 1
+      pos: -48.5,-6.5
+  - uid: 15059
+    components:
+    - type: Transform
+      parent: 1
+      pos: -48.5,-6.5
+  - uid: 15060
+    components:
+    - type: Transform
+      parent: 1
+      pos: -48.5,-6.5
 - proto: CMPosterMissJanuary
   entities:
   - uid: 3335
@@ -39056,6 +39040,216 @@ entities:
     - type: Transform
       parent: 1
       pos: -48.510128,-6.403217
+  - uid: 15027
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15028
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15029
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15030
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15031
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15032
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15033
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15034
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15035
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15036
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15037
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15038
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15039
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15040
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15041
+    components:
+    - type: Transform
+      parent: 11237
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15042
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15043
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15044
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15045
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15046
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15047
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15048
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15049
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15050
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15051
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15052
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15053
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15054
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15055
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+  - uid: 15056
+    components:
+    - type: Transform
+      parent: 11238
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
 - proto: CMScalpel
   entities:
   - uid: 3531
@@ -74058,6 +74252,16 @@ entities:
       pos: -46.31227,-15.5
 - proto: RMCAirlockWeaponsNavigationLocked
   entities:
+  - uid: 90
+    components:
+    - type: Transform
+      parent: 1
+      pos: -123.5,3.5
+  - uid: 91
+    components:
+    - type: Transform
+      parent: 1
+      pos: -123.5,-2.5
   - uid: 140
     components:
     - type: Transform
@@ -74070,6 +74274,30 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -111.5,1.5
+  - uid: 202
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -100.5,1.5
+  - uid: 203
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -103.5,1.5
+  - uid: 204
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -103.5,-0.5
+  - uid: 205
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -100.5,-0.5
 - proto: RMCAirScrubberPortable
   entities:
   - uid: 9949
@@ -81138,11 +81366,61 @@ entities:
     - type: Transform
       parent: 1
       pos: -45.5,1.5
+    - type: ContainerContainer
+      containers:
+        entity_storage: !type:Container
+          ents:
+          - 15027
+          - 15028
+          - 15029
+          - 15030
+          - 15031
+          - 15032
+          - 15033
+          - 15034
+          - 15035
+          - 15036
+          - 15037
+          - 15038
+          - 15039
+          - 15040
+          - 15041
+          showEnts: False
+          occludes: True
+        paper_label: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: True
   - uid: 11238
     components:
     - type: Transform
       parent: 1
       pos: -45.5,2.5
+    - type: ContainerContainer
+      containers:
+        entity_storage: !type:Container
+          ents:
+          - 15042
+          - 15043
+          - 15044
+          - 15045
+          - 15046
+          - 15047
+          - 15048
+          - 15049
+          - 15050
+          - 15051
+          - 15052
+          - 15053
+          - 15054
+          - 15055
+          - 15056
+          showEnts: False
+          occludes: True
+        paper_label: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: True
   - uid: 11239
     components:
     - type: Transform
@@ -81322,7 +81600,7 @@ entities:
       pos: 60.5,-13.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -419598.16
+      secondsUntilStateChange: -427496
   - uid: 11265
     components:
     - type: Transform
@@ -81330,7 +81608,7 @@ entities:
       pos: 61.5,-13.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -419597.72
+      secondsUntilStateChange: -427495.56
   - uid: 11266
     components:
     - type: Transform
@@ -81338,7 +81616,7 @@ entities:
       pos: 62.5,-13.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -419597.3
+      secondsUntilStateChange: -427495.16
   - uid: 11267
     components:
     - type: Transform
@@ -81346,7 +81624,7 @@ entities:
       pos: 60.5,14.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -419591.78
+      secondsUntilStateChange: -427489.62
   - uid: 11268
     components:
     - type: Transform
@@ -81354,7 +81632,7 @@ entities:
       pos: 61.5,14.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -419592.2
+      secondsUntilStateChange: -427490.03
   - uid: 11269
     components:
     - type: Transform
@@ -81362,7 +81640,7 @@ entities:
       pos: 62.5,14.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -419592.6
+      secondsUntilStateChange: -427490.44
 - proto: RMCDecalSpawnerBloodSplatters
   entities:
   - uid: 11270
@@ -102899,19 +103177,19 @@ entities:
     - type: Transform
       parent: 1
       pos: -74.5,-1.5
-- proto: RMCRadioHandheldColonyOff
+- proto: RMCRadioHandheldAlmayer
   entities:
   - uid: 14037
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
-      pos: -40.401028,33.48693
+      pos: -40.5,33.5
   - uid: 14038
     components:
     - type: Transform
       parent: 1
-      pos: -86.70938,-17.39691
+      pos: -86.5,-17.5
 - proto: RMCReagentGasTankAmmonia
   entities:
   - uid: 13548

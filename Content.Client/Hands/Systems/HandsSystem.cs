@@ -4,6 +4,7 @@ using Content.Client.DisplacementMap;
 using Content.Client.Examine;
 using Content.Client.Strip;
 using Content.Client.Verbs.UI;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -32,6 +33,7 @@ namespace Content.Client.Hands.Systems
         [Dependency] private SpriteSystem _sprite = default!;
         [Dependency] private ExamineSystem _examine = default!;
         [Dependency] private DisplacementMapSystem _displacement = default!;
+        [Dependency] private SharedGhostSpectateSystem _ghostSpectate = default!; // Stories-GhostSpectate
 
         public event Action<string?>? OnPlayerSetActiveHand;
         public event Action<Entity<HandsComponent>>? OnPlayerHandsAdded;
@@ -51,6 +53,9 @@ namespace Content.Client.Hands.Systems
             SubscribeLocalEvent<HandsComponent, ComponentShutdown>(OnHandsShutdown);
             SubscribeLocalEvent<HandsComponent, ComponentHandleState>(HandleComponentState);
             SubscribeLocalEvent<HandsComponent, VisualsChangedEvent>(OnVisualsChanged);
+            // Stories-GhostSpectate-Start
+            SubscribeLocalEvent<ViewedEntityChangedEvent>(OnViewedEntityChanged);
+            // Stories-GhostSpectate-End
 
             OnHandSetActive += OnHandActivated;
         }
@@ -112,7 +117,9 @@ namespace Content.Client.Hands.Systems
         /// </summary>
         public bool TryGetPlayerHands([NotNullWhen(true)] out Entity<HandsComponent>? hands)
         {
-            var player = _playerManager.LocalEntity;
+            // Stories-GhostSpectate-Start
+            var player = _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity);
+            // Stories-GhostSpectate-End
             hands = null;
             if (player == null || !TryComp<HandsComponent>(player.Value, out var handsComp))
                 return false;
@@ -214,7 +221,9 @@ namespace Content.Client.Hands.Systems
             UpdateHandVisuals(uid, args.Entity, args.Container.ID);
             _stripSys.UpdateUi(uid);
 
-            if (uid != _playerManager.LocalEntity)
+            // Stories-GhostSpectate-Start
+            if (uid != _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity))
+            // Stories-GhostSpectate-End
                 return;
 
             OnPlayerItemAdded?.Invoke(args.Container.ID, args.Entity);
@@ -233,7 +242,9 @@ namespace Content.Client.Hands.Systems
             UpdateHandVisuals(uid, args.Entity, args.Container.ID);
             _stripSys.UpdateUi(uid);
 
-            if (uid != _playerManager.LocalEntity)
+            // Stories-GhostSpectate-Start
+            if (uid != _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity))
+            // Stories-GhostSpectate-End
                 return;
 
             OnPlayerItemRemoved?.Invoke(args.Container.ID, args.Entity);
@@ -256,7 +267,9 @@ namespace Content.Client.Hands.Systems
                 return;
 
             // visual update might involve changes to the entity's effective sprite -> need to update hands GUI.
-            if (ent == _playerManager.LocalEntity)
+            // Stories-GhostSpectate-Start
+            if (ent == _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity))
+            // Stories-GhostSpectate-End
                 OnPlayerItemAdded?.Invoke(handId, held);
 
             if (!handComp.ShowInHands)
@@ -357,23 +370,38 @@ namespace Content.Client.Hands.Systems
 
         private void OnHandsStartup(EntityUid uid, HandsComponent component, ComponentStartup args)
         {
-            if (_playerManager.LocalEntity == uid)
+            // Stories-GhostSpectate-Start
+            if (_ghostSpectate.GetViewedEntity(_playerManager.LocalEntity) == uid)
+            // Stories-GhostSpectate-End
                 OnPlayerHandsAdded?.Invoke((uid, component));
         }
 
         private void OnHandsShutdown(EntityUid uid, HandsComponent component, ref ComponentShutdown args)
         {
-            if (_playerManager.LocalEntity == uid)
+            // Stories-GhostSpectate-Start
+            if (_ghostSpectate.GetViewedEntity(_playerManager.LocalEntity) == uid)
+            // Stories-GhostSpectate-End
                 OnPlayerHandsRemoved?.Invoke();
         }
         #endregion
+
+        // Stories-GhostSpectate-Start
+        private void OnViewedEntityChanged(ref ViewedEntityChangedEvent args)
+        {
+            OnPlayerHandsRemoved?.Invoke();
+            if (args.NewEntity is { } newEnt && TryComp<HandsComponent>(newEnt, out var hands))
+                OnPlayerHandsAdded?.Invoke((newEnt, hands));
+        }
+        // Stories-GhostSpectate-End
 
         private void OnHandActivated(Entity<HandsComponent>? ent)
         {
             if (ent is not { } hand)
                 return;
 
-            if (_playerManager.LocalEntity != hand.Owner)
+            // Stories-GhostSpectate-Start
+            if (_ghostSpectate.GetViewedEntity(_playerManager.LocalEntity) != hand.Owner)
+            // Stories-GhostSpectate-End
                 return;
 
             OnPlayerSetActiveHand?.Invoke(hand.Comp.ActiveHandId);

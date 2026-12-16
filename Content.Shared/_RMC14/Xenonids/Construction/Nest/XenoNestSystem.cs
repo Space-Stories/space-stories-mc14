@@ -785,16 +785,7 @@ public sealed partial class XenoNestSystem : EntitySystem
 
     public override void Update(float frameTime)
     {
-        if (_net.IsServer)
-            return;
-
-        if (_player.LocalEntity is not { } ent)
-            return;
-
-        if (TryComp(ent, out XenoNestedComponent? nested) &&
-            TryGetNestedWallOccluder((ent, nested), out var occluder))
-        {
-            _occluder.SetEnabled(occluder, false, occluder);
-        }
+        // Stories-NestOccluder-Start
+        // Stories-NestOccluder-End
     }
 }
