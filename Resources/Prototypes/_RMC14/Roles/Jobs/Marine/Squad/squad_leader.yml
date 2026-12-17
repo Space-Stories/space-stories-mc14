@@ -19,7 +19,7 @@
     department: CMSquad
     time: 36000 # 10 hours
   ranks:
-  RMCRankMasterSergeant:
+    RMCRankMasterSergeant:
     - !type:RoleTimeRequirement
       role: CMJobSquadLeader
       time: 1260000 # 350 hours
