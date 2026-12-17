@@ -46,6 +46,14 @@ public sealed partial class RequisitionsEntry
     [DataField]
     public int BlackMarketHeat;
 
+    // Stories-BlackMarketStock-Start
+    [DataField]
+    public int? BlackMarketMinStock;
+
+    [DataField]
+    public int? BlackMarketMaxStock;
+    // Stories-BlackMarketStock-End
+
     [DataField(required: true)]
     public EntProtoId Crate;
 

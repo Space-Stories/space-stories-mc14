@@ -162,9 +162,12 @@ public sealed partial class CMDistressSignalRuleSystem
         {
             tunnels.Add(ent);
         }
-        
+
         foreach (var tunnel in tunnels)
         {
+            if (EntityManager.IsQueuedForDeletion(tunnel))
+                continue;
+
             // Replace all pre-mapped tunnels with a new tunnel with name and associated with the hive
             if (_xenoTunnel.TryPlaceTunnel(hive, null, tunnel.ToCoordinates(), out var newTunnel))
                 RemCompDeferred<DeletedByWeedKillerComponent>(newTunnel.Value);
@@ -408,6 +411,27 @@ public sealed partial class CMDistressSignalRuleSystem
         return null;
     }
 
+    // Stories-AutoBalance-Start
+    private float GetMarinesPerXenoForPop(int playerCount)
+    {
+        if (!_autoBalancePopBracketsEnabled)
+            return _marinesPerXeno;
+
+        if (playerCount >= _autoBalanceHighPopThreshold)
+            return _marinesPerXenoHighPop;
+
+        if (playerCount >= _autoBalanceMidPopThreshold)
+            return _marinesPerXenoMidPop;
+
+        return _marinesPerXenoLowPop;
+    }
+
+    private float GetActiveMarinesPerXeno()
+    {
+        return TryGetActiveRule()?.EffectiveMarinesPerXeno ?? _marinesPerXeno;
+    }
+    // Stories-AutoBalance-End
+
     /// <summary>
     /// Returns the maximum amount of roundstart xenos possible given the number of readied players, based on the configured MarinesPerXeno CVar.
     /// </summary>
@@ -421,7 +445,9 @@ public sealed partial class CMDistressSignalRuleSystem
         // TODO RMC14 although the CVar is MarinesPerXeno, it includes survivors in the calculation.
         // This is parity behavior but CVar name is misleading. Consider changing the logic to match or
         // renaming the CVar if this behavior is desirable.
-        return (int)Math.Floor(Math.Max(1, readyupCount / (_marinesPerXeno + 1)));
+        // Stories-AutoBalance-Start
+        return (int)Math.Floor(Math.Max(1, readyupCount / (GetActiveMarinesPerXeno() + 1)));
+        // Stories-AutoBalance-End
     }
 
     /// <summary>
@@ -432,7 +458,9 @@ public sealed partial class CMDistressSignalRuleSystem
     /// <remarks>At this time survivors should be included in the total weight.</remarks>
     private int GetDesiredRoundstartXenoCount(float marineTotalRoleWeight)
     {
-        return (int)Math.Floor(Math.Max(1, marineTotalRoleWeight / _marinesPerXeno));
+        // Stories-AutoBalance-Start
+        return (int)Math.Floor(Math.Max(1, marineTotalRoleWeight / GetActiveMarinesPerXeno()));
+        // Stories-AutoBalance-End
     }
 
     /// <summary>

@@ -36,7 +36,13 @@
                                                Align="Left"
                                                FontColorOverride="{x:Static maths:Color.DarkGray}"
                                                StyleClasses="LabelBig" HorizontalExpand="True" />
-
+                                        <!-- RMC14 -->
+                                        <Button Name="JoinFaxResponderButton" Access="Public"
+                                                Text="{Loc 'rmc-lobby-join-fax-responder'}"
+                                                StyleClasses="ButtonBig" MinWidth="137" Visible="False" />
+                                        <Button Name="JoinXenoButton" Access="Public"
+                                                Text="{Loc 'rmc-lobby-join-xeno'}"
+                                                StyleClasses="ButtonBig" MinWidth="137" Visible="False" />
                                         <!-- Stories-Hunter-Start -->
                                         <Button Name="ReadyButton" Access="Public" ToggleMode="True"
                                                 Text="{Loc 'ui-lobby-ready-up-button'}"
@@ -45,8 +51,6 @@
                                         <Button Name="JoinButton" Access="Public"
                                                 Text="{Loc 'ui-lobby-join-game-button'}"
                                                 StyleClasses="ButtonBig" MinWidth="137" Visible="False" />
-
-                                        <Button Name="JoinXenoButton" Access="Public" Visible="False" />
                                         <!-- Stories-Hunter-End -->
                                     </BoxContainer>
                                 </controls:StripeBack>

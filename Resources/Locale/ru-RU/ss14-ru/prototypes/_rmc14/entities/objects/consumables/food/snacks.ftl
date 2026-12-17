@@ -66,5 +66,3 @@ ent-RMCFoodPacketSamosaTrash = обёртка от самосы
     .desc = Жирная пластиковая плёнка, в которой когда-то была самоса. Упаковано компанией Ве-Я.
 ent-RMCFoodPacketEATBarTrash = обертка батончика МЯСО
     .desc = { ent-RMCFoodPacketTrash.desc }
-ent-RMCFoodDonkpocket = { ent-FoodDonkpocket }
-    .desc = { ent-FoodDonkpocket.desc }

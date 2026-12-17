@@ -1,0 +1,48 @@
+- type: rank
+  id: RMCRankWeYaBodyguardTPPO
+  name: Стажер-телохранитель
+  prefix: Стж.ТХ.
+  paygrade: ВЯ-ОХР-1
+  jobIcon: RMCJobIconExecutiveBodyguardTPPO
+
+- type: rank
+  id: RMCRankWeYaBodyguardPPO
+  name: Телохранитель
+  prefix: Телохр.
+  paygrade: ВЯ-ОХР-2
+  jobIcon: RMCJobIconExecutiveBodyguard
+
+- type: rank
+  id: RMCRankWeYaBodyguardPPS
+  name: Специалист-телохранитель
+  prefix: Спц.ТХ.
+  paygrade: ВЯ-ОХР-3
+  jobIcon: RMCJobIconExecutiveBodyguardPPS
+
+- type: rank
+  id: RMCRankWeYaBodyguardPPC
+  name: Координатор телохранителей
+  prefix: Коорд.ТХ.
+  paygrade: ВЯ-ОХР-4
+  jobIcon: RMCJobIconExecutiveBodyguardPPC
+
+- type: rank
+  id: RMCRankWeYaBodyguardDPO
+  name: Directorate Protection Officer
+  prefix: DPO.
+  paygrade: WY-SEC-5
+  jobIcon: RMCJobIconExecutiveBodyguardDPO
+
+- type: rank
+  id: RMCRankWeYaBodyguardDPS
+  name: Directorate Protection Specialist
+  prefix: DPS.
+  paygrade: WY-SEC-6
+  jobIcon: RMCJobIconExecutiveBodyguardDPS
+
+- type: rank
+  id: RMCRankWeYaBodyguardDPC
+  name: Directorate Protection Coordinator
+  prefix: DPC.
+  paygrade: WY-SEC-7
+  jobIcon: RMCJobIconExecutiveBodyguardDPC

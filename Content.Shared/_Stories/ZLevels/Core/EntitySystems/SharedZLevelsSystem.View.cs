@@ -23,12 +23,14 @@ public abstract partial class SharedZLevelsSystem
             return false;
 
         // Try exact tile first
-        if (_mapManager.TryFindGridAt(mapComp.MapId, worldPos, out gridUid, out grid))
+        if (_map.TryFindGridAt(mapComp.MapId, worldPos, out gridUid, out grid))
             return true;
 
         // Fall back to broadphase bounds so we find the grid even if this particular tile is empty!
         var box = Box2.CenteredAround(worldPos, new Vector2(1f, 1f));
-        foreach (var candidate in _mapManager.FindGridsIntersecting(mapComp.MapId, box))
+        var candidates = new List<Entity<MapGridComponent>>();
+        _map.FindGridsIntersecting(mapComp.MapId, box, ref candidates);
+        foreach (var candidate in candidates)
         {
             gridUid = candidate.Owner;
             grid = candidate;
@@ -48,6 +50,29 @@ public abstract partial class SharedZLevelsSystem
 
         var tileDef = (ContentTileDefinition)_tileDef[tileRef.Tile.TypeId];
         return tileDef.Transparent;
+    }
+
+    public bool IsTileOpenDrop(EntityUid mapUid, Vector2 worldPos)
+    {
+        if (!TryFindGridAt(mapUid, worldPos, out var gridUid, out var grid))
+            return true;
+
+        var tileIndices = _map.WorldToTile(gridUid, grid, worldPos);
+        if (_map.TryGetTileRef(gridUid, grid, tileIndices, out var tileRef) && !tileRef.Tile.IsEmpty)
+        {
+            var tileDef = (ContentTileDefinition)_tileDef[tileRef.Tile.TypeId];
+            if (!tileDef.Transparent || tileDef.BlocksZDrop)
+                return false;
+        }
+
+        var anchored = _map.GetAnchoredEntitiesEnumerator(gridUid, grid, tileIndices);
+        while (anchored.MoveNext(out var uid))
+        {
+            if (_zHighGroundQuery.HasComp(uid.Value) || _tag.HasTag(uid.Value, CatwalkTag))
+                return false;
+        }
+
+        return true;
     }
 
     /// <summary>

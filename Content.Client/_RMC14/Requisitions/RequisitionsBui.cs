@@ -471,7 +471,12 @@ public sealed partial class RequisitionsBui : BoundUserInterface, IRefreshableBu
             "rmc-requisitions-black-market-balance",
             ("wy", _state.BlackMarketBalance))));
 
-        home.DialoguePanel.Visible = PopulateBlackMarketDialogue(home.DialogueContents);
+        home.MendozaHeatWarning.Visible = _state.BlackMarketHeatWarning;
+        if (home.MendozaHeatWarning.Visible)
+            SetText(home.MendozaHeatWarning, Loc.GetString("rmc-requisitions-black-market-mendoza-heat-warning"),
+                color: Color.LightGray);
+        home.DialoguePanel.Visible = PopulateBlackMarketDialogue(home.DialogueContents) ||
+                                     home.MendozaHeatWarning.Visible;
 
         home.BriefingButton.Visible = true;
         home.BriefingButton.Text = Loc.GetString(_mendozaBriefingExpanded
@@ -730,11 +735,30 @@ public sealed partial class RequisitionsBui : BoundUserInterface, IRefreshableBu
         if (TryGetEntry(key, out var product))
         {
             SetText(card.Cost, GetCostText(product));
-            card.Stock.Visible = product.Unit && !product.BlackMarket;
-            var stock = _state?.Stock.GetValueOrDefault(product.Crate) ?? 0;
-            SetText(card.Stock, Loc.GetString("rmc-requisitions-unit-stock", ("amount", StockText(stock))));
-            card.Quantity.LineEditControl.Editable = !_submittingRequest &&
-                (RequestOnly || product.BlackMarket || !product.Unit || product.Cost > 0);
+            // Stories-BlackMarketStock-Start
+            if (product.BlackMarket)
+            {
+                if (TryGetBlackMarketStock(product, out var bmStock))
+                {
+                    card.Stock.Visible = true;
+                    SetText(card.Stock, Loc.GetString("rmc-requisitions-black-market-stock", ("amount", bmStock)));
+                    card.Quantity.LineEditControl.Editable = !_submittingRequest && bmStock > 0;
+                }
+                else
+                {
+                    card.Stock.Visible = false;
+                    card.Quantity.LineEditControl.Editable = !_submittingRequest;
+                }
+            }
+            else
+            {
+                card.Stock.Visible = product.Unit;
+                var stock = _state?.Stock.GetValueOrDefault(product.Crate) ?? 0;
+                SetText(card.Stock, Loc.GetString("rmc-requisitions-unit-stock", ("amount", StockText(stock))));
+                card.Quantity.LineEditControl.Editable = !_submittingRequest &&
+                    (RequestOnly || !product.Unit || product.Cost > 0);
+            }
+            // Stories-BlackMarketStock-End
         }
         card.RemoveButton.Disabled = amount <= 0 || _submittingRequest;
         card.AddButton.Disabled = !TryGetEntry(key, out var entry) || !CanAdd(key, entry);
@@ -814,6 +838,16 @@ public sealed partial class RequisitionsBui : BoundUserInterface, IRefreshableBu
     {
         return _state is { BlackMarketUnlocked: true, BlackMarketStatus: RequisitionsBlackMarketStatus.Available };
     }
+
+    // Stories-BlackMarketStock-Start
+    private bool TryGetBlackMarketStock(RequisitionsEntry entry, out int stock)
+    {
+        stock = 0;
+        return entry.BlackMarket &&
+               _state != null &&
+               _state.BlackMarketStock.TryGetValue(entry.Crate, out stock);
+    }
+    // Stories-BlackMarketStock-End
 
     private string GetBlackMarketStatusText()
     {

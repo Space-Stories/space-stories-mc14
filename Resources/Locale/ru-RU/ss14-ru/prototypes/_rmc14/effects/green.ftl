@@ -20,3 +20,5 @@ ent-RMCEffectXenoTelegraphLashAnim = { ent-RMCEffectXenoTelegraphLash }
     .desc = { ent-RMCEffectXenoTelegraphLash.desc }
 ent-RMCEffectXenoTelegraphKing = { "" }
     .desc = { "" }
+ent-RMCEffectDespoilerCausticTelegraph = { ent-RMCEffectXenoTelegraphGreen }
+    .desc = { ent-RMCEffectXenoTelegraphGreen.desc }

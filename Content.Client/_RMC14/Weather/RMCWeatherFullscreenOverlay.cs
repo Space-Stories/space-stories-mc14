@@ -1,7 +1,9 @@
 using System.Numerics;
+using Content.Client.Viewport;
 using Content.Client.Weather;
 using Content.Shared._RMC14.Admin.AdminGhost;
 using Content.Shared._RMC14.Weather;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Ghost;
 using Content.Shared.Light.Components;
 using Content.Shared.Mobs.Components;
@@ -23,6 +25,8 @@ public sealed class RMCWeatherFullscreenOverlay : Overlay
     private const float MaxOpacity = 1f;
     private const float FadeInPerSecond = 1.8f;
     private const float FadeOutPerSecond = 2.4f;
+
+    private static readonly ProtoId<ShaderPrototype> WeatherShader = "RMCWeatherPersonalOverlay";
 
     private readonly IEntityManager _entity;
     private readonly IPlayerManager _player;
@@ -59,13 +63,25 @@ public sealed class RMCWeatherFullscreenOverlay : Overlay
         _transform = transform;
         _lookup = lookup;
         _timing = timing;
-        _shader = prototypes.Index<ShaderPrototype>("RMCWeatherPersonalOverlay").InstanceUnique();
+        _shader = prototypes.Index(WeatherShader).InstanceUnique();
         // Draw above night vision and xeno world-info overlays so weather limits their visibility.
         ZIndex = 3;
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
+        // Stories-ZLevels-Start
+        if (_player.LocalEntity is { } localPlayer &&
+            _entity.TryGetComponent(localPlayer, out EyeComponent? eye) &&
+            args.Viewport.Eye != eye.Eye &&
+            (args.Viewport.Eye is not ScalingViewport.ZEye zEye ||
+             zEye.SourceEye != eye.Eye ||
+             zEye.Depth != zEye.HighestDepth))
+        {
+            return false;
+        }
+        // Stories-ZLevels-End
+
         // Smooth the local personal overlay in and out as Robust weather alpha changes.
         var targetAlpha = 0f;
         _targetOverlay = RMCWeatherScreenOverlay.None;
@@ -116,12 +132,20 @@ public sealed class RMCWeatherFullscreenOverlay : Overlay
         clearHalfSize = default;
         fullHalfSize = default;
 
-        if (_player.LocalEntity is not { } player ||
+        // Stories-GhostSpectate-Start
+        if (_player.LocalEntity is not { } localPlayer ||
+            !_entity.TryGetComponent(localPlayer, out EyeComponent? eye) ||
+            _entity.System<SharedGhostSpectateSystem>().GetViewedEntity(localPlayer) is not { } player ||
             _entity.HasComponent<GhostComponent>(player) ||
             _entity.HasComponent<RMCAdminGhostComponent>(player) ||
             !_entity.HasComponent<MobStateComponent>(player) ||
             !_entity.TryGetComponent(player, out TransformComponent? playerXform) ||
-            playerXform.MapUid is not { } mapUid) // Stories-ZLevels
+            // Stories-ZLevels-Start
+            !((args.Viewport.Eye == eye.Eye && playerXform.MapID == args.MapId) ||
+              (args.Viewport.Eye is ScalingViewport.ZEye zEye && zEye.SourceEye == eye.Eye && zEye.Depth == zEye.HighestDepth)) ||
+            // Stories-ZLevels-End
+            playerXform.MapUid is not { } mapUid)
+        // Stories-GhostSpectate-End
         {
             return false;
         }
@@ -158,7 +182,6 @@ public sealed class RMCWeatherFullscreenOverlay : Overlay
                 return false;
             // Stories-ZLevels-End
         }
-
         var playerMapPos = _transform.ToMapCoordinates(moverCoords).Position;
         return !IsRMCWeatherBlocked(playerXform.MapID, playerMapPos);
     }

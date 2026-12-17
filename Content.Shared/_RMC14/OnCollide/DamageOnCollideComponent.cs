@@ -26,8 +26,10 @@ public sealed partial class DamageOnCollideComponent : Component
     [DataField]
     public DamageSpecifier ChainDamage = new();
 
+    [DataField]
+    public DamageSpecifier? InitialHitDamageBonus = new();
+
     // Stories-DeletedEntityReferences-Start
-    // Hit history must remain serializable after a victim is deleted.
     [DataField, AutoNetworkedField]
     public HashSet<NetEntity> Damaged = new();
     // Stories-DeletedEntityReferences-End
@@ -51,7 +53,7 @@ public sealed partial class DamageOnCollideComponent : Component
     public bool Fire = false;
 
     [DataField]
-    public CollisionGroup Collision = CollisionGroup.HighImpassable | CollisionGroup.MidImpassable | CollisionGroup.LowImpassable | CollisionGroup.BulletImpassable | CollisionGroup.InteractImpassable;
+    public CollisionGroup Collision = CollisionGroup.FullTileLayer;
 
     [DataField]
     public int AcidComboMaxTier = 2;

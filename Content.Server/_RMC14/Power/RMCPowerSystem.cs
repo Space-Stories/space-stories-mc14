@@ -1,8 +1,11 @@
+using System.Runtime.InteropServices;
 using Content.Server.Administration.Logs;
 using Content.Server.Electrocution;
 using Content.Server.Emp;
+using Content.Server.Explosion.EntitySystems;
 using Content.Server.Kitchen.Components;
 using Content.Server.Lathe.Components;
+using Content.Server.Materials;
 using Content.Server.Popups;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
@@ -12,6 +15,7 @@ using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.Marines.Announce;
 using Content.Shared._RMC14.Power;
+using Content.Shared.Audio;
 using Content.Shared.Damage;
 using Content.Shared.Examine;
 using Content.Shared.Database;
@@ -57,25 +61,29 @@ public sealed partial class RMCPowerSystem : SharedRMCPowerSystem
     private static readonly SoundSpecifier RestoreAnnouncementSound =
         new SoundPathSpecifier("/Audio/_RMC14/Announcements/ARES/ares_online.ogg");
 
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly AreaSystem _area = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly BatterySystem _battery = default!;
-    [Dependency] private readonly PowerCellSystem _cell = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly ElectrocutionSystem _electrocution = default!;
-    [Dependency] private readonly SharedPointLightSystem _light = default!;
-    [Dependency] private readonly SharedMarineAnnounceSystem _marineAnnounce = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly WiresSystem _wires = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private SharedAmbientSoundSystem _ambientSound = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private AreaSystem _area = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private BatterySystem _battery = default!;
+    [Dependency] private PowerCellSystem _cell = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private ElectrocutionSystem _electrocution = default!;
+    [Dependency] private ExplosionSystem _explosion = default!;
+    [Dependency] private SharedPointLightSystem _light = default!;
+    [Dependency] private SharedMarineAnnounceSystem _marineAnnounce = default!;
+    [Dependency] private MaterialStorageSystem _materialStorage = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private RMCPortableGeneratorSystem _portableGenerator = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private WiresSystem _wires = default!;
 
     private readonly Dictionary<RMCPowerNetworkKey, EntityUid> _networkEntities = new();
     private readonly Dictionary<RMCPowerNetworkKey, RMCPowerNetworkStats> _networkStats = new();
@@ -110,6 +118,8 @@ public sealed partial class RMCPowerSystem : SharedRMCPowerSystem
     private EntityQuery<RMCPowerSourceComponent> _sourceQuery;
     private EntityQuery<RMCPowerStorageComponent> _storageQuery;
     private EntityQuery<RMCSmesComponent> _smesQuery;
+
+    private readonly Dictionary<EntityUid, float> _portableGenPower = new();
 
     public override void Initialize()
     {
@@ -152,6 +162,7 @@ public sealed partial class RMCPowerSystem : SharedRMCPowerSystem
         SubscribeLocalEvent<RMCSmesComponent, EmpPulseEvent>(OnSmesEmp);
         SubscribeLocalEvent<RMCSmesComponent, InteractUsingEvent>(OnSmesInteractUsing);
         SubscribeLocalEvent<RMCPowerUsageDisplayComponent, ExaminedEvent>(OnUsageDisplayEvent);
+        SubscribeLocalEvent<RMCPortableGeneratorComponent,RMCGeneratorEmpty>(OnGeneratorEmpty);
 
         Subs.CVar(_config, RMCCVars.RMCPowerUpdateEverySeconds, OnUpdateEveryChanged, true);
         Subs.CVar(_config, RMCCVars.RMCPowerLoadMultiplier, OnPowerLoadMultiplierChanged, true);
@@ -274,6 +285,12 @@ public sealed partial class RMCPowerSystem : SharedRMCPowerSystem
         args.PushMarkup(Loc.GetString(ent.Comp.PowerText, ("uses", uses), ("maxuses", maxUses)));
     }
 
+    private void OnReceiverPowerChanged(Entity<RMCPowerReceiverComponent> ent, ref PowerChangedEvent args)
+    {
+        ent.Comp.Mode = args.Powered ? ent.Comp.RequestedMode : RMCPowerMode.Off;
+        Dirty(ent);
+        ToUpdate.Add(ent);
+    }
     protected override void OnReceiverMapInit(Entity<RMCPowerReceiverComponent> ent, ref MapInitEvent args)
     {
         base.OnReceiverMapInit(ent, ref args);
@@ -305,6 +322,113 @@ public sealed partial class RMCPowerSystem : SharedRMCPowerSystem
     public override bool IsPowered(EntityUid ent)
     {
         return TryComp(ent, out ApcPowerReceiverComponent? receiver) && receiver.Powered;
+    }
+
+    private void OnGeneratorEmpty(Entity<RMCPortableGeneratorComponent> ent, ref RMCGeneratorEmpty args)
+    {
+        _materialStorage.EjectAllMaterial(ent);
+        Dirty(ent);
+    }
+
+    private void UpdatePortableGenerators()
+    {
+        _portableGenPower.Clear();
+
+        var portableGens = EntityQueryEnumerator<RMCPortableGeneratorComponent, TransformComponent>();
+        while (portableGens.MoveNext(out var uid, out var gen, out var xform))
+        {
+            if (!gen.On)
+            {
+                if (gen.Heat > 0)
+                {
+                    gen.Heat = Math.Max(gen.Heat - 2f, 0f);
+                    Dirty(uid, gen);
+                }
+
+                continue;
+            }
+
+            if (!xform.Anchored)
+            {
+                _portableGenerator.StopPortableGenerator((uid, gen));
+                continue;
+            }
+
+            if (_materialStorage.GetMaterialAmount(uid, gen.Material) <= 0 && gen.FractionalMaterial <= 0f)
+            {
+                _portableGenerator.StopPortableGenerator((uid, gen));
+                continue;
+            }
+
+            var setting = gen.PowerGenPercent / 100f;
+            var consumeThisFrame = (gen.MaterialPerSheet / gen.TimePerSheet) * (float)_updateEvery.TotalSeconds * setting;
+            gen.FractionalMaterial -= consumeThisFrame;
+
+            if (gen.FractionalMaterial < 0f)
+            {
+                var consumeWhole = Math.Min(
+                    -(int)MathF.Floor(gen.FractionalMaterial),
+                    _materialStorage.GetMaterialAmount(uid, gen.Material));
+
+                if (consumeWhole > 0 && !_materialStorage.TryChangeMaterialAmount(uid, gen.Material, -consumeWhole))
+                {
+                    gen.FractionalMaterial = 0f;
+                    _portableGenerator.StopPortableGenerator((uid, gen));
+                    continue;
+                }
+
+                gen.FractionalMaterial += consumeWhole;
+            }
+
+            var lowerLimit = 56f + setting * 10f;
+            var upperLimit = 76f + setting * 10f;
+            var bias = 0f;
+
+            if (setting > 4)
+            {
+                upperLimit = 400f;
+                bias = setting * 3;
+            }
+
+            if (gen.Heat < lowerLimit)
+            {
+                gen.Heat += 3f;
+            }
+            else
+            {
+                gen.Heat += _random.NextFloat(-7 + bias, 8 + bias);
+
+                if (gen.Heat < lowerLimit)
+                    gen.Heat = lowerLimit;
+
+                if (gen.Heat > upperLimit)
+                    gen.Heat = upperLimit;
+            }
+
+            // This can't ever happen under normal gameplay circumstances
+            if (gen.Heat > gen.OverheatThreshold)
+            {
+                _explosion.QueueExplosion(
+                    uid,
+                    ExplosionSystem.DefaultExplosionPrototypeId,
+                    gen.ExplosionIntensity,
+                    gen.ExplosionSlope,
+                    gen.ExplosionMaxIntensity);
+
+                QueueDel(uid);
+                continue;
+            }
+
+            if (_area.TryGetArea(uid, out var areaEnt, out _) &&
+                _areaPowerQuery.TryComp(areaEnt.Value, out _))
+            {
+                ref var areaPower = ref CollectionsMarshal.GetValueRefOrAddDefault(_portableGenPower, areaEnt.Value, out _);
+                areaPower += gen.Watts * setting;
+            }
+
+            _ambientSound.SetAmbience(uid, true);
+            Dirty(uid, gen);
+        }
     }
 
     public override RMCPowerNetworkStats GetNetworkStats(RMCPowerNetworkKey key)
@@ -534,6 +658,7 @@ public sealed partial class RMCPowerSystem : SharedRMCPowerSystem
         UpdateOverloadedReactorFeedback(now);
         CleanRegistries();
         UpdateReactors(now);
+        UpdatePortableGenerators();
         RestoreSmes(now);
         RestoreApcs(now);
 
@@ -1024,7 +1149,7 @@ public sealed partial class RMCPowerSystem : SharedRMCPowerSystem
             var stableExternalPower = allAutomaticChannelsOn &&
                                       apc.Component.PowerStatus == RMCApcPowerStatus.External &&
                                       apc.Component.DeliveredPower + 0.01f >= apc.Component.RequestedPower;
-            var available = hasNetworkPower || battery.Comp.CurrentCharge > 0;
+            var available = hasNetworkPower || battery.Comp.CurrentCharge > 0 || _portableGenPower.GetValueOrDefault(apc.Area) > 0;
             var equipmentAuto = ShouldEnableApcAutoChannel(
                 apc.Component.Channels[(int) RMCPowerChannel.Equipment].On,
                 charge,
@@ -1104,15 +1229,19 @@ public sealed partial class RMCPowerSystem : SharedRMCPowerSystem
 
         foreach (var apc in network.Apcs)
         {
-            if (!network.LocalSources.TryGetValue(apc.Area, out var localSources))
+            var hasLocalSources = network.LocalSources.TryGetValue(apc.Area, out var localSources);
+            var portableWatts = _portableGenPower.GetValueOrDefault(apc.Area);
+            if (!hasLocalSources && portableWatts <= 0)
                 continue;
 
-            var localAvailable = localSources.Sum(source => source.Available);
+            var sourceAvailable = hasLocalSources ? localSources!.Sum(source => source.Available) : 0;
+            var localAvailable = sourceAvailable + portableWatts;
             var used = Math.Min(apc.Load, localAvailable);
             apc.LoadAllocated += used;
             apc.Component.LocalGeneration = used;
-            DistributeSources(localSources, used, false);
-            apc.Component.ExportedPower = Math.Max(0, localAvailable - used);
+            if (hasLocalSources && sourceAvailable > 0)
+                DistributeSources(localSources!, used * sourceAvailable / localAvailable, false);
+            apc.Component.ExportedPower = Math.Max(0, sourceAvailable - Math.Min(apc.Load, sourceAvailable));
         }
 
         RefreshSourceExportAvailable(allSources);

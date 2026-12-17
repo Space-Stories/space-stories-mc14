@@ -45,6 +45,10 @@ public sealed partial class RequisitionsBui
 
         if (!RequestOnly)
         {
+            // Stories-BlackMarketStock-Start
+            if (TryGetBlackMarketStock(entry, out var bmStock))
+                maximum = Math.Min(maximum, bmStock);
+            // Stories-BlackMarketStock-End
             maximum = Math.Min(maximum,
                 Math.Max(0, Math.Max(1, _state.MaxProcessingAmount) - (GetCartAmount() - current)));
             while (maximum > 0 && GetCartSlots(key, maximum) > GetRemainingCapacity())
@@ -146,6 +150,7 @@ public sealed partial class RequisitionsBui
                 var number = request.Number;
                 card.Approve.OnPressed += _ => RespondToRequest(number, true);
                 card.Deny.OnPressed += _ => RespondToRequest(number, false);
+                card.DeliverToCounter.OnToggled += _ => card.Approve.ResetConfirmation();
                 card.Eject.OnPressed += _ => SendMessage(new RequisitionsEjectRequestMsg(number));
                 _requestCards[number] = card;
                 _window.RequestsContainer.AddChild(card);

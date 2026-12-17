@@ -13,5 +13,7 @@ ent-CMSpawnPointCombatTechCharlie = { ent-CMSpawnPointCombatTech }
 ent-CMSpawnPointCombatTechDelta = { ent-CMSpawnPointCombatTech }
     .desc = { ent-CMSpawnPointCombatTech.desc }
     .suffix = Дельта
+ent-RMCNewGhostCombatTech = { "" }
+    .desc = { "" }
 ent-RMCGuidebookRoleCT = Боевой Техник
     .desc = Боевой Техник

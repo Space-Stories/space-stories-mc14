@@ -9,11 +9,11 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.Access.Systems
 {
-    public abstract class SharedAccessSystem : EntitySystem
+    public abstract partial class SharedAccessSystem : EntitySystem
     {
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly SharedContainerSystem _containerSystem = default!; // Stories-Hunter
-        [Dependency] private readonly SharedHandsSystem _handsSystem = default!; // Stories-Hunter
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private SharedContainerSystem _containerSystem = default!; // Stories-Hunter
+        [Dependency] private SharedHandsSystem _handsSystem = default!; // Stories-Hunter
 
         public override void Initialize()
         {

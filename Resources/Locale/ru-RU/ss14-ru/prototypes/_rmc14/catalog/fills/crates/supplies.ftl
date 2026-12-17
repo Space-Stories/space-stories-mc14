@@ -8,5 +8,7 @@ ent-RMCCrateSupplyJanitor = различные принадлежности дл
     .desc = { ent-RMCCrateSupply.desc }
 ent-RMCCrateSuppliesCrayons = ящик мелков
     .desc = { ent-RMCCrateSupply.desc }
+ent-RMCCrateSuppliesGifts = различные подарки
+    .desc = { ent-RMCCrateSupply.desc }
 ent-RMCCrateAegisLobby = ящик с оборудованием для отслеживания ЭГИДА (x3 указателя, x1 буклет)
     .desc = Ящик снабжения, содержащий оборудование для отслеживания идентификаторов ЭГИДА и документацию.

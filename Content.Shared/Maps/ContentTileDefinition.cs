@@ -44,7 +44,7 @@ namespace Content.Shared.Maps
         public string BaseTurf { get; private set; } = string.Empty;
 
         [DataField]
-        public PrototypeFlags<ToolQualityPrototype> DeconstructTools { get; set; } = new();
+        public HashSet<ProtoId<ToolQualityPrototype>> DeconstructTools { get; set; } = new();
 
         /// <summary>
         /// Effective mass of this tile for grid impacts.
@@ -89,8 +89,8 @@ namespace Content.Shared.Maps
         // Heat capacity is opt-in, not opt-out.
         [DataField("heatCapacity")] public float HeatCapacity = Atmospherics.MinimumHeatCapacity;
 
-        [DataField("itemDrop", customTypeSerializer:typeof(PrototypeIdSerializer<EntityPrototype>))]
-        public string ItemDropPrototypeName { get; private set; } = "FloorTileItemSteel";
+        [DataField("itemDrop")]
+        public EntProtoId ItemDropPrototypeName { get; private set; } = "FloorTileItemSteel";
 
         // TODO rename data-field in yaml
         /// <summary>
@@ -125,6 +125,9 @@ namespace Content.Shared.Maps
         /// </summary>
         [DataField]
         public bool BlocksWeather = true;
+
+        [DataField]
+        public bool BlocksZDrop;
 
         /// <summary>
         /// Whether this tile is a sloped roof that causes entities to slide down in the direction of the slope.

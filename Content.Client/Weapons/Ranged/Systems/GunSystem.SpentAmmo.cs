@@ -16,20 +16,21 @@ public sealed partial class GunSystem
         var sprite = args.Sprite;
         if (sprite == null) return;
 
-        if (!args.AppearanceData.TryGetValue(AmmoVisuals.Spent, out var varSpent))
-        {
-            return;
-        }
-
-        var spent = (bool) varSpent;
+        // Stories-SpentAmmoPrediction-Start
+        var spent = args.AppearanceData.TryGetValue(AmmoVisuals.Spent, out var varSpent) && (bool) varSpent;
         string state;
 
         if (spent)
+        {
             state = component.Suffix ? $"{component.State}-spent" : "spent";
+            _sprite.RemoveLayer((uid, sprite), AmmoVisualLayers.Tip, false);
+        }
         else
+        {
             state = component.State;
+        }
 
         _sprite.LayerSetRsiState((uid, sprite), AmmoVisualLayers.Base, state);
-        _sprite.RemoveLayer((uid, sprite), AmmoVisualLayers.Tip, false);
+        // Stories-SpentAmmoPrediction-End
     }
 }

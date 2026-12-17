@@ -16,7 +16,9 @@
     buckleOffset: "0,0.48"
   - type: WeaponMount
     placementRestrictions:
-    - radius: 0
+    # Stories-SentryExclusion-Start
+    - radius: 5
+    # Stories-SentryExclusion-End
       blacklist:
         components:
         - RMCDeployableEquipment
@@ -103,7 +105,7 @@
   - type: RMCLungeProtection
   - type: DirectionalAttackBlocker
   - type: RMCLeapProtection
-    inherentStunDuration: 3
+    inherentStunDuration: 4
     fullProtection: true
   - type: WeaponMount
     fixedWeaponPrototype: "RMCSmartGunMountedStatic"
@@ -283,13 +285,14 @@
     isWeaponLocked: true
     canRotateWithoutTool: true
     mountOnDeploy: true
-    mountExclusionAreaSize: 0
+    # Stories-SentryExclusion-Start
     placementRestrictions:
-    - radius: 0
+    - radius: 5
       blacklist:
         components:
         - RMCDeployableEquipment
         - WeaponMount
+    # Stories-SentryExclusion-End
     barricadeExclusionAreaSize: 2
     assembleDelay: 0.5
     undeploySound: null
@@ -302,6 +305,13 @@
     isLocked: true
   - type: Corrodible
     isCorrodible: true
+  - type: RMCRepairable
+    fuelUsed: 2
+  - type: FixedIdentity
+    name: cm-chatsan-word-replacement-m2c
+    whitelist:
+      components:
+      - Xeno
 
 - type: Tag
   id: ML66DMount

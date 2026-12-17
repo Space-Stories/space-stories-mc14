@@ -42,6 +42,7 @@ using Content.Shared.Popups;
 using Content.Shared.Prototypes;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
+using Content.Shared.UserInterface;
 using Robust.Server.GameObjects;
 using Robust.Server.Player;
 using Robust.Shared.Audio;
@@ -65,13 +66,16 @@ public sealed partial class RMCERTSystem
 
     private void OnMarineCommunicationsDistressBeacon(Entity<MarineCommunicationsComputerComponent> ent, ref MarineCommunicationsDistressBeaconMsg args)
     {
+        if (!CanInteractWithDistressConsole(ent, args.UiKey, args.Actor))
+            return;
+
         if (!CanUseConsoleDistress(ent, out var reason))
         {
             _popup.PopupEntity(reason, ent, args.Actor, PopupType.MediumCaution);
             return;
         }
 
-        var ev = new RMCERTConsoleDistressReasonEvent(GetNetEntity(ent.Owner));
+        var ev = new RMCERTConsoleDistressReasonEvent(GetNetEntity(ent.Owner), args.UiKey);
         _dialog.OpenInput(args.Actor, Loc.GetString("rmc-ert-prompt-console-reason"), ev, true, ent.Comp.DistressReasonLimit);
     }
 
@@ -87,9 +91,7 @@ public sealed partial class RMCERTSystem
     {
         if (!TryGetEntity(args.Console, out var consoleUid) ||
             !TryComp(consoleUid.Value, out MarineCommunicationsComputerComponent? consoleComp) ||
-            (!_ui.IsUiOpen(consoleUid.Value, MarineCommunicationsComputerUI.Key, ent.Owner) &&
-             !_ui.IsUiOpen(consoleUid.Value, GroundsideOperationsConsoleUi.Key, ent.Owner)) ||
-            !_interaction.InRangeUnobstructed(ent.Owner, consoleUid.Value))
+            !CanInteractWithDistressConsole(consoleUid.Value, args.UiKey, ent.Owner))
         {
             return;
         }
@@ -102,6 +104,22 @@ public sealed partial class RMCERTSystem
         }
 
         CreateConsoleDistressRequest(console, ent.Owner, args.Message);
+    }
+
+    private bool CanInteractWithDistressConsole(EntityUid console, Enum uiKey, EntityUid user)
+    {
+        if (!_ui.IsUiOpen(console, uiKey, user) ||
+            !_blocker.CanInteract(user, console) ||
+            !_interaction.InRangeUnobstructed(user, console))
+        {
+            return false;
+        }
+
+        var userAttempt = new UserOpenActivatableUIAttemptEvent(user, console);
+        RaiseLocalEvent(user, userAttempt);
+        var consoleAttempt = new ActivatableUIOpenAttemptEvent(user);
+        RaiseLocalEvent(console, consoleAttempt);
+        return !userAttempt.Cancelled && !consoleAttempt.Cancelled;
     }
 
     private bool CanUseConsoleDistress(Entity<MarineCommunicationsComputerComponent> console, out string reason)
@@ -118,7 +136,7 @@ public sealed partial class RMCERTSystem
             return false;
         }
 
-        if (!CanCreateRequest(console, out reason, RMCERTRequestSource.Console))
+        if (!CanCreateRequest(console, out reason))
             return false;
 
         return true;
@@ -128,7 +146,7 @@ public sealed partial class RMCERTSystem
     {
         if (!TryComp(ent, out ActorComponent? actor) ||
             !_requests.TryGetValue(ent.Comp.RequestId, out var request) ||
-            !_prototypes.TryIndex(new ProtoId<RMCERTCallPrototype>(ent.Comp.Call), out var call))
+            ent.Comp.Call is not { } callId || !_calls.TryGetValue(callId, out var call))
         {
             return;
         }
@@ -144,6 +162,18 @@ public sealed partial class RMCERTSystem
     {
         if (args.Handled)
             return;
+
+        if (ent.Comp.Spent)
+        {
+            _popup.PopupEntity(Loc.GetString("rmc-ert-popup-beacon-spent"), ent, args.User, PopupType.MediumCaution);
+            return;
+        }
+
+        if (_timing.CurTime < ent.Comp.LastUsed + ent.Comp.Cooldown)
+        {
+            _popup.PopupEntity(Loc.GetString("rmc-ert-popup-beacon-cooldown"), ent, args.User, PopupType.MediumCaution);
+            return;
+        }
 
         if (TryComp(ent, out AccessReaderComponent? access) &&
             !_access.IsAllowed(args.User, ent, access))
@@ -163,7 +193,7 @@ public sealed partial class RMCERTSystem
         if (ent.Comp.ReasonRequired)
         {
             var ev = new RMCERTHandheldDistressReasonEvent(GetNetEntity(ent.Owner));
-            _dialog.OpenInput(args.User, Loc.GetString("rmc-ert-prompt-handheld-reason", ("title", ent.Comp.RequestTitle)), ev, true, ent.Comp.ReasonLimit);
+            _dialog.OpenInput(args.User, Loc.GetString("rmc-ert-prompt-handheld-reason", ("title", Name(ent))), ev, true, ent.Comp.ReasonLimit);
         }
         else
         {
@@ -179,7 +209,7 @@ public sealed partial class RMCERTSystem
             !TryComp(beaconUid.Value, out RMCERTDistressBeaconComponent? beacon))
             return;
 
-        if (!_hands.IsHolding(ent.Owner, beaconUid.Value))
+        if (!_hands.IsHolding(ent.Owner, beaconUid.Value) || !_blocker.CanInteract(ent.Owner, beaconUid.Value))
         {
             _popup.PopupEntity(Loc.GetString("rmc-ert-popup-beacon-not-held"), ent, ent, PopupType.MediumCaution);
             return;
@@ -197,13 +227,29 @@ public sealed partial class RMCERTSystem
 
     private void CreateConsoleDistressRequest(EntityUid console, EntityUid user, string reason)
     {
-        var result = RequestConsoleDistress(console, user, reason, Comp<MarineCommunicationsComputerComponent>(console).DistressReasonLimit);
+        var calls = GetCallOptions(new RMCERTCallQueryArgs
+        {
+            EnabledOnly = true,
+            Source = RMCERTRequestSource.Console,
+        }).Select(c => c.Id).ToList();
+        var autoResolution = GetConsoleAutoResolutionOptions();
+
+        var result = CreateRequest(new RMCERTCreateRequestArgs
+        {
+            Source = RMCERTRequestSource.Console,
+            SourceEntity = console,
+            Requester = user,
+            Reason = reason,
+            AllowedCalls = calls,
+            AllowRandomSelection = true,
+            AllowSpecificSelection = false,
+            AutoResolution = autoResolution,
+        });
 
         if (!result.Success && !string.IsNullOrWhiteSpace(result.Error))
             _popup.PopupEntity(result.Error, console, user, PopupType.MediumCaution);
 
         _ui.CloseUi(console, MarineCommunicationsComputerUI.Key, user);
-        _ui.CloseUi(console, GroundsideOperationsConsoleUi.Key, user);
     }
 
     private void CreateHandheldDistressRequest(Entity<RMCERTDistressBeaconComponent> beacon, EntityUid user, string reason)
@@ -234,7 +280,6 @@ public sealed partial class RMCERTSystem
             return;
         }
 
-        var lastUsed = beacon.Comp.LastUsed;
         beacon.Comp.LastUsed = _timing.CurTime;
 
         var result = CreateRequest(new RMCERTCreateRequestArgs
@@ -249,28 +294,24 @@ public sealed partial class RMCERTSystem
             AutoResolution = beacon.Comp.AutoResolution,
         });
 
-        if (!result.Success)
-        {
-            beacon.Comp.LastUsed = lastUsed;
-            if (!string.IsNullOrWhiteSpace(result.Error))
-                _popup.PopupEntity(result.Error, beacon, user, PopupType.MediumCaution);
-        }
+        if (!result.Success && !string.IsNullOrWhiteSpace(result.Error))
+            _popup.PopupEntity(result.Error, beacon, user, PopupType.MediumCaution);
     }
 
     private bool TryGetHandheldAvailableCalls(
         Entity<RMCERTDistressBeaconComponent> beacon,
         EntityUid user,
         string reason,
-        out List<ProtoId<RMCERTCallPrototype>> calls,
+        out List<EntProtoId<RMCERTCallComponent>> calls,
         out string error)
     {
-        calls = new List<ProtoId<RMCERTCallPrototype>>();
+        calls = new List<EntProtoId<RMCERTCallComponent>>();
         error = Loc.GetString("rmc-ert-error-beacon-no-teams");
 
         var configuredCalls = beacon.Comp.AllowedCalls.Count == 0
-            ? _prototypes.EnumeratePrototypes<RMCERTCallPrototype>()
-                .Where(c => c.Enabled && c.AllowedSources.Contains(RMCERTRequestSource.Handheld))
-                .Select(c => new ProtoId<RMCERTCallPrototype>(c.ID))
+            ? _calls.Values
+                .Where(c => c.Comp.Enabled && c.Comp.AllowedSources.Contains(RMCERTRequestSource.Handheld))
+                .Select(c => c.Id)
                 .ToList()
             : beacon.Comp.AllowedCalls.ToList();
 
@@ -290,10 +331,10 @@ public sealed partial class RMCERTSystem
 
         foreach (var callId in configuredCalls)
         {
-            if (!_prototypes.TryIndex(callId, out var call))
+            if (!_calls.TryGetValue(callId, out var call))
                 continue;
 
-            if (!call.Enabled || !call.AllowedSources.Contains(RMCERTRequestSource.Handheld))
+            if (!call.Comp.Enabled || !call.Comp.AllowedSources.Contains(RMCERTRequestSource.Handheld))
                 continue;
 
             if (!CheckRequirements(request, call, out var requirementError))

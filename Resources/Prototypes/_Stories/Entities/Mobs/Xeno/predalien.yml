@@ -131,10 +131,10 @@
     name: st-job-name-xeno-predalien
   - type: TacticalMapIcon
     icon:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_Stories/Interface/map_blips.rsi
       state: predalien
     background:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_RMC14/Interface/map_blips/Xeno/other.rsi
       state: xeno_ruler
   - type: StunOnExplosionReceived
     weak: false

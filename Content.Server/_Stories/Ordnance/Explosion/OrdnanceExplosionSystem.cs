@@ -45,7 +45,6 @@ public sealed class OrdnanceExplosionSystem : EntitySystem
     [Dependency] private readonly RMCReagentSystem _reagents = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly IMapManager _map = default!;
 
     private readonly HashSet<EntityUid> _wallsCache = new();
     private readonly List<ReagentQuantity> _reagentCache = new();
@@ -146,8 +145,13 @@ public sealed class OrdnanceExplosionSystem : EntitySystem
         var uid = ent.Owner;
         var comp = ent.Comp;
 
+        if (comp.Detonated || TerminatingOrDeleted(uid))
+            return;
+
         var coordinates = _transform.GetMoverCoordinates(uid);
         var effectiveCasing = _casing.GetEffectiveCasing(uid, comp, out var effectiveUid);
+        if (effectiveCasing.Detonated)
+            return;
 
         if (!_casing.HasValidTrigger(effectiveUid, effectiveCasing))
         {
@@ -172,6 +176,9 @@ public sealed class OrdnanceExplosionSystem : EntitySystem
             return;
         }
 
+        comp.Detonated = true;
+        effectiveCasing.Detonated = true;
+
         ExecuteExplosion(coordinates, stats, effectiveCasing, uid, user);
         QueueDel(uid);
     }
@@ -194,7 +201,7 @@ public sealed class OrdnanceExplosionSystem : EntitySystem
 
         SpawnShrapnel(sourceUid, coords, comp, stats, user);
 
-        var gridCoords = coords.SnapToGrid(EntityManager, _map);
+        var gridCoords = coords.SnapToGrid(EntityManager);
 
         if (stats.FireRadius > 0 && stats.FireIntensity > 0)
         {

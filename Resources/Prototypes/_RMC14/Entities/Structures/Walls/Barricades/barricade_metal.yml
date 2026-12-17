@@ -76,6 +76,11 @@
   - type: Tag
     tags:
     - RMCMetalBarricade
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-barricades
+    whitelist:
+      components:
+      - Xeno
 
 - type: Tag
   id: RMCMetalBarricade
@@ -298,6 +303,8 @@
     - type: XenoCrusherChargable
       instantDestroy: true
       passOnDestroy: true
+    - type: ProjectileCover
+      coverage: 10
 
 - type: entity
   parent: RMCBarricadeHandrail
@@ -310,6 +317,21 @@
     - type: Construction
       graph: BarricadeHandrailGraph
       node: nodeHandrail
+
+- type: entity
+  parent: RMCBarricadeHandrail
+  id: RMCBarricadeHandrailStoneAlt
+  components:
+  - type: Sprite
+    color: "#bbbaae"
+    layers:
+    - state: handrail_stone_b
+    - map: [ "acided" ]
+  - type: ProjectileCover
+    coverage: 35
+  - type: Construction
+    graph: BarricadeHandrailGraph
+    node: nodeHandrail
 
 - type: entity
   parent: RMCBarricadeHandrailAlt
@@ -569,3 +591,8 @@
   - type: RMCOpenOnlyWhenUnanchored
   - type: RMCFoldingBarricadeLinking
     linkable: false
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-folding-barricade
+    whitelist:
+      components:
+      - Xeno

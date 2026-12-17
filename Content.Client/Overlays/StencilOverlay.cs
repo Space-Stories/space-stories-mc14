@@ -22,14 +22,13 @@ public sealed partial class StencilOverlay : Overlay
     private static readonly ProtoId<ShaderPrototype> StencilMask = "StencilMask";
     private static readonly ProtoId<ShaderPrototype> StencilDraw = "StencilDraw";
 
-    [Dependency] private readonly IClyde _clyde = default!;
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
+    [Dependency] private IClyde _clyde = default!;
+    [Dependency] private IEntityManager _entManager = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!;
 
     //RMC14
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
 
     private readonly ParallaxSystem _parallax;
     private readonly SharedTransformSystem _transform;
@@ -72,7 +71,10 @@ public sealed partial class StencilOverlay : Overlay
             _blep = _clyde.CreateRenderTarget(args.Viewport.Size, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), name: "weather-stencil");
         }
 
-        if (_entManager.TryGetComponent<WeatherComponent>(mapUid, out var comp))
+        // Stories-ZLevels-Start
+        var isOtherZLevel = args.Viewport.Eye is Content.Client.Viewport.ScalingViewport.ZEye zEye && zEye.Depth != 0;
+        if (!isOtherZLevel && _entManager.TryGetComponent<WeatherComponent>(mapUid, out var comp))
+        // Stories-ZLevels-End
         {
             foreach (var (proto, weather) in comp.Weather)
             {

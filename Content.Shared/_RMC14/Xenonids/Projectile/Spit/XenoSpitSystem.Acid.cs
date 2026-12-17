@@ -15,7 +15,7 @@ namespace Content.Shared._RMC14.Xenonids.Projectile.Spit;
 
 public sealed partial class XenoSpitSystem : EntitySystem
 {
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
 
     private static readonly ProtoId<AlertPrototype> FireAlert = "Fire";
     private static readonly ProtoId<ReagentPrototype> AcidRemovedBy = "Water";
@@ -24,6 +24,7 @@ public sealed partial class XenoSpitSystem : EntitySystem
     {
         // Stories-AcidFix-Start
         SubscribeLocalEvent<UserAcidedComponent, ComponentStartup>(OnUserAcidedStartup);
+        SubscribeLocalEvent<UserAcidedComponent, ComponentShutdown>(OnUserAcidedShutdown);
         // Stories-AcidFix-End
         SubscribeLocalEvent<UserAcidedComponent, ComponentRemove>(OnUserAcidedRemove);
         SubscribeLocalEvent<UserAcidedComponent, ShowFireAlertEvent>(OnUserAcidedShowFireAlert);
@@ -36,6 +37,11 @@ public sealed partial class XenoSpitSystem : EntitySystem
     }
     private void UpdateAppearance(Entity<UserAcidedComponent> acided)
     {
+        // Stories-AcidFix-Start
+        if (_net.IsClient)
+            return;
+        // Stories-AcidFix-End
+
         var effect = acided.Comp.Appearance;
         _appearance.SetData(acided, UserAcidedVisuals.Acided, effect);
     }
@@ -78,9 +84,24 @@ public sealed partial class XenoSpitSystem : EntitySystem
     }
     // Stories-AcidFix-End
 
+    // Stories-AcidFix-Start
+    private void OnUserAcidedShutdown(Entity<UserAcidedComponent> ent, ref ComponentShutdown args)
+    {
+        ClearAcidedVisuals(ent);
+    }
+    // Stories-AcidFix-End
+
     private void OnUserAcidedRemove(Entity<UserAcidedComponent> ent, ref ComponentRemove args)
     {
-        _appearance.SetData(ent, UserAcidedVisuals.Acided, UserAcidedEffects.None);
+        // Stories-AcidFix-Start
+        ClearAcidedVisuals(ent);
+    }
+
+    private void ClearAcidedVisuals(Entity<UserAcidedComponent> ent)
+    {
+        if (!_net.IsClient)
+            _appearance.SetData(ent, UserAcidedVisuals.Acided, UserAcidedEffects.None);
+        // Stories-AcidFix-End
 
         if (TryComp(ent, out FlammableComponent? flammable) &&
     flammable.FireStacks > 0)
@@ -147,7 +168,7 @@ public sealed partial class XenoSpitSystem : EntitySystem
 
     public void ApplyOrExtendAcid(EntityUid ent, EntProtoId acid, TimeSpan? extendTime = null)
     {
-        if (!_prototypeManager.TryIndex(acid, out var acidProto) || !acidProto.TryGetComponent<XenoAcidTypeComponent>(out var acidType, _compFactory))
+        if (!_prototypeManager.TryIndex(acid, out var acidProto) || !acidProto.TryComp<XenoAcidTypeComponent>(out var acidType, _compFactory))
             return;
 
         extendTime ??= TimeSpan.FromSeconds(10);
@@ -160,6 +181,9 @@ public sealed partial class XenoSpitSystem : EntitySystem
 
     public void ApplyAcid(EntityUid ent, XenoAcidTypeComponent acid)
     {
+        if (_mobState.IsDead(ent))
+            return;
+
         var acidComp = EnsureComp<UserAcidedComponent>(ent);
         UpdateAcid((ent, acidComp), acid);
     }
@@ -185,8 +209,8 @@ public sealed partial class XenoSpitSystem : EntitySystem
         else
             ProlongAcid((acided, acided.Comp), newAcid.DurationAdd);
 
-        UpdateAppearance(acided);
         Dirty(acided);
+        UpdateAppearance(acided);
 
         _alerts.ShowAlert(acided, FireAlert);
     }
@@ -208,14 +232,11 @@ public sealed partial class XenoSpitSystem : EntitySystem
             return true;
         }
 
-        if (!_prototypeManager.TryIndex(acided.Comp.Upgrade, out var acidProto) || !acidProto.TryGetComponent<XenoAcidTypeComponent>(out var acidType, _compFactory))
+        if (!_prototypeManager.TryIndex(acided.Comp.Upgrade, out var acidProto) || !acidProto.TryComp<XenoAcidTypeComponent>(out var acidType, _compFactory))
             return false;
 
         //Acid stuff
         UpdateAcid((acided, acided.Comp), acidType);
-
-        Dirty(acided);
-        UpdateAppearance((acided, acided.Comp));
         return true;
     }
 
@@ -245,7 +266,7 @@ public sealed partial class XenoSpitSystem : EntitySystem
         }
     }
 
-    private void ReduceNextMultiplierTime(Entity<UserAcidedComponent> ent, TimeSpan timeToReduceBy)
+    public void ReduceNextMultiplierTime(Entity<UserAcidedComponent> ent, TimeSpan timeToReduceBy)
     {
         if (ent.Comp.NextMultThreshold == null)
             return;
@@ -280,9 +301,18 @@ public sealed partial class XenoSpitSystem : EntitySystem
             return;
 
         if (!HasComp<UserAcidedComponent>(args.Target)) // Stories-AcidFix
-            ApplyOrExtendAcid(args.Target, ent.Comp.Acid, ent.Comp.ProlongDuration);
+        {
+            if (ent.Comp.Acid == null)
+                return;
+
+            ApplyOrExtendAcid(args.Target, ent.Comp.Acid.Value, ent.Comp.ProlongDuration);
+        }
         else if (ent.Comp.Enhance)
+        {
             EnhanceAcid(args.Target, ent.Comp.MaxTier);
+            if (ent.Comp.StunOnEnhance != TimeSpan.Zero)
+                _stun.TryParalyze(args.Target, ent.Comp.StunOnEnhance, true);
+        }
     }
 
     private void OnUserAcidedGetArmor(Entity<UserAcidedComponent> ent, ref CMGetArmorEvent args)

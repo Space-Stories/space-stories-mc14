@@ -30,7 +30,7 @@ namespace Content.Server.Explosion.EntitySystems;
 
 public sealed partial class ExplosionSystem
 {
-    [Dependency] private readonly FlammableSystem _flammableSystem = default!;
+    [Dependency] private FlammableSystem _flammableSystem = default!;
 
     /// <summary>
     ///     Used to limit explosion processing time. See <see cref="MaxProcessingTime"/>.
@@ -262,8 +262,10 @@ public sealed partial class ExplosionSystem
             }
         }
 
-        if (!tileBlocked)
-            Spawn(ShockwaveSmoke, new EntityCoordinates(grid.Owner, tile));
+        // Stories-ExplosionDeletedGrid-Start
+        if (!tileBlocked && !TerminatingOrDeleted(grid.Owner))
+            SpawnAttachedTo(ShockwaveSmoke, new EntityCoordinates(grid.Owner, tile));
+        // Stories-ExplosionDeletedGrid-End
 
         // Next, we get the intersecting entities AGAIN, but purely for throwing. This way, glass shards spawned from
         // windows will be flung outwards, and not stay where they spawned. This is however somewhat unnecessary, and a
@@ -487,13 +489,15 @@ public sealed partial class ExplosionSystem
                     }
 
                 }
+                // RMC14
                 _damageableSystem.TryChangeDamage(
                     entity,
                     finalDamage * _damageableSystem.UniversalExplosionDamageModifier,
                     ignoreResistances: true,
                     origin: user,
-                    tool: cause); // RMC14
+                    tool: cause);
                 var ev = new ExplosionReceivedEvent(id, epicenter, finalDamage, throwDirection);
+                // RMC14
                 RaiseLocalEvent(entity, ref ev);
             }
         }
@@ -734,7 +738,6 @@ sealed class Explosion
         int maxTileBreak,
         bool canCreateVacuum,
         IEntityManager entMan,
-        IMapManager mapMan,
         EntityUid visualEnt,
         EntityUid? cause,
         Vector2? throwDirection,
@@ -890,6 +893,7 @@ sealed class Explosion
 
             // Is the current tile on a grid (instead of in space)?
             if (_currentGrid is { } currentGrid &&
+                _entMan.EntityExists(currentGrid.Owner) && // Stories-ExplosionDeletedGrid
                 _mapSystem.TryGetTileRef(currentGrid, currentGrid.Comp, _currentEnumerator.Current, out var tileRef) &&
                 !tileRef.Tile.IsEmpty)
             {

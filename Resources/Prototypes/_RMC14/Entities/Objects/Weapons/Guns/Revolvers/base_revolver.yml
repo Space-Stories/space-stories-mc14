@@ -17,7 +17,6 @@
     - suitStorage
     - belt
   - type: Wieldable
-  - type: Akimbo # Stories-Balance
   - type: GunClickToFire
   - type: Gun
     selectedMode: SemiAuto
@@ -51,8 +50,7 @@
   - type: Appearance
   - type: RMCNameItemOnVend
     item: Sidearm
-  - type: GunUnskilledPenalty
-    angleIncrease: 5
+  - type: GunUnskilledUsable
   - type: GunDualWielding
     weaponGroup: Handgun
     accuracyAddMult: -0.5 # Stories-Akimbo-Balance
@@ -63,6 +61,11 @@
   - type: RMCFireGroup # Stories-GunBalance
     group: Sidearm
     delay: 0
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-revolver
+    whitelist:
+      components:
+      - Xeno
 
 - type: Tag
   id: RMCMagazineRevolver

@@ -10,6 +10,7 @@ using Content.Shared.Coordinates;
 using Content.Shared.DoAfter;
 using Content.Shared.DragDrop;
 using Content.Shared.Explosion.Components;
+using Content.Shared.GameTicking;
 using Content.Shared.Ghost;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
@@ -43,8 +44,8 @@ public abstract class SharedZLevelLadderSystem : EntitySystem
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedEyeSystem _eye = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private SharedLadderSystem _ladder = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly ISharedPlayerManager _player = default!;
@@ -57,10 +58,15 @@ public abstract class SharedZLevelLadderSystem : EntitySystem
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
     [Dependency] private readonly SharedZLevelsSystem _zLevel = default!;
 
+    private readonly Dictionary<EntityUid, EntityUid> _climberLadders = new();
+
     public override void Initialize()
     {
         base.Initialize();
 
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
+
+        SubscribeLocalEvent<ZLevelLadderComponent, ComponentShutdown>(OnLadderShutdown);
         SubscribeLocalEvent<ZLevelLadderComponent, ActivateInWorldEvent>(OnActivateInWorld);
         SubscribeLocalEvent<ZLevelLadderComponent, InteractHandEvent>(OnInteractHand);
         SubscribeLocalEvent<ZLevelLadderComponent, InteractUsingEvent>(OnInteractUsing);
@@ -74,6 +80,8 @@ public abstract class SharedZLevelLadderSystem : EntitySystem
         SubscribeLocalEvent<ZLevelLadderComponent, DragDropDraggedEvent>(OnDragDropDragged);
         SubscribeLocalEvent<ZLevelLadderComponent, CanDropTargetEvent>(OnCanDropTarget);
         SubscribeLocalEvent<ZLevelLadderComponent, DragDropTargetEvent>(OnDragDropTarget);
+
+        SubscribeLocalEvent<DoAfterComponent, EntityTerminatingEvent>(OnClimberTerminating);
     }
 
     private void OnInteractHand(Entity<ZLevelLadderComponent> ent, ref InteractHandEvent args)
@@ -198,7 +206,7 @@ public abstract class SharedZLevelLadderSystem : EntitySystem
             return false;
 
         var worldPos = _transform.GetWorldPosition(ladder);
-        if (!_mapManager.TryFindGridAt(targetMapUid, worldPos, out var destGridUid, out var destGrid))
+        if (!_map.TryFindGridAt(targetMapUid, worldPos, out var destGridUid, out var destGrid))
         {
             if (TryComp<MapGridComponent>(targetMapUid, out destGrid))
                 destGridUid = targetMapUid;
@@ -378,9 +386,17 @@ public abstract class SharedZLevelLadderSystem : EntitySystem
         if (!_doAfter.TryStartDoAfter(doAfterArgs, out var doAfterId))
             return;
 
+        if (ent.Comp.LastDoAfterEnt is { } prev &&
+            _climberLadders.TryGetValue(prev, out var prevLadder) &&
+            prevLadder == ent.Owner)
+        {
+            _climberLadders.Remove(prev);
+        }
+
         ent.Comp.LastDoAfterEnt = doAfterId.Value.Uid;
         ent.Comp.LastDoAfterId = doAfterId.Value.Index;
         ent.Comp.LastDoAfterTime = time;
+        _climberLadders[doAfterId.Value.Uid] = ent.Owner;
         Dirty(ent);
 
         if (delay > TimeSpan.Zero && _net.IsServer)
@@ -395,6 +411,17 @@ public abstract class SharedZLevelLadderSystem : EntitySystem
     private void OnDoAfter(Entity<ZLevelLadderComponent> ent, ref ZLevelLadderDoAfterEvent args)
     {
         var user = args.User;
+
+        if (ent.Comp.LastDoAfterEnt == args.DoAfter.Id.Uid &&
+            ent.Comp.LastDoAfterId == args.DoAfter.Id.Index)
+        {
+            ent.Comp.LastDoAfterEnt = null;
+            ent.Comp.LastDoAfterId = null;
+            Dirty(ent);
+
+            if (_climberLadders.TryGetValue(args.DoAfter.Id.Uid, out var tracked) && tracked == ent.Owner)
+                _climberLadders.Remove(args.DoAfter.Id.Uid);
+        }
 
         if (args.Cancelled || args.Handled)
             return;
@@ -586,10 +613,6 @@ public abstract class SharedZLevelLadderSystem : EntitySystem
                 }
             }
         }
-
-        ent.Comp.LastDoAfterEnt = null;
-        ent.Comp.LastDoAfterId = null;
-        Dirty(ent);
     }
 
     private void ThrowItemThroughLadder(Entity<ZLevelLadderComponent> ent, EntityUid user, EntityUid item, bool up)
@@ -768,5 +791,40 @@ public abstract class SharedZLevelLadderSystem : EntitySystem
 
         RemCompDeferred<ZLevelTransitioningComponent>(dragged);
         return moved;
+    }
+
+    private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)
+    {
+        _climberLadders.Clear();
+    }
+
+    private void OnLadderShutdown(Entity<ZLevelLadderComponent> ent, ref ComponentShutdown args)
+    {
+        if (ent.Comp.LastDoAfterEnt is { } climber &&
+            _climberLadders.TryGetValue(climber, out var tracked) &&
+            tracked == ent.Owner)
+        {
+            _climberLadders.Remove(climber);
+        }
+    }
+
+    private void OnClimberTerminating(Entity<DoAfterComponent> ent, ref EntityTerminatingEvent args)
+    {
+        if (!_net.IsServer)
+            return;
+
+        _ladder.CleanupClimber(ent.Owner);
+
+        if (!_climberLadders.Remove(ent.Owner, out var ladder) ||
+            !TryComp(ladder, out ZLevelLadderComponent? comp) ||
+            comp.LastDoAfterEnt != ent.Owner)
+        {
+            return;
+        }
+
+        comp.LastDoAfterEnt = null;
+        comp.LastDoAfterId = null;
+        if (!TerminatingOrDeleted(ladder))
+            Dirty(ladder, comp);
     }
 }

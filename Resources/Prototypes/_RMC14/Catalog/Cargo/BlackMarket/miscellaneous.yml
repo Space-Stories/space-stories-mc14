@@ -11,6 +11,8 @@
         blackMarket: true
         blackMarketCost: 45
         blackMarketHeat: 7
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCrateBlackMarketMiscSecuredWildlife
         icon:
           entity: RMCCrateBlackMarketMiscSecuredWildlife
@@ -20,7 +22,55 @@
         blackMarket: true
         blackMarketCost: 50
         blackMarketHeat: -10
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
         crate: RMCPottedPlantRandomUnanchored
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 35
+        blackMarketHeat: 6
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCPinpointerUniversal
+        name: rmc-requisitions-black-market-universal-pinpointer
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 15
+        blackMarketHeat: -2
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCPlayingCardDeck
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 10
+        blackMarketHeat: 0
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: CMPlushieBarricade
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 30
+        blackMarketHeat: 0
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCFlashlightLantern
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 30
+        blackMarketHeat: 3
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCBinocularsCiv
 
       # TODO RMC14: Port cargo tug behavior before enabling this Miscellaneous entry.
       # TODO RMC14: Cargo Tug Crate, cost 50, heat 0.
@@ -28,6 +78,8 @@
         blackMarket: true
         blackMarketCost: 40
         blackMarketHeat: 25
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
         crate: RMCCrateBlackMarketCLF
         icon:
           entity: RMCCrateBlackMarketCLF

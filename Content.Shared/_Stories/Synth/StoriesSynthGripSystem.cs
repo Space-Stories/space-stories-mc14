@@ -1,19 +1,12 @@
-using Content.Shared._RMC14.Mobs;
 using Content.Shared._RMC14.Synth;
 using Content.Shared.ActionBlocker;
-using Content.Shared.Actions;
-using Content.Shared.Actions.Components;
-using Content.Shared.Actions.Events;
 using Content.Shared.Buckle.Components;
-using Content.Shared.Hands;
-using Content.Shared.Interaction.Events;
+using Content.Shared.DoAfter;
 using Content.Shared.Inventory.Events;
-using Content.Shared.Item;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Movement.Pulling.Systems;
-using Content.Shared.Throwing;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Stories.Synth;
@@ -21,8 +14,11 @@ namespace Content.Shared._Stories.Synth;
 public sealed class StoriesSynthGripSystem : EntitySystem
 {
     [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
+    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private readonly PullingSystem _pulling = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+
+    private static readonly TimeSpan BreakoutDuration = TimeSpan.FromSeconds(1.5);
 
     public override void Initialize()
     {
@@ -33,19 +29,11 @@ public sealed class StoriesSynthGripSystem : EntitySystem
         SubscribeLocalEvent<STSynthGrippedComponent, ComponentRemove>(OnGrippedRemove);
         SubscribeLocalEvent<STSynthGrippedComponent, UpdateCanMoveEvent>(OnGrippedCanMove);
         SubscribeLocalEvent<STSynthGrippedComponent, StopBeingPulledAlertEvent>(OnGrippedStopBeingPulledAlert, before: [typeof(PullingSystem)]);
+        SubscribeLocalEvent<STSynthGrippedComponent, MoveInputEvent>(OnGrippedMoveInput);
+        SubscribeLocalEvent<STSynthGrippedComponent, STSynthGripBreakoutDoAfterEvent>(OnGrippedBreakoutDoAfter);
         SubscribeLocalEvent<STSynthGrippedComponent, BuckleAttemptEvent>(OnGrippedBuckleAttempt);
-
-        SubscribeLocalEvent<STSynthGrippedComponent, InteractionAttemptEvent>(OnGrippedInteractAttempt);
-        SubscribeLocalEvent<STSynthGrippedComponent, ChangeDirectionAttemptEvent>(OnGrippedAttempt);
-        SubscribeLocalEvent<STSynthGrippedComponent, UseAttemptEvent>(OnGrippedAttempt);
-        SubscribeLocalEvent<STSynthGrippedComponent, ThrowAttemptEvent>(OnGrippedAttempt);
-        SubscribeLocalEvent<STSynthGrippedComponent, DropAttemptEvent>(OnGrippedAttempt);
-        SubscribeLocalEvent<STSynthGrippedComponent, AttackAttemptEvent>(OnGrippedAttempt);
-        SubscribeLocalEvent<STSynthGrippedComponent, PickupAttemptEvent>(OnGrippedAttempt);
         SubscribeLocalEvent<STSynthGrippedComponent, IsEquippingAttemptEvent>(OnGrippedEquipAttempt);
         SubscribeLocalEvent<STSynthGrippedComponent, IsUnequippingAttemptEvent>(OnGrippedUnequipAttempt);
-
-        SubscribeLocalEvent<ActionComponent, ActionAttemptEvent>(OnActionAttempt);
     }
 
     private void OnSynthPullStarted(Entity<SynthComponent> ent, ref PullStartedMessage args)
@@ -87,6 +75,43 @@ public sealed class StoriesSynthGripSystem : EntitySystem
 
     private void OnGrippedStopBeingPulledAlert(Entity<STSynthGrippedComponent> ent, ref StopBeingPulledAlertEvent args)
     {
+        if (!IsGripped(ent))
+            return;
+
+        StartBreakoutDoAfter(ent);
+        args.Handled = true;
+    }
+
+    private void OnGrippedMoveInput(Entity<STSynthGrippedComponent> ent, ref MoveInputEvent args)
+    {
+        if (!args.HasDirectionalMovement || !IsGripped(ent))
+            return;
+
+        StartBreakoutDoAfter(ent);
+    }
+
+    private void StartBreakoutDoAfter(Entity<STSynthGrippedComponent> ent)
+    {
+        var ev = new STSynthGripBreakoutDoAfterEvent();
+        var doAfter = new DoAfterArgs(EntityManager, ent, BreakoutDuration, ev, ent)
+        {
+            BreakOnMove = false,
+            BreakOnDamage = false,
+            NeedHand = false,
+            DuplicateCondition = DuplicateConditions.SameEvent,
+        };
+        _doAfter.TryStartDoAfter(doAfter);
+    }
+
+    private void OnGrippedBreakoutDoAfter(Entity<STSynthGrippedComponent> ent, ref STSynthGripBreakoutDoAfterEvent args)
+    {
+        if (args.Cancelled || args.Handled)
+            return;
+
+        if (!TryComp(ent, out PullableComponent? pullable) || pullable.Puller == null)
+            return;
+
+        _pulling.TryStopPull(ent, pullable);
         args.Handled = true;
     }
 
@@ -109,18 +134,6 @@ public sealed class StoriesSynthGripSystem : EntitySystem
         return TryComp(ent, out PullableComponent? pullable) && pullable.Puller != null;
     }
 
-    private void OnGrippedInteractAttempt(Entity<STSynthGrippedComponent> ent, ref InteractionAttemptEvent args)
-    {
-        if (IsGripped(ent))
-            args.Cancelled = true;
-    }
-
-    private void OnGrippedAttempt<T>(Entity<STSynthGrippedComponent> ent, ref T args) where T : CancellableEntityEventArgs
-    {
-        if (IsGripped(ent))
-            args.Cancel();
-    }
-
     private void OnGrippedEquipAttempt(Entity<STSynthGrippedComponent> ent, ref IsEquippingAttemptEvent args)
     {
         if (args.Equipee == ent.Owner && IsGripped(ent))
@@ -131,17 +144,5 @@ public sealed class StoriesSynthGripSystem : EntitySystem
     {
         if (args.Unequipee == ent.Owner && IsGripped(ent))
             args.Cancel();
-    }
-
-    private void OnActionAttempt(Entity<ActionComponent> ent, ref ActionAttemptEvent args)
-    {
-        if (args.Cancelled)
-            return;
-
-        if (_actions.GetEvent(ent) is CMGhostActionEvent)
-            return;
-
-        if (TryComp(args.User, out STSynthGrippedComponent? gripped) && IsGripped((args.User, gripped)))
-            args.Cancelled = true;
     }
 }

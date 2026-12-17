@@ -6,6 +6,8 @@
       layers:
         - map: ["base"]
           state: dynamic_4
+    - type: TileFire
+      id: STTileFireDynamic
     - type: GenericVisualizer
       visuals:
         enum.TileFireLayers.Base:
@@ -19,4 +21,6 @@
   parent: STTileFireDynamic
   id: STTileFireDynamicPenetrating
   components:
+    - type: TileFire
+      id: STTileFireDynamicPenetrating
     - type: RMCFireImmunityBypass

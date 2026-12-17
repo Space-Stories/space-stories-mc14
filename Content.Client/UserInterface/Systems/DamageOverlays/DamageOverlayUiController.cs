@@ -1,3 +1,5 @@
+using Content.Client._Stories.GhostSpectate;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs;
@@ -14,12 +16,13 @@ using Robust.Shared.Player;
 namespace Content.Client.UserInterface.Systems.DamageOverlays;
 
 [UsedImplicitly]
-public sealed class DamageOverlayUiController : UIController
+public sealed partial class DamageOverlayUiController : UIController
 {
-    [Dependency] private readonly IOverlayManager _overlayManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] private IOverlayManager _overlayManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
 
     [UISystemDependency] private readonly MobThresholdSystem _mobThresholdSystem = default!;
+    [UISystemDependency] private readonly GhostSpectateSystem? _ghostSpectate; // Stories-GhostSpectate
     private Overlays.DamageOverlay _overlay = default!;
 
     public override void Initialize()
@@ -29,7 +32,28 @@ public sealed class DamageOverlayUiController : UIController
         SubscribeLocalEvent<LocalPlayerDetachedEvent>(OnPlayerDetached);
         SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<MobThresholdChecked>(OnThresholdCheck);
+        // Stories-GhostSpectate-Start
+        SubscribeLocalEvent<ViewedEntityChangedEvent>(OnViewedEntityChanged);
+        // Stories-GhostSpectate-End
     }
+
+    // Stories-GhostSpectate-Start
+    private void OnViewedEntityChanged(ref ViewedEntityChangedEvent args)
+    {
+        ClearOverlay();
+        if (args.NewEntity is not { } newEnt || !EntityManager.TryGetComponent<MobStateComponent>(newEnt, out var mobState))
+        {
+            _overlayManager.RemoveOverlay(_overlay);
+            return;
+        }
+
+        if (mobState.CurrentState != MobState.Dead)
+            UpdateOverlays(newEnt, mobState);
+
+        if (!_overlayManager.HasOverlay<Overlays.DamageOverlay>())
+            _overlayManager.AddOverlay(_overlay);
+    }
+    // Stories-GhostSpectate-End
 
     private void OnPlayerAttach(LocalPlayerAttachedEvent args)
     {
@@ -49,7 +73,9 @@ public sealed class DamageOverlayUiController : UIController
 
     private void OnMobStateChanged(MobStateChangedEvent args)
     {
-        if (args.Target != _playerManager.LocalEntity)
+        // Stories-GhostSpectate-Start
+        if (args.Target != (_ghostSpectate?.GetViewedEntity(_playerManager.LocalEntity) ?? _playerManager.LocalEntity))
+        // Stories-GhostSpectate-End
             return;
 
         UpdateOverlays(args.Target, args.Component);
@@ -57,8 +83,9 @@ public sealed class DamageOverlayUiController : UIController
 
     private void OnThresholdCheck(ref MobThresholdChecked args)
     {
-
-        if (args.Target != _playerManager.LocalEntity)
+        // Stories-GhostSpectate-Start
+        if (args.Target != (_ghostSpectate?.GetViewedEntity(_playerManager.LocalEntity) ?? _playerManager.LocalEntity))
+        // Stories-GhostSpectate-End
             return;
         UpdateOverlays(args.Target, args.MobState, args.Damageable, args.Threshold);
     }

@@ -1,5 +1,6 @@
 using Content.Server.Stack;
 using Content.Shared._RMC14.Dropship.Weapon;
+using Content.Shared._RMC14.Light;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
@@ -14,6 +15,7 @@ using Content.Shared.Stacks;
 using Content.Shared.Tag;
 using Content.Shared.Toggleable;
 using Content.Shared.Verbs;
+using Content.Shared.Weapons.Ranged.Components;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
@@ -26,18 +28,19 @@ using Robust.Shared.Utility;
 namespace Content.Server.Light.EntitySystems
 {
     [UsedImplicitly]
-    public sealed class ExpendableLightSystem : SharedExpendableLightSystem
+    public sealed partial class ExpendableLightSystem : SharedExpendableLightSystem
     {
-        [Dependency] private readonly SharedItemSystem _item = default!;
-        [Dependency] private readonly ClothingSystem _clothing = default!;
-        [Dependency] private readonly TagSystem _tagSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-        [Dependency] private readonly StackSystem _stackSystem = default!;
-        [Dependency] private readonly NameModifierSystem _nameModifier = default!;
+        [Dependency] private SharedItemSystem _item = default!;
+        [Dependency] private ClothingSystem _clothing = default!;
+        [Dependency] private TagSystem _tagSystem = default!;
+        [Dependency] private SharedAudioSystem _audio = default!;
+        [Dependency] private SharedAppearanceSystem _appearance = default!;
+        [Dependency] private StackSystem _stackSystem = default!;
+        [Dependency] private NameModifierSystem _nameModifier = default!;
 
         // RMC14
-        [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+        [Dependency] private SharedPhysicsSystem _physics = default!;
+        [Dependency] private RMCExpendableLightSystem _rmcExpendableLight = default!;
 
         private static readonly ProtoId<TagPrototype> TrashTag = "Trash";
 
@@ -57,8 +60,8 @@ namespace Content.Server.Light.EntitySystems
 
         public override void Update(float frameTime)
         {
-            var query = EntityQueryEnumerator<ExpendableLightComponent>();
-            while (query.MoveNext(out var uid, out var light))
+            var query = EntityQueryEnumerator<RMCActiveExpendableLightComponent, ExpendableLightComponent>();
+            while (query.MoveNext(out var uid, out _, out var light))
             {
                 UpdateLight((uid, light), frameTime);
             }
@@ -79,6 +82,7 @@ namespace Content.Server.Light.EntitySystems
                 {
                     case ExpendableLightState.Lit:
                         component.CurrentState = ExpendableLightState.PhaseOne; //RMC14
+                        _rmcExpendableLight.OnChange(ent); // RMC14
                         component.StateExpiryTime = (float)component.PhaseOneDuration.TotalSeconds; // RMC14
 
                         if (component.PhaseOneDuration.TotalSeconds != 0f)
@@ -89,6 +93,7 @@ namespace Content.Server.Light.EntitySystems
                     //RMC14
                     case ExpendableLightState.PhaseOne:
                         component.CurrentState = ExpendableLightState.PhaseTwo;
+                        _rmcExpendableLight.OnChange(ent); // RMC14
                         component.StateExpiryTime = (float)component.PhaseTwoDuration.TotalSeconds;
 
                         if (component.PhaseTwoDuration.TotalSeconds != 0f)
@@ -98,6 +103,7 @@ namespace Content.Server.Light.EntitySystems
                     //RMC14
                     case ExpendableLightState.PhaseTwo:
                         component.CurrentState = ExpendableLightState.PhaseThree;
+                        _rmcExpendableLight.OnChange(ent); // RMC14
                         component.StateExpiryTime = (float)component.PhaseThreeDuration.TotalSeconds;
 
                         if (component.PhaseThreeDuration.TotalSeconds != 0f)
@@ -106,6 +112,7 @@ namespace Content.Server.Light.EntitySystems
                     //RMC14
                     case ExpendableLightState.PhaseThree:
                         component.CurrentState = ExpendableLightState.PhaseFour;
+                        _rmcExpendableLight.OnChange(ent); // RMC14
                         component.StateExpiryTime = (float)component.PhaseFourDuration.TotalSeconds;
 
                         if (component.PhaseFourDuration.TotalSeconds != 0f)
@@ -114,6 +121,7 @@ namespace Content.Server.Light.EntitySystems
                     //RMC14
                     case ExpendableLightState.PhaseFour:
                         component.CurrentState = ExpendableLightState.PhaseFive;
+                        _rmcExpendableLight.OnChange(ent); // RMC14
                         component.StateExpiryTime = (float)component.PhaseFiveDuration.TotalSeconds;
 
                         if (component.PhaseFiveDuration.TotalSeconds != 0f)
@@ -123,6 +131,7 @@ namespace Content.Server.Light.EntitySystems
                     //RMC14
                     case ExpendableLightState.PhaseFive:
                         component.CurrentState = ExpendableLightState.Fading;
+                        _rmcExpendableLight.OnChange(ent); // RMC14
                         component.StateExpiryTime = (float)component.FadeOutDuration.TotalSeconds;
 
                         UpdateVisualizer(ent);
@@ -131,6 +140,7 @@ namespace Content.Server.Light.EntitySystems
                     default:
                     case ExpendableLightState.Fading:
                         component.CurrentState = ExpendableLightState.Dead;
+                        _rmcExpendableLight.OnChange(ent); // RMC14
                         _nameModifier.RefreshNameModifiers(ent.Owner);
 
                         _tagSystem.AddTag(ent, TrashTag);
@@ -180,6 +190,7 @@ namespace Content.Server.Light.EntitySystems
                 RaiseLocalEvent(ent, ref ignite);
 
                 component.CurrentState = ExpendableLightState.Lit;
+                _rmcExpendableLight.OnChange(ent);
 
                 // RMC14
                 Dirty(ent);
@@ -207,6 +218,8 @@ namespace Content.Server.Light.EntitySystems
             if (component.CurrentState is ExpendableLightState.Dead)
             {
                 component.CurrentState = ExpendableLightState.BrandNew;
+                _rmcExpendableLight.OnChange((uid, component)); // RMC14
+
                 component.StateExpiryTime = (float)component.RefuelMaterialTime.TotalSeconds;
 
                 _nameModifier.RefreshNameModifiers(uid);
@@ -267,6 +280,13 @@ namespace Content.Server.Light.EntitySystems
 
                 case ExpendableLightState.Dead:
                     _appearance.SetData(ent, ExpendableLightVisuals.Behavior, string.Empty, appearance);
+                    // RMC14
+                    if (TryComp<CartridgeAmmoComponent>(ent, out var cartridge))
+                    {
+                        cartridge.Spent = true;
+                        Dirty(ent,cartridge);
+                    }
+                    // RMC14
                     var ignite = new IgnitionEvent(false);
                     RaiseLocalEvent(ent, ref ignite);
                     break;
@@ -306,6 +326,7 @@ namespace Content.Server.Light.EntitySystems
             }
 
             component.CurrentState = ExpendableLightState.BrandNew;
+            _rmcExpendableLight.OnChange((uid, component)); // RMC14
             component.StateExpiryTime = (float)component.GlowDuration.TotalSeconds;
 
 			// RMC14

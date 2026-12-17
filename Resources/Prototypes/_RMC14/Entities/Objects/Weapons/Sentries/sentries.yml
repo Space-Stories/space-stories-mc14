@@ -9,6 +9,11 @@
   - type: DeviceNetwork
   - type: DeviceLinkSink
     ports: [ SentryControl ]
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-sentry
+    whitelist:
+      components:
+      - Xeno
 
 - type: htnCompound
   id: RMCSentryCompound
@@ -116,12 +121,17 @@
   - type: Item
     size: Normal
   - type: RMCDeployableEquipment
+    # Stories-SentryExclusion-Start
     placementRestrictions:
-    - radius: 0
+    - radius: 5
       blacklist:
         components:
         - WeaponMount
+    - radius: 2
+      blacklist:
+        components:
         - RMCDeployableEquipment
+    # Stories-SentryExclusion-End
 
 - type: Tag
   id: RMCSentry
@@ -288,6 +298,11 @@
   - type: RMCWeaponAccuracy
     accuracyMultiplier: 4
     accuracyMultiplierUnwielded: 4
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-sniper-sentry
+    whitelist:
+      components:
+      - Xeno
   - type: RMCDeployableEquipment
     deployDelay: 2
 
@@ -399,6 +414,11 @@
   - type: RMCWeaponAccuracy
     accuracyMultiplier: 2
     accuracyMultiplierUnwielded: 2
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-shotgun-sentry
+    whitelist:
+      components:
+      - Xeno
   - type: RMCDeployableEquipment
     undeployDelay: 1.5
 
@@ -498,6 +518,11 @@
     upgrades: null
     startingMagazine: RMCMagazineSentryFire
     magazineTag: RMCMagazineSentryFire
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-fire-sentry
+    whitelist:
+      components:
+      - Xeno
   - type: RMCDeployableEquipment
     deployDelay: 0.75
     undeployDelay: 0.75
@@ -535,6 +560,11 @@
     upgrades: ["RMCSentryMiniFire", "RMCSentrySniperFire"]
     startingMagazine: RMCMagazineSentryFireBlue
     magazineTag: RMCMagazineSentryFireBlue
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-fire-sentry
+    whitelist:
+      components:
+      - Xeno
 
 - type: entity
   parent: RMCSentry
@@ -595,6 +625,11 @@
   - type: RMCWeaponAccuracy
     accuracyMultiplier: 4
     accuracyMultiplierUnwielded: 4
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-fire-sentry
+    whitelist:
+      components:
+      - Xeno
   - type: RMCDeployableEquipment
     deployDelay: 2
 

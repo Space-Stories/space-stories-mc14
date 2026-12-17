@@ -21,6 +21,9 @@
       time: 50 # seconds
       dps: 7.2
       expendableLightDps: 2.5
+    deferBlacklist:
+      components:
+      - MobState
 
 - type: entity
   parent: CMGuidebookActionXenoBase
@@ -36,16 +39,7 @@
   name: Weak Corrosive Acid (75)  # TODO RMC14 proper plasma costs
   description: Melts down a structure or item over time.
   components:
-  - type: Action
-    itemIconStyle: NoItem
-    icon:
-      sprite: _Stories/Actions/xeno_actions.rsi
-      state: corrosive_acid
-    checkCanInteract: false
-  - type: TargetAction
-    repeat: true
   - type: EntityTargetAction
-    toggleOutline: false
     event: !type:XenoCorrosiveAcidEvent
       acidId: XenoAcidWeak
       strength: Weak
@@ -60,16 +54,7 @@
   name: Strong Corrosive Acid (125)  # TODO RMC14 proper plasma costs
   description: Melts down a structure or item over time.
   components:
-  - type: Action
-    itemIconStyle: NoItem
-    icon:
-      sprite: _Stories/Actions/xeno_actions.rsi
-      state: corrosive_acid
-    checkCanInteract: false
-  - type: TargetAction
-    repeat: true
   - type: EntityTargetAction
-    toggleOutline: false
     event: !type:XenoCorrosiveAcidEvent
       acidId: XenoAcidStrong
       strength: Strong
@@ -84,16 +69,7 @@
   name: Strong Corrosive Acid (100 acid)
   description: Melts down barricades or items over time. You cannot melt structures.
   components:
-  - type: Action
-    itemIconStyle: NoItem
-    icon:
-      sprite: _Stories/Actions/xeno_actions.rsi
-      state: corrosive_acid
-    checkCanInteract: false
-  - type: TargetAction
-    repeat: true
   - type: EntityTargetAction
-    toggleOutline: false
     event: !type:XenoCorrosiveAcidEvent
       acidId: XenoAcidStrong
       strength: Strong
@@ -144,6 +120,8 @@
   - type: RMCDazeableAction
   - type: ActionInRangeUnobstructed
     range: 2.5
+  - type: ActionTargetHiveAlly
+    defer: true
 
 - type: entity
   id: ActionXenoTailSlam
@@ -175,8 +153,14 @@
   components:
   - type: Action
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: tail_attack_acid
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: tail_attack
+
+- type: entity
+  parent: ActionXenoTailStabCorrosive
+  id: ActionXenoTailStabDespoiler
+  name: Finishing Tail Stab
+  description: Strikes the targeted enemy or barricade. The cooldown is faster if you miss. You deal extra armor-piercing damage to targets covered in acid. The stronger the acid the more damage and armor-piercing.
 
 - type: entity
   parent: CMGuidebookActionXenoBase
@@ -184,8 +168,8 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: Sprite
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: tail_attack_acid
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: tail_attack
 
 - type: entity
   id: ActionXenoTailStabLance
@@ -397,10 +381,17 @@
     repeat: true
     range: 15
     checkCanAccess: false
+  # Stories-SpitTargeting-Start
   - type: EntityTargetAction
+    whitelist:
+      components:
+      - MobState
   - type: WorldTargetAction
     event: !type:XenoSlowingSpitActionEvent
   - type: ActionBlockIfResting
+  - type: ActionTargetHiveAlly
+    skip: true
+  # Stories-SpitTargeting-End
 
 - type: entity
   id: ActionXenoParatoxinSpit
@@ -409,6 +400,9 @@
   description: Launches a damageless projectile that goes over allies and will slow the first enemy that it hits, then paralyze them if they have no armor. It'll also drain helpful substances from their body and apply 5 paratoxin stacks. [color=yellow]Paratoxin stacks do oxygen damage over time, and max out at 30 stacks.[/color]
   components:
   - type: Action
+    icon:
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: neurotoxin_spit
     useDelay: 1
 
 - type: entity
@@ -417,8 +411,8 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: Sprite
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: xeno_spit_neuro
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: neurotoxin_spit
 
 - type: entity
   id: ActionXenoScatteredSpit
@@ -436,10 +430,17 @@
     repeat: true
     range: 15
     checkCanAccess: false
+  # Stories-SpitTargeting-Start
   - type: EntityTargetAction
+    whitelist:
+      components:
+      - MobState
   - type: WorldTargetAction
     event: !type:XenoScatteredSpitActionEvent
   - type: ActionBlockIfResting
+  - type: ActionTargetHiveAlly
+    skip: true
+  # Stories-SpitTargeting-End
 
 - type: entity
   parent: CMGuidebookActionXenoBase
@@ -465,11 +466,18 @@
     repeat: true
     range: 15
     checkCanAccess: false
+  # Stories-SpitTargeting-Start
   - type: EntityTargetAction
     targetCheckCanInteract: false
+    whitelist:
+      components:
+      - MobState
   - type: WorldTargetAction
     event: !type:XenoSpitActionEvent
   - type: ActionBlockIfResting
+  - type: ActionTargetHiveAlly
+    skip: true
+  # Stories-SpitTargeting-End
 
 - type: entity
   id: ActionXenoQueenSpitAcid
@@ -657,8 +665,8 @@
   - type: Action
     itemIconStyle: NoItem
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: lurker_inject_neuro
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: para_slash
     useDelay: 10
   - type: InstantAction
     event: !type:XenoParatoxinSlashActionEvent
@@ -707,8 +715,14 @@
     range: 15
     checkCanAccess: false
   - type: EntityTargetAction
+    priorityWhitelist:
+      components:
+      - Xeno
+      - Marine
   - type: WorldTargetAction
     event: !type:XenoBoneChipsActionEvent
+  - type: ActionTargetHiveAlly
+    defer: true
 
 - type: entity
   parent: CMGuidebookActionXenoBase
@@ -835,6 +849,12 @@
     range: 2
   - type: EntityTargetAction
     event: !type:XenoGutActionEvent
+    whitelist:
+      components:
+      - Body
+    blacklist:
+      components:
+      - Xeno
 
 - type: entity
   id: ActionXenoStomp
@@ -889,7 +909,7 @@
       state: ready_charge
     useDelay: 14
   - type: TargetAction
-    range: 7
+    range: 15
     checkCanAccess: false
   - type: WorldTargetAction
     event: !type:XenoChargeActionEvent
@@ -1177,6 +1197,7 @@
     ids:
     - ActionXenoCleaveFling
     cooldown: 12
+  - type: XenoOffensiveAction
 
 - type: entity
   parent: CMGuidebookActionXenoBase
@@ -1210,6 +1231,7 @@
     ids:
     - ActionXenoCleaveRoot
     cooldown: 12
+  - type: XenoOffensiveAction
 
 - type: entity
   parent: CMGuidebookActionXenoBase
@@ -1338,6 +1360,8 @@
   - type: WorldTargetAction
     event: !type:XenoTailSeizeActionEvent
   - type: ActionBlockIfResting
+  - type: ActionTargetHiveAlly
+    defer: true
 
 - type: entity
   parent: CMGuidebookActionXenoBase
@@ -1779,8 +1803,8 @@
   - type: Action
     itemIconStyle: NoItem
     icon:
-      sprite: _RMC14/Actions/xeno_actions.rsi
-      state: headbite
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: draining_bite
     useDelay: 12
   - type: TargetAction
     range: 1.5
@@ -1788,3 +1812,111 @@
   - type: EntityTargetAction
     event: !type:XenoDrainingBiteActionEvent
   - type: XenoOffensiveAction
+
+- type: entity
+  id: ActionXenoSpitDissolverCorrosive
+  parent: ActionXenoSpit
+  name: Corrosive Spit (45)
+  description: Launches a strong projectile after a 0.6s that pierces through one enemy or ally and covers them with acid. You can change targets during the windup. Loses damage for each mob pierced, and hits downed targets even when not aimed. At 4 stored acid, pierces though an additional mob, loses less damage per pierce, and extra armor piercing. At 5 stored acid, pierces though another additional mob, loses much less damage per pierce, and even more armor piercing.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon:
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: shift_spit_xeno_acid_normal
+  - type: TargetAction
+  - type: EntityTargetAction
+  - type: WorldTargetAction
+    event: !type:XenoDissolverBombardActionEvent
+      spitTypePerChargeLevel: [XenoChargedSpitProjectileDissolverCorrosive, XenoChargedSpitProjectileDissolverCorrosive, XenoChargedSpitProjectileDissolverCorrosive, XenoChargedSpitProjectileDissolverCorrosive, XenoChargedSpitProjectileDissolverCorrosiveTwoCharge, XenoChargedSpitProjectileDissolverCorrosiveThreeCharge]
+
+- type: entity
+  id: ActionXenoSpitDissolverAcidBlob
+  parent: ActionXenoSpit
+  name: Acid Blob (65)
+  description: Launches a projectile after a 0.8s windup that explodes forward into smaller projectiles on reaching its target or on collision. You can change targets during the windup. Strengthens weak acid on enemies and stuns them.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon:
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: acid_glob
+  - type: TargetAction
+  - type: EntityTargetAction
+  - type: WorldTargetAction
+    event: !type:XenoDissolverBombardActionEvent
+      baseSpit: XenoSpitProjectileDissolverAcidBlob
+      windup: 0.8
+      speed: 20
+      plasmaCost: 65
+      maxDistance: 6.206
+
+- type: entity
+  id: ActionXenoSpitDissolverEnzymaticBreath
+  parent: ActionXenoSpit
+  name: Enzymatic Breath (55)
+  description: Launches 5 weak projectiles after a 1s windup that cover enemies with acid and slows them down, or roots if they are already slow. You can change targets during the windup. Windup is reduced by 0.1s per stored acid.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon:
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: breath
+  - type: TargetAction
+  - type: EntityTargetAction
+  - type: WorldTargetAction
+    event: !type:XenoDissolverBombardActionEvent
+      baseSpit: XenoChargedSpitProjectileDissolverEnzymatic
+      windup: 1
+      extraProjectiles: 4
+      scatter: 60
+      windupReductionPerStack: 0.1
+      plasmaCost: 55
+
+- type: entity
+  parent: ActionXenoBase
+  id: RMCActionXenoDespoilerAcidBarrage
+  name: Acid Barrage (100)
+  description: Activate and hold to charge up spit, then release to fire in the direction aimed. The longer you hold, the more projectiles spat. Your spit leaves behind lingering acid puddles, and if they hit a target, covers them in acid. Being empowered adds even more projectiles to the volley. You can move while charging. [color=red]This cannot hit anyone within a 3.5 tile range![/color]
+  components:
+  - type: Action
+    icon:
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: volley
+  - type: InstantAction
+    event: !type:XenoDespoilerAcidBarrageActionEvent
+  - type: XenoActionPlasma
+    cost: 100
+
+- type: entity
+  parent: ActionXenoLeap
+  id: RMCActionXenoDespoilerCausticEmbrace
+  name: Caustic Embrace (100)
+  description: Leap toward a destination with an acid splash around you that can leave lingering acid puddles when unempowered. Empowered instead lets you strike a chosen target up to 5 tiles away for high damage and covering them in strong, armor-weakening acid.
+  components:
+  - type: Action
+    icon:
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: embrace
+    useDelay: 12
+  - type: TargetAction
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:XenoLeapActionEvent
+
+- type: entity
+  parent: ActionXenoBase
+  id: RMCActionXenoDespoilerOozingWounds
+  name: Oozing Wounds (100)
+  description: Creates a ring of acid spray around you that covers foes in acid, and has a chance of leaving behind lingering acid puddles. The radius grows when you're under 70% health, and even more under 30%. The empowered version stuns and covers foes in a stronger acid.
+  components:
+  - type: Action
+    icon:
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: oozing_wounds
+    useDelay: 25
+  - type: InstantAction
+    event: !type:XenoDespoilerOozingWoundsActionEvent
+  - type: XenoActionPlasma
+    cost: 100
+

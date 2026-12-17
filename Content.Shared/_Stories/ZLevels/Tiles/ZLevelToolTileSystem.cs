@@ -162,7 +162,7 @@ public sealed partial class ZLevelToolTileSystem : EntitySystem
     private void DropItemOnLevelBelow(EntityUid gridUid, Vector2i tile, ContentTileDefinition tileDef)
     {
         var itemProto = tileDef.ItemDropPrototypeName;
-        if (itemProto == null)
+        if (itemProto == default)
             return;
         if (Transform(gridUid).MapUid is not { } mapUid ||
             !_zLevel.TryMapDown((mapUid, null), out var belowMap) ||

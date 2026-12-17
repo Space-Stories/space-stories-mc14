@@ -56,6 +56,7 @@ public sealed partial class CMDistressSignalRuleSystem
         _mapSystem.InitializeMap((map, map));
 
         // Stories-ZLevels-Start
+        var zMaps = new List<EntityUid>();
         if (planet.Comp.MapsBelow.Count > 0 || planet.Comp.MapsAbove.Count > 0)
         {
             var planetNetwork = _zLevels.CreateMapNetwork();
@@ -64,17 +65,22 @@ public sealed partial class CMDistressSignalRuleSystem
                 { map.Owner, 0 }
             };
 
-            var depth = -planet.Comp.MapsBelow.Count;
+            var depth = -1;
             foreach (var mapBelow in planet.Comp.MapsBelow)
             {
                 if (_mapLoader.TryLoadMap(mapBelow, out var mapEnt, out _))
                 {
-                    _mapSystem.InitializeMap((mapEnt.Value.Owner, mapEnt.Value.Comp));
-                    EnsureComp<RMCPlanetComponent>(mapEnt.Value.Owner);
-                    EnsureComp<TacticalMapComponent>(mapEnt.Value.Owner);
-                    dict.Add(mapEnt.Value.Owner, depth);
+                    var zMap = mapEnt.Value.Owner;
+                    EnsureComp<RMCPlanetComponent>(zMap);
+                    EnsureComp<TacticalMapComponent>(zMap);
+                    if (planet.Comp.SmallHostVariants != null)
+                        EnsureComp<MapProportionalSpawnsComponent>(zMap).Prototypes = planet.Comp.SmallHostVariants;
+
+                    _mapSystem.InitializeMap((zMap, mapEnt.Value.Comp));
+                    dict.Add(zMap, depth);
+                    zMaps.Add(zMap);
                 }
-                depth++;
+                depth--;
             }
 
             depth = 1;
@@ -82,10 +88,15 @@ public sealed partial class CMDistressSignalRuleSystem
             {
                 if (_mapLoader.TryLoadMap(mapAbove, out var mapEnt, out _))
                 {
-                    _mapSystem.InitializeMap((mapEnt.Value.Owner, mapEnt.Value.Comp));
-                    EnsureComp<RMCPlanetComponent>(mapEnt.Value.Owner);
-                    EnsureComp<TacticalMapComponent>(mapEnt.Value.Owner);
-                    dict.Add(mapEnt.Value.Owner, depth);
+                    var zMap = mapEnt.Value.Owner;
+                    EnsureComp<RMCPlanetComponent>(zMap);
+                    EnsureComp<TacticalMapComponent>(zMap);
+                    if (planet.Comp.SmallHostVariants != null)
+                        EnsureComp<MapProportionalSpawnsComponent>(zMap).Prototypes = planet.Comp.SmallHostVariants;
+
+                    _mapSystem.InitializeMap((zMap, mapEnt.Value.Comp));
+                    dict.Add(zMap, depth);
+                    zMaps.Add(zMap);
                 }
                 depth++;
             }
@@ -133,6 +144,15 @@ public sealed partial class CMDistressSignalRuleSystem
             _mapInsert.ProcessMapInsert((uid, mapInsert));
         }
 
+        // Stories-Snowfall
+        _snowfall.GenerateSnowfall(planet, rule.Comp.XenoMap.Value);
+        // Stories-ZLevels-Start
+        foreach (var zMap in zMaps)
+        {
+            _snowfall.GenerateSnowfall(planet, zMap);
+        }
+        // Stories-ZLevels-End
+
         // TODO RMC14 this should be delayed by 3 minutes + 13 second warning for immersion
         if (_landingZoneMiasmaEnabled &&
             rule.Comp.LandingZoneGas is { } gas &&
@@ -144,7 +164,7 @@ public sealed partial class CMDistressSignalRuleSystem
                     area.LandingZone)
                 {
                     var coordinates = _mapSystem.ToCoordinates(rule.Comp.XenoMap.Value, indices);
-                    Spawn(gas, coordinates);
+                    SpawnAttachedTo(gas, coordinates);
                 }
             }
         }
@@ -160,6 +180,16 @@ public sealed partial class CMDistressSignalRuleSystem
         var rmcAmbientEffectComp = EnsureComp<RMCAmbientLightEffectsComponent>(xenoMap);
         var colorSequence = _rmcAmbientLight.ProcessPrototype(rmcAmbientEffectComp.Sunset);
         _rmcAmbientLight.SetColor((xenoMap, rmcAmbientComp), colorSequence, _sunsetDuration);
+
+        // Stories-ZLevels-Start
+        foreach (var zMap in zMaps)
+        {
+            var zAmbientComp = EnsureComp<RMCAmbientLightComponent>(zMap);
+            var zAmbientEffectComp = EnsureComp<RMCAmbientLightEffectsComponent>(zMap);
+            var zColorSequence = _rmcAmbientLight.ProcessPrototype(zAmbientEffectComp.Sunset);
+            _rmcAmbientLight.SetColor((zMap, zAmbientComp), zColorSequence, _sunsetDuration);
+        }
+        // Stories-ZLevels-End
 
         return true;
     }

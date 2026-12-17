@@ -24,7 +24,6 @@ public sealed partial class ScalingViewport
 {
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly IOverlayManager _overlayManager = default!;
     [Dependency] private readonly IPlacementManager _placement = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
@@ -180,7 +179,9 @@ public sealed partial class ScalingViewport
             ignoringEnt = localPlayer;
         }
 
-        foreach (var grid in _mapManager.FindGridsIntersecting(mapId, box))
+        var grids = new List<Entity<MapGridComponent>>();
+        _mapSystem!.FindGridsIntersecting(mapId, box, ref grids);
+        foreach (var grid in grids)
         {
             var gridUid = grid.Owner;
             var gp0 = _mapSystem.TileIndicesFor(gridUid, grid, new MapCoordinates(new Vector2(box.Left, box.Bottom), mapId));
@@ -298,7 +299,9 @@ public sealed partial class ScalingViewport
         // Also check if lower map has grids extending into the viewport where upper map has no solid tile (e.g. edge of station, balcony, overhang)
         if (_visibleOpenings.Count < 15 && hasMapBelow)
         {
-            foreach (var lowerGrid in _mapManager.FindGridsIntersecting(mapBelowId, box))
+            var lowerGrids = new List<Entity<MapGridComponent>>();
+            _mapSystem!.FindGridsIntersecting(mapBelowId, box, ref lowerGrids);
+            foreach (var lowerGrid in lowerGrids)
             {
                 var lowerGridUid = lowerGrid.Owner;
                 var lp0 = _mapSystem.TileIndicesFor(lowerGridUid, lowerGrid, new MapCoordinates(new Vector2(box.Left, box.Bottom), mapBelowId));
@@ -406,22 +409,41 @@ public sealed partial class ScalingViewport
             _cvarHooked = true;
         }
 
-        _xformQuery ??= _entityManager.GetEntityQuery<TransformComponent>();
-        _mapQuery ??= _entityManager.GetEntityQuery<MapComponent>();
-        _occluderQuery ??= _entityManager.GetEntityQuery<OccluderComponent>();
-        _zLevels ??= _entityManager.System<ClientZLevelsSystem>();
-        _mapSystem ??= _entityManager.System<SharedMapSystem>();
-        _transformSystem ??= _entityManager.System<SharedTransformSystem>();
-        _physics ??= _entityManager.System<SharedPhysicsSystem>();
-
-        var eyePos = _fallbackEye.Position;
-        if (!_mapManager.MapExists(eyePos.MapId))
+        if (!_entityManager.EntitySysManager.TryGetEntitySystem<ClientZLevelsSystem>(out var zLevels))
         {
             viewport.Render();
             return;
         }
 
-        var activeMapUid = _mapManager.GetMapEntityId(eyePos.MapId);
+        if (!ReferenceEquals(_zLevels, zLevels) ||
+            _mapSystem == null ||
+            _transformSystem == null ||
+            _physics == null ||
+            _xformQuery == null ||
+            _mapQuery == null ||
+            _occluderQuery == null)
+        {
+            _zLevels = zLevels;
+            _mapSystem = _entityManager.System<SharedMapSystem>();
+            _transformSystem = _entityManager.System<SharedTransformSystem>();
+            _physics = _entityManager.System<SharedPhysicsSystem>();
+            _xformQuery = _entityManager.GetEntityQuery<TransformComponent>();
+            _mapQuery = _entityManager.GetEntityQuery<MapComponent>();
+            _occluderQuery = _entityManager.GetEntityQuery<OccluderComponent>();
+            _cachedPlacementOverlay = null;
+            _placementOverlayResolved = false;
+            _cachePlayerMapUid = null;
+            InvalidateVisibilityCaches();
+        }
+
+        var eyePos = _fallbackEye.Position;
+        if (!_mapSystem.MapExists(eyePos.MapId))
+        {
+            viewport.Render();
+            return;
+        }
+
+        var activeMapUid = _mapSystem.GetMapOrInvalid(eyePos.MapId);
         if (!_zLevels.TryGetMapNetwork(activeMapUid, out _))
         {
             viewport.Render();
@@ -566,7 +588,7 @@ public sealed partial class ScalingViewport
                             _overlayManager.RemoveOverlay(placementOverlay);
                     }
 
-                    var zeye = GetOrUpdateZEye(lowestDepth, 0, lookUp);
+                    var zeye = GetOrUpdateZEye(lowestDepth, 0, lookUp, _fallbackEye);
                     zeye.Position = _fallbackEye!.Position;
                     zeye.DrawFov = _fallbackEye.DrawFov;
                     zeye.DrawLight = _fallbackEye.DrawLight;
@@ -586,7 +608,7 @@ public sealed partial class ScalingViewport
                     if (!_mapQuery.Value.TryComp(targetMap, out var mapComp))
                         continue;
 
-                    var zeye = GetOrUpdateZEye(lowestDepth, depth, lookUp);
+                    var zeye = GetOrUpdateZEye(lowestDepth, depth, lookUp, _fallbackEye);
                     zeye.Position = new MapCoordinates(_fallbackEye!.Position.Position, mapComp.MapId);
                     // For lower levels (depth < 0), do not draw FOV mask from player eye as player is on a different map.
                     // This allows lighting and tiles on the lower level to be visible through openings without being blacked out.
@@ -619,24 +641,26 @@ public sealed partial class ScalingViewport
         }
     }
 
-    private ZEye GetOrUpdateZEye(int lowest, int depth, int high)
+    private ZEye GetOrUpdateZEye(int lowest, int depth, int high, IEye? sourceEye)
     {
         if (_reusableZEye == null)
         {
-            _reusableZEye = new ZEye(lowest, depth, high);
+            _reusableZEye = new ZEye(lowest, depth, high, sourceEye);
             return _reusableZEye;
         }
 
         _reusableZEye.LowestDepth = lowest;
         _reusableZEye.Depth = depth;
         _reusableZEye.HighestDepth = high;
+        _reusableZEye.SourceEye = sourceEye;
         return _reusableZEye;
     }
 
-    public sealed partial class ZEye(int lowest, int depth, int high) : Robust.Shared.Graphics.Eye
+    public sealed partial class ZEye(int lowest, int depth, int high, IEye? sourceEye = null) : Robust.Shared.Graphics.Eye
     {
         public int LowestDepth = lowest;
         public int Depth = depth;
         public int HighestDepth = high;
+        public IEye? SourceEye = sourceEye;
     }
 }

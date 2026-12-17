@@ -6,12 +6,12 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client._RMC14.AlertLevel;
 
-public sealed class RMCAlertLevelDisplayVisualizerSystem : EntitySystem
+public sealed partial class RMCAlertLevelDisplayVisualizerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedGameTicker _ticker = default!;
-    [Dependency] private readonly RMCAlertLevelSystem _alertLevel = default!;
-    // Stories-ZLevels-Start
+    [Dependency] private RMCAlertLevelSystem _alertLevel = default!;
+    [Dependency] private SharedGameTicker _ticker = default!;
 
+    // Stories-ZLevels-Start
     private float _updateTimer;
     private const float UpdateInterval = 1.0f;
     private string? _lastTimeString;

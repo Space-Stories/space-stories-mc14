@@ -112,6 +112,23 @@
       types:
         Blunt: 40
   - type: RequireProjectileTarget
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-tesla-sentry
+    whitelist:
+      components:
+      - Xeno
+  - type: RMCDeployableEquipment
+    # Stories-SentryExclusion-Start
+    placementRestrictions:
+    - radius: 5
+      blacklist:
+        components:
+        - WeaponMount
+    - radius: 2
+      blacklist:
+        components:
+        - RMCDeployableEquipment
+    # Stories-SentryExclusion-End
 
 - type: entity
   parent: RMCBaseTesla

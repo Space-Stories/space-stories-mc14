@@ -84,9 +84,9 @@
 
 - type: rank
   id: RMCRankWeYaFieldOperationsLeader
-  name: Командир Наземных Операций
-  prefix: КНО.
-  paygrade: ЧВК-КНО
+  name: Руководитель полевых операций
+  prefix: РПО.
+  paygrade: ЧВК-РПО
 
 - type: rank
   id: RMCRankWeYaForceLeader

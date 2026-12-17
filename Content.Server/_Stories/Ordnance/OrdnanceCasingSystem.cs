@@ -78,7 +78,10 @@ public sealed class OrdnanceCasingSystem : EntitySystem
 
     private void OnCustomWarheadHit(Entity<OrdnanceCustomWarheadProjectileComponent> ent, ref ProjectileHitEvent args)
     {
-        if (TryComp<OrdnanceCasingComponent>(ent.Comp.WarheadUid, out var warheadCasing))
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        if (TryComp<OrdnanceCasingComponent>(ent.Comp.WarheadUid, out var warheadCasing) && !warheadCasing.Detonated)
         {
             if (_container.TryGetContainingContainer((ent.Comp.WarheadUid, null), out var container))
             {
@@ -94,7 +97,10 @@ public sealed class OrdnanceCasingSystem : EntitySystem
 
     private void OnCustomWarheadTrigger(Entity<OrdnanceCustomWarheadProjectileComponent> ent, ref TriggerEvent args)
     {
-        if (TryComp<OrdnanceCasingComponent>(ent.Comp.WarheadUid, out var warheadCasing))
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        if (TryComp<OrdnanceCasingComponent>(ent.Comp.WarheadUid, out var warheadCasing) && !warheadCasing.Detonated)
         {
             if (_container.TryGetContainingContainer((ent.Comp.WarheadUid, null), out var container))
             {

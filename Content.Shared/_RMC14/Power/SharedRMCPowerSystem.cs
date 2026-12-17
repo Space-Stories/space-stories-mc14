@@ -3,10 +3,12 @@ using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Robust.Shared.Map.Components;
 using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._RMC14.Sprite;
+using Content.Shared._RMC14.Stun;
 using Content.Shared._RMC14.Tools;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
+using Content.Shared.Audio;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Destructible;
@@ -48,33 +50,32 @@ public abstract partial class SharedRMCPowerSystem : EntitySystem
 {
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
 
-    [Dependency] protected readonly SharedPointLightSystem Pointlight = default!;
+    [Dependency] protected SharedPointLightSystem Pointlight = default!;
 
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly AreaSystem _area = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _powerReceiver = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SkillsSystem _skills = default!;
-    [Dependency] private readonly SharedRMCSpriteSystem _sprite = default!;
-    [Dependency] private readonly SharedStackSystem _stack = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
-    [Dependency] private readonly SharedToolSystem _tool = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedWiresSystem _wires = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private AreaSystem _area = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedPowerReceiverSystem _powerReceiver = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SkillsSystem _skills = default!;
+    [Dependency] private SharedRMCSpriteSystem _sprite = default!;
+    [Dependency] private SharedStackSystem _stack = default!;
+    [Dependency] private TagSystem _tags = default!;
+    [Dependency] private SharedToolSystem _tool = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedWiresSystem _wires = default!;
     // Stories-ZLevels-Start
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly SharedZLevelsSystem _zLevels = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!;
     // Stories-ZLevels-End
 
     protected readonly HashSet<EntityUid> ToUpdate = new();
@@ -1195,7 +1196,7 @@ public abstract partial class SharedRMCPowerSystem : EntitySystem
                 user,
                 ent,
                 ent.Comp.DeconstructDelay,
-                new[] { ent.Comp.WeldingTool.Id },
+                new[] { ent.Comp.WeldingTool },
                 new RMCApcDeconstructDoAfterEvent(),
                 out _,
                 duplicateCondition: DuplicateConditions.SameTool))
@@ -2391,6 +2392,36 @@ public abstract partial class SharedRMCPowerSystem : EntitySystem
         };
     }
 
+    /// <summary>
+    /// Sets the load mode a receiver requests while powered.
+    /// </summary>
+    public void SetReceiverMode(Entity<RMCPowerReceiverComponent?> receiver, RMCPowerMode mode)
+    {
+        if (!_powerReceiverQuery.Resolve(receiver, ref receiver.Comp, false))
+            return;
+
+        if (mode == RMCPowerMode.Off)
+            mode = RMCPowerMode.Idle;
+
+        receiver.Comp.RequestedMode = mode;
+        receiver.Comp.Mode = IsPowered(receiver) ? mode : RMCPowerMode.Off;
+        Dirty(receiver);
+        ToUpdate.Add(receiver);
+    }
+
+    /// <summary>
+    /// Adds a transient load that is consumed by the next power update for this receiver's area.
+    /// </summary>
+    public bool TryUseOneOffPower(EntityUid receiver, int amount)
+    {
+        if (_net.IsClient || amount <= 0 || !TryGetPowerArea(receiver, out var area))
+            return false;
+
+        area.Comp.OneOffLoad += amount;
+        Dirty(area);
+        return true;
+    }
+
     protected HashSet<EntityUid> GetAreaReceivers(Entity<RMCAreaPowerComponent> area, RMCPowerChannel channel)
     {
         return channel switch
@@ -2465,9 +2496,9 @@ public abstract partial class SharedRMCPowerSystem : EntitySystem
         if (CheckReactors(map))
             return true;
 
-        if (_mapManager.MapExists(map))
+        if (_map.MapExists(map))
         {
-            var mapUid = _mapManager.GetMapEntityId(map);
+            var mapUid = _map.GetMapOrInvalid(map);
             if (_zLevels.TryGetMapNetwork(mapUid, out var zNet) && zNet.Comp != null)
             {
                 foreach (var (_, otherMapUid) in zNet.Comp.ZLevels)
@@ -2886,7 +2917,7 @@ public abstract partial class SharedRMCPowerSystem : EntitySystem
                     {
                         receiver.LastLoad = _areaQuery.TryComp(area, out var areaComponent) && areaComponent.AlwaysPowered
                             ? 0
-                            : GetNewPowerLoad((update, receiver));
+                            : (int) GetNewPowerLoad((update, receiver));
                         area.Comp.Load[(int) receiver.Channel] += receiver.LastLoad;
                         Dirty(area);
                     }

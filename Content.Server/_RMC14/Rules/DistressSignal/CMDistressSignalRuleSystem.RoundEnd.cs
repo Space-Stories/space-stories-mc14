@@ -286,39 +286,59 @@ public sealed partial class CMDistressSignalRuleSystem
         var rules = QueryAllRules();
         while (rules.MoveNext(out var comp, out _))
         {
-            var adjust = comp.Result switch
+            // Stories-AutoBalance-Start
+            var targetWr = Math.Clamp(_autoBalanceTargetMarineWinrate, 0.1f, 0.9f);
+            var marineLossWeight = (1f - targetWr) / 0.5f;
+            var xenoWinWeight = targetWr / 0.5f;
+
+            var (adjustDir, adjustWeight) = comp.Result switch
             {
-                DistressSignalRuleResult.None => 0,
-                DistressSignalRuleResult.MajorMarineVictory => -1,
-                DistressSignalRuleResult.MinorMarineVictory => -1,
-                DistressSignalRuleResult.MajorXenoVictory => 1,
-                DistressSignalRuleResult.MinorXenoVictory => 0, // hijack but all xenos die or timeout happens
-                DistressSignalRuleResult.AllDied => 0,
-                DistressSignalRuleResult.SelfDestruct => 0,
-                null => 0,
+                DistressSignalRuleResult.None => (0, 0f),
+                DistressSignalRuleResult.MajorMarineVictory => (-1, -marineLossWeight),
+                DistressSignalRuleResult.MinorMarineVictory => (-1, -marineLossWeight),
+                DistressSignalRuleResult.MajorXenoVictory => (1, xenoWinWeight),
+                DistressSignalRuleResult.MinorXenoVictory => _autoBalanceMinorXenoWeight > 0f
+                    ? (1, xenoWinWeight * _autoBalanceMinorXenoWeight)
+                    : (0, 0f),
+                DistressSignalRuleResult.AllDied => (0, 0f),
+                DistressSignalRuleResult.SelfDestruct => (0, 0f),
+                null => (0, 0f),
                 _ => throw new ArgumentOutOfRangeException(),
             };
 
-            if (adjust != _autoBalanceLastAdjustment)
+            if (adjustDir != _autoBalanceLastAdjustment)
             {
-                _config.SetCVar(RMCCVars.RMCAutoBalanceLastAdjustment, adjust);
-                // If streak only is enabled, don't make an adjustment because this adjustment was different from the previous attempt.
+                _config.SetCVar(RMCCVars.RMCAutoBalanceLastAdjustment, adjustDir);
                 if (_autoBalanceStreakOnly)
                     break;
             }
 
-            if (adjust == 0)
+            if (adjustDir == 0 || adjustWeight == 0f)
                 break;
 
-            var value = _marinesPerXeno;
-            value += adjust * _autoBalanceStep;
+            var durationMultiplier = 1f;
+            if (comp.StartTime is { } startTime &&
+                _autoBalanceShortRoundMinutes > 0f &&
+                Timing.CurTime - startTime < TimeSpan.FromMinutes(_autoBalanceShortRoundMinutes))
+            {
+                durationMultiplier = _autoBalanceShortRoundMultiplier;
+            }
 
-            if (value > _autoBalanceMax)
-                value = _autoBalanceMax;
-            else if (value < _autoBalanceMin)
-                value = _autoBalanceMin;
+            var (targetCvar, currentValue, bracket) = _autoBalancePopBracketsEnabled
+                ? comp.RoundstartPlayerCount >= _autoBalanceHighPopThreshold
+                    ? (SCCVars.MarinesPerXenoHighPop, _marinesPerXenoHighPop, "high")
+                    : comp.RoundstartPlayerCount >= _autoBalanceMidPopThreshold
+                        ? (SCCVars.MarinesPerXenoMidPop, _marinesPerXenoMidPop, "mid")
+                        : (SCCVars.MarinesPerXenoLowPop, _marinesPerXenoLowPop, "low")
+                : (RMCCVars.CMMarinesPerXeno, _marinesPerXeno, "global");
 
-            _config.SetCVar(RMCCVars.CMMarinesPerXeno, value);
+            var value = MathF.Round(
+                Math.Clamp(currentValue + adjustWeight * _autoBalanceStep * durationMultiplier, _autoBalanceMin, _autoBalanceMax),
+                2);
+
+            _config.SetCVar(targetCvar, value);
+            Log.Info($"AutoBalance ({bracket}, pop={comp.RoundstartPlayerCount}, result={comp.Result}, mult={durationMultiplier:F2}): {currentValue:F2} -> {value:F2}");
+            // Stories-AutoBalance-End
             break;
         }
     }
@@ -328,7 +348,7 @@ public sealed partial class CMDistressSignalRuleSystem
     /// </summary>
     private void EndRound(CMDistressSignalRuleComponent rule, DistressSignalRuleResult result, LocId? customMessage = null)
     {
-        if (!rule.AutoEnd)
+        if (!rule.AutoEnd || _disableAutoEnd)
             return;
 
         // TODO RMC14: Refactor round end timing

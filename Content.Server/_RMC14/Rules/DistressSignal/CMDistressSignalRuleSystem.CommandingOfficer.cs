@@ -69,7 +69,7 @@ public sealed partial class CMDistressSignalRuleSystem
         }
 
         if (!paper.TryGet(out var paperComponent, _prototypes, _compFactory) ||
-            !_prototypes.TryIndex(paper.Id, out var paperPrototype, logError: false))
+            !_prototypes.TryIndex(paper.Id, out var paperPrototype))
         {
             Log.Warning($"Invalid Commanding Officer briefing paper prototype {paper.Id} on {planet.Proto.ID}.");
             return;
