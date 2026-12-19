@@ -7,7 +7,12 @@ rmc-pull-paralyze-others = { $puller } пытается потянуть { $pull
 rmc-pull-infect-self = Вы пытаетесь вытащить { $pulled }, но на вас прыгают и заражают в процессе!
 rmc-pull-infect-others = { $puller } пытается вытащить { $pulled }, но на него прыгают и заражают в процессе!
 
-rmc-prevent-pull-alive = Нельзя тянуть { $target }, пока { SUBJECT($target) } { CONJUGATE-BE($target) } живым!
+rmc-prevent-pull-alive = Нельзя тянуть { $target }, пока { SUBJECT($target) } { GENDER($target) ->
+    [male] жив
+    [female] жива
+    [epicene] живо
+   *[other] живо
+}!
 rmc-xeno-pull-cant-override = Вы не можете так скоро отбирать эту добычу у другой сестры, если вы не Лидер улья или Королева.
 
 rmc-pull-aggressive-self = Вы агрессивно схватили { $pulled }!

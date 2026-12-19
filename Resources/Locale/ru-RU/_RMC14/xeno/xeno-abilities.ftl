@@ -244,7 +244,7 @@ cm-xeno-retrieve-egg-no-eggs = У нас не хранятся яйца!
 cm-xeno-retrieve-egg-too-many-eggs = Мы не можем нести больше яиц!
 cm-xeno-retrieve-egg-stash-egg = Мы складываем яйцо в надежном месте. Сейчас хранится: { $cur_eggs }/{ $max_eggs }.
 cm-xeno-retrieve-egg-unstash-egg = Мы берем яйцо из нашего хранилища. Сейчас хранится: { $cur_eggs }/{ $max_eggs }.
-rmc-xeno-retrieve-egg-current = { CAPITALIZE(SUBJECT($xeno)) } { CONJUGATE-BE($xeno) } хранит: { $cur_eggs }/{ $max_eggs } яйца.
+rmc-xeno-retrieve-egg-current = { CAPITALIZE(SUBJECT($xeno)) } хранит: { $cur_eggs }/{ $max_eggs } яиц.
 rmc-xeno-retrieve-egg-fill = Мы начинаем заполнять { $morpher } нашими лицехватами.
 rmc-xeno-retrieve-egg-fill-finish = Мы переносим наших лицехватов из яиц в { $morpher }. Сейчас внутри: { $cur_eggs }/{ $max_eggs }.
 
@@ -253,7 +253,7 @@ cm-xeno-throw-parasite-no-parasites = У нас нет никаких лицех
 cm-xeno-throw-parasite-too-many-parasites = Мы не можем носить больше лицехватов!
 cm-xeno-throw-parasite-stash-parasite = Мы складываем лицехватов в надежном месте. Сейчас хранится: { $cur_parasites }/{ $max_parasites }.
 cm-xeno-throw-parasite-unstash-parasite = Мы берем лицехвата из нашего хранилища. Сейчас хранится: { $cur_parasites }/{ $max_parasites }.
-rmc-xeno-throw-parasite-current = { CAPITALIZE(SUBJECT($xeno)) } { CONJUGATE-BE($xeno) } укрытие: { $cur_paras }/{ $max_paras } лицехватов.
+rmc-xeno-throw-parasite-current = { CAPITALIZE(SUBJECT($xeno)) } укрывает: { $cur_paras }/{ $max_paras } лицехватов.
 rmc-xeno-throw-parasite-reserves = { CAPITALIZE(SUBJECT($xeno)) } { CONJUGATE-HAVE($xeno) } { $rev_paras } призрак лицехвата { $rev_paras ->
     [one] роль
     *[other] роли
