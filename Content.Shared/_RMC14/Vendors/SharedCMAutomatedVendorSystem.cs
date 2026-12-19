@@ -21,6 +21,7 @@ using Content.Shared._RMC14.TacticalMap;
 using Content.Shared._RMC14.Tools;
 using Content.Shared._RMC14.Weapons.Ranged.Ammo.BulletBox;
 using Content.Shared._RMC14.Weapons.Ranged.Chamber;
+using Content.Shared._RMC14.Weapons.Ranged.DualTube;
 using Content.Shared._RMC14.Weapons.Ranged.Flamer;
 using Content.Shared._RMC14.Webbing;
 using Content.Shared._Stories.BypassSpecLimit;
@@ -62,6 +63,7 @@ using Content.Shared.Weapons.Ranged;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -69,40 +71,40 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Vendors;
 
-public abstract class SharedCMAutomatedVendorSystem : EntitySystem
+public abstract partial class SharedCMAutomatedVendorSystem : EntitySystem
 {
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedCMInventorySystem _cmInventory = default!;
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedJobSystem _job = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedRankSystem _rank = default!;
-    [Dependency] private readonly SharedRMCAnimationSystem _rmcAnimation = default!;
-    [Dependency] private readonly RMCMapSystem _rmcMap = default!;
-    [Dependency] private readonly SharedRMCHolidaySystem _rmcHoliday = default!;
-    [Dependency] private readonly RMCPlanetSystem _rmcPlanet = default!;
-    [Dependency] private readonly SharedRMCPowerSystem _rmcPower = default!;
-    [Dependency] private readonly SkillsSystem _skills = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly SquadSystem _squads = default!;
-    [Dependency] private readonly SharedStackSystem _stack = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
-    [Dependency] private readonly ThrowingSystem _throwingSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedWebbingSystem _webbing = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedCMInventorySystem _cmInventory = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedJobSystem _job = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedRankSystem _rank = default!;
+    [Dependency] private SharedRMCAnimationSystem _rmcAnimation = default!;
+    [Dependency] private SharedRMCHolidaySystem _rmcHoliday = default!;
+    [Dependency] private RMCMapSystem _rmcMap = default!;
+    [Dependency] private RMCPlanetSystem _rmcPlanet = default!;
+    [Dependency] private SharedRMCPowerSystem _rmcPower = default!;
+    [Dependency] private SkillsSystem _skills = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private SquadSystem _squads = default!;
+    [Dependency] private SharedStackSystem _stack = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private TagSystem _tags = default!;
+    [Dependency] private ThrowingSystem _throwingSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedWebbingSystem _webbing = default!;
 
     // TODO RMC14 make this a prototype
     public const string SpecialistPoints = "Specialist";
@@ -278,6 +280,15 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
                     return;
                 }
             }
+
+            // Stories-VendorSecurity-Start
+            if (!_accessReader.IsAllowed(args.User, vendor))
+            {
+                _popup.PopupClient(Loc.GetString("cm-vending-machine-access-denied"), vendor, args.User);
+                args.Cancel();
+                return;
+            }
+            // Stories-VendorSecurity-End
         }
 
         var validJob = false;
@@ -391,7 +402,10 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
 
         var delay = ent.Comp.HackDelay * _skills.GetSkillDelayMultiplier(user, ent.Comp.HackSkill);
         var ev = new RMCAutomatedVendorHackDoAfterEvent();
-        var doAfter = new DoAfterArgs(EntityManager, user, delay, ev, ent, ent, multitool);
+        var doAfter = new DoAfterArgs(EntityManager, user, delay, ev, ent, ent, multitool)
+        {
+            RootEntity = true,
+        };
         if (_doAfter.TryStartDoAfter(doAfter))
         {
             _popup.PopupClient(Loc.GetString("rmc-vending-machine-hack-start", ("vendor", ent)), ent, user);
@@ -443,7 +457,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
             {
                 // Create item near the vendor
                 var coords = Transform(vendor).Coordinates;
-                var spawnedItem = Spawn(itemId, coords);
+                var spawnedItem = SpawnAttachedTo(itemId, coords);
 
                 // Throw in a random direction with a random force
                 var direction = new Vector2(_random.NextFloat(-1, 1), _random.NextFloat(-1, 1));
@@ -474,15 +488,30 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
     private void OnRecentlyGotEquipped<T>(Entity<RMCRecentlyVendedComponent> ent, ref T args)
     {
         RemCompDeferred<WallMountComponent>(ent);
+        // Stories-FixDeletedEntityRef-Start
+        RemCompDeferred<RMCRecentlyVendedComponent>(ent);
+        // Stories-FixDeletedEntityRef-End
     }
 
     protected virtual void OnVendBui(Entity<CMAutomatedVendorComponent> vendor, ref CMVendorVendBuiMsg args)
     {
-        _audio.PlayPredicted(vendor.Comp.Sound, vendor, args.Actor);
-        _rmcAnimation.TryFlick(vendor.Owner, vendor.Comp.AnimationSprite, vendor.Comp.BaseSprite);
+        TryVendFromMenu(vendor, ref args);
+    }
+
+    private bool TryVendFromMenu(
+        Entity<CMAutomatedVendorComponent> vendor,
+        ref CMVendorVendBuiMsg args,
+        EntityCoordinates? deliveryCoordinates = null,
+        bool fromRequisition = false)
+    {
+        if (deliveryCoordinates == null)
+        {
+            _audio.PlayPredicted(vendor.Comp.Sound, vendor, args.Actor);
+            _rmcAnimation.TryFlick(vendor.Owner, vendor.Comp.AnimationSprite, vendor.Comp.BaseSprite);
+        }
 
         if (_net.IsClient)
-            return;
+            return false;
 
         var comp = vendor.Comp;
         var sections = comp.Sections.Count;
@@ -490,7 +519,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
         if (args.Section < 0 || args.Section >= sections)
         {
             Log.Error($"{ToPrettyString(actor)} sent an invalid vend section: {args.Section}. Max: {sections}");
-            return;
+            return false;
         }
 
         var section = comp.Sections[args.Section];
@@ -498,18 +527,94 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
         if (args.Entry < 0 || args.Entry >= entries)
         {
             Log.Error($"{ToPrettyString(actor)} sent an invalid vend entry: {args.Entry}. Max: {entries}");
-            return;
+            return false;
         }
 
         var entry = section.Entries[args.Entry];
         if (entry.Amount is <= 0)
-            return;
+            return false;
 
         if (!_prototypes.TryIndex(entry.Id, out var entity))
         {
             Log.Error($"Tried to vend non-existent entity: {entry.Id}");
-            return;
+            return false;
         }
+
+        // Stories-VendorSecurity-Start
+        if (!HasComp<BypassInteractionChecksComponent>(actor) && !vendor.Comp.Hacked)
+        {
+            if (TryComp(vendor, out AccessReaderComponent? reader) &&
+                reader.Enabled &&
+                reader.AccessLists.Count > 0)
+            {
+                foreach (var item in _inventory.GetHandOrInventoryEntities(actor))
+                {
+                    if (HasComp<IdCardComponent>(item) &&
+                        TryComp(item, out IdCardOwnerComponent? owner) &&
+                        owner.Id != actor)
+                    {
+                        _popup.PopupEntity(Loc.GetString("cm-vending-machine-wrong-card"), vendor, actor);
+                        return false;
+                    }
+                }
+
+                if (!_accessReader.IsAllowed(actor, vendor))
+                {
+                    _popup.PopupEntity(Loc.GetString("cm-vending-machine-access-denied"), vendor, actor);
+                    return false;
+                }
+            }
+
+            if (vendor.Comp.Jobs.Count > 0)
+            {
+                var validVendorJob = false;
+                _mind.TryGetMind(actor, out var vendorMindId, out _);
+                var userComp = CompOrNull<CMVendorUserComponent>(actor);
+                foreach (var job in vendor.Comp.Jobs)
+                {
+                    if (vendorMindId.Valid && _job.MindHasJobWithId(vendorMindId, job.Id))
+                    {
+                        validVendorJob = true;
+                        break;
+                    }
+
+                    if (userComp?.Id == job)
+                    {
+                        validVendorJob = true;
+                        break;
+                    }
+                }
+
+                if (!validVendorJob)
+                {
+                    _popup.PopupEntity(Loc.GetString("cm-vending-machine-access-denied"), vendor, actor);
+                    return false;
+                }
+            }
+
+            if (vendor.Comp.Ranks.Count > 0)
+            {
+                var validVendorRank = false;
+                if (_rank.GetRank(actor) is { } userRank)
+                {
+                    foreach (var rank in vendor.Comp.Ranks)
+                    {
+                        if (userRank == rank)
+                        {
+                            validVendorRank = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (!validVendorRank)
+                {
+                    _popup.PopupEntity(Loc.GetString("cm-vending-machine-access-denied"), vendor, actor);
+                    return false;
+                }
+            }
+        }
+        // Stories-VendorSecurity-End
 
         var user = CompOrNull<CMVendorUserComponent>(actor);
         if (section.TakeAll is { } takeAll)
@@ -518,7 +623,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
             if (!user.TakeAll.Add((takeAll, entry.Id)))
             {
                 Log.Error($"{ToPrettyString(actor)} tried to buy too many take-alls.");
-                return;
+                return false;
             }
 
             Dirty(actor, user);
@@ -530,7 +635,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
             if (!user.TakeOne.Add(takeOne))
             {
                 Log.Error($"{ToPrettyString(actor)} tried to buy too many take-ones.");
-                return;
+                return false;
             }
 
             Dirty(actor, user);
@@ -565,7 +670,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
         }
 
         if (!validJob || !validRank)
-            return;
+            return false;
 
         var validHoliday = section.Holidays.Count == 0;
         foreach (var holiday in section.Holidays)
@@ -575,7 +680,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
         }
 
         if (!validHoliday)
-            return;
+            return false;
 
         if (section.Choices is { } choices)
         {
@@ -590,7 +695,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
             if (playerChoices >= choices.Amount)
             {
                 Log.Error($"{ToPrettyString(actor)} tried to buy too many choices.");
-                return;
+                return false;
             }
 
             user.Choices[choices.Id] = ++playerChoices;
@@ -616,7 +721,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
                     // FIXME
                     ResetChoices();
                     _popup.PopupEntity(Loc.GetString("cm-vending-machine-specialist-max"), vendor, actor);
-                    return;
+                    return false;
                 }
 
                 // Get every RMCVendorSpec
@@ -641,7 +746,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
                 {
                     ResetChoices();
                     _popup.PopupEntity(Loc.GetString("cm-vending-machine-specialist-max"), vendor.Owner, actor);
-                    return;
+                    return false;
                 }
 
                 var old = thisSpecVendor.GlobalSharedVends.GetValueOrDefault(args.Entry, 0);
@@ -660,9 +765,11 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
         {
             if (user == null)
             {
-                Log.Error(
+                // Stories-VendorSpam-Start
+                Log.Debug(
                     $"{ToPrettyString(actor)} tried to buy {entry.Id} for {entry.Points} points without having points.");
-                return;
+                // Stories-VendorSpam-End
+                return false;
             }
 
             var userPoints = vendor.Comp.PointsType == null
@@ -670,9 +777,11 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
                 : user.ExtraPoints?.GetValueOrDefault(vendor.Comp.PointsType) ?? 0;
             if (userPoints < entry.Points)
             {
-                Log.Error(
+                // Stories-VendorSpam-Start
+                Log.Debug(
                     $"{ToPrettyString(actor)} with {user.Points} tried to buy {entry.Id} for {entry.Points} points without having enough points.");
-                return;
+                // Stories-VendorSpam-End
+                return false;
             }
 
             if (vendor.Comp.PointsType == null)
@@ -719,7 +828,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
         int? partialStackAmount = null;
         if (entry.Amount == 0 &&
             _prototypes.TryIndex(entry.Id, out var entryProto) &&
-            entryProto.TryGetComponent(out StackComponent? entryStack, _compFactory) &&
+            entryProto.TryComp(out StackComponent? entryStack, _compFactory) &&
             comp.PartialProductStacks.TryGetValue(entryStack.StackTypeId, out var partial) &&
             partial > 0)
         {
@@ -780,32 +889,45 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
 
         var min = comp.MinOffset;
         var max = comp.MaxOffset;
+        var vended = false;
         for (var i = 0; i < entry.Spawn; i++)
         {
-            var offset = _random.NextVector2Box(min.X, min.Y, max.X, max.Y);
+            var offset = deliveryCoordinates == null
+                ? _random.NextVector2Box(min.X, min.Y, max.X, max.Y)
+                : Vector2.Zero;
             var currentPartialAmount = i == 0 ? partialStackAmount : null;
             var currentPartialItemId = i == 0 ? partialStackItemId : null;
-
             // Stories-Hunter-Start
             foreach (var toVend in itemsToVend)
             {
                 // Only apply partial stack to the specific item that has it
                 var bundledPartialAmount = toVend == currentPartialItemId ? currentPartialAmount : null;
-                Vend(vendor, actor, toVend, offset, bundledPartialAmount, entry.ReplaceSlot);
+                vended |= TryVend(vendor, actor, toVend, offset, bundledPartialAmount, entry.ReplaceSlot,
+                    deliveryCoordinates, fromRequisition);
             }
             // Stories-Hunter-End
         }
 
-        if (entity.TryGetComponent(out CMChangeUserOnVendComponent? change, _compFactory) &&
+        if (entity.TryComp(out CMChangeUserOnVendComponent? change, _compFactory) &&
             change.AddComponents != null)
         {
             EntityManager.AddComponents(actor, change.AddComponents);
         }
+
+        return vended;
     }
 
-    private void Vend(EntityUid vendor, EntityUid player, EntProtoId toVend, Vector2 offset, int? partialStackAmount = null, SlotFlags? replaceSlot = null)
+    private bool TryVend(
+        EntityUid vendor,
+        EntityUid player,
+        EntProtoId toVend,
+        Vector2 offset,
+        int? partialStackAmount,
+        SlotFlags? replaceSlot,
+        EntityCoordinates? deliveryCoordinates,
+        bool fromRequisition)
     {
-        if (_prototypes.Index(toVend).TryGetComponent(out CMVendorMapToSquadComponent? mapTo, _compFactory))
+        if (_prototypes.Index(toVend).TryComp(out CMVendorMapToSquadComponent? mapTo, _compFactory))
         {
             if (TryComp(player, out SquadMemberComponent? member) &&
                 member.Squad is { } squad &&
@@ -820,17 +942,20 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
             }
             else
             {
-                return;
+                return false;
             }
         }
 
-        if (TryComp(vendor, out RMCRequisitionsVendorComponent? vendorComponent) && vendorComponent.Enabled &&
+        if (!fromRequisition && CanDispenseToCounter(vendor) &&
             _rmcMap.HasAnchoredEntityEnumerator<RMCRequisitionsChairComponent>(player.ToCoordinates(),
                 out var requisitionsChair))
         {
-            var itemPlacementOffset = requisitionsChair.Comp.OffsetItem;
-            var finalPlacementCoordinates = requisitionsChair.Owner.ToCoordinates().Offset(itemPlacementOffset);
-            var spawn = SpawnAtPosition(toVend, finalPlacementCoordinates);
+            deliveryCoordinates = requisitionsChair.Owner.ToCoordinates(requisitionsChair.Comp.OffsetItem);
+        }
+
+        if (deliveryCoordinates is { } coordinates)
+        {
+            var spawn = SpawnAtPosition(toVend, coordinates);
             if (partialStackAmount.HasValue && TryComp<StackComponent>(spawn, out var stack))
             {
                 _stack.SetCount(spawn, partialStackAmount.Value, stack);
@@ -841,7 +966,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
             RaiseLocalEvent(vendor, ref vendedEv);
             // Stories-Hunter-End
 
-            AfterVend(spawn, player, vendor, offset, true, replaceSlot);
+            AfterVend(spawn, player, vendor, offset, placedAtDestination: true);
         }
         else
         {
@@ -856,30 +981,34 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
             RaiseLocalEvent(vendor, ref vendedEv);
             // Stories-Hunter-End
 
-            AfterVend(spawn, player, vendor, offset, replaceSlot: replaceSlot);
+            AfterVend(spawn, player, vendor, offset, replaceSlot: replaceSlot, fromRequisition: fromRequisition);
         }
+
+        return true;
     }
 
-    private void AfterVend(EntityUid spawn, EntityUid player, EntityUid vendor, Vector2 offset, bool vended = false, SlotFlags? replaceSlot = null)
+    private void AfterVend(
+        EntityUid spawn,
+        EntityUid player,
+        EntityUid vendor,
+        Vector2 offset,
+        bool placedAtDestination = false,
+        SlotFlags? replaceSlot = null,
+        bool fromRequisition = false)
     {
         _rmcPower.AddOneOffEnergy(vendor, Comp<CMAutomatedVendorComponent>(vendor).VendEnergy);
 
-        var recently = EnsureComp<RMCRecentlyVendedComponent>(spawn);
-        var anchored = _rmcMap.GetAnchoredEntitiesEnumerator(spawn);
-        while (anchored.MoveNext(out var uid))
-        {
-            recently.PreventCollide.Add(uid);
-        }
-
-        Dirty(spawn, recently);
+        // Stories-FixDeletedEntityRef-Start
+        EnsureComp<RMCRecentlyVendedComponent>(spawn);
+        // Stories-FixDeletedEntityRef-End
 
         var mount = EnsureComp<WallMountComponent>(spawn);
         mount.Arc = Angle.FromDegrees(360);
         Dirty(spawn, mount);
 
-        if (!vended)
+        if (!placedAtDestination)
         {
-            var grabbed = Grab(player, spawn, replaceSlot);
+            var grabbed = !fromRequisition && Grab(player, spawn, replaceSlot);
             if (!grabbed && TryComp(spawn, out TransformComponent? xform))
                 _transform.SetLocalPosition(spawn, xform.LocalPosition + offset, xform);
         }
@@ -970,6 +1099,8 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
 
     public void AmountUpdated(Entity<CMAutomatedVendorComponent> vendor, CMVendorEntry entry)
     {
+        var changed = new RequisitionsStockChangedEvent();
+        RaiseLocalEvent(ref changed);
         foreach (var section in vendor.Comp.Sections)
         {
             if (!section.HasBoxes)
@@ -993,7 +1124,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
         if (entry.BoxSlots is not { } boxSlots)
         {
             if (!_prototypes.TryIndex(entry.Id, out var boxProto) ||
-                !boxProto.TryGetComponent(out CMItemSlotsComponent? slots, _compFactory) ||
+                !boxProto.TryComp(out CMItemSlotsComponent? slots, _compFactory) ||
                 slots.Count is not { } count)
             {
                 return 1;
@@ -1056,7 +1187,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
             if (failedItems.Contains(netItem))
                 continue;
 
-            if (!EntityManager.EntityExists(item))
+            if (!Exists(item))
             {
                 _container.Remove(item, storage.Container);
                 i--;
@@ -1102,7 +1233,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
         if (!TryComp(container, out StorageComponent? storage))
             return;
 
-        if (!EntityManager.EntityExists(item))
+        if (!Exists(item))
         {
             StartNextRestock(vendor, container, args.User, storage, args.FailedBulkRestockItems);
             return;
@@ -1196,7 +1327,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
         var stackTypeId = stack.StackTypeId;
 
         if (!_prototypes.TryIndex(entry.Id, out var entryProto) ||
-            !entryProto.TryGetComponent(out StackComponent? entryStack, _compFactory))
+            !entryProto.TryComp(out StackComponent? entryStack, _compFactory))
         {
             return false;
         }
@@ -1283,7 +1414,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
     public bool TryClearPartialStack(Entity<CMAutomatedVendorComponent> vendor, CMVendorEntry entry)
     {
         if (!_prototypes.TryIndex(entry.Id, out var entryProto) ||
-            !entryProto.TryGetComponent(out StackComponent? entryStack, _compFactory))
+            !entryProto.TryComp(out StackComponent? entryStack, _compFactory))
         {
             return false;
         }
@@ -1357,7 +1488,7 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
                 if (!_prototypes.TryIndex(current.Id, out var proto))
                     continue;
 
-                if (!proto.TryGetComponent(out StackComponent? entryStack, _compFactory))
+                if (!proto.TryComp(out StackComponent? entryStack, _compFactory))
                     continue;
 
                 if (entryStack.StackTypeId != stackTypeId)
@@ -1520,6 +1651,12 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
             return true;
         }
 
+        if (TryComp<RMCDualTubeComponent>(gun, out var dualTube) &&
+            (dualTube.UnspawnedCount > 0 || dualTube.Entities.Count > 0))
+        {
+            return true;
+        }
+
         return false;
     }
 
@@ -1630,12 +1767,12 @@ public abstract class SharedCMAutomatedVendorSystem : EntitySystem
 
         var expectedTotal = 0;
         if (_prototypes.TryIndex(itemProto, out var proto) &&
-            proto.TryGetComponent(out StorageFillComponent? storageFill, _compFactory))
+            proto.TryComp(out StorageFillComponent? storageFill, _compFactory))
         {
             foreach (var entry in storageFill.Contents)
             {
                 if (_prototypes.TryIndex(entry.PrototypeId, out var entryProto) &&
-                    entryProto.TryGetComponent(out StackComponent? entryStack, _compFactory))
+                    entryProto.TryComp(out StackComponent? entryStack, _compFactory))
                 {
                     expectedTotal += entry.Amount * entryStack.Count;
                 }

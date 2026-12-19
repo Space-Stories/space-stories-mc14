@@ -1,11 +1,14 @@
+using Content.Client._Stories.GhostSpectate;
 using Content.Client.Gameplay;
 using Content.Client.Hands.Systems;
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.Hands.Controls;
 using Content.Client.UserInterface.Systems.Hotbar.Widgets;
+using Content.Client.UserInterface.Systems.Storage;
 using Content.Shared.Hands.Components;
 using Content.Shared.Input;
 using Content.Shared.Inventory.VirtualItem;
+using Content.Shared.Storage;
 using Content.Shared.Timing;
 using JetBrains.Annotations;
 using Robust.Client.Player;
@@ -17,13 +20,14 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.UserInterface.Systems.Hands;
 
-public sealed class HandsUIController : UIController, IOnStateEntered<GameplayState>, IOnSystemChanged<HandsSystem>
+public sealed partial class HandsUIController : UIController, IOnStateEntered<GameplayState>, IOnSystemChanged<HandsSystem>
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     [UISystemDependency] private readonly HandsSystem _handsSystem = default!;
     [UISystemDependency] private readonly UseDelaySystem _useDelay = default!;
+    [UISystemDependency] private readonly GhostSpectateSystem? _ghostSpectate; // Stories-GhostSpectate
 
     private readonly List<HandsContainer> _handsContainers = new();
     private readonly Dictionary<string, int> _handContainerIndices = new();
@@ -71,14 +75,18 @@ public sealed class HandsUIController : UIController, IOnStateEntered<GameplaySt
 
     private void OnAddHand(Entity<HandsComponent> entity, string name, HandLocation location)
     {
-        if (entity.Owner != _player.LocalEntity)
+        // Stories-GhostSpectate-Start
+        if (entity.Owner != (_ghostSpectate?.GetViewedEntity(_player.LocalEntity) ?? _player.LocalEntity))
+        // Stories-GhostSpectate-End
             return;
         AddHand(name, location);
     }
 
     private void OnRemoveHand(Entity<HandsComponent> entity, string name)
     {
-        if (entity.Owner != _player.LocalEntity)
+        // Stories-GhostSpectate-Start
+        if (entity.Owner != (_ghostSpectate?.GetViewedEntity(_player.LocalEntity) ?? _player.LocalEntity))
+        // Stories-GhostSpectate-End
             return;
         RemoveHand(name);
     }
@@ -87,6 +95,28 @@ public sealed class HandsUIController : UIController, IOnStateEntered<GameplaySt
     {
         if (!_handsSystem.TryGetPlayerHands(out var hands))
             return;
+
+        // Stories-GhostSpectate-Start
+        if (_ghostSpectate?.IsSpectating(_player.LocalEntity) == true)
+        {
+            if (args.Function == ContentKeyFunctions.ExamineEntity)
+            {
+                _handsSystem.UIInventoryExamine(hand.SlotName);
+                args.Handle();
+            }
+            else if ((args.Function == EngineKeyFunctions.UIClick ||
+                      args.Function == ContentKeyFunctions.ActivateItemInWorld ||
+                      args.Function == ContentKeyFunctions.AltActivateItemInWorld) &&
+                     _handsSystem.GetHeldItem(hands.Value.AsNullable(), hand.SlotName) is { } held &&
+                     _entities.HasComponent<StorageComponent>(held))
+            {
+                UIManager.GetUIController<StorageUIController>().OpenReadOnlyStorage(held);
+                args.Handle();
+            }
+
+            return;
+        }
+        // Stories-GhostSpectate-End
 
         if (args.Function == EngineKeyFunctions.UIClick)
         {
@@ -243,6 +273,20 @@ public sealed class HandsUIController : UIController, IOnStateEntered<GameplaySt
     //propagate hand activation to the hand system.
     private void StorageActivate(GUIBoundKeyEventArgs args, SlotControl handControl)
     {
+        // Stories-GhostSpectate-Start
+        if (_ghostSpectate?.IsSpectating(_player.LocalEntity) == true)
+        {
+            if (_handsSystem.TryGetPlayerHands(out var hands) &&
+                _handsSystem.GetHeldItem(hands.Value.AsNullable(), handControl.SlotName) is { } held &&
+                _entities.HasComponent<StorageComponent>(held))
+            {
+                UIManager.GetUIController<StorageUIController>().OpenReadOnlyStorage(held);
+            }
+
+            return;
+        }
+        // Stories-GhostSpectate-End
+
         _handsSystem.UIHandActivate(handControl.SlotName);
     }
 
@@ -267,7 +311,9 @@ public sealed class HandsUIController : UIController, IOnStateEntered<GameplaySt
 
         if (HandsGui != null &&
             _playerHandsComponent != null &&
-            _player.LocalSession?.AttachedEntity is { } playerEntity &&
+            // Stories-GhostSpectate-Start
+            (_ghostSpectate?.GetViewedEntity(_player.LocalEntity) ?? _player.LocalEntity) is { } playerEntity &&
+            // Stories-GhostSpectate-End
             _handsSystem.TryGetHand((playerEntity, _playerHandsComponent), handName, out var hand))
         {
             var heldEnt = _handsSystem.GetHeldItem((playerEntity, _playerHandsComponent), handName);

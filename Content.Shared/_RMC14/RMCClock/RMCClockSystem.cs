@@ -6,9 +6,9 @@ using Content.Shared.GameTicking;
 
 namespace Content.Shared._RMC14.RMCClock;
 
-public sealed class RMCClockSystem : EntitySystem
+public sealed partial class RMCClockSystem : EntitySystem
 {
-    [Dependency] private readonly SharedGameTicker _ticker = default!;
+    [Dependency] private SharedGameTicker _ticker = default!;
 
     public override void Initialize()
     {
@@ -20,15 +20,15 @@ public sealed class RMCClockSystem : EntitySystem
     {
         var globalTime = EntityQuery<GlobalTimeManagerComponent>().FirstOrDefault();
         var worldTime = (globalTime?.TimeOffset ?? TimeSpan.Zero) + _ticker.RoundDuration();
-
+        // Stories-Clock-Start
         var today = DateTime.Today;
         var targetYear = 2182;
         var safeDay = Math.Min(today.Day, DateTime.DaysInMonth(targetYear, today.Month));
         var defaultDate = new DateTime(targetYear, today.Month, safeDay);
 
         return (globalTime?.DateOffset ?? defaultDate) + worldTime;
+        // Stories-Clock-End
     }
-
     private string GetFormattedTime()
     {
         return GetWorldTime().ToString("dd MMMM, yyyy - HH:mm");

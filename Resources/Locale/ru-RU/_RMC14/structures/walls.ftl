@@ -8,3 +8,8 @@ rmc-structure-wall-repair-examine-tip = [color=cyan]Alt+клик[/color] по э
 rmc-structure-damaged-girder-examine-tip = Используйте [color=lightgreen]сварочный аппарат[/color], чтобы починить его.
 
 rmc-structure-displaced-examine-tip = Похоже, оно сместилось. Используйте [color=lightgreen]Лом[/color], чтобы закрепить его.
+
+rmc-xeno-structure-damaged-1 = [color=lightgreen]Повреждений нет.[/color]
+rmc-xeno-structure-damaged-2 = [color=yellow]Есть лёгкие повреждения.[/color]
+rmc-xeno-structure-damaged-3 = [color=orange]Сильные повреждения![/color]
+rmc-xeno-structure-damaged-4 = [color=red]Вот-вот развалится![/color]

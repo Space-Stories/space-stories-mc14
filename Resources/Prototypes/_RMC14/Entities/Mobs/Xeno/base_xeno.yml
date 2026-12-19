@@ -93,6 +93,11 @@
     damage:
       types:
         Heat: 25
+  - type: RangedDamageSound
+    soundGroups:
+      Brute:
+        collection:
+          RMCBallisticHit
   - type: RMCDefibrillatorBlocked
     popup: defibrillator-xeno
     showOnExamine: false
@@ -239,6 +244,8 @@
         type: HiveTeamBui
       enum.HiveLeaderSquadUIKey.Key:
         type: HiveLeaderSquadBui
+      enum.HiveTeamMemberUIKey.Key:
+        type: HiveTeamMemberBui
       enum.TacticalMapUserUi.Key:
         type: TacticalMapUserBui
       enum.XenoReserveParasiteChangeUI.Key:
@@ -248,6 +255,8 @@
         requireInputValidation: false
       enum.DialogUiKey.Key:
         type: DialogBui
+      enum.XenoPrioritySlotsUIKey.Key:
+        type: XenoPrioritySlotsBui
   - type: TypingIndicator
     proto: alien
   - type: MovedByPressure
@@ -279,6 +288,8 @@
     - Unconscious
     - TemporaryBlindness
     - Deaf
+    - XenoFruitSpeed
+    - XenoFruitHaste
   - type: ImmuneToClothingRequiredStepTrigger
   - type: IntrinsicRadioReceiver
   - type: IntrinsicRadioTransmitter
@@ -327,6 +338,7 @@
     color: "#459A62"
   - type: ExplosionResistance
     damageCoefficient: 2
+  - type: RMCProneExplosionMult
   - type: NpcFactionMember
     factions:
     - RMCXeno
@@ -351,18 +363,16 @@
   - type: TacMapXenoAlert
   - type: TacticalMapUser
     actionId: RMCActionOpenTacticalMapXeno
-    xenos: true
   - type: TacticalMapLiveUpdateOnOvi
     enabled: true
   - type: MotionDetectorTracked
   - type: TacticalMapIcon
     icon:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_RMC14/Interface/map_blips/Xeno/castes.rsi
       state: xeno
     background:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_RMC14/Interface/map_blips/Xeno/other.rsi
       state: background_xeno
-  - type: XenoMapTracked
   - type: Evasion
   - type: RMCWeaponAccuracy # This is so projectiles fired by xenos get a correctly-generated seed for RNG.
   - type: StunOnExplosionReceived
@@ -374,7 +384,7 @@
   - type: BlockIdExamine
   - type: NoStunOnExit
   - type: RMCSpeciesSlowdownModifier
-    slowModifier: 0.75
+    slowModifier: 0.7
     superSlowModifier: 1.5
     durationMultiplier: 0.666
   - type: RMCCanBeFultoned
@@ -406,6 +416,7 @@
   - type: EmoteCooldown
   - type: TTS # Stories-TTS
     voice: clinkz_dota_2
+  - type: ZPhysics # Stories-ZLevels
   - type: IgnoreInteractionRange
     whitelist:
       components:
@@ -417,6 +428,8 @@
   - type: RMCMesonsNonviewable
     xenoVisible: true
   - type: CanBeLarvaQueued
+  - type: XenoLastStandable
+# - type: RMCEquippedStorageOpenOnInteract - TODO RMC14 to use with xeno backpacks
 
 - type: entity
   abstract: true
@@ -533,6 +546,7 @@
       groups:
         Brute: 30
     tailRange: 2.5
+  - type: XenoFishing
 
 - type: entity
   abstract: true

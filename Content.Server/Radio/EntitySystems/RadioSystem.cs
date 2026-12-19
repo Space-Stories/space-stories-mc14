@@ -38,24 +38,29 @@ using Robust.Shared.Configuration;
 
 namespace Content.Server.Radio.EntitySystems;
 
-public sealed class RadioSystem : EntitySystem
+/// <summary>
+///     This system handles intrinsic radios and the general process of converting radio messages into chat messages.
+/// </summary>
+public sealed partial class RadioSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _netMan = default!;
-    [Dependency] private readonly IReplayRecordingManager _replay = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly TtsAudioProcessingSystem _ttsProcessing = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
     // Stories-TTS-Start
-    [Dependency] private readonly TTSSystem _tts = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
     // Stories-TTS-End
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IChatManager _chatManager = default!;
     // RMC14
-    [Dependency] private readonly LanguageSystem _language = default!;
+    [Dependency] private LanguageSystem _language = default!;
+    [Dependency] private INetManager _netMan = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IReplayRecordingManager _replay = default!;
+    // Stories-TTS-Start
+    [Dependency] private TTSSystem _tts = default!;
+    // Stories-TTS-End
+    [Dependency] private TtsAudioProcessingSystem _ttsProcessing = default!;
     // RMC14
 
     private readonly HashSet<string> _messages = new();
@@ -239,7 +244,7 @@ public sealed class RadioSystem : EntitySystem
                 // RMC14
                 ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
                 ("channel", $"\\[{channel.LocalizedName}\\]"),
-                ("name", FormattedMessage.EscapeText(name)),
+                ("name", _chat.GetNameLink(name, messageSource, channel.Color)), // RMC14
                 ("message", content));
 
             var sendAttemptEv = new RadioSendAttemptEvent(channel, radioSource);
@@ -252,6 +257,7 @@ public sealed class RadioSystem : EntitySystem
             var sourceServerExempt = _exemptQuery.HasComp(radioSource);
 
             var ttsRecipients = new HashSet<ICommonSession>();
+            var speakerRelays = new List<EntityUid>(); // RMC14
             var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
             while (canSend && radioQuery.MoveNext(out var receiver, out var radio, out var transform))
             {
@@ -297,7 +303,7 @@ public sealed class RadioSystem : EntitySystem
                         ("fontSize", radioFontSize),
                         ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
                         ("channel", $"\\[{channel.LocalizedName}\\]"),
-                        ("name", FormattedMessage.EscapeText(actualName)),
+                        ("name", _chat.GetNameLink(actualName, messageSource, channel.Color)),
                         ("message", escapeMarkup ? FormattedMessage.EscapeText(obfuscatedMessage) : obfuscatedMessage));
                 }
                 else if (listenerEntity.HasValue)
@@ -309,7 +315,7 @@ public sealed class RadioSystem : EntitySystem
                         ("fontSize", radioFontSize),
                         ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
                         ("channel", $"\\[{channel.LocalizedName}\\]"),
-                        ("name", FormattedMessage.EscapeText(actualName)),
+                        ("name", _chat.GetNameLink(actualName, messageSource, channel.Color)),
                         ("message", escapeMarkup ? FormattedMessage.EscapeText(actualMessage) : actualMessage));
                 }
 
@@ -323,17 +329,26 @@ public sealed class RadioSystem : EntitySystem
                     repeatCheckSender: !HasComp<ChatRepeatIgnoreSenderComponent>(radioSource));
 
                 var chatMsg = new MsgChatMessage { Message = chat };
-                var ev = new RadioReceiveEvent(actualMessage, messageSource, channel, radioSource, chatMsg, currentLanguage);
                 // RMC14
+                var ev = new RadioReceiveEvent(actualMessage, messageSource, channel, radioSource, chatMsg, currentLanguage)
+                {
+                    SpeakerRelays = speakerRelays,
+                };
                 RaiseLocalEvent(receiver, ref ev);
 
                 var target = receiver;
+                // Stories-RadioTtsHeadsetCheck-Start
                 if (!HasComp<ActorComponent>(target))
                 {
                     var parent = Transform(receiver).ParentUid;
-                    if (HasComp<ActorComponent>(parent))
+                    if (TryComp<WearingHeadsetComponent>(parent, out var wearing) &&
+                        wearing.Headset == receiver &&
+                        HasComp<ActorComponent>(parent))
+                    {
                         target = parent;
+                    }
                 }
+                // Stories-RadioTtsHeadsetCheck-End
 
                 if (TryComp<ActorComponent>(target, out var actor) && actor.PlayerSession.Status == SessionStatus.InGame)
                 {
@@ -341,10 +356,20 @@ public sealed class RadioSystem : EntitySystem
                 }
             }
 
+            if (speakerRelays.Count > 0)
+            {
+                _chat.SendRadioSpeakersWhisperWithLanguage(
+                    speakerRelays, message, currentLanguage, evt.VoiceName, messageSource);
+            }
+
             if (canSend && ttsRecipients.Count > 0)
             {
                 ProcessAndSendRadioTts(messageSource, message, channel, ttsRecipients);
             }
+
+            if (speakerRelays.Count > 0)
+                _chat.SendRadioSpeakersWhisperWithLanguage(speakerRelays, message, currentLanguage, name, messageSource);
+            // RMC14
 
             if (canSend &&
                 !HasComp<XenoComponent>(messageSource) &&

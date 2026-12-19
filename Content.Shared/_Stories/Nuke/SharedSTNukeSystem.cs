@@ -6,6 +6,7 @@ using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Marines.Announce;
 using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._RMC14.Rules;
+using Content.Shared._RMC14.UserInterface;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Announce;
 using Content.Shared._RMC14.Xenonids.Evolution;
@@ -19,35 +20,38 @@ using Content.Shared.GameTicking.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
+using Content.Shared.Tools;
 using Content.Shared.Tools.Systems;
 using Content.Shared.UserInterface;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Stories.Nuke;
 
 public sealed class SharedSTNukeSystem : EntitySystem
 {
+    [Dependency] private readonly AccessReaderSystem _access = default!;
+    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly AreaSystem _area = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
+    [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private readonly SharedEyeSystem _eye = default!;
+    [Dependency] private readonly SharedMarineAnnounceSystem _marineAnnounce = default!;
+    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly RMCPlanetSystem _rmcPlanet = default!;
+    [Dependency] private readonly RMCUserInterfaceSystem _rmcUi = default!;
+    [Dependency] private readonly SkillsSystem _skills = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly SharedToolSystem _tools = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedToolSystem _tools = default!;
-    [Dependency] private readonly SharedMarineAnnounceSystem _marineAnnounce = default!;
     [Dependency] private readonly SharedXenoAnnounceSystem _xenoAnnounce = default!;
-    [Dependency] private readonly SkillsSystem _skills = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly RMCPlanetSystem _rmcPlanet = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
 
     private EntityQuery<CommunicationsTowerComponent> _towerQuery;
     private EntityQuery<TransformComponent> _xformQuery;
@@ -60,6 +64,8 @@ public sealed class SharedSTNukeSystem : EntitySystem
         _xformQuery = GetEntityQuery<TransformComponent>();
 
         SubscribeLocalEvent<STNukeComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<STNukeComponent, ActivatableUIOpenAttemptEvent>(OnUIOpenAttempt);
+        SubscribeLocalEvent<STNukeComponent, BoundUserInterfaceMessageAttempt>(OnNukeMessageAttempt);
         SubscribeLocalEvent<STNukeComponent, BeforeActivatableUIOpenEvent>(OnBeforeUI);
         SubscribeLocalEvent<STNukeComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<STNukeComponent, InteractHandEvent>(OnInteractHand);
@@ -127,6 +133,36 @@ public sealed class SharedSTNukeSystem : EntitySystem
         UpdateUserInterface(ent);
     }
 
+    private void OnUIOpenAttempt(Entity<STNukeComponent> ent, ref ActivatableUIOpenAttemptEvent args)
+    {
+        if (args.Cancelled)
+            return;
+
+        if (ent.Comp.CommandLockout && !_access.IsAllowed(args.User, ent.Owner))
+        {
+            _popup.PopupCursor(Loc.GetString("rmc-access-denied"), args.User);
+            args.Cancel();
+        }
+    }
+
+    private void OnNukeMessageAttempt(Entity<STNukeComponent> ent, ref BoundUserInterfaceMessageAttempt args)
+    {
+        if (args.Cancelled)
+            return;
+
+        if (!_rmcUi.CanUseUI(args))
+        {
+            args.Cancel();
+            return;
+        }
+
+        if (ent.Comp.CommandLockout && !_access.IsAllowed(args.Actor, ent.Owner))
+        {
+            _popup.PopupCursor(Loc.GetString("rmc-access-denied"), args.Actor);
+            args.Cancel();
+        }
+    }
+
     private void OnBeforeUI(Entity<STNukeComponent> ent, ref BeforeActivatableUIOpenEvent args)
     {
         UpdateUserInterface(ent);
@@ -145,7 +181,7 @@ public sealed class SharedSTNukeSystem : EntitySystem
 
         var delay = TimeSpan.FromSeconds(15) * _skills.GetSkillDelayMultiplier(args.User, ent.Comp.DefuseSkill);
 
-        _tools.UseTool(args.Used, args.User, ent, (float)delay.TotalSeconds, new[] { "Cutting" }, new STNukeDefuseDoAfterEvent());
+        _tools.UseTool(args.Used, args.User, ent, (float)delay.TotalSeconds, new ProtoId<ToolQualityPrototype>[] { "Cutting" }, new STNukeDefuseDoAfterEvent());
     }
 
     private void OnInteractHand(Entity<STNukeComponent> ent, ref InteractHandEvent args)
@@ -341,6 +377,13 @@ public sealed class SharedSTNukeSystem : EntitySystem
     private void OnCommandLockoutPressed(Entity<STNukeComponent> ent, ref STNukeToggleCommandLockoutMessage args)
     {
         if (_net.IsClient) return;
+
+        if (!_access.IsAllowed(args.Actor, ent.Owner))
+        {
+            _popup.PopupCursor(Loc.GetString("rmc-access-denied"), args.Actor);
+            return;
+        }
+
         ent.Comp.CommandLockout = !ent.Comp.CommandLockout;
         Dirty(ent);
         UpdateUserInterface(ent);

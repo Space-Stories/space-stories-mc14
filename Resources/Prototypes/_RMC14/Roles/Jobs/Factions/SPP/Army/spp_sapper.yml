@@ -9,7 +9,7 @@
   startingGear: RMCGearSPPEngineer
   icon: "RMCJobIconSPPEngineer"
   joinNotifyCrew: false
-  access: [ CMAccessERT ]
+  access: [ CMAccessERT, RMCAccessSPPEngineering ]
   accessGroups:
   - Colonist
   - CombatTech
@@ -107,19 +107,20 @@
     head: ArmorHelmetSPPEngineer
     ears: RMCHeadsetSPPEngineer
     eyes: RMCWeldingGoggles
-    mask: CMMaskGas
+    mask: RMCMaskGasSPP
     jumpsuit: CMJumpsuitSPPEngi
     outerClothing: RMCArmorSPPRifleman
     gloves: RMCHandsVeteranInsulated
     shoes: RMCBootsSPPFilled
-    suitstorage: RMCWeaponRifleType71Flamer
-    id: RMCIDSPP
-    belt: RMCType71BeltFilled
+    suitstorage: RMCWeaponRifleKP71Flamer
+    id: RMCIDSPPEngineer
+    belt: RMCKP71BeltFilled
     back: RMCSatchelSPPWelderEngineer
     pocket1: RMCPouchAutoinjectorFill
     pocket2: RMCPouchConstructionFillFull
   inhand:
     - RMCToolWebbingSmallFilled
+    - RMCDoorElectronicsSPP
 
 - type: playTimeTracker
   id: CMJobSPPEngineer

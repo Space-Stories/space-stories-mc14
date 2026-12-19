@@ -1,5 +1,6 @@
 using Content.Server._Stories.DiscordAuth;
 using Content.Server._Stories.JoinQueue;
+using Content.Server._Stories.LobbyCaptcha;
 using Content.Server._Stories.Sponsors;
 using Content.Server._Stories.TTS;
 using Content.Server.Acz;
@@ -154,6 +155,7 @@ namespace Content.Server.Entry
                 IoCManager.Resolve<IAdminManager>().Initialize();
                 IoCManager.Resolve<IAfkManager>().Initialize();
                 IoCManager.Resolve<RulesManager>().Initialize();
+                IoCManager.Resolve<STLobbyCaptchaManager>().Initialize(); // Stories-AntiBot
 
                 IoCManager.Resolve<DiscordLink>().Initialize();
                 IoCManager.Resolve<DiscordChatLink>().Initialize();

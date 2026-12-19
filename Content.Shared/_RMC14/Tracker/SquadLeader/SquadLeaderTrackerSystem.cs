@@ -1,4 +1,4 @@
-﻿using Content.Shared._RMC14.Dialog;
+using Content.Shared._RMC14.Dialog;
 using Content.Shared._RMC14.Marines.Roles.Ranks;
 using Content.Shared._RMC14.Marines.Skills.Pamphlets;
 using Content.Shared._RMC14.Marines.Squads;
@@ -17,21 +17,21 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._RMC14.Tracker.SquadLeader;
 
-public sealed class SquadLeaderTrackerSystem : EntitySystem
+public sealed partial class SquadLeaderTrackerSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly IComponentFactory _factory = default!;
-    [Dependency] private readonly DialogSystem _dialog = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedRankSystem _rank = default!;
-    [Dependency] private readonly SquadSystem _squad = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly TrackerSystem _tracker = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private IComponentFactory _factory = default!;
+    [Dependency] private DialogSystem _dialog = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private SharedRankSystem _rank = default!;
+    [Dependency] private SquadSystem _squad = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private TrackerSystem _tracker = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     private readonly Dictionary<EntityUid, MapCoordinates> _squadLeaders = new();
     private readonly Dictionary<EntityUid, MapCoordinates>?[] _fireteamLeaders =
@@ -68,6 +68,9 @@ public sealed class SquadLeaderTrackerSystem : EntitySystem
         SubscribeLocalEvent<SquadLeaderTrackerComponent, SquadLeaderTrackerChangeModeEvent>(OnSquadLeaderTrackerChangeMode);
         SubscribeLocalEvent<SquadLeaderTrackerComponent, LeaderTrackerSelectTargetEvent>(OnLeaderTrackerSelectTargetEvent);
         SubscribeLocalEvent<SquadLeaderTrackerComponent, GetMarineSquadNameEvent>(OnRoleChange, after: [typeof(SkillPamphletSystem), typeof(VendorRoleOverrideSystem)]);
+        // Stories-FixDeletedTrackerTarget-Start
+        SubscribeLocalEvent<RMCTrackableComponent, EntityTerminatingEvent>(OnTrackableTerminating);
+        // Stories-FixDeletedTrackerTarget-End
 
         Subs.BuiEvents<SquadLeaderTrackerComponent>(SquadLeaderTrackerUI.Key,
             subs =>
@@ -151,6 +154,18 @@ public sealed class SquadLeaderTrackerSystem : EntitySystem
 
         _alerts.ClearAlert(ent, trackerMode.Alert);
     }
+
+    // Stories-FixDeletedTrackerTarget-Start
+    private void OnTrackableTerminating(Entity<RMCTrackableComponent> ent, ref EntityTerminatingEvent args)
+    {
+        var query = EntityQueryEnumerator<SquadLeaderTrackerComponent>();
+        while (query.MoveNext(out var uid, out var tracker))
+        {
+            if (tracker.Target == ent.Owner)
+                SetTarget((uid, tracker), null);
+        }
+    }
+    // Stories-FixDeletedTrackerTarget-End
 
     private void OnSquadLeaderTrackerClicked(Entity<SquadLeaderTrackerComponent> ent, ref SquadLeaderTrackerClickedEvent args)
     {
@@ -560,7 +575,7 @@ public sealed class SquadLeaderTrackerSystem : EntitySystem
                 var trackingComponent = _factory.GetComponent(trackerMode.Component).GetType();
                 var targetName = "";
 
-                if (EntityManager.TryGetComponent(trackableUid, trackingComponent, out _))
+                if (TryComp(trackableUid, trackingComponent, out _))
                 {
                     if (!_net.IsClient)
                         targetName = Name(trackableUid);
@@ -648,6 +663,13 @@ public sealed class SquadLeaderTrackerSystem : EntitySystem
         var query = EntityQueryEnumerator<SquadLeaderTrackerComponent>();
         while (query.MoveNext(out var uid, out var tracker))
         {
+            // Stories-FixDeletedTrackerTarget-Start
+            if (tracker.Target is { } currentTarget && (TerminatingOrDeleted(currentTarget) || !Exists(currentTarget)))
+            {
+                SetTarget((uid, tracker), null);
+            }
+            // Stories-FixDeletedTrackerTarget-End
+
             if (time < tracker.UpdateAt)
                 continue;
 
@@ -725,7 +747,7 @@ public sealed class SquadLeaderTrackerSystem : EntitySystem
                 if (trackerMode.Component != null)
                 {
                     var trackingComponent = _factory.GetComponent(trackerMode.Component).GetType();
-                    if (EntityManager.TryGetComponent(trackableUid, trackingComponent, out _))
+                    if (TryComp(trackableUid, trackingComponent, out _))
                     {
                         SetTarget((uid, tracker), trackableUid);
 
@@ -745,8 +767,10 @@ public sealed class SquadLeaderTrackerSystem : EntitySystem
                 if (_squadMemberQuery.TryComp(trackableUid, out var targetSquad) && targetSquad.Squad != null)
                     targetSquadProtoId = MetaData(targetSquad.Squad.Value).EntityPrototype?.ID;
 
-                tracker.Target = trackableUid;
-                UpdateDirection((uid, tracker), _transform.GetMapCoordinates(tracker.Target.Value), targetSquadProtoId);
+                // Stories-FixDeletedTrackerTarget-Start
+                SetTarget((uid, tracker), trackableUid);
+                UpdateDirection((uid, tracker), _transform.GetMapCoordinates(trackableUid), targetSquadProtoId);
+                // Stories-FixDeletedTrackerTarget-End
                 break;
             }
 

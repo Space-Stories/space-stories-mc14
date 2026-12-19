@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared._RMC14.ARES.Logs;
 using Content.Shared._RMC14.Weapons.Ranged.IFF;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.Clock;
 using Content.Shared.Coordinates;
 using Content.Shared.GameTicking;
@@ -13,12 +14,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._RMC14.ARES;
 
-public sealed class ARESCoreSystem : EntitySystem
+public sealed partial class ARESCoreSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedGameTicker _ticker = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedGameTicker _ticker = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!; // Stories-ZLevels
 
 
     private List<Entity<ARESCoreComponent>> _cores = new();
@@ -89,7 +91,9 @@ public sealed class ARESCoreSystem : EntitySystem
     {
         foreach (var core in _cores)
         {
-            if (_transform.GetMapId(core.Owner) != mapId)
+            // Stories-ZLevels-Start
+            if (!_zLevels.AreInSameNetwork(_transform.GetMapId(core.Owner), mapId))
+            // Stories-ZLevels-End
                 continue;
             ares = (core.Owner, core.Comp);
             return true;
@@ -98,7 +102,9 @@ public sealed class ARESCoreSystem : EntitySystem
         var query = EntityQueryEnumerator<ARESCoreComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
-            if (_transform.GetMapId(uid) != mapId)
+            // Stories-ZLevels-Start
+            if (!_zLevels.AreInSameNetwork(_transform.GetMapId(uid), mapId))
+            // Stories-ZLevels-End
                 continue;
             ares = (uid, comp);
             return true;
@@ -118,7 +124,9 @@ public sealed class ARESCoreSystem : EntitySystem
     {
         foreach (var core in _cores)
         {
-            if (_transform.GetMap(core.Owner) != map)
+            // Stories-ZLevels-Start
+            if (!_zLevels.AreInSameNetwork(_transform.GetMap(core.Owner), map.Owner))
+            // Stories-ZLevels-End
                 continue;
             ares = (core.Owner, core.Comp);
             return true;
@@ -127,7 +135,9 @@ public sealed class ARESCoreSystem : EntitySystem
         var query = EntityQueryEnumerator<ARESCoreComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
-            if (_transform.GetMap(uid) != map)
+            // Stories-ZLevels-Start
+            if (!_zLevels.AreInSameNetwork(_transform.GetMap(uid), map.Owner))
+            // Stories-ZLevels-End
                 continue;
             ares = (uid, comp);
             return true;
@@ -145,9 +155,11 @@ public sealed class ARESCoreSystem : EntitySystem
     /// <returns></returns>
     public bool TryGetARES(EntityUid entity, [NotNullWhen(true)] out Entity<ARESCoreComponent>? ares)
     {
+        // Stories-ZLevels-Start
+        var entityMap = _transform.GetMap(entity);
         foreach (var core in _cores)
         {
-            if (_transform.GetMap(core.Owner) != _transform.GetMap(entity))
+            if (!_zLevels.AreInSameNetwork(_transform.GetMap(core.Owner), entityMap))
                 continue;
             ares = (core.Owner, core.Comp);
             return true;
@@ -156,11 +168,12 @@ public sealed class ARESCoreSystem : EntitySystem
         var query = EntityQueryEnumerator<ARESCoreComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
-            if (_transform.GetMap(uid) != _transform.GetMap(entity))
+            if (!_zLevels.AreInSameNetwork(_transform.GetMap(uid), entityMap))
                 continue;
             ares = (uid, comp);
             return true;
         }
+        // Stories-ZLevels-End
 
         ares = null;
         return false;
@@ -194,10 +207,14 @@ public sealed class ARESCoreSystem : EntitySystem
                         + worldTime;
         var time = worldDate.ToString("dd - HH:mm");
 
-        var ev = new ARESLogUpdateEvent((aiCore, core));
-        RaiseLocalEvent(ev);
-
+        // Stories-Ares-Start
+        var entries = core.Logs.GetOrNew(logType);
+        while (entries.Count >= Math.Max(1, core.MaxLogs))
+            entries.RemoveAt(0);
+        // Stories-Ares-End
         core.Logs.GetOrNew(logType).Add($"{time} | {message}");
+        var ev = new ARESLogUpdateEvent((aiCore, core)); // Stories-Ares
+        RaiseLocalEvent(ev); // Stories-Ares
     }
 
     public void CreateARESLog(EntityUid entity, EntProtoId<ARESLogTypeComponent> logType, string message)
@@ -235,4 +252,16 @@ public sealed class ARESCoreSystem : EntitySystem
         logs = null;
         return false;
     }
+
+    // Stories-Ares-Start
+    public bool DeleteLog(EntityUid aiCore, EntProtoId<ARESLogTypeComponent> type, int index, string expected)
+    {
+        if (!TryComp(aiCore, out ARESCoreComponent? core) || !core.Logs.TryGetValue(type, out var entries) ||
+            index < 0 || index >= entries.Count || entries[index] != expected)
+            return false;
+        entries.RemoveAt(index);
+        RaiseLocalEvent(new ARESLogUpdateEvent((aiCore, core)));
+        return true;
+    }
+    // Stories-Ares-End
 }

@@ -76,6 +76,13 @@ public sealed partial class BracerSystem
         var user = args.Performer;
         var shouldBeCloaked = !HasComp<BracerCloakedComponent>(user);
 
+        if (ent.Comp.DisableCloak)
+        {
+            _popup.PopupEntity(Loc.GetString("st-bracer-cloak-disabled"), user, user, PopupType.SmallCaution);
+            args.Handled = true;
+            return;
+        }
+
         if (shouldBeCloaked)
             if (!AttemptUsage(user, ent))
                 return;

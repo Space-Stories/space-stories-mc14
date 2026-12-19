@@ -13,3 +13,5 @@ ent-CMSpawnPointFireteamLeaderCharlie = { ent-CMSpawnPointFireteamLeader }
 ent-CMSpawnPointFireteamLeaderDelta = { ent-CMSpawnPointFireteamLeader }
     .desc = { ent-CMSpawnPointFireteamLeader.desc }
     .suffix = Дельта
+ent-RMCNewGhostFireteamLeader = { "" }
+    .desc = { "" }

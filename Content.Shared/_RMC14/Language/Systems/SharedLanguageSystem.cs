@@ -10,10 +10,10 @@ using Content.Shared.Inventory;
 
 namespace Content.Shared._RMC14.Language.Systems;
 
-public abstract class SharedLanguageSystem : EntitySystem
+public abstract partial class SharedLanguageSystem : EntitySystem
 {
-    [Dependency] protected readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] protected IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     public static readonly ProtoId<LanguagePrototype> CommonLanguage = "English";
     private static readonly IReadOnlySet<ProtoId<LanguagePrototype>> DefaultLanguages =

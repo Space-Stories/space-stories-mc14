@@ -6,11 +6,11 @@ using Robust.Shared.Network;
 
 namespace Content.Shared._RMC14.Vehicle;
 
-public sealed class VehicleViewToggleSystem : EntitySystem
+public sealed partial class VehicleViewToggleSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private INetManager _net = default!;
 
     public override void Initialize()
     {
@@ -97,17 +97,23 @@ public sealed class VehicleViewToggleSystem : EntitySystem
             return;
 
         var outside = ent.Comp.OutsideTarget.Value;
+        // Stories-VehicleViewport-Start
+        if (TerminatingOrDeleted(outside))
+            return;
+
         if (eye.Target == outside)
         {
-            _eye.SetTarget(ent.Owner, ent.Comp.InsideTarget, eye);
+            var insideTarget = ent.Comp.InsideTarget is { } inside && !TerminatingOrDeleted(inside) ? inside : (EntityUid?) null;
+            _eye.SetTarget(ent.Owner, insideTarget, eye);
             ent.Comp.IsOutside = false;
         }
         else
         {
-            ent.Comp.InsideTarget = eye.Target;
+            ent.Comp.InsideTarget = eye.Target is { } current && !TerminatingOrDeleted(current) ? current : null;
             _eye.SetTarget(ent.Owner, outside, eye);
             ent.Comp.IsOutside = true;
         }
+        // Stories-VehicleViewport-End
 
         EnsureSingleToggleAction(ent.Owner, ent.Comp);
         UpdateActionState(ent.Comp);

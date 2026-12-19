@@ -1,4 +1,3 @@
-using Content.Server._RMC14.Announce;
 using Content.Server._RMC14.Dropship;
 using Content.Server._RMC14.MapInsert;
 using Content.Server._RMC14.Marines;
@@ -6,6 +5,9 @@ using Content.Server._RMC14.Nuke;
 using Content.Server._RMC14.Power;
 using Content.Server._RMC14.Stations;
 using Content.Server._RMC14.Xenonids.Hive;
+using Content.Server._Stories.BlackMarket;
+using Content.Server._Stories.Snowfall;
+using Content.Server._Stories.ZLevels.Core;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
@@ -44,7 +46,6 @@ using Content.Shared._RMC14.Marines.Command;
 using Content.Shared._RMC14.Marines.HyperSleep;
 using Content.Shared._RMC14.Marines.Squads;
 using Content.Shared._RMC14.Power;
-using Content.Shared._RMC14.RMCClock;
 using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Scaling;
 using Content.Shared._RMC14.Weapons.Ranged.IFF;
@@ -69,7 +70,7 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Roles;
-using Content.Shared.Roles.Jobs;
+using Robust.Server.GameStates;
 using Robust.Server.Audio;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
@@ -95,75 +96,76 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
     /// </summary>
     private const int QueenDeathXenoThreshold = 4;
 
-    [Dependency] private readonly FaxSystem _fax = default!;
-    [Dependency] private readonly AnnouncementRouterSystem _announcementRouter = default!;
-    [Dependency] private readonly GunIFFSystem _gunIFF = default!;
-    [Dependency] private readonly RMCPowerSystem _rmcPower = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly ItemCamouflageSystem _camo = default!;
-    [Dependency] private readonly XenoHiveSystem _hive = default!;
-    [Dependency] private readonly XenoTunnelSystem _xenoTunnel = default!;
-    [Dependency] private readonly ContainerSystem _containers = default!;
-    [Dependency] private readonly RMCMapSystem _rmcMap = default!;
-    [Dependency] private readonly SharedDestructibleSystem _destruction = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly TemperatureSystem _temperature = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly RMCPlanetSystem _rmcPlanet = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly GhostSystem _ghost = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly XenoMaturingSystem _maturing = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly RMCCameraShakeSystem _rmcCameraShake = default!;
-    [Dependency] private readonly StunSystem _stuns = default!;
-    [Dependency] private readonly MapInsertSystem _mapInsert = default!;
-    [Dependency] private readonly RMCAmbientLightSystem _rmcAmbientLight = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IVoteManager _voteManager = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly XenoSystem _xeno = default!;
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly ARESCoreSystem _aresCore = default!;
-    [Dependency] private readonly MarineAnnounceSystem _marineAnnounce = default!;
-    [Dependency] private readonly RMCAlertLevelSystem _alertLevelSystem = default!;
-    [Dependency] private readonly RMCNukeSystem _rmcNuke = default!;
-    [Dependency] private readonly SharedRMCFlammableSystem _rmcFlammable = default!;
-    [Dependency] private readonly SharedXenoAnnounceSystem _xenoAnnounce = default!;
-    [Dependency] private readonly SharedEvacuationSystem _evacuation = default!;
-    [Dependency] private readonly ThermalCloakSystem _thermalCloak = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedGhillieSuitSystem _ghillieSuit = default!;
-    [Dependency] private readonly XenoEvolutionSystem _xenoEvolution = default!;
-    [Dependency] private readonly RMCGameRuleExtrasSystem _gameRulesExtras = default!;
-    [Dependency] private readonly IServerPreferencesManager _prefsManager = default!;
-    [Dependency] private readonly IntelSystem _intel = default!;
-    [Dependency] private readonly TechSystem _tech = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IBanManager _bans = default!;
-    [Dependency] private readonly PlayTimeTrackingSystem _playTime = default!;
-    [Dependency] private readonly ISerializationManager _serialization = default!;
-    [Dependency] private readonly StationSpawningSystem _stationSpawning = default!;
-    [Dependency] private readonly SharedXenoParasiteSystem _parasite = default!;
-    [Dependency] private readonly RMCStationJobsSystem _rmcStationJobs = default!;
-    [Dependency] private readonly SquadSystem _squad = default!;
-    [Dependency] private readonly StationJobsSystem _stationJobs = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly DropshipSystem _dropship = default!;
-    [Dependency] private readonly HungerSystem _hunger = default!;
-    [Dependency] private readonly ScalingSystem _scaling = default!;
-    [Dependency] private readonly SharedXenoConstructionSystem _xenoConstruction = default!;
-    [Dependency] private readonly SharedRoleSystem _roles = default!;
-    [Dependency] private readonly LarvaQueueSystem _larvaQueue = default!;
-    [Dependency] private readonly SharedJobSystem _jobs = default!;
-    [Dependency] private readonly RMCClockSystem _rmcClock = default!;
+    [Dependency] private FaxSystem _fax = default!;
+    [Dependency] private GunIFFSystem _gunIFF = default!;
+    [Dependency] private RMCPowerSystem _rmcPower = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private MapLoaderSystem _mapLoader = default!;
+    [Dependency] private MapSystem _mapSystem = default!;
+    [Dependency] private ItemCamouflageSystem _camo = default!;
+    [Dependency] private XenoHiveSystem _hive = default!;
+    [Dependency] private XenoTunnelSystem _xenoTunnel = default!;
+    [Dependency] private ContainerSystem _containers = default!;
+    [Dependency] private RMCMapSystem _rmcMap = default!;
+    [Dependency] private SharedDestructibleSystem _destruction = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private TemperatureSystem _temperature = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private RMCPlanetSystem _rmcPlanet = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private GhostSystem _ghost = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private XenoMaturingSystem _maturing = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private RMCCameraShakeSystem _rmcCameraShake = default!;
+    [Dependency] private StunSystem _stuns = default!;
+    [Dependency] private MapInsertSystem _mapInsert = default!;
+    [Dependency] private RMCAmbientLightSystem _rmcAmbientLight = default!;
+    [Dependency] private ZLevelsSystem _zLevels = default!; // Stories-ZLevels
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IVoteManager _voteManager = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private XenoSystem _xeno = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private RoundEndSystem _roundEnd = default!;
+    [Dependency] private ARESCoreSystem _aresCore = default!;
+    [Dependency] private MarineAnnounceSystem _marineAnnounce = default!;
+    [Dependency] private RMCAlertLevelSystem _alertLevelSystem = default!;
+    [Dependency] private RMCNukeSystem _rmcNuke = default!;
+    [Dependency] private SharedRMCFlammableSystem _rmcFlammable = default!;
+    [Dependency] private SharedXenoAnnounceSystem _xenoAnnounce = default!;
+    [Dependency] private SharedEvacuationSystem _evacuation = default!;
+    [Dependency] private ThermalCloakSystem _thermalCloak = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedGhillieSuitSystem _ghillieSuit = default!;
+    [Dependency] private XenoEvolutionSystem _xenoEvolution = default!;
+    [Dependency] private RMCGameRuleExtrasSystem _gameRulesExtras = default!;
+    [Dependency] private IServerPreferencesManager _prefsManager = default!;
+    [Dependency] private IntelSystem _intel = default!;
+    [Dependency] private TechSystem _tech = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IBanManager _bans = default!;
+    [Dependency] private PlayTimeTrackingSystem _playTime = default!;
+    [Dependency] private ISerializationManager _serialization = default!;
+    [Dependency] private StationSpawningSystem _stationSpawning = default!;
+    [Dependency] private SharedXenoParasiteSystem _parasite = default!;
+    [Dependency] private RMCStationJobsSystem _rmcStationJobs = default!;
+    [Dependency] private SquadSystem _squad = default!;
+    [Dependency] private StationJobsSystem _stationJobs = default!;
+    [Dependency] private StationSystem _station = default!;
+    [Dependency] private DropshipSystem _dropship = default!;
+    [Dependency] private HungerSystem _hunger = default!;
+    [Dependency] private ScalingSystem _scaling = default!;
+    [Dependency] private SharedXenoConstructionSystem _xenoConstruction = default!;
+    [Dependency] private SharedRoleSystem _roles = default!;
+    [Dependency] private LarvaQueueSystem _larvaQueue = default!;
+    [Dependency] private SnowfallSystem _snowfall = default!; // Stories-Snowfall
+    [Dependency] private PvsOverrideSystem _pvs = default!;
+    [Dependency] private BlackMarketBalanceSystem _blackMarketBalance = default!; // Stories-BlackMarketBalance
 
     private readonly HashSet<string> _operationNames = new();
     private readonly HashSet<string> _operationPrefixes = new();
@@ -174,6 +176,20 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
     private float _autoBalanceStep;
     private float _autoBalanceMax;
     private float _autoBalanceMin;
+    private int _autoBalanceLastAdjustment;
+    private bool _autoBalanceStreakOnly;
+    // Stories-AutoBalance-Start
+    private bool _autoBalancePopBracketsEnabled;
+    private int _autoBalanceMidPopThreshold;
+    private int _autoBalanceHighPopThreshold;
+    private float _marinesPerXenoLowPop;
+    private float _marinesPerXenoMidPop;
+    private float _marinesPerXenoHighPop;
+    private float _autoBalanceTargetMarineWinrate;
+    private float _autoBalanceShortRoundMinutes;
+    private float _autoBalanceShortRoundMultiplier;
+    private float _autoBalanceMinorXenoWeight;
+    // Stories-AutoBalance-End
     private float _marinesPerSurvivor;
     private float _maximumSurvivors;
     private float _minimumSurvivors;
@@ -187,7 +203,7 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
     private float _hijackShipWeight;
     private int _hijackMinBurrowed;
     private int _xenosMinimum;
-    private bool _usingCustomOperationName;
+    private bool _disableAutoEnd;
     private bool _queenBuildingBoostEnabled;
     private TimeSpan _queenBoostDuration;
     private float _queenBoostSpeedMultiplier;
@@ -209,6 +225,9 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
 
     [ViewVariables]
     public string? SelectedPlanetMapName => SelectedPlanetMap?.Proto.Name;
+
+    [ViewVariables]
+    public string? SelectedPlanetMapId => SelectedPlanetMap?.Proto.ID;
 
     [ViewVariables]
     public string? OperationName { get; private set; }
@@ -267,17 +286,17 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
         _xenoNestedQuery = GetEntityQuery<XenoNestedComponent>();
 
         SubscribeLocalEvent<LoadingMapsEvent>(OnMapLoading);
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         SubscribeLocalEvent<RulePlayerSpawningEvent>(OnRulePlayerSpawning);
+        SubscribeLocalEvent<RulePlayerJobsAssignedEvent>(OnRulePlayerJobsAssigned);
         SubscribeLocalEvent<PlayerSpawningEvent>(OnPlayerSpawning,
              before: [typeof(ArrivalsSystem), typeof(SpawnPointSystem)]);
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnCommandingOfficerSpawnComplete);
         SubscribeLocalEvent<RoundEndMessageEvent>(OnRoundEndMessage);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
         SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLandedOnPlanet);
-        SubscribeLocalEvent<DropshipLaunchedFromWarshipEvent>(OnDropshipLaunchedFromWarship);
-        SubscribeLocalEvent<DropshipHijackStartEvent>(OnDropshipHijackStart);
+        SubscribeLocalEvent<DropshipHijackLaunchedEvent>(OnDropshipHijackLaunched);
         SubscribeLocalEvent<DropshipHijackLandedEvent>(OnDropshipHijackLanded);
+        SubscribeLocalEvent<EvacuationProgressEvent>(OnEvacuationProgress);
         SubscribeLocalEvent<RMCFusionReactorComponent, RMCFusionReactorCanOverloadEvent>(OnFusionReactorCanOverload);
         SubscribeLocalEvent<RMCFusionReactorComponent, RMCFusionReactorOverloadStatusEvent>(OnFusionReactorOverloadStatus);
         SubscribeLocalEvent<RMCFusionReactorComponent, RMCFusionReactorOverloadChangedEvent>(OnFusionReactorOverloadChanged);
@@ -297,6 +316,20 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
         Subs.CVar(_config, RMCCVars.RMCAutoBalanceStep, v => _autoBalanceStep = v, true);
         Subs.CVar(_config, RMCCVars.RMCAutoBalanceMax, v => _autoBalanceMax = v, true);
         Subs.CVar(_config, RMCCVars.RMCAutoBalanceMin, v => _autoBalanceMin = v, true);
+        Subs.CVar(_config, RMCCVars.RMCAutoBalanceLastAdjustment, v => _autoBalanceLastAdjustment = v, true);
+        Subs.CVar(_config, RMCCVars.RMCAutoBalanceStreakOnly, v => _autoBalanceStreakOnly = v, true);
+        // Stories-AutoBalance-Start
+        Subs.CVar(_config, SCCVars.AutoBalancePopBracketsEnabled, v => _autoBalancePopBracketsEnabled = v, true);
+        Subs.CVar(_config, SCCVars.AutoBalanceMidPopThreshold, v => _autoBalanceMidPopThreshold = v, true);
+        Subs.CVar(_config, SCCVars.AutoBalanceHighPopThreshold, v => _autoBalanceHighPopThreshold = v, true);
+        Subs.CVar(_config, SCCVars.MarinesPerXenoLowPop, v => _marinesPerXenoLowPop = v, true);
+        Subs.CVar(_config, SCCVars.MarinesPerXenoMidPop, v => _marinesPerXenoMidPop = v, true);
+        Subs.CVar(_config, SCCVars.MarinesPerXenoHighPop, v => _marinesPerXenoHighPop = v, true);
+        Subs.CVar(_config, SCCVars.AutoBalanceTargetMarineWinrate, v => _autoBalanceTargetMarineWinrate = v, true);
+        Subs.CVar(_config, SCCVars.AutoBalanceShortRoundMinutes, v => _autoBalanceShortRoundMinutes = v, true);
+        Subs.CVar(_config, SCCVars.AutoBalanceShortRoundMultiplier, v => _autoBalanceShortRoundMultiplier = v, true);
+        Subs.CVar(_config, SCCVars.AutoBalanceMinorXenoWeight, v => _autoBalanceMinorXenoWeight = v, true);
+        // Stories-AutoBalance-End
         Subs.CVar(_config, RMCCVars.RMCMarinesPerSurvivor, v => _marinesPerSurvivor = v, true);
         Subs.CVar(_config, RMCCVars.RMCSurvivorsMaximum, v => _maximumSurvivors = v, true);
         Subs.CVar(_config, RMCCVars.RMCSurvivorsMinimum, v => _minimumSurvivors = v, true);
@@ -311,18 +344,11 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
         Subs.CVar(_config, RMCCVars.RMCHijackShipWeight, v => _hijackShipWeight = v, true);
         Subs.CVar(_config, RMCCVars.RMCMinimumHijackBurrowed, v => _hijackMinBurrowed = v, true);
         Subs.CVar(_config, RMCCVars.RMCDistressXenosMinimum, v => _xenosMinimum = v, true);
+        Subs.CVar(_config, RMCCVars.RMCDistressDisableAutoEnd, v => _disableAutoEnd = v, true);
         Subs.CVar(_config, RMCCVars.RMCQueenBuildingBoost, v => _queenBuildingBoostEnabled = v, true);
         Subs.CVar(_config, RMCCVars.RMCQueenBuildingBoostDurationMinutes, v => _queenBoostDuration = TimeSpan.FromMinutes(v), true);
         Subs.CVar(_config, RMCCVars.RMCQueenBuildingBoostSpeedMultiplier, v => _queenBoostSpeedMultiplier = v, true);
         Subs.CVar(_config, RMCCVars.RMCQueenBuildingBoostRemoteRange, v => _queenBoostRemoteRange = v, true);
-
-        ReloadPrototypes();
-    }
-
-    private void OnPrototypesReloaded(PrototypesReloadedEventArgs ev)
-    {
-        if (ev.WasModified<EntityPrototype>())
-            ReloadPrototypes();
     }
 
     private void OnMapLoading(LoadingMapsEvent ev)
@@ -348,8 +374,6 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
         _scaling.TryStartScaling(component.MarineFaction);
 
         var announcementTime = time - component.StartTime;
-
-        UpdateFirstDeploymentAnnouncement(component, time);
 
         if (_queenBuildingBoostEnabled &&
             time - component.StartTime >= _queenBoostDuration &&
@@ -445,7 +469,6 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
     public void SetCustomOperationName(string customname)
     {
         OperationName = customname;
-        _usingCustomOperationName = true;
     }
 
     private void EndRoundForQueenDeath(CMDistressSignalRuleComponent component)

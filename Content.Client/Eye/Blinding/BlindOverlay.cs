@@ -3,6 +3,7 @@ using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Eye.Blinding;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Movement.Components;
@@ -10,15 +11,15 @@ using Content.Shared.Movement.Systems;
 
 namespace Content.Client.Eye.Blinding
 {
-    public sealed class BlindOverlay : Overlay
+    public sealed partial class BlindOverlay : Overlay
     {
         private static readonly ProtoId<ShaderPrototype> GreyscaleShader = "GreyscaleFullscreen";
         private static readonly ProtoId<ShaderPrototype> CircleShader = "CircleMask";
 
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly ILightManager _lightManager = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private IEntityManager _entityManager = default!;
+        [Dependency] private ILightManager _lightManager = default!;
 
         public override bool RequestScreenTexture => true;
         public override OverlaySpace Space => OverlaySpace.WorldSpace;
@@ -38,10 +39,15 @@ namespace Content.Client.Eye.Blinding
             if (!_entityManager.TryGetComponent(_playerManager.LocalSession?.AttachedEntity, out EyeComponent? eyeComp))
                 return false;
 
-            if (args.Viewport.Eye != eyeComp.Eye)
+            // Stories-ZLevels-Start
+            if (args.Viewport.Eye != eyeComp.Eye &&
+                (args.Viewport.Eye is not Content.Client.Viewport.ScalingViewport.ZEye zEye || zEye.Depth != zEye.HighestDepth))
                 return false;
+            // Stories-ZLevels-End
 
-            var playerEntity = _playerManager.LocalSession?.AttachedEntity;
+            // Stories-GhostSpectate-Start
+            var playerEntity = _entityManager.System<SharedGhostSpectateSystem>().GetViewedEntity(_playerManager.LocalSession?.AttachedEntity);
+            // Stories-GhostSpectate-End
 
             if (playerEntity == null)
                 return false;
@@ -69,7 +75,9 @@ namespace Content.Client.Eye.Blinding
             if (ScreenTexture == null)
                 return;
 
-            var playerEntity = _playerManager.LocalSession?.AttachedEntity;
+            // Stories-GhostSpectate-Start
+            var playerEntity = _entityManager.System<SharedGhostSpectateSystem>().GetViewedEntity(_playerManager.LocalSession?.AttachedEntity);
+            // Stories-GhostSpectate-End
 
             if (playerEntity == null)
                 return;

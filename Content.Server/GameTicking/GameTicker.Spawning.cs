@@ -1,12 +1,14 @@
 using System.Globalization;
 using System.Linq;
 using System.Numerics;
+using Content.Server._Stories.LobbyCaptcha;
 using Content.Server._Stories.Sponsors;
 using Content.Shared._Stories.AntiGrief.Cadet;
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.Systems;
 using Content.Server.GameTicking.Events;
 using Content.Server.Ghost;
+using Content.Server.Info;
 using Content.Server.Spawners.Components;
 using Content.Server.Speech.Components;
 using Content.Server.Station.Components;
@@ -34,19 +36,25 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using Content.Server._RMC14.Announce;
+using Content.Server._RMC14.Ghost;
 
 namespace Content.Server.GameTicking
 {
     public sealed partial class GameTicker
     {
-        [Dependency] private readonly IAdminManager _adminManager = default!;
-        [Dependency] private readonly SharedJobSystem _jobs = default!;
-        [Dependency] private readonly AdminSystem _admin = default!;
-        [Dependency] private readonly IEntityManager _entities = default!; // Stories-Sponsors
-        [Dependency] private readonly SponsorsManager _sponsorManager = default!; // Stories-Sponsors
-        [Dependency] private readonly SharedCMAutomatedVendorSystem _automatedVendor = default!; // Stories-Sponsors
-        [Dependency] private readonly ISharedPlaytimeManager _playtimeManager = default!; // Stories-AntiGrief
-        [Dependency] private readonly MarinePresenceAnnounceSystem _marinePresenceAnnounce = default!;
+        [Dependency] private IAdminManager _adminManager = default!;
+        [Dependency] private SharedJobSystem _jobs = default!;
+        [Dependency] private AdminSystem _admin = default!;
+        [Dependency] private IEntityManager _entities = default!; // Stories-Sponsors
+        [Dependency] private SponsorsManager _sponsorManager = default!; // Stories-Sponsors
+        [Dependency] private SharedCMAutomatedVendorSystem _automatedVendor = default!; // Stories-Sponsors
+        [Dependency] private ISharedPlaytimeManager _playtimeManager = default!; // Stories-AntiGrief
+        [Dependency] private MarinePresenceAnnounceSystem _marinePresenceAnnounce = default!;
+        [Dependency] private RMCObserverAppearanceSystem _rmcObserverAppearance = default!;
+        // Stories-AntiBot-Start
+        [Dependency] private RulesManager _rulesManager = default!;
+        [Dependency] private STLobbyCaptchaManager _lobbyCaptcha = default!;
+        // Stories-AntiBot-End
 
         public static readonly EntProtoId ObserverPrototypeName = "MobObserver";
         public static readonly EntProtoId AdminObserverPrototypeName = "RMCAdminObserver";
@@ -76,6 +84,18 @@ namespace Content.Server.GameTicking
             Dictionary<NetUserId, HumanoidCharacterProfile> profiles,
             bool force)
         {
+            // Stories-AntiBot-Start
+            for (var i = readyPlayers.Count - 1; i >= 0; i--)
+            {
+                var readyPlayer = readyPlayers[i];
+                if (!_rulesManager.TryKickUnacceptedRules(readyPlayer))
+                    continue;
+
+                readyPlayers.RemoveAt(i);
+                profiles.Remove(readyPlayer.UserId);
+            }
+            // Stories-AntiBot-End
+
             // Allow game rules to spawn players by themselves if needed. (For example, nuke ops or wizard)
             RaiseLocalEvent(new RulePlayerSpawningEvent(readyPlayers, profiles, force));
 
@@ -243,6 +263,15 @@ namespace Content.Server.GameTicking
             var jobBans = _banManager.GetJobBans(player.UserId);
             if (jobBans != null)
                 restrictedRoles.UnionWith(jobBans);
+
+            // Stories-AntiBot-Start
+            if (jobId != null && restrictedRoles.Contains(jobId))
+            {
+                _chatManager.DispatchServerMessage(player,
+                    Loc.GetString("game-ticker-player-no-jobs-available-when-joining"));
+                return;
+            }
+            // Stories-AntiBot-End
 
             // Pick best job best on prefs.
             jobId ??= _stationJobs.PickBestAvailableJobWithPriority(station,
@@ -417,6 +446,14 @@ namespace Content.Server.GameTicking
             if (!_userDb.IsLoadComplete(player))
                 return;
 
+            // Stories-AntiBot-Start
+            if (_rulesManager.TryKickUnacceptedRules(player))
+                return;
+
+            if (_lobbyCaptcha.TryRequireCaptchaForLateJoin(player, station, jobId))
+                return;
+            // Stories-AntiBot-End
+
             SpawnPlayer(player, station, jobId, silent: silent);
         }
 
@@ -430,14 +467,14 @@ namespace Content.Server.GameTicking
                 return;
 
             PlayerJoinGame(player);
-            SpawnObserver(player);
+            SpawnObserver(player, true); // RMC14
         }
 
         /// <summary>
         /// Spawns an observer ghost and attaches the given player to it. If the player does not yet have a mind, the
         /// player is given a new mind with the observer role. Otherwise, the current mind is transferred to the ghost.
         /// </summary>
-        public void SpawnObserver(ICommonSession player)
+        public void SpawnObserver(ICommonSession player, bool profileAppearance = false) // RMC14
         {
             if (DummyTicker)
                 return;
@@ -453,7 +490,11 @@ namespace Content.Server.GameTicking
                 makeObserver = true;
             }
 
-            var ghost = _ghost.SpawnGhost(mind.Value);
+            // RMC14
+            var ghost = makeObserver && profileAppearance
+                ? _rmcObserverAppearance.SpawnProfileGhost(mind.Value, player, GetPlayerProfile(player))
+                : _ghost.SpawnGhost(mind.Value);
+            // RMC14
             if (makeObserver)
                 _roles.MindAddRole(mind.Value, "MindRoleObserver");
 
@@ -506,7 +547,7 @@ namespace Content.Server.GameTicking
                 var spawn = _robustRandom.Pick(_possiblePositions);
                 var toMap = _transform.ToMapCoordinates(spawn);
 
-                if (_mapManager.TryFindGridAt(toMap, out var gridUid, out _))
+                if (_map.TryFindGridAt(toMap, out var gridUid, out _))
                 {
                     var gridXform = Transform(gridUid);
 

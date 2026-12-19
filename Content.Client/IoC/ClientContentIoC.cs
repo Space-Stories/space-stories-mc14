@@ -6,6 +6,7 @@ using Content.Client._RMC14.TacticalMap;
 using Content.Client._RMC14.UserInterface.Crt;
 using Content.Client._Stories.DiscordAuth;
 using Content.Client._Stories.JoinQueue;
+using Content.Client._Stories.LobbyCaptcha;
 using Content.Client._Stories.Sponsors;
 using Content.Shared._Stories.Sponsors;
 using Content.Client.Administration.Managers;
@@ -23,13 +24,14 @@ using Content.Client.Lobby;
 using Content.Client.Mapping;
 using Content.Client.Parallax.Managers;
 using Content.Client.Players.PlayTimeTracking;
-using Content.Client.Playtime;
 using Content.Client.Players.RateLimiting;
+using Content.Client.Playtime;
 using Content.Client.Replay;
 using Content.Client.Screenshot;
 using Content.Client.Stylesheets;
 using Content.Client.Viewport;
 using Content.Client.Voting;
+using Content.Shared._RMC14.PlayTimeTracking;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Administration.Managers;
 using Content.Shared.Chat;
@@ -67,6 +69,7 @@ namespace Content.Client.IoC
             collection.Register<ISharedSponsorsManager, SponsorsManager>(); // Stories-SponsorsLoadout
             collection.Register<JoinQueueManager>(); // Stories-Queue
             collection.Register<DiscordAuthManager>(); // Stories-DiscordAuth
+            collection.Register<STLobbyCaptchaManager>(); // Stories-AntiBot
             collection.Register<DocumentParsingManager>();
             collection.Register<ContentReplayPlaybackManager>();
             collection.Register<ISharedPlaytimeManager, JobRequirementsManager>();
@@ -80,6 +83,7 @@ namespace Content.Client.IoC
             // RMC14
             collection.Register<LinkAccountManager>();
             collection.Register<RMCPlayTimeManager>();
+            collection.Register<SharedRMCPlayTimeManager, RMCPlayTimeManager>();
             collection.Register<CommendationsManager>();
             collection.Register<TacticalMapSettingsManager>();
             collection.Register<IRMCCrtAppearanceManager, RMCCrtAppearanceManager>();

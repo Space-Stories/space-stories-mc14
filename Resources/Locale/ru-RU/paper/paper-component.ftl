@@ -4,7 +4,7 @@
 paper-ui-blank-page-message = Данная страница оставлена пустой специально
 
 # Shown when paper with words examined details
-paper-component-examine-detail-has-words = На листе что-то написано.
+paper-component-examine-detail-has-words = На { $paper } что-то написано.
 # Shown when paper with stamps examined
 paper-component-examine-detail-stamped-by = На { CAPITALIZE($paper) } имеются следующие печати: { $stamps }.
 paper-component-illiterate = Вы не можете писать.
@@ -21,8 +21,11 @@ paper-ui-save-button = Сохранить ({ $keybind })
 # Form and signature buttons
 paper-form-fill-button = Заполнить
 paper-signature-sign-button = Подписать
+paper-date-button = Дата
+paper-time-button = Время
 paper-form-dialog-ok = OK
 paper-form-dialog-cancel = Отмена
 paper-signature-unknown = Неизвестно
 
 paper-tamper-proof-modified-message = Текст на странице был написан с использованием нефальсицицируемых чернил.
+paper-component-someone-editing = Кто-то другой уже пишет тут.

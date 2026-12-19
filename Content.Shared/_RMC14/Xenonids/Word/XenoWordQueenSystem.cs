@@ -1,10 +1,10 @@
 ﻿using System.Text.RegularExpressions;
+using Content.Shared._RMC14.Announce;
 using Content.Shared._RMC14.Chat;
 using Content.Shared._RMC14.Xenonids.Announce;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared.Actions;
-using Content.Shared.Actions.Components;
 using Content.Shared.CCVar;
 using Content.Shared.Popups;
 using Robust.Shared.Configuration;
@@ -15,18 +15,18 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._RMC14.Xenonids.Word;
 
-public sealed class XenoWordQueenSystem : EntitySystem
+public sealed partial class XenoWordQueenSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedCMChatSystem _cmChat = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedXenoAnnounceSystem _xenoAnnounce = default!;
-    [Dependency] private readonly SharedXenoHiveSystem _hive = default!;
-    [Dependency] private readonly XenoPlasmaSystem _xenoPlasma = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedRMCChatSystem _rmcChat = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private SharedXenoAnnounceSystem _xenoAnnounce = default!;
+    [Dependency] private SharedXenoHiveSystem _hive = default!;
+    [Dependency] private XenoPlasmaSystem _xenoPlasma = default!;
 
     private readonly Regex _newLineRegex = new("\n{3,}", RegexOptions.Compiled);
     private int _characterLimit = 1000;
@@ -53,6 +53,14 @@ public sealed class XenoWordQueenSystem : EntitySystem
 
     private void OnXenoWordQueenBui(Entity<XenoWordQueenComponent> queen, ref XenoWordQueenBuiMsg args)
     {
+        // Stories-UIValidation-Start
+        if (args.Actor != queen.Owner)
+            return;
+
+        if (!_ui.IsUiOpen(queen.Owner, XenoWordQueenUI.Key, args.Actor))
+            return;
+        // Stories-UIValidation-End
+
         _ui.CloseUi(queen.Owner, XenoWordQueenUI.Key, queen);
 
         var text = args.Text.Trim();
@@ -87,19 +95,28 @@ public sealed class XenoWordQueenSystem : EntitySystem
             return;
         }
 
-        _xenoPlasma.TryRemovePlasma(queen.Owner, queen.Comp.PlasmaCost);
+        // Stories-Chat-Start
+        text = _rmcChat.SanitizeAnnouncement(queen, text);
+        if (text.Length == 0)
+            return;
+
+        text = _newLineRegex.Replace(text, "\n\n");
+        // Stories-Chat-End
+
+        if (!_xenoPlasma.TryRemovePlasma(queen.Owner, queen.Comp.PlasmaCost))
+            return;
 
         // Stories-TTS-Start
-        text = Regex.Replace(text, @"\[/?.*?\]", "");
-        text = _cmChat.SanitizeMessageReplaceWords(queen, text);
-        text = _newLineRegex.Replace(text, "\n\n");
-
         var headerText = Loc.GetString("rmc-xeno-words-of-the-queen-header");
         var wrapped = FormattedMessage.EscapeText(text);
         var header = $"{_xenoAnnounce.WrapHive(headerText)}\n";
         var message = $"{header}[color=red][font size=14][bold]{wrapped}[/bold][/font][/color]";
 
-        _xenoAnnounce.Announce(queen, xenos, text, message, queen.Comp.Sound);
+        RMCAnnouncementOverlay? overlay = queen.Comp.AnnouncementOverlay is { } preset
+            ? new RMCAnnouncementOverlay(preset, wrapped, queen)
+            : null;
+
+        _xenoAnnounce.Announce(queen, xenos, text, message, queen.Comp.Sound, overlay: overlay);
 
         RaiseLocalEvent(new XenoWordQueenSpokenEvent(queen.Owner, text, xenos));
         // Stories-TTS-End

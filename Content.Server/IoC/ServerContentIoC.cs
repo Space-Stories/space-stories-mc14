@@ -8,6 +8,7 @@ using Content.Server._RMC14.Mentor;
 using Content.Server._RMC14.PlayTimeTracking;
 using Content.Server._Stories.DiscordAuth;
 using Content.Server._Stories.JoinQueue;
+using Content.Server._Stories.LobbyCaptcha;
 using Content.Server._Stories.Sponsors;
 using Content.Shared._Stories.Sponsors;
 using Content.Server._Stories.TTS;
@@ -36,6 +37,7 @@ using Content.Server.ServerInfo;
 using Content.Server.ServerUpdates;
 using Content.Server.Voting.Managers;
 using Content.Server.Worldgen.Tools;
+using Content.Shared._RMC14.PlayTimeTracking;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Administration.Managers;
 using Content.Shared.Chat;
@@ -78,6 +80,7 @@ namespace Content.Server.IoC
             IoCManager.Register<ISharedSponsorsManager, SponsorsManager>(); // Stories-SponsorsLoadout
             IoCManager.Register<JoinQueueManager>(); // Stories-Queue
             IoCManager.Register<DiscordAuthManager>(); // Stories-DiscordAuth
+            IoCManager.Register<STLobbyCaptchaManager>(); // Stories-AntiBot
             IoCManager.Register<TTSManager>(); // Stories-TTS
             IoCManager.Register<ServerInfoManager>();
             IoCManager.Register<PoissonDiskSampler>();
@@ -101,6 +104,7 @@ namespace Content.Server.IoC
             // RMC14
             IoCManager.Register<LinkAccountManager>();
             IoCManager.Register<RMCPlayTimeManager>();
+            IoCManager.Register<SharedRMCPlayTimeManager, RMCPlayTimeManager>();
             IoCManager.Register<RMCDiscordManager>();
             IoCManager.Register<MentorManager>();
             IoCManager.Register<CommendationManager>();

@@ -1,4 +1,3 @@
-using System.Linq;
 using Content.Shared._RMC14.Armor;
 using Content.Shared._RMC14.Chemistry;
 using Content.Shared._RMC14.Chemistry.Reagent;
@@ -9,11 +8,15 @@ using Content.Shared._RMC14.OnCollide;
 using Content.Shared._RMC14.Vehicle;
 using Content.Shared._RMC14.Weapons.Melee;
 using Content.Shared._RMC14.Xenonids.Plasma;
+using Content.Shared._Stories.ZLevels.Core.Components;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.Alert;
 using Content.Shared.Atmos;
+using Robust.Shared.Map.Components; // Stories-ZLevels
 using Content.Shared.Atmos.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Coordinates;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
@@ -46,32 +49,35 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Atmos;
 
-public abstract class SharedRMCFlammableSystem : EntitySystem
+public abstract partial class SharedRMCFlammableSystem : EntitySystem
 {
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly IMapManager _map = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedOnCollideSystem _onCollide = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly RMCMapSystem _rmcMap = default!;
-    [Dependency] private readonly SharedRMCMeleeWeaponSystem _rmcMelee = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly CMArmorSystem _armor = default!;
-    [Dependency] private readonly XenoPlasmaSystem _plasma = default!;
-    [Dependency] private readonly SharedRMCEmoteSystem _emote = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private EntityWhitelistSystem _entityWhitelist = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedOnCollideSystem _onCollide = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private RMCMapSystem _rmcMap = default!;
+    [Dependency] private SharedRMCMeleeWeaponSystem _rmcMelee = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private CMArmorSystem _armor = default!;
+    [Dependency] private XenoPlasmaSystem _plasma = default!;
+    [Dependency] private SharedRMCEmoteSystem _emote = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private EntityLookupSystem _entityLookup = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!; // Stories-ZLevels
+
+    private const float StandingFireLookupRadius = 0.35f;
 
     private static readonly ProtoId<ReagentPrototype> WaterReagent = "Water";
     private static readonly ProtoId<TagPrototype> StructureTag = "Structure";
@@ -79,22 +85,32 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
     private static readonly ProtoId<DamageTypePrototype> HeatDamage = "Heat";
 
     private EntityQuery<BlockTileFireComponent> _blockTileFireQuery;
+    private EntityQuery<DamageableComponent> _damageableQuery;
     private EntityQuery<DoorComponent> _doorQuery;
     private EntityQuery<FlammableComponent> _flammableQuery;
     private EntityQuery<RMCIgniteOnCollideComponent> _igniteOnCollideQuery;
     private EntityQuery<ProjectileComponent> _projectileQuery;
     private EntityQuery<TileFireComponent> _tileFireQuery;
     private EntityQuery<InventoryComponent> _inventoryQuery;
+    private EntityQuery<VehicleRideSurfaceRiderComponent> _vehicleRiderQuery;
+    private float _igniteAccumulator; // Stories-Optimization
+    private float _steppingAccumulator; // Stories-Optimization
+    private float _tileFireAccumulator; // Stories-Optimization
+
+    private readonly HashSet<EntityUid> _steppingContacts = new();
+    private readonly HashSet<Entity<RMCIgniteOnCollideComponent>> _nearbyFires = new();
 
     public override void Initialize()
     {
         _blockTileFireQuery = GetEntityQuery<BlockTileFireComponent>();
+        _damageableQuery = GetEntityQuery<DamageableComponent>();
         _doorQuery = GetEntityQuery<DoorComponent>();
         _flammableQuery = GetEntityQuery<FlammableComponent>();
         _igniteOnCollideQuery = GetEntityQuery<RMCIgniteOnCollideComponent>();
         _projectileQuery = GetEntityQuery<ProjectileComponent>();
         _tileFireQuery = GetEntityQuery<TileFireComponent>();
         _inventoryQuery = GetEntityQuery<InventoryComponent>();
+        _vehicleRiderQuery = GetEntityQuery<VehicleRideSurfaceRiderComponent>();
 
         SubscribeLocalEvent<IgniteOnProjectileHitComponent, ProjectileHitEvent>(OnIgniteOnProjectileHit);
 
@@ -256,7 +272,7 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
             return;
 
         var coords = _transform.GetMoverCoordinates(ent);
-        var molotov = Spawn(ent.Comp.Spawns, coords);
+        var molotov = SpawnAttachedTo(ent.Comp.Spawns, coords);
 
         var tileFire = EnsureComp<TileFireOnTriggerComponent>(molotov);
         tileFire.Duration = intensity.Int();
@@ -273,7 +289,7 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
         var coords = _transform.GetMoverCoordinates(ent);
         _audio.PlayPvs(ent.Comp.Sound, coords);
 
-        var tile = coords.SnapToGrid(EntityManager, _map);
+        var tile = coords.SnapToGrid(EntityManager);
         SpawnFireDiamond(ent.Comp.Spawn, tile, ent.Comp.Range, ent.Comp.Intensity, ent.Comp.Duration);
         QueueDel(ent);
     }
@@ -283,6 +299,23 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
     {
         var rotation = _transform.GetWorldRotation(ent);
         var coordinates = _transform.GetMoverCoordinates(ent);
+        // Stories-ZLevels-Start
+
+        if (args.User is { } user &&
+            TryComp<ZLevelViewerComponent>(user, out var viewer) &&
+            viewer.LookUp)
+        {
+            var shooterMapUid = Transform(user).MapUid;
+            if (shooterMapUid != null && _zLevels.TryMapUp(shooterMapUid.Value, out var mapAbove))
+            {
+                if (TryComp<MapComponent>(mapAbove.Owner, out var mapAboveComp))
+                {
+                    var mapCoords = _transform.ToMapCoordinates(coordinates);
+                    coordinates = _transform.ToCoordinates(mapAbove.Owner, new MapCoordinates(mapCoords.Position, mapAboveComp.MapId));
+                }
+            }
+        }
+        // Stories-ZLevels-End
 
         if (ent.Comp.OffsetForward)
             coordinates = coordinates.Offset(rotation.ToWorldVec() / 2);
@@ -301,7 +334,7 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
 
     private void OnTileFireOnTriggerExplosive(Entity<TileFireOnTriggerComponent> ent, ref CMExplosiveTriggeredEvent args)
     {
-        var coords = _transform.GetMoverCoordinates(ent).SnapToGrid(EntityManager, _map);
+        var coords = _transform.GetMoverCoordinates(ent).SnapToGrid(EntityManager);
         SpawnFireDiamond(ent.Comp.Spawn, coords, ent.Comp.Range, ent.Comp.Intensity, ent.Comp.Duration);
     }
 
@@ -320,7 +353,7 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
 
     private void OnSteppingOnFireRemoved(Entity<SteppingOnFireComponent> ent, ref ComponentRemove args)
     {
-        _armor.UpdateArmorValue((ent, null));
+        UpdateSteppingArmor(ent);
     }
 
     private void OnSteppingOnFireGetArmor(Entity<SteppingOnFireComponent> ent, ref CMGetArmorEvent args)
@@ -400,7 +433,7 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
 
     protected virtual void SpawnFireChain(EntProtoId spawn, EntityUid chain, EntityCoordinates coordinates, int? intensity, int? duration, Color? burnColor = null) // Stories-Ordnance
     {
-        var spawned = Spawn(spawn, coordinates);
+        var spawned = SpawnAttachedTo(spawn, coordinates);
         if (intensity != null || duration != null || burnColor != null) // Stories-Ordnance-Start
         {
             var ignite = EnsureComp<RMCIgniteOnCollideComponent>(spawned);
@@ -434,7 +467,7 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        spawned ??= new HashSet<EntityCoordinates>();
+        spawned ??= new HashSet<EntityCoordinates> { coordinates };
         foreach (var cardinal in _rmcMap.CardinalDirections)
         {
             var target = coordinates.Offset(cardinal);
@@ -502,11 +535,46 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
     public int SpawnFire(EntityCoordinates target, EntProtoId spawn, EntityUid chain, int range, int? intensity, int? duration, out bool cont, Color? burnColor = null) // Stories-Ordnance
     {
         cont = false;
+        // Stories-ZLevels-Start
+        var mapCoords = _transform.ToMapCoordinates(target);
+        var mapUid = _map.GetMapOrInvalid(mapCoords.MapId);
+        var worldPos = mapCoords.Position;
+
+        // Stories-ZLevels-End
         if (!_rmcMap.TryGetTileDef(target, out var tile) ||
-            tile.ID == ContentTileDefinition.SpaceID)
+            // Stories-ZLevels-Start
+            tile.ID == ContentTileDefinition.SpaceID ||
+            _zLevels.IsTileTransparentOrEmpty(mapUid, worldPos))
         {
-            cont = true;
-            return range;
+            if (_zLevels.TryMapDown(mapUid, out var mapBelow))
+            {
+                var checkMap = mapBelow;
+                while (_zLevels.IsTileTransparentOrEmpty(checkMap.Owner, worldPos))
+                {
+                    if (!_zLevels.TryMapDown(checkMap.Owner, out var nextBelow))
+                        break;
+                    checkMap = nextBelow;
+                }
+
+                if (!_zLevels.IsTileTransparentOrEmpty(checkMap.Owner, worldPos))
+                {
+                    if (TryComp<MapComponent>(checkMap.Owner, out var mapBelowComp))
+                    {
+                        target = _transform.ToCoordinates(checkMap.Owner, new MapCoordinates(worldPos, mapBelowComp.MapId));
+                    }
+                }
+                else
+                {
+                    cont = true;
+                    return range;
+                }
+            }
+            else
+            {
+                cont = true;
+                return range;
+            }
+            // Stories-ZLevels-End
         }
 
         if (_rmcMap.HasAnchoredEntityEnumerator<TileFireComponent>(target, out var oldTileFire))
@@ -655,10 +723,35 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
     /// </summary>
     private bool CheckViableTile(Entity<DirectionalTileFireOnTriggerComponent> ent, EntityCoordinates target)
     {
+        // Stories-ZLevels-Start
+        var mapCoords = _transform.ToMapCoordinates(target);
+        var mapUid = _map.GetMapOrInvalid(mapCoords.MapId);
+        var worldPos = mapCoords.Position;
+
+        // Stories-ZLevels-End
         if (!_rmcMap.TryGetTileDef(target, out var tile) ||
-            tile.ID == ContentTileDefinition.SpaceID)
+            // Stories-ZLevels-Start
+            tile.ID == ContentTileDefinition.SpaceID ||
+            _zLevels.IsTileTransparentOrEmpty(mapUid, worldPos))
         {
-            return false;
+            if (_zLevels.TryMapDown(mapUid, out var mapBelow))
+            {
+                var checkMap = mapBelow;
+                while (_zLevels.IsTileTransparentOrEmpty(checkMap.Owner, worldPos))
+                {
+                    if (!_zLevels.TryMapDown(checkMap.Owner, out var nextBelow))
+                        break;
+                    checkMap = nextBelow;
+                }
+
+                if (_zLevels.IsTileTransparentOrEmpty(checkMap.Owner, worldPos))
+                    return false;
+            }
+            else
+            {
+                return false;
+            }
+            // Stories-ZLevels-End
         }
 
         if (_rmcMap.HasAnchoredEntityEnumerator<TileFireComponent>(target, out var oldTileFire))
@@ -806,24 +899,35 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
 
     private bool ShouldIgnoreTileFire(EntityUid uid)
     {
-        return _blockTileFireQuery.HasComp(uid) || HasComp<VehicleRideSurfaceRiderComponent>(uid);
+        return _blockTileFireQuery.HasComp(uid) || _vehicleRiderQuery.HasComp(uid);
     }
 
-    private void TryIgnite(Entity<RMCIgniteOnCollideComponent> ent, EntityUid other, bool checkIgnited)
+    private void TryIgnite(Entity<RMCIgniteOnCollideComponent> ent, EntityUid other, bool checkIgnited, bool? bothAnchored = null)
     {
         // This will ignite too much during hijack otherwise, including fires
-        if (!HasComp<DamageableComponent>(other))
+        if (!_damageableQuery.HasComp(other))
             return;
 
-        if (_tileFireQuery.HasComp(ent.Owner) && ShouldIgnoreTileFire(other))
+        var isTileFire = _tileFireQuery.HasComp(ent);
+        if (isTileFire && ShouldIgnoreTileFire(other))
         {
             RemCompDeferred<SteppingOnFireComponent>(other);
             return;
         }
 
+        var flammableEnt = new Entity<FlammableComponent?>(other, _flammableQuery.CompOrNull(other));
+
+        // Skip anchored entities without FlammableComponent unless this fire can reduce their armor
+        if (flammableEnt.Comp == null && isTileFire)
+        {
+            bothAnchored ??= Transform(other).Anchored && Transform(ent).Anchored;
+
+            if (bothAnchored is true && !CanApplyFireArmorDebuff(ent.Comp, other))
+                return;
+        }
+
         EnsureComp<SteppingOnFireComponent>(other);
-        var flammableEnt = new Entity<FlammableComponent?>(other, null);
-        if (!Resolve(flammableEnt, ref flammableEnt.Comp, false))
+        if (flammableEnt.Comp == null)
             return;
 
         var wasOnFire = IsOnFire(flammableEnt);
@@ -861,30 +965,42 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
             _damageable.TryChangeDamage(flammableEnt, flammableEnt.Comp.Damage * ent.Comp.Intensity, true);
     }
 
-    private void ApplyTileEffect(Entity<SteppingOnFireComponent> ent, RMCIgniteOnCollideComponent ignite, EntityUid fireEntity)
+    private bool CanApplyFireArmorDebuff(RMCIgniteOnCollideComponent fire, EntityUid target)
     {
-        if (ShouldIgnoreTileFire(ent.Owner))
+        if (fire.ArmorMultiplier < 1 && fire.TileDamage is not null)
+            return _entityWhitelist.IsWhitelistPassOrNull(fire.ArmorWhitelist, target);
+
+        return false;
+    }
+
+    private void UpdateSteppingArmor(Entity<SteppingOnFireComponent> ent, RMCIgniteOnCollideComponent? fire = null)
+    {
+        var multiplier = 1.0;
+        if (fire != null && CanApplyFireArmorDebuff(fire, ent))
         {
-            RemCompDeferred<SteppingOnFireComponent>(ent);
-            return;
+            multiplier = fire.ArmorMultiplier;
+            if (TryComp<RMCFireArmorDebuffModifierComponent>(ent, out var mod))
+                multiplier *= mod.DebuffModifier;
         }
 
-        var timing = _timing.CurTime;
+        if (ent.Comp.ArmorMultiplier.Equals(multiplier))
+            return;
 
+        ent.Comp.ArmorMultiplier = multiplier;
+        Dirty(ent);
+
+        _armor.UpdateArmorValue((ent, null));
+    }
+
+    private void ApplyTileEffect(Entity<SteppingOnFireComponent> ent, RMCIgniteOnCollideComponent ignite, EntityUid fireEntity)
+    {
+        UpdateSteppingArmor(ent, ignite);
         if (ignite.TileDamage is not { } tile)
             return;
 
+        var timing = _timing.CurTime;
         var stepping = ent.Comp;
         var uid = ent.Owner;
-
-        if (ignite.ArmorMultiplier < stepping.ArmorMultiplier &&
-            _entityWhitelist.IsWhitelistPassOrNull(ignite.ArmorWhitelist, uid))
-        {
-            stepping.ArmorMultiplier = ignite.ArmorMultiplier;
-            if (TryComp<RMCFireArmorDebuffModifierComponent>(uid, out var mod))
-                stepping.ArmorMultiplier *= mod.DebuffModifier;
-            _armor.UpdateArmorValue((uid, null));
-        }
 
         var coords = _transform.GetMoverCoordinates(uid);
         if (stepping.LastPosition is { } last &&
@@ -939,7 +1055,32 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
         }
 
         stepping.LastPosition = coords;
-        Dirty(ent);
+    }
+
+    private bool TryGetSteppingFire(Entity<PhysicsComponent?> ent, out Entity<RMCIgniteOnCollideComponent> fire)
+    {
+        _steppingContacts.Clear();
+        _physics.GetContactingEntities(ent, _steppingContacts, approximate: true);
+        foreach (var contact in _steppingContacts)
+        {
+            if (!_igniteOnCollideQuery.TryComp(contact, out var ignite))
+                continue;
+
+            fire = (contact, ignite);
+            return true;
+        }
+
+        // Static bodies do not produce contacts with static tile fires
+        _nearbyFires.Clear();
+        _entityLookup.GetEntitiesInRange(Transform(ent).Coordinates, StandingFireLookupRadius, _nearbyFires, LookupFlags.Static | LookupFlags.Sensors);
+        foreach (var nearby in _nearbyFires)
+        {
+            fire = nearby;
+            return true;
+        }
+
+        fire = default;
+        return false;
     }
 
     /// <summary>
@@ -1002,13 +1143,14 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
     {
         try
         {
-            var applyQuery = EntityQueryEnumerator<RMCIgniteOnCollideComponent>();
-            while (applyQuery.MoveNext(out var uid, out var apply))
+            var applyQuery = EntityQueryEnumerator<RMCIgniteOnCollideComponent, TransformComponent>();
+            while (applyQuery.MoveNext(out var uid, out var apply, out var xform))
             {
-                var enumerator = _rmcMap.GetAnchoredEntitiesEnumerator(uid);
+                var coords = xform.ParentUid == xform.GridUid ? xform.Coordinates : uid.ToCoordinates();
+                var enumerator = _rmcMap.GetAnchoredEntitiesEnumerator(xform.GridUid, coords);
                 while (enumerator.MoveNext(out var contact))
                 {
-                    TryIgnite((uid, apply), contact, true);
+                    TryIgnite((uid, apply), contact, true, xform.Anchored);
                 }
 
                 if (apply.InitDamaged)
@@ -1047,14 +1189,21 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
                     continue;
                 }
 
+                TileFireVisuals stage;
                 if (time < fire.SpawnedAt + fire.BigFireDuration)
-                    _appearance.SetData(uid, TileFireLayers.Base, TileFireVisuals.Four);
+                    stage = TileFireVisuals.Four;
                 else if (timeLeft < fire.Duration * 0.33)
-                    _appearance.SetData(uid, TileFireLayers.Base, TileFireVisuals.One);
+                    stage = TileFireVisuals.One;
                 else if (timeLeft < fire.Duration * 0.66)
-                    _appearance.SetData(uid, TileFireLayers.Base, TileFireVisuals.Two);
+                    stage = TileFireVisuals.Two;
                 else
-                    _appearance.SetData(uid, TileFireLayers.Base, TileFireVisuals.Three);
+                    stage = TileFireVisuals.Three;
+
+                if (fire.LastVisualStage == stage)
+                    continue;
+
+                _appearance.SetData(uid, TileFireLayers.Base, stage);
+                fire.LastVisualStage = stage;
             }
         }
         catch (Exception e)
@@ -1134,34 +1283,18 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
             var steppingQuery = EntityQueryEnumerator<SteppingOnFireComponent, PhysicsComponent>();
             while (steppingQuery.MoveNext(out var uid, out var stepping, out var body))
             {
-                stepping.ArmorMultiplier = 1;
-                Dirty(uid, stepping);
-
-                var isStepping = false;
-                foreach (var contact in _physics.GetContactingEntities(uid, body, approximate: true))
+                if (ShouldIgnoreTileFire(uid) || !TryGetSteppingFire((uid, body), out var fire))
                 {
-                    if (!_igniteOnCollideQuery.TryComp(contact, out var ignite))
-                        continue;
-
-                    ApplyTileEffect((uid, stepping), ignite, contact);
-                    isStepping = true;
-                    break;
+                    UpdateSteppingArmor((uid, stepping));
+                    RemCompDeferred(uid, stepping);
+                    continue;
                 }
 
-                // Entities with a static body type do not have any contacts with tile fires, so we do another standing on fire check.
-                if (!isStepping)
-                {
-                    var nearbyEntities = _entityLookup.GetEntitiesInRange<RMCIgniteOnCollideComponent>(Transform(uid).Coordinates, 0.35f);
-                    if (nearbyEntities.Count != 0)
-                    {
-                        var nearbyEntity = nearbyEntities.First();
-                        ApplyTileEffect((uid, stepping), nearbyEntity.Comp, nearbyEntity.Owner);
-                        isStepping = true;
-                    }
-                }
+                var previousState = (stepping.LastPosition, stepping.Distance, stepping.UpdateAt);
+                ApplyTileEffect((uid, stepping), fire.Comp, fire.Owner);
 
-                if (!isStepping)
-                    RemCompDeferred<SteppingOnFireComponent>(uid);
+                if (previousState != (stepping.LastPosition, stepping.Distance, stepping.UpdateAt))
+                    Dirty(uid, stepping);
             }
         }
         catch (Exception e)
@@ -1175,11 +1308,31 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        RunIgniteOnCollide();
-        RunTileFires();
+        // Stories-Optimization-Start
+        _igniteAccumulator += frameTime;
+        if (_igniteAccumulator >= 0.2f)
+        {
+            _igniteAccumulator = 0f;
+            RunIgniteOnCollide();
+        }
+
+        _tileFireAccumulator += frameTime;
+        if (_tileFireAccumulator >= 0.2f)
+        {
+            _tileFireAccumulator = 0f;
+            RunTileFires();
+        }
+
         RunExtinguishFire();
         RunSprayExtinguishTileFire();
-        RunSteppingOnFire();
+
+        _steppingAccumulator += frameTime;
+        if (_steppingAccumulator >= 0.15f)
+        {
+            _steppingAccumulator = 0f;
+            RunSteppingOnFire();
+        }
+        // Stories-Optimization-End
     }
 }
 

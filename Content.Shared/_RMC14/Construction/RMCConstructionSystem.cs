@@ -1,4 +1,4 @@
-﻿using Content.Shared._RMC14.Construction.Prototypes;
+using Content.Shared._RMC14.Construction.Prototypes;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Vehicle;
 using Content.Shared._RMC14.Emplacements;
@@ -27,24 +27,24 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._RMC14.Construction;
 
-public sealed class RMCConstructionSystem : EntitySystem
+public sealed partial class RMCConstructionSystem : EntitySystem
 {
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
-    [Dependency] private readonly FixtureSystem _fixture = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly RMCMapSystem _rmcMap = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SkillsSystem _skills = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedStackSystem _stack = default!;
-    [Dependency] private readonly VehicleSystem _vehicle = default!;
-    [Dependency] private readonly SharedWeaponMountSystem _weaponMount = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
+    [Dependency] private FixtureSystem _fixture = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private RMCMapSystem _rmcMap = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SkillsSystem _skills = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private SharedStackSystem _stack = default!;
+    [Dependency] private VehicleSystem _vehicle = default!;
+    [Dependency] private SharedWeaponMountSystem _weaponMount = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
 
     private static readonly EntProtoId Blocker = "RMCDropshipDoorBlocker";
 
@@ -98,7 +98,7 @@ public sealed class RMCConstructionSystem : EntitySystem
             var coordinates = _transform.GetMoverCoordinates(uid, xform);
             var rotation = xform.LocalRotation;
             Del(uid);
-            var spawned = Spawn(id, coordinates);
+            var spawned = SpawnAttachedTo(id, coordinates);
             _transform.SetLocalRotation(spawned, rotation);
         }
     }
@@ -125,8 +125,13 @@ public sealed class RMCConstructionSystem : EntitySystem
         if (amount <= 0)
             return false;
 
-        if (!_prototype.TryIndex<RMCConstructionPrototype>(protoID, out var proto))
+        if (!TryGetBuildable(ent, protoID, out var proto))
             return false;
+
+        // Stories-ConstructionDupe-Start
+        if (amount != proto.Amount && (proto.StackAmounts == null || !proto.StackAmounts.Contains(amount)))
+            return false;
+        // Stories-ConstructionDupe-End
 
         if (!TryComp(user, out TransformComponent? transform))
             return false;
@@ -156,8 +161,10 @@ public sealed class RMCConstructionSystem : EntitySystem
 
         if (proto.MaterialCost is { } materialCost && TryComp<StackComponent>(ent.Owner, out var stack))
         {
-            var totalAmount = amount / proto.Amount;
-            var cost = (amount == proto.Amount) ? materialCost : totalAmount * materialCost;
+            // Stories-ConstructionDupe-Start
+            var totalAmount = (int) Math.Ceiling((double) amount / Math.Max(1, proto.Amount));
+            var cost = (amount == proto.Amount) ? materialCost : Math.Max(1, totalAmount * materialCost);
+            // Stories-ConstructionDupe-End
 
             if (stack.Count < cost)
             {
@@ -186,12 +193,45 @@ public sealed class RMCConstructionSystem : EntitySystem
             BreakOnDamage = false,
             MovementThreshold = 0.5f,
             DuplicateCondition = DuplicateConditions.SameEvent,
-            CancelDuplicate = true
+            CancelDuplicate = true,
+            RootEntity = true,
         };
 
         _doAfter.TryStartDoAfter(doAfter);
         UpdateStackAmountUI(ent);
         return true;
+    }
+
+    private bool TryGetBuildable(Entity<RMCConstructionItemComponent> ent,
+        ProtoId<RMCConstructionPrototype> id,
+        out RMCConstructionPrototype prototype)
+    {
+        prototype = default!;
+        if (ent.Comp.Buildable == null)
+            return false;
+
+        var pending = new Stack<ProtoId<RMCConstructionPrototype>>(ent.Comp.Buildable);
+        var visited = new HashSet<ProtoId<RMCConstructionPrototype>>();
+        while (pending.TryPop(out var next))
+        {
+            if (!visited.Add(next) || !_prototype.TryIndex(next, out var entry) || entry.IsDivider)
+                continue;
+
+            if (entry.Listed is { } listed)
+            {
+                foreach (var child in listed)
+                    pending.Push(child);
+                continue;
+            }
+
+            if (next != id)
+                continue;
+
+            prototype = entry;
+            return true;
+        }
+
+        return false;
     }
 
     private void OnConstructionPreventCollide(Entity<RMCConstructionPreventCollideComponent> ent, ref PreventCollideEvent args)
@@ -232,15 +272,21 @@ public sealed class RMCConstructionSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        var entry = args.Prototype;
+        if (!TryGetBuildable(ent, args.Prototype.ID, out var entry))
+            return;
 
         var coordinates = GetCoordinates(args.Coordinates);
         args.Handled = true;
 
+        // Stories-ConstructionDupe-Start
+        if (args.Amount != entry.Amount && (entry.StackAmounts == null || !entry.StackAmounts.Contains(args.Amount)))
+            return;
+
         // If the stack amount is equal to the default amount, use the default material cost.
         // Otherwise, use the material cost times the stack amount.
-        var totalAmount = args.Amount / entry.Amount; // So a stack of 20 with an amount of 4 and a cost of 1 is correctly 5 cost
-        var cost = (args.Amount == entry.Amount) ? entry.MaterialCost : totalAmount * entry.MaterialCost;
+        var totalAmount = (int) Math.Ceiling((double) args.Amount / Math.Max(1, entry.Amount));
+        var cost = (args.Amount == entry.Amount) ? entry.MaterialCost : Math.Max(1, totalAmount * (entry.MaterialCost ?? 1));
+        // Stories-ConstructionDupe-End
 
         if (TryComp<StackComponent>(ent.Owner, out var stack))
         {
@@ -315,7 +361,7 @@ public sealed class RMCConstructionSystem : EntitySystem
     public List<int> CalculateSpawns(string entityPrototype, int amount)
     {
         var proto = _prototype.Index<EntityPrototype>(entityPrototype);
-        proto.TryGetComponent<StackComponent>(out var stack, EntityManager.ComponentFactory);
+        proto.TryComp<StackComponent>(out var stack, EntityManager.ComponentFactory);
         var maxCountPerStack = _stack.GetMaxCount(stack);
         var amounts = new List<int>();
         while (amount > 0)
@@ -440,7 +486,7 @@ public sealed class RMCConstructionSystem : EntitySystem
         if (!TryComp(gridId, out MapGridComponent? grid))
             return true;
 
-        if (proto.TryGetComponent(out BarricadeComponent? barricade, _componentFactory))
+        if (proto.TryComp(out BarricadeComponent? barricade, _componentFactory))
         {
             return !_weaponMount.HasWeaponMountNearbyPopup((gridId, grid), coordinates, proto, user: user);
         }

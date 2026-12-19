@@ -23,22 +23,22 @@ using Robust.Shared.Serialization.Manager;
 
 namespace Content.Shared._RMC14.Marines.Access;
 
-public sealed class IdModificationConsoleSystem : EntitySystem
+public sealed partial class IdModificationConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly ARESCoreSystem _core = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly GunIFFSystem _iff = default!;
-    [Dependency] private readonly SharedMarineAnnounceSystem _marineAnnounce = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SharedRankSystem _rank = default!;
-    [Dependency] private readonly ISerializationManager _serialization = default!;
-    [Dependency] private readonly SkillsSystem _skills = default!;
-    [Dependency] private readonly SquadSystem _squad = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private ARESCoreSystem _core = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private GunIFFSystem _iff = default!;
+    [Dependency] private SharedMarineAnnounceSystem _marineAnnounce = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private SharedRankSystem _rank = default!;
+    [Dependency] private ISerializationManager _serialization = default!;
+    [Dependency] private SkillsSystem _skills = default!;
+    [Dependency] private SquadSystem _squad = default!;
 
     private FrozenDictionary<string, AccessGroupPrototype> _accessGroup =
         FrozenDictionary<string, AccessGroupPrototype>.Empty;
@@ -84,8 +84,12 @@ public sealed class IdModificationConsoleSystem : EntitySystem
         if (!ent.Comp.Authenticated)
             return;
 
+        if (!ent.Comp.JobList.Contains(args.AccessGroup)) return; // Stories-AccessSecurity
+
         if (!TryContainerEntity(ent, ent.Comp.TargetIdSlot, out var uid) || !TryComp(uid, out AccessComponent? access))
             return;
+
+        if (!TryContainerEntity(ent, ent.Comp.PrivilegedIdSlot, out var privUid) || !TryComp(privUid, out AccessComponent? privAccess)) return; // Stories-AccessSecurity
 
         access.Tags.Clear();
 
@@ -94,7 +98,8 @@ public sealed class IdModificationConsoleSystem : EntitySystem
 
         foreach (var tag in accessGroupPrototype.Tags)
         {
-            access.Tags.Add(tag);
+            if (privAccess.Tags.Contains(tag)) // Stories-AccessSecurity
+                access.Tags.Add(tag);
         }
 
         Dirty(uid.Value, access);
@@ -132,20 +137,22 @@ public sealed class IdModificationConsoleSystem : EntitySystem
         idCard._jobTitle = "Civilian";
         Dirty(uid.Value, idCard);
         Dirty(uid.Value, access);
-        if (idCard.OriginalOwner != null)
+        // Stories-FixDeletedEntityRef-Start
+        if (idCard.OriginalOwner is { } originalOwner && Exists(originalOwner))
         {
-            _rank.SetRank(idCard.OriginalOwner.Value, "RMCRankCivilian");
-            _squad.RemoveSquad(idCard.OriginalOwner.Value, null);
+            _rank.SetRank(originalOwner, "RMCRankCivilian");
+            _squad.RemoveSquad(originalOwner, null);
             _metaData.SetEntityName(uid.Value,
-                $"{MetaData(idCard.OriginalOwner.Value).EntityName} ({idCard._jobTitle})");
+                $"{MetaData(originalOwner).EntityName} ({idCard._jobTitle})");
         }
 
         _adminLogger.Add(LogType.RMCIdModify,
             LogImpact.High,
             $"{ToPrettyString(args.Actor):player} has terminated {ToPrettyString(uid):entity} & {ToPrettyString(idCard.OriginalOwner):player}");
 
-        if(idCard.OriginalOwner != null)
-            _core.CreateARESLog(ent, LogCat, (string)$"{Name(args.Actor)} has terminated {Name(idCard.OriginalOwner.Value)}");
+        if (idCard.OriginalOwner is { } logOwner && Exists(logOwner))
+            _core.CreateARESLog(ent, LogCat, (string)$"{Name(args.Actor)} has terminated {Name(logOwner)}");
+        // Stories-FixDeletedEntityRef-End
     }
 
     private void OnIFFChangeMsg(Entity<IdModificationConsoleComponent> ent,
@@ -250,6 +257,8 @@ public sealed class IdModificationConsoleSystem : EntitySystem
         if (!TryContainerEntity(ent, ent.Comp.TargetIdSlot, out var uid) || !TryComp(uid, out AccessComponent? access))
             return;
 
+        if (!TryContainerEntity(ent, ent.Comp.PrivilegedIdSlot, out var privUid) || !TryComp(privUid, out AccessComponent? privAccess)) return; // Stories-AccessSecurity
+
         switch (args.Type)
         {
             case "GrantAll":
@@ -258,6 +267,7 @@ public sealed class IdModificationConsoleSystem : EntitySystem
                     if (!_prototype.TryIndex(accessToAdd, out var accessPrototype) ||
                         accessPrototype.AccessGroup != args.AccessList)
                         continue;
+                    if (!privAccess.Tags.Contains(accessToAdd)) continue; // Stories-AccessSecurity
                     access.Tags.Add(accessPrototype);
                 }
 
@@ -284,6 +294,7 @@ public sealed class IdModificationConsoleSystem : EntitySystem
             case "GrantAllGroup":
                 foreach (var accessToAdd in ent.Comp.AccessList)
                 {
+                    if (!privAccess.Tags.Contains(accessToAdd)) continue; // Stories-AccessSecurity
                     access.Tags.Add(accessToAdd);
                 }
 
@@ -320,6 +331,8 @@ public sealed class IdModificationConsoleSystem : EntitySystem
 
         if (args.Add)
         {
+            if (!TryContainerEntity(ent, ent.Comp.PrivilegedIdSlot, out var privUid) || !TryComp(privUid, out AccessComponent? privAccess) || !privAccess.Tags.Contains(args.Access)) return; // Stories-AccessSecurity
+
             access.Tags.Add(args.Access);
             _adminLogger.Add(LogType.RMCIdModify,
                 LogImpact.Low,
@@ -523,6 +536,8 @@ public sealed class IdModificationConsoleSystem : EntitySystem
         if (!TryContainerEntity(ent, ent.Comp.TargetIdSlot, out var uid) ||
             !TryComp(uid, out IdCardComponent? idCard) ||
             idCard.OriginalOwner is not { } marineId ||
+            // Stories-FixDeletedEntityRef
+            !Exists(marineId) ||
             !_originalRoleQuery.TryComp(marineId, out var role) ||
             role.Job is not { } job)
             return;

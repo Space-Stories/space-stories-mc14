@@ -13,7 +13,9 @@
     damageMultiplier: 0.15
     repairRate: 0.01
   - type: HardpointIntegrity
-    maxIntegrity: 500
+    # Stories-TankLTB-Start
+    maxIntegrity: 400
+    # Stories-TankLTB-End
   - type: VehicleTurretAttachment
   - type: VehicleTurret
     fireWhileRotatingGraceDegrees: 180
@@ -32,7 +34,10 @@
   - type: GunIgnoreContainerOwnerCollision
   - type: ShootAtFixedPoint
   - type: Gun
-    fireRate: 0.05
+    # Stories-TankLTB-Start
+    fireRate: 0.04
+    projectileSpeed: 28
+    # Stories-TankLTB-End
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
@@ -44,12 +49,18 @@
   - type: BallisticAmmoProvider
     cycleable: false
     proto: VehicleCartridgeLTBCannon
-    capacity: 4
+    # Stories-TankLTB-Start
+    capacity: 3
+    # Stories-TankLTB-End
   - type: VehicleHardpointAmmo
-    magazineSize: 4
-    maxStoredMagazines: 3
+    # Stories-TankLTB-Start
+    magazineSize: 3
+    maxStoredMagazines: 2
+    # Stories-TankLTB-End
   - type: GunFireArc
-    arc: 120
+    # Stories-TankLTB-Start
+    arc: 90
+    # Stories-TankLTB-End
   - type: RefillableByBulletBox
     bulletType: VehicleAmmoBoxLTBCannon
   - type: GunMuzzleOffset
@@ -171,7 +182,9 @@
     damageMultiplier: 0.15
     repairRate: 0.01
   - type: HardpointIntegrity
-    maxIntegrity: 500
+    # Stories-TankLTB-Start
+    maxIntegrity: 400
+    # Stories-TankLTB-End
   - type: VehicleTurretAttachment
   - type: VehicleTurret
     fireWhileRotatingGraceDegrees: 180

@@ -9,12 +9,13 @@
     sprite: _RMC14/Markers/landmarks.rsi
     layers:
     - state: random_toolbox
-  - type: EntityTableSpawner
-    deleteSpawnerAfterSpawn: false
-    offset: 0
-    table: !type:EntSelector
-      id: RMCBlackMarketHackingDevice
-      prob: 0.0001
+  # - type: EntityTableSpawner # Stories-BlackMarketBalance
+  #   deleteSpawnerAfterSpawn: false # Stories-BlackMarketBalance
+  #   offset: 0 # Stories-BlackMarketBalance
+  #   table: !type:EntSelector # Stories-BlackMarketBalance
+  #     id: RMCBlackMarketHackingDevice # Stories-BlackMarketBalance
+  #     prob: 0.0208203 # Stories-BlackMarketBalance
+  - type: BlackMarketHackingSpawnPoint # Stories-BlackMarketBalance
   - type: RandomSpawner
     offset: 0
     chance: 1.0
@@ -25,7 +26,7 @@
     - RMCFlashlight
     - RMCFoodDonkpocket
     - CMGrenadeSmoke
-    - DoorElectronics
+    - RMCDoorElectronics
     - CMWirecutter
     - CMBootsBlackFilled
     - RMCJumpsuitMarinePatch
@@ -119,10 +120,10 @@
     - RMCWeaponRifleL42A: RMCMagazineRifleL42A
     - RMCWeaponSMGType19: RMCMagazineSMGType19
     - RMCWeaponRifleABR40: RMCMagazineRifleABR40
-    - WeaponSMGMP5: CMMagazineSMGMP5
-    - WeaponRifleM16: RMCMagazineRifleM16
+    - RMCWeaponSMGPCAC5A4: RMCMagazineSMGPCAC5
+    - RMCWeaponRifleCR16: RMCMagazineRifleCR16
     - WeaponRifleAR10: RMCMagazineRifleAR10
-    - RMCWeaponRifleType71: RMCMagazineRifleType71
+    - RMCWeaponRifleKP71: RMCMagazineRifleKP71
     - RMCWeaponSMGFP9000: RMCMagazineSMGFP9000
 
 - type: entity
@@ -209,6 +210,7 @@
   id: RMCCrateOpenableBase
   components:
   - type: VehicleSmashable
+  - type: ZPhysics # Stories-ZLevels
   - type: CrateOpenable
     spawn:
     - id: RMCPlankWood2

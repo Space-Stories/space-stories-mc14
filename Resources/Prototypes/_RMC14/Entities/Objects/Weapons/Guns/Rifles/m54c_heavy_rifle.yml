@@ -24,7 +24,7 @@
     - Burst
     - FullAuto
     soundGunshot:
-      collection: CMM54CShoot
+      path: /Audio/_RMC14/Weapons/Guns/Gunshots/gun_m54c_1.ogg
   - type: RMCSelectiveFire
     baseFireModes:
     - SemiAuto
@@ -108,6 +108,59 @@
       Urban: _Stories/Objects/Weapons/Guns/Rifles/m41ae/urban.rsi
 
 - type: entity
+  parent: RMCWeaponRifleM54CE2
+  id: RMCWeaponRifleM54CE2Tactical
+  suffix: Tactical
+  components:
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: CMMagazineRifleM54CE2AP
+        insertSound: /Audio/_RMC14/Weapons/Guns/Reload/hpr_reload.ogg
+        ejectSound: /Audio/_RMC14/Weapons/Guns/Reload/hpr_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - CMMagazineRifleM54CE2
+  - type: AttachableHolder
+    slots:
+      rmc-aslot-barrel:
+        startingAttachable: RMCAttachmentSuppressor
+        whitelist:
+          tags:
+          - RMCAttachmentBarrelCharger
+          - RMCAttachmentRecoilCompensator
+          - RMCAttachmentSuppressor
+          - RMCAttachmentExtendedCompensator
+      rmc-aslot-rail:
+        startingAttachable: RMCAttachmentMagneticHarness
+        whitelist:
+          tags:
+          - RMCAttachmentRailFlashlight
+          - RMCAttachmentMagneticHarness
+          - RMCAttachmentS5RedDotSight
+          - RMCAttachmentS6ReflexSight
+      rmc-aslot-stock:
+        locked: true
+        startingAttachable: RMCAttachmentM54CE2Stock
+        whitelist:
+          tags:
+          - RMCAttachmentM54CE2Stock
+      rmc-aslot-underbarrel:
+        startingAttachable: RMCAttachmentAngledGrip
+        whitelist:
+          tags:
+          - RMCAttachmentAngledGrip
+          - RMCAttachmentBipod
+          - RMCAttachmentBurstFireAssembly
+          - RMCAttachmentUnderbarrelExtinguisher
+          - RMCAttachmentFlashlightGrip
+          - RMCAttachmentVerticalGrip
+  - type: GunDamageModifier
+    multiplier: 1.1
+
+- type: entity
   parent: CMMagazineRifleM54C
   id: CMMagazineRifleM54CE2
   name: "M54CE2 magazine (10x24mm)"
@@ -116,6 +169,7 @@
     tags:
     - CMMagazineRifle
     - CMMagazineRifleM54CE2
+    - RMCMagazineRifleM54CE2Standard
   - type: BallisticAmmoProvider
     mayTransfer: True
     whitelist:
@@ -145,6 +199,11 @@
   id: CMMagazineRifleM54CE2HT
   name: "M54CE2 HT magazine (10x24mm)"
   components:
+  - type: Tag
+    tags:
+    - CMMagazineRifle
+    - CMMagazineRifleM54CE2
+    - RMCMagazineRifleM54CE2HT
   - type: BallisticAmmoProvider
     mayTransfer: True
     whitelist:
@@ -191,6 +250,10 @@
   id: CMMagazineRifleM54CE2AP
   name: "M54CE2 AP magazine (10x24mm)"
   components:
+  - type: Tag
+    tags:
+    - CMMagazineRifle
+    - CMMagazineRifleM54CE2
   - type: BallisticAmmoProvider
     mayTransfer: True
     whitelist:
@@ -213,6 +276,11 @@
   id: RMCMagazineRifleM54CE2HEAP
   name: "M54CE2 HEAP magazine (10x24mm)"
   components:
+  - type: Tag
+    tags:
+    - CMMagazineRifle
+    - CMMagazineRifleM54CE2
+    - RMCMagazineRifleM54CE2HEAP
   - type: BallisticAmmoProvider
     mayTransfer: True
     whitelist:
@@ -235,6 +303,10 @@
   id: RMCMagazineRifleM54CE2WP
   name: "M54CE2 WP magazine (10x24mm)"
   components:
+  - type: Tag
+    tags:
+    - CMMagazineRifle
+    - CMMagazineRifleM54CE2
   - type: BallisticAmmoProvider
     mayTransfer: True
     whitelist:
@@ -257,6 +329,10 @@
   id: RMCMagazineRifleM54CE2Incendiary
   name: "M54CE2 incendiary magazine (10x24mm)"
   components:
+  - type: Tag
+    tags:
+    - CMMagazineRifle
+    - CMMagazineRifleM54CE2
   - type: BallisticAmmoProvider
     mayTransfer: True
     whitelist:
@@ -279,6 +355,15 @@
 
 - type: Tag
   id: CMMagazineRifleM54CE2
+
+- type: Tag
+  id: RMCMagazineRifleM54CE2Standard
+
+- type: Tag
+  id: RMCMagazineRifleM54CE2HT
+
+- type: Tag
+  id: RMCMagazineRifleM54CE2HEAP
 
 - type: Tag
   id: CMCartridgeRifle10x24mmHT

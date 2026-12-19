@@ -18,7 +18,9 @@
     scale: "1.6, 1.6"
 
 - type: entity
-  parent: RMCProjectileRocket84mm
+  # Stories-TankLTB-Start
+  parent: RMCBaseProjectileRocket84mm
+  # Stories-TankLTB-End
   id: RMCProjectileLTBCannon
   name: LTB cannon shell
   categories: [ HideSpawnMenu ]
@@ -29,10 +31,12 @@
     ignoreOtherNonHard: false
   - type: Projectile
     impactEffect: BulletImpactEffect
+    # Stories-TankLTB-Start
     damage:
       types:
-        Blunt: 12
-        Piercing: 8
+        Blunt: 30
+        Piercing: 20
+    # Stories-TankLTB-End
     maxFixedRange: 0
   - type: VehicleDamageMultiplier
     multiplier: 10
@@ -41,13 +45,18 @@
   - type: DeleteOnTrigger
   - type: SpawnOnTerminate
     spawn: VehicleLTBCannonImpact
+    # Stories-TankLTB-Start
+    spawnOffset: -0.5
+    # Stories-TankLTB-End
   - type: ProjectileGrenade
     evenSpread: true
     minVelocity: 0.5
     maxVelocity: 1.5
     fillPrototype: RMCShrapnelJagged
     rebounds: true
-    capacity: 8
+    # Stories-TankLTB-Start
+    capacity: 5
+    # Stories-TankLTB-End
     spreadAngle: 25
   - type: RMCProjectileAccuracy
     accuracy: 100

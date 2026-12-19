@@ -4,9 +4,9 @@ using Robust.Shared.GameObjects;
 
 namespace Content.Client._RMC14.Vehicle.Viewport;
 
-public sealed class VehicleViewportSystem : EntitySystem
+public sealed partial class VehicleViewportSystem : EntitySystem
 {
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
 
     public override void Initialize()
     {
@@ -19,7 +19,11 @@ public sealed class VehicleViewportSystem : EntitySystem
         if (!args.HasDirectionalMovement)
             return;
 
+        // Stories-VehicleViewport-Start
+        var previousTarget = ent.Comp.PreviousTarget is { } prev && !TerminatingOrDeleted(prev) ? prev : (EntityUid?) null;
+
         if (TryComp(ent, out EyeComponent? eye))
-            _eye.SetTarget(ent.Owner, ent.Comp.PreviousTarget, eye);
+            _eye.SetTarget(ent.Owner, previousTarget, eye);
+        // Stories-VehicleViewport-End
     }
 }

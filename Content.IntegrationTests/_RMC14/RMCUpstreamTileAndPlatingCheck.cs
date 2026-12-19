@@ -15,6 +15,7 @@ using Robust.Shared.Utility;
 namespace Content.IntegrationTests._RMC14;
 
 [TestFixture]
+[NonParallelizable] // Stories-IntegrationTestsOOM
 public sealed class RMCUpstreamTileAndPlatingCheck
 {
     private readonly ProtoId<ContentTileDefinition> _tilePrototypeId = "Plating";
@@ -79,28 +80,38 @@ public sealed class RMCUpstreamTileAndPlatingCheck
                         {
                             var tileErrorsBefore = new HashSet<string>();
                             var tileErrorsAfter = new HashSet<string>();
-                            sMapLoaderSystem.TryLoadGeneric(new ResPath(file), out var map, out var grids, mapLoadOpts);
-                            if (grids == null)
+                            if (!sMapLoaderSystem.TryLoadGeneric(new ResPath(file), out var loaded, mapLoadOpts))
                                 continue;
-                            foreach (var grid in grids)
+
+                            try
                             {
-                                var allTiles = sMapSystem.GetAllTiles(grid, grid.Comp);
-                                foreach (var tile in allTiles)
+                                foreach (var grid in loaded.Grids)
                                 {
-                                    if (tile.Tile.TypeId == tileDefinition.TileId)
+                                    var allTiles = sMapSystem.GetAllTiles(grid, grid.Comp);
+                                    foreach (var tile in allTiles)
                                     {
-                                        tileErrorsBefore.Add(tile.GridIndices.ToString());
-                                        continue;
-                                    }
+                                        if (tile.Tile.TypeId == tileDefinition.TileId)
+                                        {
+                                            tileErrorsBefore.Add(tile.GridIndices.ToString());
+                                            continue;
+                                        }
+                                        sTileSystem.PryTile(tile);
+                                        if (!sMapSystem.TryGetTile(grid, tile.GridIndices, out var priedTile))
+                                            continue;
 
-                                    sTileSystem.PryTile(tile);
-                                    if (!sMapSystem.TryGetTile(grid, tile.GridIndices, out var priedTile))
-                                        continue;
-
-                                    if (priedTile.TypeId == tileDefinition.TileId)
-                                    {
-                                        tileErrorsAfter.Add($"{tile.GridIndices.ToString()}, {tile.Tile.TypeId}");
+                                        if (priedTile.TypeId == tileDefinition.TileId)
+                                        {
+                                            tileErrorsAfter.Add($"{tile.GridIndices.ToString()}, {tile.Tile.TypeId}");
+                                        }
                                     }
+                                }
+                            }
+                            finally
+                            {
+                                foreach (var root in loaded.RootNodes)
+                                {
+                                    if (server.EntMan.EntityExists(root))
+                                        server.EntMan.DeleteEntity(root);
                                 }
                             }
 

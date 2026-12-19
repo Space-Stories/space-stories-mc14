@@ -1,0 +1,15 @@
+ent-RMCBaseDoorElectronics = { ent-CMBaseElectronics }
+    .desc = { ent-CMBaseElectronics.desc }
+    .suffix = { ent-CMBaseElectronics.suffix }
+ent-RMCDoorElectronics = плата шлюза КМП
+    .desc = Плата шлюзового контроллера для уровней доступа КМП США и колонии.
+    .suffix = { ent-RMCBaseDoorElectronics.suffix }
+ent-RMCDoorElectronicsSPP = плата шлюза СНП
+    .desc = Плата шлюзового контроллера для уровней доступа СПН.
+    .suffix = { ent-RMCBaseDoorElectronics.suffix }
+ent-RMCDoorElectronicsWeYa = плата шлюза Ве-Я
+    .desc = Плата шлюзового контроллера для уровней доступа Ве-Я.
+    .suffix = { ent-RMCBaseDoorElectronics.suffix }
+ent-RMCDoorElectronicsTSEPA = плата шлюза ИТСПД
+    .desc = Плата шлюзового контроллера для уровней доступа ИТСПД.
+    .suffix = { ent-RMCBaseDoorElectronics.suffix }

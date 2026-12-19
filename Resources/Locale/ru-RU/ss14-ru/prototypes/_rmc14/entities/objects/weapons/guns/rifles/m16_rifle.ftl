@@ -1,6 +1,6 @@
 ent-WeaponRifleM16 = винтовка M16
     .desc = Надежный и старый дизайн, впервые принятый на вооружение американской армией в 1960-х годах.  Такое оружие скорее для музея военной истории. Калибр — 5,56х45 мм.
-    .suffix = Заряжена
+    .suffix = Заполненный
 ent-RMCWeaponRifleM16A5 = винтовка M16A5
     .desc = Модернизированная версия винтовки на платформе M16, вероятно, из бездонных запасов США, оставшихся после перехода на более современные винтовки. Под патрон 5.56x45 мм.
     .suffix = { ent-WeaponRifleM16.suffix }
@@ -8,7 +8,5 @@ ent-RMCMagazineRifleM16 = магазин для винтовки M16 (5,56x45 м
     .desc = { ent-CMMagazineRifleBase.desc }
 ent-RMCCartridgeRifleM16 = патрон (5,56x45)
     .desc = Патрон 5,56x45 мм для винтовки.
-ent-BulletRifle556x45mm = { ent-BulletRifle10x24mm }
-    .desc = { ent-BulletRifle10x24mm.desc }
 ent-BulletRifleM16 = пуля
     .desc = { ent-BaseBullet.desc }

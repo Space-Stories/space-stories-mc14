@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using System.Numerics; // Stories-ZLevels
 using Content.Shared._RMC14.Animations;
 using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.ARES;
@@ -13,15 +14,20 @@ using Content.Shared._RMC14.Map;
 using Content.Shared._RMC14.Marines.Announce;
 using Content.Shared._RMC14.Marines.Squads;
 using Content.Shared._RMC14.Mortar;
+using Content.Shared._RMC14.Power;
 using Content.Shared._RMC14.PowerLoader;
 using Content.Shared._RMC14.Rules;
+using Content.Shared._RMC14.UserInterface;
 using Content.Shared._RMC14.Vehicle;
+using Content.Shared._RMC14.Xenonids;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
 using Content.Shared.Database;
 using Content.Shared.Ghost;
 using Content.Shared.Maps;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Content.Shared.UserInterface;
@@ -38,33 +44,37 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._RMC14.OrbitalCannon;
 
-public sealed class OrbitalCannonSystem : EntitySystem
+public sealed partial class OrbitalCannonSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly SharedRMCAnimationSystem _animation = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly AreaSystem _area = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly ARESCoreSystem _core = default!;
-    [Dependency] private readonly IntelSystem _intel = default!;
-    [Dependency] private readonly SharedMarineAnnounceSystem _marineAnnounce = default!;
-    [Dependency] private readonly SharedMortarSystem _mortar = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly PowerLoaderSystem _powerLoader = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly RMCCameraShakeSystem _rmcCameraShake = default!;
-    [Dependency] private readonly SharedCMChatSystem _rmcChat = default!;
-    [Dependency] private readonly SharedRMCFlammableSystem _rmcFlammable = default!;
-    [Dependency] private readonly SharedRMCExplosionSystem _rmcExplosion = default!;
-    [Dependency] private readonly RMCMapSystem _rmcMap = default!;
-    [Dependency] private readonly RMCPlanetSystem _rmcPlanet = default!;
-    [Dependency] private readonly SharedRMCPvsSystem _rmcPvs = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly VehicleSystem _vehicle = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private SharedRMCAnimationSystem _animation = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private AreaSystem _area = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private ARESCoreSystem _core = default!;
+    [Dependency] private IntelSystem _intel = default!;
+    [Dependency] private SharedMapSystem _map = default!; // Stories-ZLevels
+    [Dependency] private SharedMarineAnnounceSystem _marineAnnounce = default!;
+    [Dependency] private MobStateSystem _mobState = default!; // Stories-InterfaceSecurity
+    [Dependency] private SharedMortarSystem _mortar = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private PowerLoaderSystem _powerLoader = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private RMCCameraShakeSystem _rmcCameraShake = default!;
+    [Dependency] private SharedRMCChatSystem _rmcChat = default!;
+    [Dependency] private SharedRMCExplosionSystem _rmcExplosion = default!;
+    [Dependency] private SharedRMCFlammableSystem _rmcFlammable = default!;
+    [Dependency] private RMCMapSystem _rmcMap = default!;
+    [Dependency] private RMCPlanetSystem _rmcPlanet = default!;
+    [Dependency] private SharedRMCPvsSystem _rmcPvs = default!;
+    [Dependency] private RMCUserInterfaceSystem _rmcUi = default!;
+    [Dependency] private TagSystem _tags = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private VehicleSystem _vehicle = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!; // Stories-ZLevels
 
     private static readonly EntProtoId OrbitalTargetMarker = "RMCLaserDropshipTarget";
 
@@ -84,6 +94,7 @@ public sealed class OrbitalCannonSystem : EntitySystem
 
         SubscribeLocalEvent<OrbitalCannonFuelComponent, PowerLoaderInteractEvent>(OnFuelPowerLoaderInteract);
 
+        SubscribeLocalEvent<OrbitalCannonComputerComponent, BoundUserInterfaceMessageAttempt>(OnComputerUIMessageAttempt);
         SubscribeLocalEvent<OrbitalCannonComputerComponent, BeforeActivatableUIOpenEvent>(OnComputerBeforeActivatableUIOpen);
 
         Subs.BuiEvents<OrbitalCannonComputerComponent>(OrbitalCannonComputerUI.Key,
@@ -325,7 +336,7 @@ public sealed class OrbitalCannonSystem : EntitySystem
             }
         }
 
-        Spawn(ent.Comp.Explosion, coordinates);
+        SpawnAttachedTo(ent.Comp.Explosion, coordinates);
     }
 
     private void OnFuelPowerLoaderInteract(Entity<OrbitalCannonFuelComponent> ent, ref PowerLoaderInteractEvent args)
@@ -391,6 +402,18 @@ public sealed class OrbitalCannonSystem : EntitySystem
         {
             if (tray.LinkedCannon is { } linkedCannonId && TryComp(linkedCannonId, out OrbitalCannonComponent? linkedCannon))
                 _audio.PlayPvs(linkedCannon.LoadItemSound, args.Target);
+        }
+    }
+
+    private void OnComputerUIMessageAttempt(Entity<OrbitalCannonComputerComponent> ent, ref BoundUserInterfaceMessageAttempt args)
+    {
+        if (args.Cancelled || args.UiKey is not OrbitalCannonComputerUI)
+            return;
+
+        if (!_rmcUi.CanUseUI(args) ||
+            HasComp<XenoComponent>(args.Actor) && !HasComp<GhostComponent>(args.Actor))
+        {
+            args.Cancel();
         }
     }
 
@@ -532,19 +555,35 @@ public sealed class OrbitalCannonSystem : EntitySystem
         }
 
         var last = float.MaxValue;
+        // Stories-ZLevels-Start
+        var originMap = _transform.GetMap(coordinates);
+        var originPos = _transform.ToMapCoordinates(coordinates).Position;
         var query = EntityQueryEnumerator<OrbitalCannonComponent, TransformComponent>();
         while (query.MoveNext(out var cannonId, out var cannonComp, out var cannonTransform))
         {
-            if (transform.Coordinates.TryDistance(EntityManager,
+            float distance;
+            if (!coordinates.TryDistance(EntityManager,
                     _transform,
                     cannonTransform.Coordinates,
-                    out var distance) &&
-                distance < last)
+                    out distance))
+            {
+                if (originMap == null ||
+                    cannonTransform.MapUid == null ||
+                    !_zLevels.TryGetZLevelOffset(originMap.Value, cannonTransform.MapUid.Value, out var zOffset))
+                {
+                    continue;
+                }
+
+                distance = Vector2.Distance(originPos, _transform.GetWorldPosition(cannonTransform)) + MathF.Abs(zOffset) * 1000f;
+            }
+
+            if (distance < last)
             {
                 last = distance;
                 cannon = (cannonId, cannonComp);
             }
         }
+        // Stories-ZLevels-End
 
         return cannon != default;
     }
@@ -711,10 +750,18 @@ public sealed class OrbitalCannonSystem : EntitySystem
         return false;
     }
 
-    public bool Fire(Entity<OrbitalCannonComponent> cannon, Vector2i fireCoordinates, EntityUid user, EntityUid squad)
+    // Stories-ZLevels-Start
+    public bool Fire(Entity<OrbitalCannonComponent> cannon, Vector2i fireCoordinates, EntityUid user,
+        EntityUid squad, int zLevel = 0)
+    // Stories-ZLevels-End
     {
         if (_net.IsClient)
             return false;
+
+        // Stories-InterfaceSecurity-Start
+        if (HasComp<XenoComponent>(user) || !_mobState.IsAlive(user))
+            return false;
+        // Stories-InterfaceSecurity-End
 
         if (IsSafetyEngaged())
         {
@@ -748,7 +795,7 @@ public sealed class OrbitalCannonSystem : EntitySystem
             return false;
         }
 
-        if (!_rmcPlanet.TryPlanetToCoordinates(fireCoordinates, out var planetCoordinates))
+        if (!_rmcPlanet.TryPlanetToCoordinates(fireCoordinates, zLevel, out var planetCoordinates)) // Stories-ZLevels
         {
             _popup.PopupCursor(
                 Loc.GetString("rmc-ob-target-out-of-bounds"),
@@ -821,6 +868,7 @@ public sealed class OrbitalCannonSystem : EntitySystem
 
         var firing = EnsureComp<OrbitalCannonFiringComponent>(cannon);
         firing.Coordinates = adjustedCoords;
+        firing.TargetCoordinates = planetCoordinates.Offset(new Vector2(offsetX, offsetY)); // Stories-ZLevels
         firing.WarheadName = Name(warhead);
         firing.Squad = squad;
         firing.StartedAt = time;
@@ -842,10 +890,16 @@ public sealed class OrbitalCannonSystem : EntitySystem
 
         _popup.PopupCursor(Loc.GetString("rmc-ob-launched"), user);
 
-        var logMessage = $"{ToPrettyString(user)} launched orbital bombardment at {fireCoordinates} for squad {ToPrettyString(squad)}, misfuel: {misfuel}, final coords: {adjustedCoords}";
+        // Stories-ZLevels-Start
+        var logMessage = $"{ToPrettyString(user)} launched orbital bombardment at {fireCoordinates}, Z {zLevel} " +
+                         $"for squad {ToPrettyString(squad)}, misfuel: {misfuel}, final coords: {adjustedCoords}";
+        // Stories-ZLevels-End
         _adminLog.Add(LogType.RMCOrbitalBombardment, $"{logMessage}");
 
-        _core.CreateARESLog(cannon, LogCat, (string)$"{Name(user)} fired the orbital cannon at {adjustedCoords.X}, {adjustedCoords.Y}");
+        // Stories-ZLevels-Start
+        _core.CreateARESLog(cannon, LogCat,
+            (string)$"{Name(user)} fired the orbital cannon at {adjustedCoords.X}, {adjustedCoords.Y}, Z {zLevel}");
+        // Stories-ZLevels-End
 
         var ev = new OrbitalCannonLaunchEvent(cannon.Comp.FireCooldown + firing.ImpactDelay);
         RaiseLocalEvent(ref ev);
@@ -888,7 +942,17 @@ public sealed class OrbitalCannonSystem : EntitySystem
         var firingQuery = EntityQueryEnumerator<OrbitalCannonFiringComponent, OrbitalCannonComponent>();
         while (firingQuery.MoveNext(out var uid, out var firing, out var cannon))
         {
-            if (!_rmcPlanet.TryPlanetToCoordinates(firing.Coordinates, out var planetCoordinates))
+            // Stories-ZLevels-Start
+            if (firing.TargetCoordinates == null &&
+                _rmcPlanet.TryPlanetToCoordinates(firing.Coordinates, out var legacyCoordinates))
+            {
+                firing.TargetCoordinates = legacyCoordinates;
+                Dirty(uid, firing);
+            }
+
+            if (firing.TargetCoordinates is not { } planetCoordinates ||
+                !_map.MapExists(planetCoordinates.MapId) || !_rmcPlanet.IsOnPlanet(planetCoordinates))
+            // Stories-ZLevels-End
             {
                 RemCompDeferred<OrbitalCannonFiringComponent>(uid);
                 continue;

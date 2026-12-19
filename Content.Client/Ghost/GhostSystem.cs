@@ -1,6 +1,7 @@
 using Content.Client._RMC14.NightVision;
 using Content.Client.Movement.Systems;
 using Content.Shared._RMC14.Mentor.ImaginaryFriend;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Actions;
 using Content.Shared.Ghost;
 using Robust.Client.Console;
@@ -11,16 +12,16 @@ using Robust.Shared.Player;
 
 namespace Content.Client.Ghost
 {
-    public sealed class GhostSystem : SharedGhostSystem
+    public sealed partial class GhostSystem : SharedGhostSystem
     {
-        [Dependency] private readonly IClientConsoleHost _console = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly SharedActionsSystem _actions = default!;
-        [Dependency] private readonly PointLightSystem _pointLightSystem = default!;
-        [Dependency] private readonly ContentEyeSystem _contentEye = default!;
-        [Dependency] private readonly SpriteSystem _sprite = default!;
+        [Dependency] private IClientConsoleHost _console = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private SharedActionsSystem _actions = default!;
+        [Dependency] private PointLightSystem _pointLightSystem = default!;
+        [Dependency] private ContentEyeSystem _contentEye = default!;
+        [Dependency] private SpriteSystem _sprite = default!;
         //RMC14
-        [Dependency] private readonly IOverlayManager _overlay = default!;
+        [Dependency] private IOverlayManager _overlay = default!;
 
         public int AvailableGhostRoleCount { get; private set; }
 
@@ -87,6 +88,14 @@ namespace Content.Client.Ghost
             if (args.Handled)
                 return;
 
+            // Stories-GhostSpectate-Start
+            if (HasComp<GhostSpectateComponent>(uid))
+            {
+                args.Handled = true;
+                return;
+            }
+            // Stories-GhostSpectate-End
+
             TryComp<PointLightComponent>(uid, out var light);
 
             if (!component.DrawLight)
@@ -95,7 +104,7 @@ namespace Content.Client.Ghost
                 Popup.PopupEntity(Loc.GetString("ghost-gui-toggle-lighting-manager-popup-normal"), args.Performer);
                 _contentEye.RequestEye(component.DrawFov, true);
             }
-            else if ((!light?.Enabled ?? false) && !_overlay.HasOverlay<HalfNightVisionBrightnessOverlay>()) // skip this option if we have no PointLightComponent
+            else if ((!light?.Enabled ?? false) && !_overlay.HasOverlay<HalfNightVisionBrightnessOverlay>() && !_overlay.HasOverlay<ThreeQuartersVisionBrightnessOverlay>()) // skip this option if we have no PointLightComponent
             {
                 // enable personal light
                 Popup.PopupEntity(Loc.GetString("ghost-gui-toggle-lighting-manager-popup-personal-light"), args.Performer);
@@ -108,13 +117,20 @@ namespace Content.Client.Ghost
                 _pointLightSystem.SetEnabled(uid, false, light);
                 _overlay.AddOverlay(new HalfNightVisionBrightnessOverlay());
             }
+            else if (!_overlay.HasOverlay<ThreeQuartersVisionBrightnessOverlay>())
+            {
+                //RMC14 three-fourths bright mode
+                Popup.PopupEntity(Loc.GetString("rmc-ghost-gui-toggle-lighting-manager-popup-threequarters"), args.Performer);
+                _overlay.RemoveOverlay<HalfNightVisionBrightnessOverlay>();
+                _overlay.AddOverlay(new ThreeQuartersVisionBrightnessOverlay());
+            }
             else
             {
                 // fullbright mode
                 Popup.PopupEntity(Loc.GetString("ghost-gui-toggle-lighting-manager-popup-fullbright"), args.Performer);
                 _contentEye.RequestEye(component.DrawFov, false);
                 _pointLightSystem.SetEnabled(uid, false, light);
-                _overlay.RemoveOverlay<HalfNightVisionBrightnessOverlay>();
+                _overlay.RemoveOverlay<ThreeQuartersVisionBrightnessOverlay>();
             }
             args.Handled = true;
         }
@@ -124,6 +140,14 @@ namespace Content.Client.Ghost
         {
             if (args.Handled)
                 return;
+
+            // Stories-GhostSpectate-Start
+            if (HasComp<GhostSpectateComponent>(uid))
+            {
+                args.Handled = true;
+                return;
+            }
+            // Stories-GhostSpectate-End
 
             Popup.PopupEntity(Loc.GetString("ghost-gui-toggle-fov-popup"), args.Performer);
             _contentEye.RequestToggleFov(uid, component);
@@ -153,7 +177,10 @@ namespace Content.Client.Ghost
             if (uid != _playerManager.LocalEntity)
                 return;
 
-            _overlay.RemoveOverlay<HalfNightVisionBrightnessOverlay>(); //RMC14
+            // RMC14
+            _overlay.RemoveOverlay<HalfNightVisionBrightnessOverlay>();
+            _overlay.RemoveOverlay<ThreeQuartersVisionBrightnessOverlay>();
+            // RMC14
 
             GhostVisibility = false;
             PlayerRemoved?.Invoke(component);
@@ -180,7 +207,10 @@ namespace Content.Client.Ghost
         {
             GhostVisibility = false;
             PlayerDetached?.Invoke();
-            _overlay.RemoveOverlay<HalfNightVisionBrightnessOverlay>(); //RMC14
+            // RMC14
+            _overlay.RemoveOverlay<HalfNightVisionBrightnessOverlay>();
+            _overlay.RemoveOverlay<ThreeQuartersVisionBrightnessOverlay>();
+            // RMC14
         }
 
         private void OnGhostWarpsResponse(GhostWarpsResponseEvent msg)

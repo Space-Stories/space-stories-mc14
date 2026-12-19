@@ -5,6 +5,7 @@ using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Marines.Squads;
 using Content.Shared._RMC14.Roles;
 using Content.Shared.Access.Components;
+using Content.Shared.Body.Systems;
 using Content.Shared.Clothing;
 using Content.Shared.Inventory;
 using Robust.Shared.Prototypes;
@@ -13,21 +14,23 @@ namespace Content.Server._RMC14.Ghost;
 
 public sealed partial class GhostRoleApplySpecialSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly LoadoutSystem _loadout = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SquadSystem _squad = default!;
-    [Dependency] private readonly MetaDataSystem _meta = default!;
-    [Dependency] private readonly RankSystem _rank = default!;
-    [Dependency] private readonly MarineSystem _marine = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private LoadoutSystem _loadout = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SquadSystem _squad = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
+    [Dependency] private RankSystem _rank = default!;
+    [Dependency] private MarineSystem _marine = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<GhostRoleApplySpecialComponent, ComponentStartup>(OnStartup);
+        // Stories-ERTWeapons-Start
+        SubscribeLocalEvent<GhostRoleApplySpecialComponent, MapInitEvent>(OnMapInit, after: [typeof(SharedBodySystem)]);
+        // Stories-ERTWeapons-End
     }
 
-    private void OnStartup(Entity<GhostRoleApplySpecialComponent> ent, ref ComponentStartup args)
+    private void OnMapInit(Entity<GhostRoleApplySpecialComponent> ent, ref MapInitEvent args)
     {
         if (!TryComp<GhostRoleComponent>(ent, out var ghostRole) ||
             !TryComp(ent, out MetaDataComponent? metaData))

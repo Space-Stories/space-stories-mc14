@@ -1,3 +1,4 @@
+using Content.Shared._RMC14.Fireman;
 using Content.Shared._RMC14.Movement;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Buckle.Components;
@@ -30,20 +31,20 @@ namespace Content.Shared.Climbing.Systems;
 
 public sealed partial class ClimbSystem : VirtualController
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlockerSystem = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly FixtureSystem _fixtureSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _containers = default!;
-    [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedStunSystem _stunSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _xformSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private FixtureSystem _fixtureSystem = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private SharedInteractionSystem _interactionSystem = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedStunSystem _stunSystem = default!;
+    [Dependency] private SharedTransformSystem _xformSystem = default!;
     //RMC14
-    [Dependency] private readonly RMCMovementSystem _rmcMovement = default!;
+    [Dependency] private RMCMovementSystem _rmcMovement = default!;
 
     private const string ClimbingFixtureName = "climb";
     private const int ClimbingCollisionGroup = (int) (CollisionGroup.TableLayer | CollisionGroup.LowImpassable | CollisionGroup.BarricadeImpassable); // RMC14
@@ -489,6 +490,15 @@ public sealed partial class ClimbSystem : VirtualController
             return false;
         }
 
+        // Stories-FiremanCarry-Start
+        if (HasComp<BeingFiremanCarriedComponent>(user) ||
+            (TryComp<CanFiremanCarryComponent>(user, out var userCarry) && userCarry.Carrying != null))
+        {
+            reason = Loc.GetString("comp-climbable-cant-reach");
+            return false;
+        }
+        // Stories-FiremanCarry-End
+
         reason = string.Empty;
         return true;
     }
@@ -516,6 +526,16 @@ public sealed partial class ClimbSystem : VirtualController
             reason = Loc.GetString("comp-climbable-target-cant-climb", ("moved-user", Identity.Entity(dragged, EntityManager)));
             return false;
         }
+
+        // Stories-FiremanCarry-Start
+        if (HasComp<BeingFiremanCarriedComponent>(user) || HasComp<BeingFiremanCarriedComponent>(dragged) ||
+            (TryComp<CanFiremanCarryComponent>(user, out var uCarry) && uCarry.Carrying != null) ||
+            (TryComp<CanFiremanCarryComponent>(dragged, out var dCarry) && dCarry.Carrying != null))
+        {
+            reason = Loc.GetString("comp-climbable-cant-reach");
+            return false;
+        }
+        // Stories-FiremanCarry-End
 
         bool Ignored(EntityUid entity) => entity == target || entity == user || entity == dragged;
 

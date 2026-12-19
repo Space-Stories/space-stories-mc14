@@ -19,6 +19,16 @@ public enum OverwatchLocation
 }
 
 [Serializable, NetSerializable]
+public enum OverwatchDirection
+{
+    Reset = 0, // Used for resetting eye offset and zoom back to default
+    North = 1,
+    South = 2,
+    East  = 3,
+    West  = 4
+}
+
+[Serializable, NetSerializable]
 public enum OverwatchConsoleUI
 {
     Key,
@@ -107,10 +117,14 @@ public sealed class OverwatchConsoleSupplyDropLatitudeBuiMsg(int latitude) : Bou
 public sealed class OverwatchConsoleSupplyDropLaunchBuiMsg : BoundUserInterfaceMessage;
 
 [Serializable, NetSerializable]
-public sealed class OverwatchConsoleSupplyDropSaveBuiMsg(int longitude, int latitude) : BoundUserInterfaceMessage
+// Stories-ZLevels-Start
+public sealed class OverwatchConsoleSupplyDropSaveBuiMsg(int longitude, int latitude, int z = 0)
+    : BoundUserInterfaceMessage
+// Stories-ZLevels-End
 {
     public readonly int Longitude = longitude;
     public readonly int Latitude = latitude;
+    public readonly int Z = z; // Stories-ZLevels
 }
 
 [Serializable, NetSerializable]
@@ -136,10 +150,14 @@ public sealed class OverwatchConsoleOrbitalLatitudeBuiMsg(int latitude) : BoundU
 public sealed class OverwatchConsoleOrbitalLaunchBuiMsg : BoundUserInterfaceMessage;
 
 [Serializable, NetSerializable]
-public sealed class OverwatchConsoleOrbitalSaveBuiMsg(int longitude, int latitude) : BoundUserInterfaceMessage
+// Stories-ZLevels-Start
+public sealed class OverwatchConsoleOrbitalSaveBuiMsg(int longitude, int latitude, int z = 0)
+    : BoundUserInterfaceMessage
+// Stories-ZLevels-End
 {
     public readonly int Longitude = longitude;
     public readonly int Latitude = latitude;
+    public readonly int Z = z; // Stories-ZLevels
 }
 
 [Serializable, NetSerializable]
@@ -150,7 +168,20 @@ public sealed class OverwatchConsoleOrbitalCommentBuiMsg(int index, string comme
 }
 
 [Serializable, NetSerializable]
+public sealed class OverwatchCameraAdjustOffsetMsg(NetEntity actor, OverwatchDirection direction) : BoundUserInterfaceMessage
+{
+    public readonly NetEntity Actor = actor;
+    public readonly OverwatchDirection Direction = direction;
+}
+
+[Serializable, NetSerializable]
 public sealed class OverwatchConsoleSendMessageBuiMsg(string message) : BoundUserInterfaceMessage
+{
+    public readonly string Message = message;
+}
+
+[Serializable, NetSerializable]
+public sealed class OverwatchConsoleSendLeaderMessageBuiMsg(string message) : BoundUserInterfaceMessage
 {
     public readonly string Message = message;
 }
@@ -159,12 +190,6 @@ public sealed class OverwatchConsoleSendMessageBuiMsg(string message) : BoundUse
 public sealed class OverwatchConsoleSendMessageResultBuiMsg(bool sent) : BoundUserInterfaceMessage
 {
     public readonly bool Sent = sent;
-}
-
-[Serializable, NetSerializable]
-public sealed class OverwatchConsoleSendLeaderMessageBuiMsg(string message) : BoundUserInterfaceMessage
-{
-    public readonly string Message = message;
 }
 
 [Serializable, NetSerializable]

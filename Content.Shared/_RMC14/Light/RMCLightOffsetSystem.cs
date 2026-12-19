@@ -1,13 +1,13 @@
-﻿using System.Numerics;
+using System.Numerics;
 using Content.Shared._RMC14.Sprite;
 using Robust.Shared.Network;
 
 namespace Content.Shared._RMC14.Light;
 
-public sealed class RMCLightOffsetSystem : EntitySystem
+public sealed partial class RMCLightOffsetSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedRMCSpriteSystem _sprite = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedRMCSpriteSystem _sprite = default!;
 
     private readonly HashSet<EntityUid> ToUpdate = new();
 
@@ -16,22 +16,24 @@ public sealed class RMCLightOffsetSystem : EntitySystem
         SubscribeLocalEvent<RMCLightOffsetComponent, ComponentStartup>(OnLightStartup);
         SubscribeLocalEvent<RMCLightOffsetComponent, MapInitEvent>(OnLightUpdate);
         SubscribeLocalEvent<RMCLightOffsetComponent, EntParentChangedMessage>(OnLightUpdate);
+        SubscribeLocalEvent<RMCLightOffsetComponent, MoveEvent>(OnLightMove); // Stories-LightOffset
     }
+
+    // Stories-LightOffset-Start
+    private void OnLightMove(Entity<RMCLightOffsetComponent> ent, ref MoveEvent args)
+    {
+        if (args.NewRotation != args.OldRotation)
+            OffsetLight(ent);
+    }
+    // Stories-LightOffset-End
 
     private void OnLightStartup(Entity<RMCLightOffsetComponent> ent, ref ComponentStartup args)
     {
-        if (_net.IsClient)
-            OffsetLight(ent);
+        OffsetLight(ent);
     }
 
     private void OnLightUpdate<T>(Entity<RMCLightOffsetComponent> ent, ref T args)
     {
-        if (!TryComp(ent, out MetaDataComponent? metaData) ||
-            metaData.EntityLifeStage < EntityLifeStage.MapInitialized)
-        {
-            return;
-        }
-
         ToUpdate.Add(ent);
 
         if (_net.IsClient)
@@ -46,7 +48,7 @@ public sealed class RMCLightOffsetSystem : EntitySystem
     private void OffsetLight(Entity<RMCLightOffsetComponent> ent)
     {
         var sprite = EnsureComp<SpriteSetRenderOrderComponent>(ent);
-        switch (Transform(ent).LocalRotation.GetDir())
+        switch (Transform(ent).LocalRotation.GetCardinalDir()) // Stories-LightOffset
         {
             case Direction.South:
                 _sprite.SetOffset(ent, new Vector2(0.45f, -0.32f));

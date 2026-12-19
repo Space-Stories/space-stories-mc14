@@ -17,15 +17,15 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Mind;
 
-public sealed class MindSystem : SharedMindSystem
+public sealed partial class MindSystem : SharedMindSystem
 {
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly GhostSystem _ghosts = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly PvsOverrideSystem _pvsOverride = default!;
-    [Dependency] private readonly SponsorsManager _partners = default!; // Stories-Sponsors
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private GhostSystem _ghosts = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private PvsOverrideSystem _pvsOverride = default!;
+    [Dependency] private SponsorsManager _partners = default!; // Stories-Sponsors
 
     public override void Initialize()
     {
@@ -35,7 +35,7 @@ public sealed class MindSystem : SharedMindSystem
         SubscribeLocalEvent<MindComponent, ComponentShutdown>(OnMindShutdown);
     }
 
-    private void OnMindShutdown(EntityUid uid, MindComponent mind, ComponentShutdown args)
+    private void OnMindShutdown(EntityUid uid, MindComponent mind, ref ComponentShutdown args)
     {
         if (mind.UserId is {} user)
         {
@@ -133,7 +133,7 @@ public sealed class MindSystem : SharedMindSystem
         // EnsureComp instead of AddComp to deal with deferred deletions.
         var comp = EnsureComp<VisitingMindComponent>(entity);
         comp.MindId = mindId;
-        RaiseLocalEvent(entity, new MindVisitedMessage(mindId), true);
+        RaiseLocalEvent(entity, new MindVisitedMessage(mindId), true); // RMC14
 
         // Do this AFTER the entity changes above as this will fire off a player-detached event
         // which will run ghosting twice.
@@ -210,20 +210,15 @@ public sealed class MindSystem : SharedMindSystem
             // If people want to create a ghost, that should be done explicitly via some TransferToGhost() method, not
             // not implicitly via optional arguments.
 
-            var position = Deleted(mind.OwnedEntity)
-                ? _transform.ToMapCoordinates(_gameTicker.GetObserverSpawnPoint())
-                : _transform.GetMapCoordinates(mind.OwnedEntity.Value);
-            // Stories-Sponsor-Ghosts-Start
-            var proto = GameTicker.ObserverPrototypeName;
-            if (mind.UserId != null && _partners.TryGetInfo(mind.UserId.Value, out var sponsorData))
-            {
-                proto = sponsorData.GhostSkin;
-            }
-            entity = Spawn(proto, position);
-            // Stories-Sponsor-Ghosts-End
-            component = EnsureComp<MindContainerComponent>(entity.Value);
-            var ghostComponent = Comp<GhostComponent>(entity.Value);
-            _ghosts.SetCanReturnToBody((entity.Value, ghostComponent), false);
+            // RMC
+            var appearanceSource = mind.OwnedEntity;
+            var position = Deleted(appearanceSource)
+                ? _gameTicker.GetObserverSpawnPoint()
+                : Transform(appearanceSource!.Value).Coordinates;
+
+            _ghosts.SpawnGhost((mindId, mind), position, false, appearanceSource);
+            return;
+            // RMC
         }
 
         var oldEntity = mind.OwnedEntity;

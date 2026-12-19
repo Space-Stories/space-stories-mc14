@@ -3,6 +3,7 @@ using System.Linq;
 using Content.Shared.CCVar;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Random;
+using Content.Shared.Players.PlayTimeTracking;
 using Robust.Shared.Collections;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
@@ -107,8 +108,12 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
             SelectedLoadouts[groupProto] = new List<Loadout>();
         }
 
+        // RMC14
         // Reset points to recalculate.
-        Points = roleProto.Points;
+        Points = roleProto.Points != null
+            ? CalculatePointsFromPlaytime(session, collection, roleProto.Points.Value)
+            : null;
+        // End RMC14
 
         foreach (var (group, groupLoadouts) in SelectedLoadouts)
         {
@@ -127,11 +132,23 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
             }
 
             var loadouts = groupLoadouts[..Math.Min(groupLoadouts.Count, groupProto.MaxLimit)];
+            // Stories-AntiBot-Start
+            var seenPrototypes = new HashSet<ProtoId<LoadoutPrototype>>();
+            // Stories-AntiBot-End
 
             // Validate first
             for (var i = 0; i < loadouts.Count; i++) // Stories-SponsorsLoadout
             {
                 var loadout = loadouts[i];
+
+                // Stories-AntiBot-Start
+                if (!seenPrototypes.Add(loadout.Prototype))
+                {
+                    loadouts.RemoveAt(i);
+                    i--;
+                    continue;
+                }
+                // Stories-AntiBot-End
 
                 // Old prototype or otherwise invalid.
                 if (!protoManager.TryIndex(loadout.Prototype, out var loadoutProto))
@@ -197,6 +214,8 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
         {
             SelectedLoadouts.Remove(value);
         }
+
+        RecalculatePoints(protoManager, session, collection);
     }
 
     private void Apply(LoadoutPrototype loadoutProto)
@@ -209,6 +228,33 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
         if (loadoutProto.Cost != null && Points != null)
             Points -= loadoutProto.Cost;
     }
+
+    // RMC14 Loadout Fix Start
+    public void RecalculatePoints(IPrototypeManager protoManager, ICommonSession? session, IDependencyCollection collection)
+    {
+        if (!protoManager.TryIndex(Role, out var roleProto) || roleProto.Points == null)
+        {
+            Points = null;
+            return;
+        }
+
+        var points = CalculatePointsFromPlaytime(session, collection, roleProto.Points.Value);
+
+        foreach (var (_, groupLoadouts) in SelectedLoadouts)
+        {
+            foreach (var selected in groupLoadouts)
+            {
+                if (!protoManager.TryIndex(selected.Prototype, out var loadoutProto))
+                    continue;
+
+                if (loadoutProto.Cost != null)
+                    points -= loadoutProto.Cost.Value;
+            }
+        }
+
+        Points = points;
+    }
+    // RMC14 Loadout Fix End
 
     /// <summary>
     /// Resets the selected loadouts to default if no data is present.
@@ -224,7 +270,11 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
         var collection = IoCManager.Instance!;
         var roleProto = protoManager.Index(Role);
 
-        Points = roleProto.Points; // Stories-SponsorsLoadout
+        // RMC14 - Set loadout points and work out playtime point rewards.
+        Points = roleProto.Points != null
+            ? CalculatePointsFromPlaytime(session, collection, roleProto.Points.Value)
+            : null;
+        // End RMC14
 
         for (var i = roleProto.Groups.Count - 1; i >= 0; i--)
         {
@@ -265,6 +315,8 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
                 }
             }
         }
+
+        RecalculatePoints(protoManager, session, collection);
     }
 
     /// <summary>
@@ -327,31 +379,29 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
     /// </summary>
     public bool AddLoadout(ProtoId<LoadoutGroupPrototype> selectedGroup, ProtoId<LoadoutPrototype> selectedLoadout, IPrototypeManager protoManager)
     {
-        var groupLoadouts = SelectedLoadouts[selectedGroup];
-
-        // Need to unselect existing ones if we're at or above limit
-        var limit = Math.Max(0, groupLoadouts.Count + 1 - protoManager.Index(selectedGroup).MaxLimit);
-
-        for (var i = 0; i < groupLoadouts.Count; i++)
+        // RMC14
+        if (!SelectedLoadouts.TryGetValue(selectedGroup, out var groupLoadouts))
         {
-            var loadout = groupLoadouts[i];
+            groupLoadouts = new List<Loadout>();
+            SelectedLoadouts[selectedGroup] = groupLoadouts;
+        }
+        // End RMC14
 
-            if (loadout.Prototype != selectedLoadout)
-            {
-                // Remove any other loadouts that might push it above the limit.
-                if (limit > 0)
-                {
-                    limit--;
-                    groupLoadouts.RemoveAt(i);
-                    i--;
-                }
-
-                continue;
-            }
-
-            DebugTools.Assert(false);
+        if (groupLoadouts.Any(loadout => loadout.Prototype == selectedLoadout))
+        {
+            // RMC14 - EnsureValid and this did not play well because Shork broke it.
+            // DebugTools.Assert(false);
+            // End RMC14
             return false;
         }
+
+        var maxLimit = protoManager.Index(selectedGroup).MaxLimit;
+        // RMC14
+        if (maxLimit == 1)
+            groupLoadouts.Clear();
+        // RMC14
+        else if (maxLimit > 0 && groupLoadouts.Count >= maxLimit)
+            return false;
 
         groupLoadouts.Add(new Loadout()
         {
@@ -419,4 +469,35 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
     {
         return HashCode.Combine(Role, SelectedLoadouts, Points);
     }
+
+    // RMC14
+    // Public helper so client code can reuse the same playtime -> points calculation
+    public static int CalculatePointsFromPlaytime(
+        ICommonSession? session,
+        IDependencyCollection collection,
+        int basePoints)
+    {
+        if (session == null)
+            return CalculatePointsFromHours(0, basePoints);
+
+        var playtimes = collection.Resolve<ISharedPlaytimeManager>().GetPlayTimes(session);
+        var overallKey = PlayTimeTrackingShared.TrackerOverall.ToString();
+
+        var totalTicks = playtimes
+            .Where(kvp => kvp.Key != overallKey)
+            .Sum(kvp => kvp.Value.Ticks);
+
+        var playtimeHours = (int)new TimeSpan(totalTicks).TotalHours;
+
+        return CalculatePointsFromHours(playtimeHours, basePoints);
+    }
+
+    private const int PlaytimeHoursPerPoint = 100;
+    private const int MaxLoadoutPoints = 20;
+    private static int CalculatePointsFromHours(int playtimeHours, int basePoints)
+    {
+        var points = playtimeHours / PlaytimeHoursPerPoint + basePoints;
+        return Math.Min(points, MaxLoadoutPoints);
+    }
+    // End RMC14
 }

@@ -24,6 +24,7 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
+using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Prototypes;
@@ -38,13 +39,13 @@ public abstract partial class SharedBuckleSystem
 {
     public static ProtoId<AlertCategoryPrototype> BuckledAlertCategory = "Buckled";
 
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
 
     // RMC14
-    [Dependency] private readonly RMCBuckleSystem _rmcBuckle = default!;
-    [Dependency] private readonly RMCMovementSystem _rmcMovement = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
+    [Dependency] private RMCBuckleSystem _rmcBuckle = default!;
+    [Dependency] private RMCMovementSystem _rmcMovement = default!;
+    [Dependency] private TagSystem _tags = default!;
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
 
     private void InitializeBuckle()
@@ -420,7 +421,23 @@ public abstract partial class SharedBuckleSystem
         var coords = new EntityCoordinates(strap, strap.Comp.BuckleOffset + _rmcBuckle.GetOffset(buckle.Owner));
         _transform.SetCoordinates(buckle, xform, coords, rotation: Angle.Zero);
 
-        _joints.SetRelay(buckle, strap);
+        // Stories-PhysicsJoints-Start
+        var canRelay = true;
+        if (TryComp<JointComponent>(buckle, out var buckleJoints))
+        {
+            foreach (var joint in buckleJoints.GetJoints.Values)
+            {
+                if (joint.GetOther(buckle) == strap.Owner)
+                {
+                    canRelay = false;
+                    break;
+                }
+            }
+        }
+
+        if (canRelay)
+            _joints.SetRelay(buckle, strap);
+        // Stories-PhysicsJoints-End
 
         switch (strap.Comp.Position)
         {

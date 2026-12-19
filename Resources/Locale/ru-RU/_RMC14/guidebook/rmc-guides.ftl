@@ -16,6 +16,9 @@ rmc-guide-entry-rules-hostile-faction-roleplay = Ролевая Игра Вра�
 rmc-guide-entry-rules-command-chain = Командная Цепь
 rmc-guide-entry-rules-core = Основные Правила
 rmc-guide-entry-rules-command = Правила для Командования
+rmc-guide-entry-rules-fax-responder = Операторы факсов
+rmc-guide-entry-rules-fax-responder-weya = Вестон-Ямада
+rmc-guide-entry-rules-fax-responder-free-press = Свободная пресса
 rmc-guide-entry-rules-roleplay-standards = Стандарты Ролевой Игры
 rmc-guide-entry-rules-community = Правила сообщества
 

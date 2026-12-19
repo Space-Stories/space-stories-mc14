@@ -1,6 +1,9 @@
 using Content.Client.Clothing;
 using Content.Client.Examine;
+using Content.Client.UserInterface.Systems.Storage;
 using Content.Client.Verbs.UI;
+using Content.Shared._RMC14.Webbing;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
@@ -15,13 +18,14 @@ using Robust.Shared.Player;
 namespace Content.Client.Inventory
 {
     [UsedImplicitly]
-    public sealed class ClientInventorySystem : InventorySystem
+    public sealed partial class ClientInventorySystem : InventorySystem
     {
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IUserInterfaceManager _ui = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private IUserInterfaceManager _ui = default!;
 
-        [Dependency] private readonly ClientClothingSystem _clothingVisualsSystem = default!;
-        [Dependency] private readonly ExamineSystem _examine = default!;
+        [Dependency] private ClientClothingSystem _clothingVisualsSystem = default!;
+        [Dependency] private ExamineSystem _examine = default!;
+        [Dependency] private SharedGhostSpectateSystem _ghostSpectate = default!; // Stories-GhostSpectate
 
         public Action<SlotData>? EntitySlotUpdate = null;
         public Action<SlotData>? OnSlotAdded = null;
@@ -39,6 +43,9 @@ namespace Content.Client.Inventory
 
             SubscribeLocalEvent<InventorySlotsComponent, LocalPlayerAttachedEvent>(OnPlayerAttached);
             SubscribeLocalEvent<InventorySlotsComponent, LocalPlayerDetachedEvent>(OnPlayerDetached);
+            // Stories-GhostSpectate-Start
+            SubscribeLocalEvent<ViewedEntityChangedEvent>(OnViewedEntityChanged);
+            // Stories-GhostSpectate-End
 
             SubscribeLocalEvent<InventoryComponent, ComponentShutdown>(OnShutdown);
 
@@ -73,7 +80,9 @@ namespace Content.Client.Inventory
         private void OnDidUnequip(InventorySlotsComponent component, DidUnequipEvent args)
         {
             UpdateSlot(args.Equipee, component, args.Slot);
-            if (args.Equipee != _playerManager.LocalEntity)
+            // Stories-GhostSpectate-Start
+            if (args.Equipee != _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity))
+            // Stories-GhostSpectate-End
                 return;
             var update = new SlotSpriteUpdate(null, args.SlotGroup, args.Slot, false);
             OnSpriteUpdate?.Invoke(update);
@@ -82,18 +91,55 @@ namespace Content.Client.Inventory
         private void OnDidEquip(InventorySlotsComponent component, DidEquipEvent args)
         {
             UpdateSlot(args.Equipee, component, args.Slot);
-            if (args.Equipee != _playerManager.LocalEntity)
+            // Stories-GhostSpectate-Start
+            if (args.Equipee != _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity))
+            // Stories-GhostSpectate-End
                 return;
             var update = new SlotSpriteUpdate(args.Equipment, args.SlotGroup, args.Slot,
                 HasComp<StorageComponent>(args.Equipment));
             OnSpriteUpdate?.Invoke(update);
         }
 
-        private void OnShutdown(EntityUid uid, InventoryComponent component, ComponentShutdown args)
+        private void OnShutdown(EntityUid uid, InventoryComponent component, ref ComponentShutdown args)
         {
-            if (uid == _playerManager.LocalEntity)
+            // Stories-GhostSpectate-Start
+            if (uid == _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity))
+            // Stories-GhostSpectate-End
                 OnUnlinkInventory?.Invoke();
         }
+
+        // Stories-GhostSpectate-Start
+        private void OnViewedEntityChanged(ref ViewedEntityChangedEvent args)
+        {
+            OnUnlinkInventory?.Invoke();
+            if (args.NewEntity is not { } uid || !TryComp<InventorySlotsComponent>(uid, out var component))
+                return;
+
+            LinkEntityInventory(uid, component);
+        }
+
+        private void LinkEntityInventory(EntityUid uid, InventorySlotsComponent component)
+        {
+            if (TryGetSlots(uid, out var definitions))
+            {
+                foreach (var definition in definitions)
+                {
+                    if (!TryGetSlotContainer(uid, definition.Name, out var container, out _))
+                        continue;
+
+                    if (!component.SlotData.TryGetValue(definition.Name, out var data))
+                    {
+                        data = new SlotData(definition);
+                        component.SlotData[definition.Name] = data;
+                    }
+
+                    data.Container = container;
+                }
+            }
+
+            OnLinkInventorySlots?.Invoke(uid, component);
+        }
+        // Stories-GhostSpectate-End
 
         private void OnPlayerDetached(EntityUid uid, InventorySlotsComponent component, LocalPlayerDetachedEvent args)
         {
@@ -144,7 +190,9 @@ namespace Content.Client.Inventory
 
         public void ReloadInventory(InventorySlotsComponent? component = null)
         {
-            var player = _playerManager.LocalEntity;
+            // Stories-GhostSpectate-Start
+            var player = _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity);
+            // Stories-GhostSpectate-End
             if (player == null || !Resolve(player.Value, ref component, false))
             {
                 return;
@@ -158,7 +206,9 @@ namespace Content.Client.Inventory
         {
             var oldData = component.SlotData[slotName];
             var newData = component.SlotData[slotName] = new SlotData(oldData, state);
-            if (owner == _playerManager.LocalEntity)
+            // Stories-GhostSpectate-Start
+            if (owner == _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity))
+            // Stories-GhostSpectate-End
                 EntitySlotUpdate?.Invoke(newData);
         }
 
@@ -177,7 +227,9 @@ namespace Content.Client.Inventory
 
             var newData = component.SlotData[slotName] =
                 new SlotData(component.SlotData[slotName], newHighlight, newBlocked);
-            if (owner == _playerManager.LocalEntity)
+            // Stories-GhostSpectate-Start
+            if (owner == _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity))
+            // Stories-GhostSpectate-End
                 EntitySlotUpdate?.Invoke(newData);
         }
 
@@ -187,7 +239,9 @@ namespace Content.Client.Inventory
             if (!component.SlotData.TryAdd(newSlotDef.Name, newSlotData))
                 return false;
 
-            if (owner == _playerManager.LocalEntity)
+            // Stories-GhostSpectate-Start
+            if (owner == _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity))
+            // Stories-GhostSpectate-End
                 OnSlotAdded?.Invoke(newSlotData);
             return true;
         }
@@ -199,6 +253,29 @@ namespace Content.Client.Inventory
 
         public void UIInventoryStorageActivate(string slot)
         {
+            // Stories-GhostSpectate-Start
+            if (_ghostSpectate.IsSpectating(_playerManager.LocalEntity) &&
+                _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity) is { } viewed &&
+                TryGetSlotEntity(viewed, slot, out var slotEnt))
+            {
+                if (HasComp<StorageComponent>(slotEnt.Value))
+                {
+                    _ui.GetUIController<StorageUIController>().OpenReadOnlyStorage(slotEnt.Value);
+                    return;
+                }
+
+                if (TryComp<WebbingClothingComponent>(slotEnt.Value, out var webbingClothing) &&
+                    webbingClothing.Webbing is { } webbing &&
+                    HasComp<StorageComponent>(webbing))
+                {
+                    _ui.GetUIController<StorageUIController>().OpenReadOnlyStorage(webbing);
+                    return;
+                }
+
+                return;
+            }
+            // Stories-GhostSpectate-End
+
             RaisePredictiveEvent(new OpenSlotStorageNetworkMessage(slot));
         }
 

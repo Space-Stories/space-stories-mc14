@@ -9,22 +9,29 @@ using Content.Shared._RMC14.CrashLand;
 using Content.Shared._RMC14.Extensions;
 using Content.Shared._RMC14.Map;
 using Content.Shared._RMC14.Marines.Announce;
+using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._RMC14.Marines.Squads;
 using Content.Shared._RMC14.ParaDrop;
+using Content.Shared._RMC14.Power;
 using Content.Shared._RMC14.Pulling;
 using Content.Shared._RMC14.Rules;
+using Content.Shared._RMC14.UserInterface;
+using Content.Shared._RMC14.Xenonids;
 using Content.Shared.Body.Components;
 using Content.Shared.Coordinates;
 using Content.Shared.Damage;
 using Content.Shared.GameTicking;
+using Content.Shared.Ghost;
 using Content.Shared.Maps;
 using Content.Shared.Popups;
 using Content.Shared.Storage.Components;
 using Content.Shared.Storage.EntitySystems;
+using Content.Shared.UserInterface;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -32,13 +39,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.SupplyDrop;
 
-public abstract class SharedSupplyDropSystem : EntitySystem
+public abstract partial class SharedSupplyDropSystem : EntitySystem // Stories-ZLevels
 {
+    private const float LandingDamageBoundsPaddingFactor = 0.33f;
+
     [Dependency] private readonly AreaSystem _area = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly ARESCoreSystem _core = default!;
     [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private readonly ARESCoreSystem _core = default!;
     [Dependency] private readonly SharedCrashLandSystem _crashLand = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
@@ -52,9 +61,10 @@ public abstract class SharedSupplyDropSystem : EntitySystem
     [Dependency] private readonly RMCCameraShakeSystem _rmcCameraShake = default!;
     [Dependency] private readonly RMCMapSystem _rmcMap = default!;
     [Dependency] private readonly RMCPlanetSystem _rmcPlanet = default!;
+    [Dependency] private readonly RMCPullingSystem _rmcpulling = default!;
+    [Dependency] private readonly RMCUserInterfaceSystem _rmcUi = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly RMCPullingSystem _rmcpulling = default!;
 
     private int _supplyDropCount;
     private MapId? _supplyDropMap;
@@ -66,7 +76,9 @@ public abstract class SharedSupplyDropSystem : EntitySystem
 
     public override void Initialize()
     {
+        InitializeZLevelInput(); // Stories-ZLevels
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
+        SubscribeLocalEvent<SupplyDropComputerComponent, BoundUserInterfaceMessageAttempt>(OnUIMessageAttempt);
 
         SubscribeLocalEvent<BeingSupplyDroppedComponent, StorageOpenAttemptEvent>(OnBeingSupplyDroppedOpenAttempt);
         SubscribeLocalEvent<BeingSupplyDroppedComponent, ParaDropFinishedEvent>(OnBeingSupplyDroppedLanded);
@@ -81,6 +93,18 @@ public abstract class SharedSupplyDropSystem : EntitySystem
                 subs.Event<SupplyDropComputerUpdateBuiMsg>(OnSupplyDropComputerUpdateMsg);
                 subs.Event<SupplyDropComputerLaunchBuiMsg>(OnSupplyDropComputerLaunchMsg);
             });
+    }
+
+    private void OnUIMessageAttempt(Entity<SupplyDropComputerComponent> ent, ref BoundUserInterfaceMessageAttempt args)
+    {
+        if (args.Cancelled || args.UiKey is not SupplyDropComputerUi)
+            return;
+
+        if (!_rmcUi.CanUseUI(args) ||
+            HasComp<XenoComponent>(args.Actor) && !HasComp<GhostComponent>(args.Actor))
+        {
+            args.Cancel();
+        }
     }
 
     private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)
@@ -104,11 +128,40 @@ public abstract class SharedSupplyDropSystem : EntitySystem
         if (ent.Comp.LandingDamage is { } landingDamage)
         {
             _intersecting.Clear();
-            _entityLookup.GetEntitiesInRange(ent, 0.33f, _intersecting);
+            var bounds = _entityLookup.GetWorldAABB(ent);
+            if (_transform.GetGrid(Transform(ent).Coordinates) is { } grid &&
+                TryComp(grid, out MapGridComponent? gridComponent))
+            {
+                var center = _map.LocalToTile(grid, gridComponent, Transform(ent).Coordinates);
+                var footprint = _crashLand.GetLandingFootprint(ent, (grid, gridComponent), center);
+                if (footprint.Count > 0)
+                {
+                    var minimum = new Vector2(float.MaxValue);
+                    var maximum = new Vector2(float.MinValue);
+                    foreach (var tile in footprint)
+                    {
+                        var position = _map.GridTileToWorldPos(grid, gridComponent, tile.GridIndices);
+                        minimum = Vector2.Min(minimum, position);
+                        maximum = Vector2.Max(maximum, position);
+                    }
+
+                    bounds = new Box2(minimum, maximum)
+                        .Enlarged(gridComponent.TileSize * LandingDamageBoundsPaddingFactor);
+                }
+            }
+
+            _entityLookup.GetEntitiesIntersecting(Transform(ent).MapID, bounds, _intersecting);
             foreach (var intersecting in _intersecting)
             {
                 if (!TryComp(intersecting, out TransformComponent? xform))
-                    return;
+                    continue;
+
+                if (intersecting == ent.Owner ||
+                    _transform.IsParentOf(xform, ent.Owner) ||
+                    _transform.ContainsEntity(ent.Owner, (intersecting, xform)))
+                {
+                    continue;
+                }
 
                 if (_container.TryGetContainingContainer((intersecting, xform, null), out var container) && (container.Owner == ent.Owner || HasComp<ParaDroppingComponent>(container.Owner) || HasComp<CrashLandingComponent>(container.Owner)))
                         continue;
@@ -129,6 +182,10 @@ public abstract class SharedSupplyDropSystem : EntitySystem
 
             _rmcCameraShake.ShakeCamera(player, 4, 5);
         }
+
+        ent.Comp.Landed = true;
+        ent.Comp.OpenAt = _timing.CurTime + ent.Comp.OpenDelay;
+        Dirty(ent);
     }
 
     private void OnBeingSupplyDroppedRemoved(Entity<BeingSupplyDroppedComponent> ent, ref ComponentRemove args)
@@ -232,7 +289,10 @@ public abstract class SharedSupplyDropSystem : EntitySystem
             return false;
 
         if (computer.Comp.Squad is not { } squad ||
-            !_rmcPlanet.TryPlanetToCoordinates(computer.Comp.Coordinates, out var mapCoordinates) ||
+            // Stories-ZLevels-Start
+            !_rmcPlanet.TryPlanetToCoordinates(computer.Comp.Coordinates, computer.Comp.TargetZ,
+                out var mapCoordinates) ||
+            // Stories-ZLevels-End
             !CanSupplyDropSquad(squad))
         {
             _popup.PopupCursor(Loc.GetString("rmc-supply-drop-not-operational"), user, PopupType.MediumCaution);
@@ -260,7 +320,9 @@ public abstract class SharedSupplyDropSystem : EntitySystem
         }
 
         if (_rmcMap.IsTileBlocked(mapCoordinates) ||
-            _rmcMap.TryGetTileDef(mapCoordinates, out var tile) && tile.ID == ContentTileDefinition.SpaceID)
+            // Stories-ZLevels-Start
+            !_rmcMap.TryGetTileDef(mapCoordinates, out var tile) || tile.ID == ContentTileDefinition.SpaceID)
+            // Stories-ZLevels-End
         {
             _popup.PopupCursor(Loc.GetString("rmc-supply-drop-blocked"), user, PopupType.MediumCaution);
             return false;
@@ -270,13 +332,11 @@ public abstract class SharedSupplyDropSystem : EntitySystem
         var dropDuration = (float)crate.Comp.DropDuration.TotalSeconds;
         var dropCoordinates = mapCoordinates.Offset(new Vector2(0.5f, 0.5f));
         var crateCoordinates = _transform.GetMoverCoordinates(crate);
-        var openAt = crate.Comp.ArrivingSoundDelay + crate.Comp.DropDuration + crate.Comp.OpenDelay;
-
         LaunchSupplyDrop(crate,
             dropCoordinates,
             skyFallDuration,
             dropDuration,
-            openAt,
+            crate.Comp.OpenDelay,
             crate.Comp.LandingDamage,
             crate.Comp.LandingEffectId,
             crate.Comp.ArrivingSound);
@@ -288,32 +348,64 @@ public abstract class SharedSupplyDropSystem : EntitySystem
         computer.Comp.LastLaunchAt = time;
         computer.Comp.NextLaunchAt = time + computer.Comp.Cooldown;
         Dirty(computer);
-        _core.CreateARESLog(computer.Owner, LogCat, (string)$"{Name(user)} Launched a crate {Name(crate)} to {mapCoordinates.X}, {mapCoordinates.Y}.");
+        // Stories-ZLevels-Start
+        _core.CreateARESLog(computer.Owner, LogCat,
+            (string)$"{Name(user)} Launched a crate {Name(crate)} " +
+            $"to {mapCoordinates.X}, {mapCoordinates.Y}, Z {computer.Comp.TargetZ}.");
+        // Stories-ZLevels-End
         return true;
     }
 
-    public void LaunchSupplyDrop(EntityUid droppingEntity, MapCoordinates dropCoordinates, float skyFallDuration, float dropDuration, TimeSpan openDelay, DamageSpecifier? landingDamage = null, EntProtoId? landingEffect = null, SoundSpecifier? arrivingSound = null, int dropScatter = 0, bool useParachute = true)
+    public void LaunchSupplyDrop(EntityUid droppingEntity, MapCoordinates dropCoordinates, float skyFallDuration, float dropDuration, TimeSpan openDelay, DamageSpecifier? landingDamage = null, EntProtoId? landingEffect = null, SoundSpecifier? arrivingSound = null, int dropScatter = 0, bool useParachute = true, MapCoordinates? stagingCoordinates = null, bool playOpenSound = true)
     {
         if (_net.IsClient)
             return;
 
-        var time = _timing.CurTime;
-
         _rmcpulling.TryStopAllPullsFromAndOn(droppingEntity);
 
-        var mapId = EnsureMap();
-        _transform.SetMapCoordinates(droppingEntity, new MapCoordinates(_supplyDropCount++ * 50, 0, mapId));
+        if (stagingCoordinates is { } staging)
+            _transform.SetMapCoordinates(droppingEntity, staging);
+        else
+            _transform.SetMapCoordinates(droppingEntity, new MapCoordinates(_supplyDropCount++ * 50, 0, EnsureMap()));
 
         var dropping = EnsureComp<BeingSupplyDroppedComponent>(droppingEntity);
-        var dropEntityCoordinates = _transform.ToCoordinates(dropCoordinates);
+        var dropEntityCoordinates = _map.AlignToGrid(_transform.ToCoordinates(dropCoordinates));
+        var validCoordinates = _paradrop.TryGetParaDropLocation(droppingEntity, dropEntityCoordinates, dropScatter, out var adjustedCoordinates);
+        if (useParachute && validCoordinates)
+        {
+            dropEntityCoordinates = adjustedCoordinates;
+        }
 
-        dropping.OpenAt = time + openDelay;
-        dropping.LandingEffect = Spawn(landingEffect, dropEntityCoordinates);
+        dropping.Landed = false;
+        dropping.OpenAt = TimeSpan.Zero;
+        dropping.OpenDelay = openDelay;
+        RemoveWarningMarker((droppingEntity, dropping));
+        if (landingEffect is { } effect)
+        {
+            if (_transform.GetGrid(dropEntityCoordinates) is { } grid &&
+                TryComp(grid, out MapGridComponent? gridComponent))
+            {
+                var center = _map.LocalToTile(grid, gridComponent, dropEntityCoordinates);
+                var footprint = _crashLand.GetLandingFootprint(droppingEntity, (grid, gridComponent), center);
+
+                foreach (var tile in footprint)
+                {
+                    dropping.LandingEffects.Add(SpawnAttachedTo(effect, _map.GridTileToLocal(grid, gridComponent, tile.GridIndices)));
+                }
+            }
+
+            if (dropping.LandingEffects.Count == 0)
+                dropping.LandingEffects.Add(SpawnAttachedTo(effect, dropEntityCoordinates));
+        }
+
         dropping.LandingDamage = landingDamage;
+        if (!playOpenSound)
+            dropping.OpenSound = null;
+
         Dirty(droppingEntity, dropping);
 
         if (useParachute)
-            _paradrop.DoParaDrop(droppingEntity, dropEntityCoordinates, skyFallDuration, dropDuration, arrivingSound, dropScatter);
+            _paradrop.DoParaDrop(droppingEntity, dropEntityCoordinates, skyFallDuration, dropDuration, arrivingSound);
         else
             _crashLand.DoCrashLand(droppingEntity, dropEntityCoordinates, skyFallDuration, dropDuration, false, arrivingSound);
     }
@@ -352,12 +444,13 @@ public abstract class SharedSupplyDropSystem : EntitySystem
 
     private void RemoveWarningMarker(Entity<BeingSupplyDroppedComponent> ent)
     {
-        if (!TerminatingOrDeleted(ent.Comp.LandingEffect))
+        foreach (var effect in ent.Comp.LandingEffects)
         {
-            QueueDel(ent.Comp.LandingEffect);
-            ent.Comp.LandingEffect = null;
-            Dirty(ent);
+            if (!TerminatingOrDeleted(effect))
+                QueueDel(effect);
         }
+
+        ent.Comp.LandingEffects.Clear();
     }
 
     public override void Update(float frameTime)
@@ -379,7 +472,7 @@ public abstract class SharedSupplyDropSystem : EntitySystem
         var droppingQuery = EntityQueryEnumerator<BeingSupplyDroppedComponent>();
         while (droppingQuery.MoveNext(out var uid, out var dropping))
         {
-            if (time < dropping.OpenAt)
+            if (!dropping.Landed || time < dropping.OpenAt)
                 continue;
 
             RemCompDeferred<BeingSupplyDroppedComponent>(uid);

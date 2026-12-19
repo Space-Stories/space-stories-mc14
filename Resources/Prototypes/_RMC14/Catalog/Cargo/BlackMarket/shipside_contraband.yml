@@ -1,0 +1,105 @@
+- type: entity
+  abstract: true
+  id: RMCBlackMarketCatalogShipsideContraband
+  components:
+  - type: RequisitionsComputer
+    categories: []
+    blackMarketCategories:
+    - name: rmc-requisitions-black-market-category-shipside-contraband
+      entries:
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 35
+        blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketShipsideAlcohol
+        icon:
+          entity: RMCDrinkAlcoholWhiskey
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 25
+        blackMarketHeat: 3
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketShipsideMedicine
+        icon:
+          entity: RMCPillCanisterHappy
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 15
+        blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketShipsideCuisine
+        icon:
+          entity: RMCFoodSnackHUNK
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 45
+        blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketShipsideNicotine
+        icon:
+          entity: RMCCigarettePackWeYaGold
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 30
+        blackMarketHeat: -2
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketShipsideMiscellaneous
+        icon:
+          entity: BikeHorn
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 20
+        blackMarketHeat: 3
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: STHollowCaneWithBayonet
+        name: rmc-requisitions-black-market-cane-bayonet
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 55
+        blackMarketHeat: 9
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCScabbardKatanaFilled
+        name: rmc-requisitions-black-market-katana-scabbard
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 25
+        blackMarketHeat: -2
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCCoatBomberRed
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 25
+        blackMarketHeat: 0
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCZippoGold
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 50
+        blackMarketHeat: 9
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCM2100Machete

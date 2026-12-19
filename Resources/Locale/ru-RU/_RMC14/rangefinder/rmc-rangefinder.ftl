@@ -2,6 +2,7 @@ rmc-rangefinder = Дальномер
 rmc-rangefinder-header = [bold]УПРОЩЕННЫЕ КООРДИНАТЫ ЦЕЛИ[/bold]
 rmc-rangefinder-longitude = [font size=28]ДОЛГОТА: { $x }[/font]
 rmc-rangefinder-latitude = [font size=28]ШИРОТА: { $y }[/font]
+rmc-rangefinder-copy-coordinates = Копировать координаты
 rmc-rangefinder-examine = { CAPITALIZE($item) } показывает: ДОЛГОТА { $x }, ШИРОТА { $y }
 rmc-rangefinder-orbital-bombardment = Орбитальная Бомбардировка
 

@@ -1,0 +1,24 @@
+- type: entity
+  parent: STGreavesHunterBase
+  id: STFullGreavesHunterEnforcer
+  name: Nracha-Dte armored greaves
+  description: The lower half of the M'talt-Type powered armor suit, used exclusively in battle against the most disdainful of dishonorable targets. Like the upper suit, there is very little damage it cannot shrug off.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Clothing/Shoes/Boots/Hunter/enforcer.rsi
+    layers:
+    - state: 1-icon
+  - type: Clothing
+    sprite: _Stories/Objects/Clothing/Shoes/Boots/Hunter/enforcer.rsi
+    equipDelay: 10
+    unequipDelay: 10
+    unequipSound:
+      path: /Audio/_RMC14/Medical/air_release.ogg
+    clothingVisuals:
+      shoes:
+      - state: 1-equipped-FEET
+  - type: CMArmor
+    melee: 30
+    bullet: 30
+    bio: 15
+    explosionArmor: 40

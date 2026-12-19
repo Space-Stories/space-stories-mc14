@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Content.Shared._RMC14.Announce;
 using Content.Shared._RMC14.AntiAir;
 using Content.Shared._RMC14.ARES;
 using Content.Shared._RMC14.ARES.Logs;
@@ -14,11 +15,13 @@ using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Tracker;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Maturing;
+using Content.Shared.Access.Systems;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.GameTicking;
+using Content.Shared.Ghost;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Popups;
@@ -37,35 +40,43 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Dropship;
 
-public abstract class SharedDropshipSystem : EntitySystem
+public abstract partial class SharedDropshipSystem : EntitySystem
 {
-    [Dependency] protected readonly SharedAudioSystem Audio = default!;
+    [Dependency] protected SharedAudioSystem Audio = default!;
 
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly RMCShipAntiAirSystem _antiAir = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly ARESCoreSystem _core = default!;
-    [Dependency] private readonly SharedGameTicker _gameTicker = default!;
-    [Dependency] private readonly SharedMarineAnnounceSystem _marineAnnounce = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SkillsSystem _skills = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private RMCShipAntiAirSystem _antiAir = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private ARESCoreSystem _core = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedGameTicker _gameTicker = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private SharedMarineAnnounceSystem _marineAnnounce = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SkillsSystem _skills = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     private TimeSpan _dropshipInitialDelay;
     private TimeSpan _hijackInitialDelay;
 
     private static readonly EntProtoId<ARESLogTypeComponent> LogCat = "ARESTabDropshipLogs";
+    private static readonly EntProtoId<RMCAnnouncementPresetComponent> LZDesignatedOverlay = "RMCAnnouncementMarineCommand";
+    private static readonly EntProtoId<RMCAnnouncementPresetComponent> LZDesignatedAutoOverlay = "RMCAnnouncementMarineCommandNoPortrait";
 
     public override void Initialize()
     {
         SubscribeLocalEvent<DropshipComponent, MapInitEvent>(OnDropshipMapInit);
 
         SubscribeLocalEvent<DropshipNavigationComputerComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<DropshipNavigationComputerComponent, BoundUserInterfaceMessageAttempt>(
+            OnNavigationMessageAttempt);
+        SubscribeLocalEvent<DropshipRemoteControlConsoleComponent, BoundUserInterfaceMessageAttempt>(
+            OnRemoteMessageAttempt);
         SubscribeLocalEvent<DropshipNavigationComputerComponent, ActivatableUIOpenAttemptEvent>(OnUIOpenAttempt);
         SubscribeLocalEvent<DropshipNavigationComputerComponent, AfterActivatableUIOpenEvent>(OnNavigationOpen);
         SubscribeLocalEvent<DropshipNavigationComputerComponent, DropshipLockoutOverrideDoAfterEvent>(OnNavigationLockoutOverride);
@@ -140,7 +151,8 @@ public abstract class SharedDropshipSystem : EntitySystem
         if (args.Cancelled)
             return;
 
-        if (HasComp<XenoComponent>(args.User) && !HasComp<DropshipHijackerComponent>(args.User))
+        if (HasComp<XenoComponent>(args.User) &&
+            (!HasComp<DropshipHijackerComponent>(args.User) || !ent.Comp.Hijackable))
         {
             args.Cancel();
             return;
@@ -214,6 +226,57 @@ public abstract class SharedDropshipSystem : EntitySystem
         _ui.SetUiState(ent.Owner, DropshipHijackerUiKey.Key, new DropshipHijackerBuiState(destinations));
     }
 
+    private void OnNavigationMessageAttempt(
+        Entity<DropshipNavigationComputerComponent> ent,
+        ref BoundUserInterfaceMessageAttempt args)
+    {
+        if (args.Cancelled)
+            return;
+
+        if (!CanUseDropshipConsole(ent, args.Actor) ||
+            TryGetGridDropship(ent, out var dropship) && dropship.Comp.Crashed ||
+            !TryDropshipLaunchPopup(ent, args.Actor, false))
+        {
+            args.Cancel();
+            return;
+        }
+
+        if (args.UiKey is DropshipHijackerUiKey)
+        {
+            if (!ent.Comp.Hijackable || !HasComp<DropshipHijackerComponent>(args.Actor) ||
+                _timing.CurTime >= ent.Comp.LockedOutUntil ||
+                !TryDropshipHijackPopup(ent, args.Actor, false))
+            {
+                args.Cancel();
+            }
+
+            return;
+        }
+
+        if (args.UiKey is DropshipNavigationUiKey &&
+            (HasComp<XenoComponent>(args.Actor) || _timing.CurTime < ent.Comp.LockedOutUntil))
+        {
+            args.Cancel();
+        }
+    }
+
+    private void OnRemoteMessageAttempt(
+        Entity<DropshipRemoteControlConsoleComponent> ent,
+        ref BoundUserInterfaceMessageAttempt args)
+    {
+        if (args.UiKey is DropshipRemoteControlUiKey &&
+            (HasComp<XenoComponent>(args.Actor) || !CanUseDropshipConsole(ent, args.Actor)))
+        {
+            args.Cancel();
+        }
+    }
+
+    private bool CanUseDropshipConsole(EntityUid console, EntityUid actor)
+    {
+        return HasComp<GhostComponent>(actor) ||
+               _interaction.InRangeUnobstructed(actor, console) && _access.IsAllowed(actor, console);
+    }
+
     private void OnNavigationOpen(Entity<DropshipNavigationComputerComponent> ent, ref AfterActivatableUIOpenEvent args)
     {
         RefreshUI(ent);
@@ -221,6 +284,11 @@ public abstract class SharedDropshipSystem : EntitySystem
 
     private void OnNavigationLockoutOverride(Entity<DropshipNavigationComputerComponent> ent, ref DropshipLockoutOverrideDoAfterEvent args)
     {
+        if (args.Cancelled || args.Handled)
+            return;
+
+        args.Handled = true;
+
         var lockedOutRemaining = ent.Comp.LockedOutUntil - _timing.CurTime;
         var reduction = lockedOutRemaining / 10 + TimeSpan.FromSeconds(20);
         ent.Comp.LockedOutUntil -= reduction;
@@ -700,7 +768,7 @@ public abstract class SharedDropshipSystem : EntitySystem
         return true;
     }
 
-    private static bool MatchesAny(IReadOnlyCollection<string> left, IReadOnlyCollection<string> right)
+    private static bool MatchesAny<T>(IReadOnlyCollection<T> left, IReadOnlyCollection<T> right)
     {
         if (left.Count == 0 || right.Count == 0)
             return false;
@@ -867,7 +935,12 @@ public abstract class SharedDropshipSystem : EntitySystem
         RaiseLocalEvent(ref changed);
 
         var message = Loc.GetString("rmc-announcement-ares-lz-designated", ("name", Name(lz)));
-        _marineAnnounce.AnnounceARESStaging(actor, message);
+        var overlayText = Loc.GetString("rmc-announcement-lz-designated-overlay", ("name", Name(lz)));
+        var overlay = Exists(actor)
+            ? new RMCAnnouncementOverlay(LZDesignatedOverlay, overlayText, actor)
+            : new RMCAnnouncementOverlay(LZDesignatedAutoOverlay, overlayText);
+
+        _marineAnnounce.AnnounceARESStaging(actor, message, overlay: overlay);
 
         return true;
     }

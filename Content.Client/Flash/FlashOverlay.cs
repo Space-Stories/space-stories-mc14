@@ -1,3 +1,4 @@
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Flash;
 using Content.Shared.Flash.Components;
 using Content.Shared.StatusEffect;
@@ -9,16 +10,17 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Flash
 {
-    public sealed class FlashOverlay : Overlay
+    public sealed partial class FlashOverlay : Overlay
     {
         private static readonly ProtoId<ShaderPrototype> FlashedEffectShader = "FlashedEffect";
 
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IEntityManager _entityManager = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private IGameTiming _timing = default!;
 
         private readonly SharedFlashSystem _flash;
+        private readonly SharedGhostSpectateSystem _ghostSpectate; // Stories-GhostSpectate
         private readonly StatusEffectsSystem _statusSys;
 
         public override OverlaySpace Space => OverlaySpace.WorldSpace;
@@ -31,12 +33,15 @@ namespace Content.Client.Flash
             IoCManager.InjectDependencies(this);
             _shader = _prototypeManager.Index(FlashedEffectShader).InstanceUnique();
             _flash = _entityManager.System<SharedFlashSystem>();
+            _ghostSpectate = _entityManager.System<SharedGhostSpectateSystem>(); // Stories-GhostSpectate
             _statusSys = _entityManager.System<StatusEffectsSystem>();
         }
 
         protected override void FrameUpdate(FrameEventArgs args)
         {
-            var playerEntity = _playerManager.LocalEntity;
+            // Stories-GhostSpectate-Start
+            var playerEntity = _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity);
+            // Stories-GhostSpectate-End
 
             if (playerEntity == null)
                 return;
@@ -59,8 +64,11 @@ namespace Content.Client.Flash
         {
             if (!_entityManager.TryGetComponent(_playerManager.LocalEntity, out EyeComponent? eyeComp))
                 return false;
-            if (args.Viewport.Eye != eyeComp.Eye)
+            // Stories-ZLevels-Start
+            if (args.Viewport.Eye != eyeComp.Eye &&
+                (args.Viewport.Eye is not Content.Client.Viewport.ScalingViewport.ZEye zEye || zEye.Depth != zEye.HighestDepth))
                 return false;
+            // Stories-ZLevels-End
 
             return PercentComplete < 1.0f;
         }

@@ -3,16 +3,17 @@ using Content.Shared.FixedPoint;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared.Projectiles;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent] // Stories-Projectiles
 public sealed partial class ProjectileComponent : Component
 {
     /// <summary>
     ///     The angle of the fired projectile.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField] // Stories-Projectiles
     public Angle Angle;
 
     /// <summary>
@@ -24,19 +25,19 @@ public sealed partial class ProjectileComponent : Component
     /// <summary>
     ///     User that shot this projectile.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField] // Stories-Projectiles
     public EntityUid? Shooter;
 
     /// <summary>
     ///     Weapon used to shoot.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField] // Stories-Projectiles
     public EntityUid? Weapon;
 
     /// <summary>
     ///     The projectile spawns inside the shooter most of the time, this prevents entities from shooting themselves.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField] // Stories-Projectiles
     public bool IgnoreShooter = true;
 
     /// <summary>
@@ -78,7 +79,7 @@ public sealed partial class ProjectileComponent : Component
     /// <summary>
     ///     If true, the projectile has hit enough targets and should no longer interact with further collisions pending deletion.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField] // Stories-Projectiles
     public bool ProjectileSpent;
 
     /// <summary>
@@ -104,9 +105,31 @@ public sealed partial class ProjectileComponent : Component
     /// This can be set on both the Projectile and ShootAtFixedPoint Components.
     /// The default value is null for no cap. The minimum value between the two is used.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField] // Stories-Projectiles
     public float? MaxFixedRange;
 
-    [DataField, AutoNetworkedField]
+    [DataField] // Stories-Projectiles
+    public bool QueueDeletion;
+
+    // Stories-Projectiles-Start
+    /// <summary>
+    /// Last recorded world position for continuous collision detection (CCD raycast).
+    /// </summary>
+    [ViewVariables]
+    public System.Numerics.Vector2? LastCcdPosition;
+    // Stories-Projectiles-End
+}
+
+// Stories-Projectiles-Start
+[Serializable, NetSerializable]
+public sealed class ProjectileComponentState : ComponentState
+{
+    public Angle Angle;
+    public NetEntity? Shooter;
+    public NetEntity? Weapon;
+    public bool IgnoreShooter;
+    public bool ProjectileSpent;
+    public float? MaxFixedRange;
     public bool QueueDeletion;
 }
+// Stories-Projectiles-End

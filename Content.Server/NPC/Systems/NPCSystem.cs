@@ -19,9 +19,9 @@ namespace Content.Server.NPC.Systems
     /// </summary>
     public sealed partial class NPCSystem : EntitySystem
     {
-        [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-        [Dependency] private readonly HTNSystem _htn = default!;
-        [Dependency] private readonly MobStateSystem _mobState = default!;
+        [Dependency] private IConfigurationManager _configurationManager = default!;
+        [Dependency] private HTNSystem _htn = default!;
+        [Dependency] private MobStateSystem _mobState = default!;
 
         /// <summary>
         /// Whether any NPCs are allowed to run at all.
@@ -64,7 +64,7 @@ namespace Content.Server.NPC.Systems
             WakeNPC(uid, component);
         }
 
-        public void OnNPCShutdown(EntityUid uid, HTNComponent component, ComponentShutdown args)
+        public void OnNPCShutdown(EntityUid uid, HTNComponent component, ref ComponentShutdown args)
         {
             SleepNPC(uid, component);
         }
@@ -128,6 +128,8 @@ namespace Content.Server.NPC.Systems
             RemComp<ActiveNPCComponent>(uid);
         }
 
+        private float _npcAccumulator; // Stories-Optimization
+
         /// <inheritdoc />
         public override void Update(float frameTime)
         {
@@ -136,8 +138,16 @@ namespace Content.Server.NPC.Systems
             if (!Enabled)
                 return;
 
-            // Add your system here.
-            _htn.UpdateNPC(ref _count, _maxUpdates, frameTime);
+            // Stories-Optimization-Start
+            _npcAccumulator += frameTime;
+            if (_npcAccumulator < 0.05f)
+                return;
+
+            var timeToPass = _npcAccumulator;
+            _npcAccumulator = 0f;
+
+            _htn.UpdateNPC(ref _count, Math.Min(_maxUpdates, 48), timeToPass);
+            // Stories-Optimization-End
         }
 
         public void OnMobStateChange(EntityUid uid, HTNComponent component, MobStateChangedEvent args)

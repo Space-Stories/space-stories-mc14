@@ -131,3 +131,13 @@
   - type: Tag
     tags:
     - HideContextMenu # Stories-Fixes End
+
+- type: entity
+  parent: RMCEffectXenoTelegraphGreen
+  id: RMCEffectDespoilerCausticTelegraph
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.25
+  - type: Sprite
+    color: "#799657"

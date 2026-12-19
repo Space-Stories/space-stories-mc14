@@ -1,0 +1,9 @@
+st-tiles-navalis-ocean = океан
+st-tiles-zlevel-transparent = открытое пространство
+st-tiles-catwalk-hybrisa = сплошная металлическая решётка
+st-tiles-catwalk-prison-dark = тёмный мостик
+st-tiles-half-plate-dark-yellow = тёмно-жёлтая плита
+st-tiles-half-plate-green = зелёная плита
+st-tiles-prison-ramptop = верхняя часть пандуса
+st-tiles-almayer-greenfull2 = зелёный палубный пол
+st-tiles-prison-darkyellowfull2 = тёмно-жёлтый пол тюрьмы

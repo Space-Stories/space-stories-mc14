@@ -22,19 +22,19 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._RMC14.Vehicle;
 
-public sealed class VehicleAmmoLoaderSystem : EntitySystem
+public sealed partial class VehicleAmmoLoaderSystem : EntitySystem
 {
-    [Dependency] private readonly BulletBoxSystem _bulletBox = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly VehicleHardpointAmmoSystem _hardpointAmmo = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly VehicleTopologySystem _topology = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly VehicleSystem _vehicle = default!;
+    [Dependency] private BulletBoxSystem _bulletBox = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private VehicleHardpointAmmoSystem _hardpointAmmo = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private VehicleTopologySystem _topology = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private VehicleSystem _vehicle = default!;
 
     private readonly Dictionary<EntityUid, Dictionary<EntityUid, EntityUid>> _activeAmmoBoxes = new();
     private readonly Dictionary<EntityUid, HashSet<EntityUid>> _openLoadersByUser = new();
@@ -45,6 +45,7 @@ public sealed class VehicleAmmoLoaderSystem : EntitySystem
         SubscribeLocalEvent<VehicleAmmoLoaderComponent, InteractHandEvent>(OnInteractHand);
         SubscribeLocalEvent<VehicleAmmoLoaderComponent, ComponentShutdown>(OnLoaderShutdown);
         SubscribeLocalEvent<VehicleAmmoLoaderComponent, VehicleAmmoLoaderDoAfterEvent>(OnLoadDoAfter);
+        SubscribeLocalEvent<VehicleAmmoLoaderComponent, BoundUserInterfaceMessageAttempt>(OnUiMessageAttempt);
         SubscribeLocalEvent<VehicleAmmoLoaderComponent, BoundUIOpenedEvent>(OnUiOpened);
         SubscribeLocalEvent<VehicleAmmoLoaderComponent, BoundUIClosedEvent>(OnUiClosed);
         SubscribeLocalEvent<VehicleAmmoLoaderComponent, VehicleAmmoLoaderSelectMessage>(OnUiSelect);
@@ -140,7 +141,7 @@ public sealed class VehicleAmmoLoaderSystem : EntitySystem
 
     private void OnLoadDoAfter(Entity<VehicleAmmoLoaderComponent> ent, ref VehicleAmmoLoaderDoAfterEvent args)
     {
-        if (_net.IsClient || args.Cancelled || args.Handled)
+        if (_net.IsClient || args.Cancelled || args.Handled || HasComp<XenoComponent>(args.User))
             return;
 
         if (!args.SlotPath.IsValid)
@@ -253,12 +254,18 @@ public sealed class VehicleAmmoLoaderSystem : EntitySystem
         UpdateOpenLoaderUisForVehicle(args.Vehicle);
     }
 
+    private void OnUiMessageAttempt(Entity<VehicleAmmoLoaderComponent> ent, ref BoundUserInterfaceMessageAttempt args)
+    {
+        if (Equals(args.UiKey, VehicleAmmoLoaderUiKey.Key) && HasComp<XenoComponent>(args.Actor))
+            args.Cancel();
+    }
+
     private void OnUiSelect(Entity<VehicleAmmoLoaderComponent> ent, ref VehicleAmmoLoaderSelectMessage args)
     {
         if (!Equals(args.UiKey, VehicleAmmoLoaderUiKey.Key))
             return;
 
-        if (args.Actor == default || !Exists(args.Actor))
+        if (args.Actor == default || !Exists(args.Actor) || HasComp<XenoComponent>(args.Actor))
             return;
 
         if (args.Action == VehicleAmmoLoaderSlotAction.Unload)
@@ -1061,7 +1068,7 @@ public sealed class VehicleAmmoLoaderSystem : EntitySystem
         var unloaded = 0;
         while (remaining > 0)
         {
-            var spawned = Spawn(prototype, Transform(user).Coordinates);
+            var spawned = SpawnAttachedTo(prototype, Transform(user).Coordinates);
             if (!TryComp(spawned, out BulletBoxComponent? box))
             {
                 _hands.PickupOrDrop(user, spawned);

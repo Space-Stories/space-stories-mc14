@@ -117,4 +117,8 @@ public sealed partial class OrdnanceCasingComponent : Component
 
     [DataField, AutoNetworkedField]
     public float WarheadMaxRange = 6f;
+
+    [ViewVariables]
+    [Access(Other = AccessPermissions.ReadWrite)]
+    public bool Detonated;
 }

@@ -8,19 +8,19 @@ namespace Content.Shared.Guidebook;
 public sealed partial class GuideEntryPrototype : IInheritingPrototype, ICMSpecific
 {
     [ParentDataField(typeof(AbstractPrototypeIdArraySerializer<GuideEntryPrototype>))]
-    public string[]? Parents { get; }
+    public string[]? Parents { get; private set; }
 
     [NeverPushInheritance]
     [AbstractDataField]
-    public bool Abstract { get; }
+    public bool Abstract { get; private set; }
 
     [DataField]
-    public bool IsCM { get; }
+    public bool IsCM { get; private set; }
 
     /// <summary>
     /// The server.default_guide setting for which this branch is listed in the general guidebook.
     /// Explicit help requests can still open the branch on any server.
     /// </summary>
     [DataField]
-    public string? ServerGuide { get; }
+    public string? ServerGuide { get; private set; }
 }

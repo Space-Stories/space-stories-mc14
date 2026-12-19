@@ -392,7 +392,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: Громовой Купол
+      name: Thunderdome
     - type: Transform
     - type: Map
       mapPaused: True
@@ -69068,16 +69068,9 @@ entities:
     - type: Transform
       pos: -21.5,-118.5
       parent: 1
-- proto: RMCERTShuttleStartPadHostile
-  entities:
-  - uid: 10108
-    components:
-    - type: Transform
-      pos: -48.5,-13.5
-      parent: 1
 - proto: RMCERTShuttleStartPadUNMC
   entities:
-  - uid: 10109
+  - uid: 10108
     components:
     - type: Transform
       pos: -62.5,-116.5
@@ -69088,6 +69081,13 @@ entities:
     components:
     - type: Transform
       pos: -19.5,-87.5
+      parent: 1
+- proto: RMCERTShuttleStartPadHostile
+  entities:
+  - uid: 10109
+    components:
+    - type: Transform
+      pos: -48.5,-13.5
       parent: 1
 - proto: RMCERTShuttleStartPadLaw
   entities:

@@ -1,4 +1,5 @@
 using Content.Client.Administration.Managers;
+using Content.Shared.Administration;
 using Content.Shared.CCVar;
 using Robust.Client;
 using Robust.Client.UserInterface;
@@ -9,12 +10,12 @@ namespace Content.Client.DebugMon;
 /// <summary>
 /// This handles preventing certain debug monitors from being usable by non-admins.
 /// </summary>
-internal sealed class DebugMonitorManager
+internal sealed partial class DebugMonitorManager
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IClientAdminManager _admin = default!;
-    [Dependency] private readonly IUserInterfaceManager _userInterface = default!;
-    [Dependency] private readonly IBaseClient _baseClient = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IClientAdminManager _admin = default!;
+    [Dependency] private IUserInterfaceManager _userInterface = default!;
+    [Dependency] private IBaseClient _baseClient = default!;
 
     public void FrameUpdate()
     {
@@ -27,8 +28,14 @@ internal sealed class DebugMonitorManager
             }
 
             _userInterface.DebugMonitors.SetMonitor(DebugMonitor.Time, false);
-            _userInterface.DebugMonitors.SetMonitor(DebugMonitor.Prof, false);
         }
         // Stoires-DebugMonitors-End
+
+        // Stories-ProductionProfiler-Start
+        if (_baseClient.RunLevel == ClientRunLevel.InGame && !_admin.HasFlag(AdminFlags.Debug))
+        {
+            _userInterface.DebugMonitors.SetMonitor(DebugMonitor.Prof, false);
+        }
+        // Stories-ProductionProfiler-End
     }
 }

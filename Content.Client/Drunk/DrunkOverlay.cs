@@ -1,3 +1,4 @@
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Drunk;
 using Content.Shared.StatusEffect;
 using Robust.Client.Graphics;
@@ -8,19 +9,20 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Drunk;
 
-public sealed class DrunkOverlay : Overlay
+public sealed partial class DrunkOverlay : Overlay
 {
     private static readonly ProtoId<ShaderPrototype> Shader = "Drunk";
 
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IEntitySystemManager _sysMan = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IEntitySystemManager _sysMan = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     public override bool RequestScreenTexture => true;
     private readonly ShaderInstance _drunkShader;
+    private readonly SharedGhostSpectateSystem _ghostSpectate; // Stories-GhostSpectate
 
     public float CurrentBoozePower = 0.0f;
 
@@ -32,13 +34,15 @@ public sealed class DrunkOverlay : Overlay
     public DrunkOverlay()
     {
         IoCManager.InjectDependencies(this);
+        _ghostSpectate = _sysMan.GetEntitySystem<SharedGhostSpectateSystem>(); // Stories-GhostSpectate
         _drunkShader = _prototypeManager.Index(Shader).InstanceUnique();
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
-
-        var playerEntity = _playerManager.LocalEntity;
+        // Stories-GhostSpectate-Start
+        var playerEntity = _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity);
+        // Stories-GhostSpectate-End
 
         if (playerEntity == null)
             return;
@@ -63,8 +67,11 @@ public sealed class DrunkOverlay : Overlay
         if (!_entityManager.TryGetComponent(_playerManager.LocalEntity, out EyeComponent? eyeComp))
             return false;
 
-        if (args.Viewport.Eye != eyeComp.Eye)
+        // Stories-ZLevels-Start
+        if (args.Viewport.Eye != eyeComp.Eye &&
+            (args.Viewport.Eye is not Content.Client.Viewport.ScalingViewport.ZEye zEye || zEye.Depth != zEye.HighestDepth))
             return false;
+        // Stories-ZLevels-End
 
         _visualScale = BoozePowerToVisual(CurrentBoozePower);
         return _visualScale > 0;

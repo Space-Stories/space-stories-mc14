@@ -17,22 +17,28 @@ public sealed class XenoEvolveBuiState : BoundUserInterfaceState
     public readonly HashSet<string> RaffleGatedTargets;
 
     public readonly List<string> LeapfrogTargets;
-    public readonly bool PhaseAActive;
+    public readonly HashSet<int> OpenRaffleTiers;
+    public readonly Dictionary<int, XenoRaffleTierInfo> RaffleTiers;
 
     public XenoEvolveBuiState(
         bool lackingOvipositor,
         Dictionary<string, int> raffleCandidates,
         HashSet<string> raffleGatedTargets,
         List<string> leapfrogTargets,
-        bool phaseAActive)
+        HashSet<int> openRaffleTiers,
+        Dictionary<int, XenoRaffleTierInfo> raffleTiers)
     {
         LackingOvipositor = lackingOvipositor;
         RaffleCandidates = raffleCandidates;
         RaffleGatedTargets = raffleGatedTargets;
         LeapfrogTargets = leapfrogTargets;
-        PhaseAActive = phaseAActive;
+        OpenRaffleTiers = openRaffleTiers;
+        RaffleTiers = raffleTiers;
     }
 }
+
+[Serializable, NetSerializable]
+public readonly record struct XenoRaffleTierInfo(int Used, int Max, int Waiting);
 
 [Serializable, NetSerializable]
 public sealed class XenoEvolveBuiMsg(EntProtoId choice) : BoundUserInterfaceMessage
@@ -41,9 +47,10 @@ public sealed class XenoEvolveBuiMsg(EntProtoId choice) : BoundUserInterfaceMess
 }
 
 [Serializable, NetSerializable]
-public sealed class XenoJoinRaffleBuiMsg(EntProtoId choice) : BoundUserInterfaceMessage
+public sealed class XenoJoinRaffleBuiMsg(EntProtoId choice, List<EntProtoId>? path = null) : BoundUserInterfaceMessage // Stories-XenoEvolutionQueue
 {
     public readonly EntProtoId Choice = choice;
+    public readonly List<EntProtoId>? Path = path; // Stories-XenoEvolutionQueue
 }
 
 [Serializable, NetSerializable]

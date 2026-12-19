@@ -1,0 +1,1 @@
+st-announcement-planet-navalis = An automated distress signal has been received from the Weston-Yamada colony 'Navalis Platform', a mining and research facility. A response team from the UNS Almayer will be dispatched shortly to investigate.

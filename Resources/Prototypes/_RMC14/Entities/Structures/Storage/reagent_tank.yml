@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   parent: [StorageTank, StructureWheeled]
   id: RMCTankReagentEmpty
   name: reagent tank
@@ -22,6 +22,7 @@
       map: ["enum.RMCTankVisualLayers.TransferMode"]
       visible: false
     # Stories-Ordnance-End
+  - type: ZPhysics # Stories-ZLevels
   - type: Fixtures
     fixtures:
       fix1:
@@ -94,6 +95,10 @@
     maxFireIntensity: 20
     maxFireDuration: 24
   # Stories-Ordnance-End
+  - type: DrawableSolution
+    solution: tank
+  - type: InjectableSolution
+    solution: tank
   - type: SolutionContainerManager
     solutions:
       tank:

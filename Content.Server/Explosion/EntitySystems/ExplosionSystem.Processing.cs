@@ -30,7 +30,7 @@ namespace Content.Server.Explosion.EntitySystems;
 
 public sealed partial class ExplosionSystem
 {
-    [Dependency] private readonly FlammableSystem _flammableSystem = default!;
+    [Dependency] private FlammableSystem _flammableSystem = default!;
 
     /// <summary>
     ///     Used to limit explosion processing time. See <see cref="MaxProcessingTime"/>.
@@ -262,8 +262,10 @@ public sealed partial class ExplosionSystem
             }
         }
 
-        if (!tileBlocked)
-            Spawn(ShockwaveSmoke, new EntityCoordinates(grid.Owner, tile));
+        // Stories-ExplosionDeletedGrid-Start
+        if (!tileBlocked && !TerminatingOrDeleted(grid.Owner))
+            SpawnAttachedTo(ShockwaveSmoke, new EntityCoordinates(grid.Owner, tile));
+        // Stories-ExplosionDeletedGrid-End
 
         // Next, we get the intersecting entities AGAIN, but purely for throwing. This way, glass shards spawned from
         // windows will be flung outwards, and not stay where they spawned. This is however somewhat unnecessary, and a
@@ -467,27 +469,35 @@ public sealed partial class ExplosionSystem
             GetEntitiesToDamage(uid, originalDamage, id);
             foreach (var (entity, damage) in _toDamage)
             {
-                if (damage.GetTotal() > 0 && TryComp<ActorComponent>(entity, out var actorComponent))
+                // TODO EXPLOSIONS turn explosions into entities, and pass the the entity in as the damage origin.
+                // RMC14
+                var bev = new BeforeExplosionRecievedEvent(id, epicenter, damage);
+                RaiseLocalEvent(entity, ref bev);
+                var finalDamage = bev.Damage;
+                // RMC14
+
+                if (finalDamage.GetTotal() > 0 && TryComp<ActorComponent>(entity, out var actorComponent))
                 {
                     // Log damage to player entities only, cause this will create a massive amount of log spam otherwise.
                     if (cause != null)
                     {
-                        _adminLogger.Add(LogType.ExplosionHit, LogImpact.Medium, $"Explosion of {ToPrettyString(cause):actor} dealt {damage.GetTotal()} damage to {ToPrettyString(entity):subject}");
+                        _adminLogger.Add(LogType.ExplosionHit, LogImpact.Medium, $"Explosion of {ToPrettyString(cause):actor} dealt {finalDamage.GetTotal()} damage to {ToPrettyString(entity):subject}");
                     }
                     else
                     {
-                        _adminLogger.Add(LogType.ExplosionHit, LogImpact.Medium, $"Explosion at {epicenter:epicenter} dealt {damage.GetTotal()} damage to {ToPrettyString(entity):subject}");
+                        _adminLogger.Add(LogType.ExplosionHit, LogImpact.Medium, $"Explosion at {epicenter:epicenter} dealt {finalDamage.GetTotal()} damage to {ToPrettyString(entity):subject}");
                     }
 
                 }
-
+                // RMC14
                 _damageableSystem.TryChangeDamage(
                     entity,
-                    damage * _damageableSystem.UniversalExplosionDamageModifier,
+                    finalDamage * _damageableSystem.UniversalExplosionDamageModifier,
                     ignoreResistances: true,
                     origin: user,
-                    tool: cause); // RMC14
-                var ev = new ExplosionReceivedEvent(id, epicenter, damage, throwDirection);
+                    tool: cause);
+                var ev = new ExplosionReceivedEvent(id, epicenter, finalDamage, throwDirection);
+                // RMC14
                 RaiseLocalEvent(entity, ref ev);
             }
         }
@@ -728,7 +738,6 @@ sealed class Explosion
         int maxTileBreak,
         bool canCreateVacuum,
         IEntityManager entMan,
-        IMapManager mapMan,
         EntityUid visualEnt,
         EntityUid? cause,
         Vector2? throwDirection,
@@ -884,6 +893,7 @@ sealed class Explosion
 
             // Is the current tile on a grid (instead of in space)?
             if (_currentGrid is { } currentGrid &&
+                _entMan.EntityExists(currentGrid.Owner) && // Stories-ExplosionDeletedGrid
                 _mapSystem.TryGetTileRef(currentGrid, currentGrid.Comp, _currentEnumerator.Current, out var tileRef) &&
                 !tileRef.Tile.IsEmpty)
             {

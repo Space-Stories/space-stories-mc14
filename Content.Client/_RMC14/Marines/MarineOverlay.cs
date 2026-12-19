@@ -1,5 +1,10 @@
 using System.Numerics;
 using Content.Shared._RMC14.Marines;
+using Content.Shared._RMC14.ParaDrop;
+using Content.Shared._RMC14.Stealth;
+using Content.Shared._RMC14.Tracker.SquadLeader;
+using Content.Shared.NPC.Components;
+using Content.Shared.NPC.Systems;
 using Content.Shared.StatusIcon.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -9,11 +14,11 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._RMC14.Marines;
 
-public sealed class MarineOverlay : Overlay
+public sealed partial class MarineOverlay : Overlay
 {
-    [Dependency] private readonly IEntityManager _entity = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IEntityManager _entity = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     private readonly MarineSystem _marine;
     private readonly SpriteSystem _sprite;

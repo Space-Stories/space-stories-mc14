@@ -1,9 +1,12 @@
 using System.Linq;
 using System.Numerics;
+using Content.Server._RMC14.Ghost;
 using Content.Server._RMC14.Vehicle;
 using Content.Server.GameTicking;
+using Content.Server.RandomMetadata;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
+using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.Bioscan;
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.Dropship;
@@ -13,8 +16,10 @@ using Content.Shared._RMC14.Humanoid;
 using Content.Shared._RMC14.Intel.Tech;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Marines.Squads;
+using Content.Shared._RMC14.Roles;
 using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Spawners;
+using Content.Shared._RMC14.TacticalMap;
 using Content.Shared._RMC14.Weapons.Ranged.IFF;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Parasite;
@@ -22,10 +27,13 @@ using Content.Shared.Coordinates;
 using Content.Shared.Database;
 using Content.Shared.Fax.Components;
 using Content.Shared.GameTicking;
+using Content.Shared.Mind;
+using Content.Shared.Mind.Components;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -52,22 +60,110 @@ public sealed partial class CMDistressSignalRuleSystem
 
         var comp = rule.Value.Comp;
 
-        OperationName ??= GetRandomOperationName();
+        if (OperationName == null && TryComp<RandomMetadataComponent>(rule.Value, out var metadata) && metadata.NameSegments != null)
+            OperationName = MetaData(rule.Value).EntityName;
 
         if (!InitializeXenoMap(rule.Value, comp))
             return;
 
+        // Stories-BlackMarketBalance-Start
+        _blackMarketBalance.BalanceColonyCash(rule.Value);
+        _blackMarketBalance.SpawnBlackMarketHackingDevices(rule.Value);
+        // Stories-BlackMarketBalance-End
+
+        var roundInfoEnt = Spawn(null, MapCoordinates.Nullspace);
+        var roundInfo = EnsureComp<RMCRoundInfoComponent>(roundInfoEnt);
+        roundInfo.OperationName = OperationName ?? string.Empty;
+        roundInfo.PlanetName = SelectedPlanetMapName ?? string.Empty;
+        Dirty(roundInfoEnt, roundInfo);
+        _pvs.AddGlobalOverride(roundInfoEnt);
+        Log.Info($"RoundInfo set: op='{roundInfo.OperationName}' planet='{roundInfo.PlanetName}'");
+
         SetupSurvivorJobs(comp);
+        // Stories-AutoBalance-Start
+        comp.RoundstartPlayerCount = ev.PlayerPool.Count;
+        comp.EffectiveMarinesPerXeno = GetMarinesPerXenoForPop(comp.RoundstartPlayerCount);
+        // Stories-AutoBalance-End
         ApplyJobSlotScaling(comp, ev);
 
         var initialPlayerCount = ev.PlayerPool.Count;
-        SelectAndSpawnXenos(comp, ev);
+        SelectAndSpawnXenos(comp, ev, initialPlayerCount);
         SpawnSurvivors(comp, ev, initialPlayerCount);
 
         if (_spawnedDropships) return;
 
         _spawnedDropships = true;
         InitializeDropships(comp);
+    }
+
+    /// <summary>
+    /// Handles giving xenos burrowed larva if there aren't enough xeno players,
+    /// OR adds a burrowed larva debt to the hive if there are too many xeno players spawned in.
+    /// </summary>
+    /// <param name="ev"></param>
+    private void OnRulePlayerJobsAssigned(RulePlayerJobsAssignedEvent ev)
+    {
+        var rule = TryGetActiveRuleEntity();
+        if (!rule.HasValue)
+            return;
+
+        var marineQuery = AllEntityQuery<MarineComponent, MindContainerComponent>();
+        var marineCount = 0;
+        var marineTotalRoleWeight = 0.0f;
+        while (marineQuery.MoveNext(out var marineUid, out _, out var mindContainer))
+        {
+            if (!TryComp<MindComponent>(mindContainer.Mind, out var mind))
+                continue;
+
+            foreach (var roleId in mind.MindRoles)
+            {
+                if (!TryComp<MindRoleComponent>(roleId, out var mindRole))
+                    continue;
+
+                if (mindRole.JobPrototype == null || !_prototypes.TryIndex(mindRole.JobPrototype, out var proto))
+                    continue;
+
+                marineCount += 1;
+                marineTotalRoleWeight += proto.RoleWeight;
+                break;
+            }
+        }
+
+        var xenoQuery = AllEntityQuery<XenoComponent, MindContainerComponent>();
+        var xenoCount = 0;
+        while (xenoQuery.MoveNext(out var xenoUid, out _, out var mindContainer))
+        {
+            if (!HasComp<MindComponent>(mindContainer.Mind))
+                continue;
+
+            xenoCount += 1;
+        }
+
+        var desiredXenoCount = GetDesiredRoundstartXenoCount(marineTotalRoleWeight);
+        if (desiredXenoCount > xenoCount)
+        {
+            // add burrowed for each xeno player we are missing
+            _hive.ChangeBurrowedLarva(desiredXenoCount - xenoCount);
+        }
+        else if (desiredXenoCount < xenoCount)
+        {
+            // The estimated xeno limit gave too many xenos. Add a debt to the hive that prevents
+            // late joins from giving burrowed larva until the debt is paid, in order to
+            // get the xeno : marine ratio back to where we want it.
+            _hive.ChangeBurrowedLarvaDebt(xenoCount - desiredXenoCount);
+        }
+
+        Log.Info($"""
+            Round start player spawning info:
+              Roundstart players: {rule.Value.Comp.RoundstartPlayerCount}
+              Marine count:       {marineCount}
+              Marine role weight: {marineTotalRoleWeight:F2}
+              Xeno count:         {xenoCount}
+              Desired xeno count: {desiredXenoCount}
+              Burrowed amount:    {desiredXenoCount - xenoCount}
+              CMMarinesPerXeno:   {GetActiveMarinesPerXeno():F2}
+              Actual ratio:       {marineTotalRoleWeight / desiredXenoCount:F2}
+            """);
     }
 
     private bool InitializeXenoMap(Entity<CMDistressSignalRuleComponent> rule, CMDistressSignalRuleComponent comp)
@@ -131,7 +227,10 @@ public sealed partial class CMDistressSignalRuleSystem
     private void ApplyJobSlotScaling(CMDistressSignalRuleComponent comp, RulePlayerSpawningEvent ev)
     {
         var totalPlayers = ev.PlayerPool.Count;
-        var totalXenos = (int) Math.Round(Math.Max(1, totalPlayers / _marinesPerXeno));
+        // Stories-AutoBalance-Start
+        var marinesPerXeno = comp.EffectiveMarinesPerXeno ?? _marinesPerXeno;
+        var totalXenos = (int) Math.Round(Math.Max(1, totalPlayers / marinesPerXeno));
+        // Stories-AutoBalance-End
         // TODO RMC14 dont count survivors
         var totalSurvivors = (int) Math.Clamp((int) Math.Round(totalPlayers / _marinesPerSurvivor), _minimumSurvivors, _maximumSurvivors);
         var marines = totalPlayers - totalXenos - totalSurvivors;
@@ -211,11 +310,10 @@ public sealed partial class CMDistressSignalRuleSystem
 
     /// <summary>
     /// Selects xeno players based on job priorities and spawns them as queen or larva.
-    /// Handles burrowed larva calculation if there aren't enough xeno players.
     /// </summary>
     /// <param name="comp">The distress signal rule component.</param>
     /// <param name="ev">The rule player spawning event.</param>
-    private void SelectAndSpawnXenos(CMDistressSignalRuleComponent comp, RulePlayerSpawningEvent ev)
+    private void SelectAndSpawnXenos(CMDistressSignalRuleComponent comp, RulePlayerSpawningEvent ev, int initialPlayerCount)
     {
         if (!comp.SpawnXenos)
             return;
@@ -254,7 +352,7 @@ public sealed partial class CMDistressSignalRuleSystem
             return playerId;
         }
 
-        var totalXenos = (int) Math.Round(Math.Max(1, ev.PlayerPool.Count / _marinesPerXeno));
+        var totalXenos = GetRoundstartXenoLimit(initialPlayerCount);
         var priorities = Enum.GetValues<JobPriority>().Length;
         var xenoCandidates = new List<NetUserId>[priorities];
         for (var i = 0; i < priorities; i++)
@@ -302,16 +400,13 @@ public sealed partial class CMDistressSignalRuleSystem
                 if (SpawnXeno(xenoCandidates[i], comp.LarvaEnt, true) != null) selectedXenos++;
             }
         }
-
-        if (totalXenos - selectedXenos > 0)
-            _hive.ChangeBurrowedLarva(totalXenos - selectedXenos);
     }
 
     private EntityUid SpawnXenoEnt(EntProtoId ent, ICommonSession player, bool doBurst,
         CMDistressSignalRuleComponent comp, List<EntityUid> xenoSpawnPoints, List<EntityUid> xenoLeaderSpawnPoints)
     {
         var leader = _prototypes.TryIndex(ent, out var proto) &&
-                     proto.TryGetComponent(out XenoComponent? xeno, _compFactory) &&
+                     proto.TryComp(out XenoComponent? xeno, _compFactory) &&
                      xeno.SpawnAtLeaderPoint;
 
         var point = _random.Pick(leader ? xenoLeaderSpawnPoints : xenoSpawnPoints);
@@ -332,6 +427,10 @@ public sealed partial class CMDistressSignalRuleSystem
             _parasite.SetBurstDelay((corpseMob, victimInfected), comp.XenoSurvivorCorpseBurstDelay);
 
             RemCompDeferred<HiddenAppearanceComponent>(corpseMob);
+            // Stories-GhostTeleportBurstCorpse-Start
+            RemCompDeferred<OriginalRoleComponent>(corpseMob);
+            RemCompDeferred<RMCGhostTargetTrackedComponent>(corpseMob);
+            // Stories-GhostTeleportBurstCorpse-End
             _xeno.MakeXeno(newXeno);
 
             _adminLog.Add(LogType.RMCXenoSpawn, $"Player {player} with mob {ToPrettyString(newXeno):xeno} spawned as a xeno from their corpse {ToPrettyString(corpseMob):corpse}");
@@ -420,7 +519,7 @@ public sealed partial class CMDistressSignalRuleSystem
                 if (!paper.TryGet(out var paperComponent, _prototypes, _compFactory))
                     continue;
 
-                if (!_prototypes.TryIndex(paper.Id, out var entProto, logError: false))
+                if (!_prototypes.TryIndex(paper.Id, out var entProto))
                     continue;
 
                 var content = Loc.GetString(paperComponent.Content);
@@ -432,6 +531,9 @@ public sealed partial class CMDistressSignalRuleSystem
 
     private void OnPlayerSpawning(PlayerSpawningEvent ev)
     {
+        if (ev.SpawnResult != null)
+            return;
+
         if (ev.Job is not { } jobId ||
             !_prototypes.TryIndex(jobId, out var job) ||
             !job.IsCM)
@@ -460,6 +562,27 @@ public sealed partial class CMDistressSignalRuleSystem
             ev.SpawnResult = _stationSpawning.SpawnPlayerMob(coordinates, ev.Job, ev.HumanoidCharacterProfile, ev.Station);
         }
 
+        // Stories-TacticalMapZLevels-Start
+        if (TryComp(spawner, out TransformComponent? spawnerXform) &&
+            spawnerXform.GridUid is { } spawnerGrid &&
+            HasComp<AreaGridComponent>(spawnerGrid))
+        {
+            EnsureComp<TacticalMapComponent>(spawnerGrid);
+            if (_zLevels.TryGetMapNetwork(spawnerGrid, out var zNet))
+            {
+                foreach (var layerUidNullable in zNet.Comp.ZLevels.Values)
+                {
+                    if (layerUidNullable is { } layerUid &&
+                        HasComp<MapGridComponent>(layerUid) &&
+                        HasComp<AreaGridComponent>(layerUid))
+                    {
+                        EnsureComp<TacticalMapComponent>(layerUid);
+                    }
+                }
+            }
+        }
+        // Stories-TacticalMapZLevels-End
+
         if (squad != null)
         {
             _squad.AssignSquad(ev.SpawnResult.Value, squad.Value, jobId);
@@ -469,6 +592,17 @@ public sealed partial class CMDistressSignalRuleSystem
                 xform.GridUid != null)
             {
                 EnsureComp<AlmayerComponent>(xform.GridUid.Value);
+
+                var rule = TryGetActiveRuleEntity();
+                if (rule.HasValue)
+                {
+                    var roundInfoQuery = EntityQueryEnumerator<RMCRoundInfoComponent>();
+                    if (roundInfoQuery.MoveNext(out var roundInfoEnt, out var roundInfo) && roundInfo.ShipName == string.Empty)
+                    {
+                        roundInfo.ShipName = MetaData(xform.GridUid.Value).EntityName;
+                        Dirty(roundInfoEnt, roundInfo);
+                    }
+                }
             }
 
             if (comp.SetHunger && TryComp(ev.SpawnResult, out HungerComponent? hunger))

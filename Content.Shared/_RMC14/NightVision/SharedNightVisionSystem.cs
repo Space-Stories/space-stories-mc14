@@ -15,17 +15,17 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.NightVision;
 
-public abstract class SharedNightVisionSystem : EntitySystem
+public abstract partial class SharedNightVisionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SkillsSystem _skills = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly VisorSystem _visor = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SkillsSystem _skills = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private VisorSystem _visor = default!;
 
     public override void Initialize()
     {
@@ -201,7 +201,10 @@ public abstract class SharedNightVisionSystem : EntitySystem
 
         if (_inventory.InSlotWithFlags(args.CycleableVisor.Owner, comp.SlotFlags) && args.User != null)
         {
-            EnableNightVisionItem((args.CycleableVisor, comp), args.User.Value);
+            // Stories-NVGFilterFix-Start
+            if (comp.User != args.User.Value)
+                EnableNightVisionItem((args.CycleableVisor, comp), args.User.Value);
+            // Stories-NVGFilterFix-End
             _audio.PlayLocal(ent.Comp.SoundOn, ent, args.User);
         }
     }
@@ -245,7 +248,8 @@ public abstract class SharedNightVisionSystem : EntitySystem
         ent.Comp.State = ent.Comp.State switch
         {
             NightVisionState.Off => NightVisionState.Half,
-            NightVisionState.Half => ent.Comp.OnlyHalf ? NightVisionState.Off : NightVisionState.Full,
+            NightVisionState.Half => ent.Comp.OnlyHalf ? NightVisionState.Off : NightVisionState.ThreeQuarters,
+            NightVisionState.ThreeQuarters => NightVisionState.Full,
             NightVisionState.Full => NightVisionState.Off,
             _ => throw new ArgumentOutOfRangeException(),
         };
@@ -300,7 +304,10 @@ public abstract class SharedNightVisionSystem : EntitySystem
         if (!_timing.ApplyingState)
         {
             var defaultState = item.Comp.DefaultState;
-            if (TryComp(user, out NightVisionComponent? nightVision))
+            // Stories-NVGFilterFix-Start
+            if (TryComp(user, out NightVisionComponent? nightVision) &&
+                nightVision.LifeStage <= ComponentLifeStage.Running)
+            // Stories-NVGFilterFix-End
             {
                 nightVision = EnsureComp<NightVisionComponent>(user);
                 if (nightVision.OnlyHalf && defaultState == NightVisionState.Full)
@@ -316,6 +323,9 @@ public abstract class SharedNightVisionSystem : EntitySystem
                 nightVision.Mesons = item.Comp.Mesons;
                 nightVision.BlockScopes = item.Comp.BlockScopes;
                 Dirty(user, nightVision);
+                // Stories-NVGFilterFix-Start
+                NightVisionChanged((user, nightVision));
+                // Stories-NVGFilterFix-End
             }
             else
             {
