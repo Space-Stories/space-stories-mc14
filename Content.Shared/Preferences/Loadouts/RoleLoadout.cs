@@ -132,11 +132,23 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
             }
 
             var loadouts = groupLoadouts[..Math.Min(groupLoadouts.Count, groupProto.MaxLimit)];
+            // Stories-AntiBot-Start
+            var seenPrototypes = new HashSet<ProtoId<LoadoutPrototype>>();
+            // Stories-AntiBot-End
 
             // Validate first
             for (var i = 0; i < loadouts.Count; i++) // Stories-SponsorsLoadout
             {
                 var loadout = loadouts[i];
+
+                // Stories-AntiBot-Start
+                if (!seenPrototypes.Add(loadout.Prototype))
+                {
+                    loadouts.RemoveAt(i);
+                    i--;
+                    continue;
+                }
+                // Stories-AntiBot-End
 
                 // Old prototype or otherwise invalid.
                 if (!protoManager.TryIndex(loadout.Prototype, out var loadoutProto))

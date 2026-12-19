@@ -2,6 +2,7 @@ using Content.Client._RMC14.Explosion;
 using Content.Client._RMC14.Xenonids.Screech;
 using Content.Client._Stories.DiscordAuth;
 using Content.Client._Stories.JoinQueue;
+using Content.Client._Stories.LobbyCaptcha;
 using Content.Client._Stories.Sponsors;
 using Content.Client.Administration.Managers;
 using Content.Client.Changelog;
@@ -29,6 +30,7 @@ using Content.Client.Stylesheets;
 using Content.Client.UserInterface;
 using Content.Client.Viewport;
 using Content.Client.Voting;
+using Content.Shared.Administration;
 using Content.Shared.Ame.Components;
 using Content.Shared.Gravity;
 using Content.Shared.Localizations;
@@ -86,6 +88,7 @@ namespace Content.Client.Entry
         [Dependency] private SponsorsManager _sponsorsManager = default!; // Stories-Sponsors
         [Dependency] private JoinQueueManager _queueManager = default!; // Stories-Queue
         [Dependency] private DiscordAuthManager _discordAuthManager = default!; // Stories-DiscordAuth
+        [Dependency] private STLobbyCaptchaManager _lobbyCaptchaManager = default!; // Stories-AntiBot
 
         public override void Init()
         {
@@ -221,6 +224,7 @@ namespace Content.Client.Entry
             _sponsorsManager.Initialize(); // Stories-Sponsors
             _queueManager.Initialize(); // Stories-Queue
             _discordAuthManager.Initialize(); // Stories-DiscordAuth
+            _lobbyCaptchaManager.Initialize(); // Stories-AntiBot
             _documentParsingManager.Initialize();
             _titleWindowManager.Initialize();
 
@@ -230,8 +234,17 @@ namespace Content.Client.Entry
                 {
                     SwitchToDefaultState(args.OldLevel == ClientRunLevel.Connected ||
                                          args.OldLevel == ClientRunLevel.InGame);
+                    // Stories-ProductionProfiler-Start
+                    UpdateProductionProfiler();
+                    // Stories-ProductionProfiler-End
                 }
             };
+
+            // Stories-ProductionProfiler-Start
+            _adminManager.AdminStatusUpdated += UpdateProductionProfiler;
+            _configManager.OnValueChanged(CVars.ProfEnabled, OnProfEnabledChanged);
+            UpdateProductionProfiler();
+            // Stories-ProductionProfiler-End
 
             // Disable engine-default viewport since we use our own custom viewport control.
             _userInterfaceManager.MainViewport.Visible = false;
@@ -290,5 +303,38 @@ namespace Content.Client.Entry
                 }
             }
         }
+
+        // Stories-ProductionProfiler-Start
+        private void UpdateProductionProfiler()
+        {
+#if !TOOLS
+            var canProfile = _baseClient.RunLevel != ClientRunLevel.Initialize &&
+                             _adminManager.HasFlag(AdminFlags.Debug);
+
+            if (canProfile)
+            {
+                if (_configManager.GetCVar(CVars.ProfBufferSize) < 65536)
+                    _configManager.SetCVar(CVars.ProfBufferSize, 65536);
+
+                if (_configManager.GetCVar(CVars.ProfIndexSize) < 1024)
+                    _configManager.SetCVar(CVars.ProfIndexSize, 1024);
+            }
+
+            if (_configManager.GetCVar(CVars.ProfEnabled) != canProfile)
+                _configManager.SetCVar(CVars.ProfEnabled, canProfile);
+#endif
+        }
+
+        private void OnProfEnabledChanged(bool enabled)
+        {
+#if !TOOLS
+            if (enabled &&
+                (_baseClient.RunLevel == ClientRunLevel.Initialize || !_adminManager.HasFlag(AdminFlags.Debug)))
+            {
+                _configManager.SetCVar(CVars.ProfEnabled, false);
+            }
+#endif
+        }
+        // Stories-ProductionProfiler-End
     }
 }
