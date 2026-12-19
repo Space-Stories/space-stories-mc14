@@ -1,0 +1,180 @@
+- type: entity
+  abstract: true
+  parent: BaseItem
+  name: Base trophy
+  id: STTrophyXenoBase
+  description: Trophy, that shows your power
+  components:
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoWarrior
+  name: warrior skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: warrior_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoPraetorian
+  name: praetorian skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: praetorian_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoDespoiler
+  name: despoiler skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: despoiler_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoHiveLord
+  name: hivelord skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: hivelord_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoDrone
+  name: drone skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: drone_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoLurker
+  name: lurker skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: lurker_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoHunter
+  name: hunter skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: hunter_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoRavager
+  name: ravager skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: ravager_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoRunner
+  name: runner skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: runner_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoSpitter
+  name: spitter skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: spitter_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoSentinnel
+  name: sentinel skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: sentinel_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoDefender
+  name: defender skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: defender_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoCrusher
+  name: crusher skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: crusher_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoCarrier
+  name: carrier skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: carrier_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoBurrower
+  name: burrower skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: burrower_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoBoiler
+  name: boiler skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: boiler_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoQueen
+  name: queen skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: queen_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoKing
+  name: king skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: king_skull
+
+- type: entity
+  parent: STTrophyXenoBase
+  id: STTrophyXenoPredalien
+  name: predalien skull
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Specific/Hunter/xenotrophy.rsi
+    state: predalien_skull

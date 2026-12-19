@@ -13,6 +13,9 @@ public sealed partial class FalconDroneComponent : Component
     [DataField, AutoNetworkedField]
     public EntityUid? Hunter;
 
+    [DataField, AutoNetworkedField]
+    public string? OriginalSlot;
+
     [DataField]
     public EntProtoId DestroyedPrototype = "STDeviceFalconDroneDestroyed";
 
@@ -22,17 +25,20 @@ public sealed partial class FalconDroneComponent : Component
     [DataField]
     public EntProtoId RecallActionId = "STActionRecallFalconDrone";
 
-    [ViewVariables]
-    public EntityUid? ControlAction;
-
-    [ViewVariables]
-    public EntityUid? RecallAction;
-
     [DataField, AutoNetworkedField]
     public EntityUid Controller;
 
     [DataField, AutoNetworkedField]
     public EntityUid? PreviousEyeTarget;
+
+    [DataField, AutoNetworkedField]
+    public EntityUid? OriginalController;
+
+    [ViewVariables]
+    public EntityUid? ControlAction;
+
+    [ViewVariables]
+    public EntityUid? RecallAction;
 }
 
 [RegisterComponent]

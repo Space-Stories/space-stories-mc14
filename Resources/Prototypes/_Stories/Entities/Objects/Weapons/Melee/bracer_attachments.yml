@@ -100,9 +100,9 @@
     state: icon
   - type: BracerAttachment
     deploySound:
-      path: /Audio/_Stories/Weapons/wristblades_off.ogg
-    retractSound:
       path: /Audio/_Stories/Weapons/wristblades_on.ogg
+    retractSound:
+      path: /Audio/_Stories/Weapons/wristblades_off.ogg
   - type: ContainerFill
     containers:
       st-bracer-attachment-weapon-slot: [ STWeaponBracerShield ]
