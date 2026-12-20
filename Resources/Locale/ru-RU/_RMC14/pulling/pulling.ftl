@@ -10,7 +10,7 @@ rmc-pull-infect-others = { $puller } пытается вытащить { $pulled
 rmc-prevent-pull-alive = Нельзя тянуть { $target }, пока { SUBJECT($target) } { GENDER($target) ->
     [male] жив
     [female] жива
-    [epicene] живо
+    [epicene] живы
    *[other] живо
 }!
 rmc-xeno-pull-cant-override = Вы не можете так скоро отбирать эту добычу у другой сестры, если вы не Лидер улья или Королева.

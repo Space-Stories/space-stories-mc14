@@ -13,7 +13,7 @@ rmc-xeno-parasite-player-pickup = { CAPITALIZE($parasite) } может обра�
 rmc-xeno-parasite-nonplayer-pull = Вытаскивание { $parasite } может повредить { OBJECT($parasite) }!
 
 rmc-xeno-parasite-ai-active = { CAPITALIZE(SUBJECT($parasite)) } кажется активным.
-rmc-xeno-parasite-ai-idle = { CAPITALISE(SUBJECT($parasite)) } отдыхает.
+rmc-xeno-parasite-ai-idle = { CAPITALIZE(SUBJECT($parasite)) } отдыхает.
 rmc-xeno-parasite-ai-dying = [color=red]{ CAPITALIZE(SUBJECT($parasite)) } должен вернуться в безопасное место![/color]
 
 rmc-xeno-parasite-ai-eaten = { CAPITALIZE($parasite) } яростно поедается другими лицехватами, находящимися поблизости!
