@@ -228,7 +228,7 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
         foreach (var job in _prototypes.EnumeratePrototypes<JobPrototype>())
         {
             // RMC14
-            if (JobRequirements.TryRequirementsMet(job, playTimes, out _, EntityManager, _prototypes, (HumanoidCharacterProfile?) _preferencesManager.GetPreferencesOrNull(player.UserId)?.SelectedCharacter))
+            if (!JobRequirements.TryRequirementsMet(job, playTimes, out _, EntityManager, _prototypes, (HumanoidCharacterProfile?) _preferencesManager.GetPreferencesOrNull(player.UserId)?.SelectedCharacter))
             // RMC14
                 roles.Add(job.ID);
         }
