@@ -1,4 +1,4 @@
-stories-trophy-harvested = Трофей получен: {=$trophy}
+stories-trophy-harvested = Трофей получен: {*trophy}
 stories-trophy-no-surgery-skill = Вы не знаете как собрать трофей.
 ent-STTrophyXenoBase = базовый трофей
    .desc = Трофей в виде черепа ксеноморфа, демонстрирует вашу силу и достижение.
