@@ -1,0 +1,11 @@
+- type: localizedDataset
+  id: SSCMOperationPrefixes
+  values:
+    prefix: names-sscm-operation-prefix-dataset-
+    count: 162
+
+- type: localizedDataset
+  id: SSCMOperationSuffixes
+  values:
+    prefix: names-sscm-operation-suffix-dataset-
+    count: 153
