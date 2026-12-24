@@ -1,6 +1,6 @@
 ﻿using System.Linq;
 using Content.Server.Connection;
-using Content.Server._Stories.DiscordAuth;
+using Content.Server._Stories.BrowserCaptcha;
 using Content.Shared.CCVar;
 using Content.Shared._Stories.SCCVars;
 using Content.Shared._Stories.JoinQueue;
@@ -40,7 +40,7 @@ public sealed class JoinQueueManager
     [Dependency] private readonly IConnectionManager _connectionManager = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IServerNetManager _netManager = default!;
-    [Dependency] private readonly DiscordAuthManager _discordAuthManager = default!;
+    [Dependency] private readonly STBrowserCaptchaManager _browserCaptchaManager = default!;
 
     /// <summary>
     ///     Queue of active player sessions
@@ -58,7 +58,7 @@ public sealed class JoinQueueManager
 
         _cfg.OnValueChanged(SCCVars.QueueEnabled, OnQueueCVarChanged, true);
         _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
-        _discordAuthManager.PlayerVerified += OnPlayerVerified;
+        _browserCaptchaManager.PlayerVerified += OnPlayerVerified;
     }
 
     private void OnQueueCVarChanged(bool value)

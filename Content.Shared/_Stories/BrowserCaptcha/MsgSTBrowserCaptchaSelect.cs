@@ -2,22 +2,21 @@ using Lidgren.Network;
 using Robust.Shared.Network;
 using Robust.Shared.Serialization;
 
-namespace Content.Shared._Stories.LobbyCaptcha;
+namespace Content.Shared._Stories.BrowserCaptcha;
 
-public sealed class MsgSTCaptchaRefresh : NetMessage
+public sealed class MsgSTBrowserCaptchaSelect : NetMessage
 {
     public override MsgGroups MsgGroup => MsgGroups.Command;
 
-    public Guid ChallengeId;
+    public STCaptchaProvider Provider;
 
     public override void ReadFromBuffer(NetIncomingMessage buffer, IRobustSerializer serializer)
     {
-        var guidBytes = buffer.ReadBytes(16);
-        ChallengeId = new Guid(guidBytes);
+        Provider = (STCaptchaProvider) buffer.ReadByte();
     }
 
     public override void WriteToBuffer(NetOutgoingMessage buffer, IRobustSerializer serializer)
     {
-        buffer.Write(ChallengeId.ToByteArray());
+        buffer.Write((byte) Provider);
     }
 }

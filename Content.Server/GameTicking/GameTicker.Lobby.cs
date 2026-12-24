@@ -179,9 +179,6 @@ namespace Content.Server.GameTicking
             // Stories-AntiBot-Start
             if (ready && _rulesManager.TryKickUnacceptedRules(player))
                 return;
-
-            if (ready && _lobbyCaptcha.TryRequireCaptchaForReady(player))
-                return;
             // Stories-AntiBot-End
 
             var status = ready ? PlayerGameStatus.ReadyToPlay : PlayerGameStatus.NotReadyToPlay;

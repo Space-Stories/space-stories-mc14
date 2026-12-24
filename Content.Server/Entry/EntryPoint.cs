@@ -1,6 +1,6 @@
+using Content.Server._Stories.BrowserCaptcha;
 using Content.Server._Stories.DiscordAuth;
 using Content.Server._Stories.JoinQueue;
-using Content.Server._Stories.LobbyCaptcha;
 using Content.Server._Stories.Sponsors;
 using Content.Server._Stories.TTS;
 using Content.Server.Acz;
@@ -115,6 +115,7 @@ namespace Content.Server.Entry
                 IoCManager.Resolve<ContentNetworkResourceManager>().Initialize();
                 IoCManager.Resolve<GhostKickManager>().Initialize();
                 IoCManager.Resolve<DiscordAuthManager>().Initialize(); // Stories-DiscordAuth
+                IoCManager.Resolve<STBrowserCaptchaManager>().Initialize(); // Stories-AntiBot
                 IoCManager.Resolve<SponsorsManager>().Initialize(); // Stories-Sponsors
                 IoCManager.Resolve<JoinQueueManager>().Initialize(); // Stories-Queue
                 IoCManager.Resolve<TTSManager>().Initialize(); // Stories-TTS
@@ -155,7 +156,6 @@ namespace Content.Server.Entry
                 IoCManager.Resolve<IAdminManager>().Initialize();
                 IoCManager.Resolve<IAfkManager>().Initialize();
                 IoCManager.Resolve<RulesManager>().Initialize();
-                IoCManager.Resolve<STLobbyCaptchaManager>().Initialize(); // Stories-AntiBot
 
                 IoCManager.Resolve<DiscordLink>().Initialize();
                 IoCManager.Resolve<DiscordChatLink>().Initialize();

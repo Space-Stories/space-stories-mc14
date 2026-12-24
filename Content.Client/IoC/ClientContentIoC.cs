@@ -4,9 +4,9 @@ using Content.Client._RMC14.LinkAccount;
 using Content.Client._RMC14.PlayTimeTracking;
 using Content.Client._RMC14.TacticalMap;
 using Content.Client._RMC14.UserInterface.Crt;
+using Content.Client._Stories.BrowserCaptcha;
 using Content.Client._Stories.DiscordAuth;
 using Content.Client._Stories.JoinQueue;
-using Content.Client._Stories.LobbyCaptcha;
 using Content.Client._Stories.Sponsors;
 using Content.Shared._Stories.Sponsors;
 using Content.Client.Administration.Managers;
@@ -69,7 +69,7 @@ namespace Content.Client.IoC
             collection.Register<ISharedSponsorsManager, SponsorsManager>(); // Stories-SponsorsLoadout
             collection.Register<JoinQueueManager>(); // Stories-Queue
             collection.Register<DiscordAuthManager>(); // Stories-DiscordAuth
-            collection.Register<STLobbyCaptchaManager>(); // Stories-AntiBot
+            collection.Register<STBrowserCaptchaManager>(); // Stories-AntiBot
             collection.Register<DocumentParsingManager>();
             collection.Register<ContentReplayPlaybackManager>();
             collection.Register<ISharedPlaytimeManager, JobRequirementsManager>();

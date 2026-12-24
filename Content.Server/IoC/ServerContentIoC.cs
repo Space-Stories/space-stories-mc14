@@ -6,9 +6,9 @@ using Content.Server._RMC14.GMRequest;
 using Content.Server._RMC14.LinkAccount;
 using Content.Server._RMC14.Mentor;
 using Content.Server._RMC14.PlayTimeTracking;
+using Content.Server._Stories.BrowserCaptcha;
 using Content.Server._Stories.DiscordAuth;
 using Content.Server._Stories.JoinQueue;
-using Content.Server._Stories.LobbyCaptcha;
 using Content.Server._Stories.Sponsors;
 using Content.Shared._Stories.Sponsors;
 using Content.Server._Stories.TTS;
@@ -80,7 +80,7 @@ namespace Content.Server.IoC
             IoCManager.Register<ISharedSponsorsManager, SponsorsManager>(); // Stories-SponsorsLoadout
             IoCManager.Register<JoinQueueManager>(); // Stories-Queue
             IoCManager.Register<DiscordAuthManager>(); // Stories-DiscordAuth
-            IoCManager.Register<STLobbyCaptchaManager>(); // Stories-AntiBot
+            IoCManager.Register<STBrowserCaptchaManager>(); // Stories-AntiBot
             IoCManager.Register<TTSManager>(); // Stories-TTS
             IoCManager.Register<ServerInfoManager>();
             IoCManager.Register<PoissonDiskSampler>();
