@@ -109,10 +109,3 @@ ent-CMDogtagCBRNWS = жетон специалиста по вооружению
     .desc = { ent-CMIDCardStandardDogtag.desc }
 ent-CMDogtagCBRNMedic = жетон санитара госпиталя РХБЗ
     .desc = { ent-CMIDCardStandardDogtag.desc }
-ent-RMCIDCardProvostChiefInspector = ID-карта главного инспектора провоста
-    .desc = { ent-RMCIDCardProvost.desc }
-ent-RMCIDCardDeputySurvivor = серебряная ID-карта заместителя выжившего
-    .desc = Серебряный значок, символизирующий, что его обладатель является заместителем Бюро. Это знак справедливости, власти и защиты. Защищать тех, кто не может. Этот значок символизирует приверженность клятве, которую всегда выполняют.
-
-ent-RMCIDCardPMCColony = { ent-RMCIDCardPMC }
-    .desc = { ent-RMCIDCardPMC.desc }

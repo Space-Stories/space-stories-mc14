@@ -5,6 +5,3 @@ ent-CMHeadsetCBRN = гарнитура РХБЗ
     .desc = Гарнитура, которую выдают морпехам РХБЗ.
 ent-CMHeadsetCBRNLeader = гарнитура командира РХБЗ
     .desc = Гарнитура, которую выдают командирам групп РХБЗ.
-ent-RMCHeadsetDistressWeYaColony = { ent-RMCHeadsetLiaison }
-    .suffix = Ве-Я, Колония
-    .desc = { ent-RMCHeadsetLiaison.desc }

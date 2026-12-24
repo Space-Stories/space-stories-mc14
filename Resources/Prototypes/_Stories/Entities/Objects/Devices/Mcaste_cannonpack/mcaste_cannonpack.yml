@@ -36,6 +36,7 @@
 - type: entity
   parent: STCannonPackBase
   id: STDeviceEnforcerCannonPack
+  name: dual plasma cannon pack
   components:
   - type: ContainerFill
     containers:

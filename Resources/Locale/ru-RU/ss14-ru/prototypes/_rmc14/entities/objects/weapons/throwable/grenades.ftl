@@ -79,7 +79,3 @@ ent-CMGrenadeFragSPP = осколочная граната «Тип 6»
     .suffix = СПН
 ent-RMCSmokePhosphorusNoSpread = { ent-Smoke }
     .desc = { ent-Smoke.desc }
-ent-RMCSmokePhosphorusNoSpreadStrong = { ent-RMCSmokePhosphorusNoSpread }
-    .desc = { ent-RMCSmokePhosphorusNoSpread.desc }
-ent-RMCSmokePhosphorusNoSpreadWeak = { ent-RMCSmokePhosphorusNoSpread }
-    .desc = { ent-RMCSmokePhosphorusNoSpread.desc }

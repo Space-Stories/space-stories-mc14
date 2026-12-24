@@ -94,5 +94,3 @@ ent-RMCHeadsetForeconPVE = гарнитура ФОРКОН
 ent-RMCHeadsetForeconLeaderPVE = { ent-RMCHeadsetForeconPVE }
     .desc = { ent-RMCHeadsetForeconPVE.desc }
     .suffix = PVE, Командир отряда
-ent-RMCHeadsetGoldenArrow = радиогарнитура Солнечных всадников
-    .desc = Используется отрядом "Солнечные всадники" КМП.

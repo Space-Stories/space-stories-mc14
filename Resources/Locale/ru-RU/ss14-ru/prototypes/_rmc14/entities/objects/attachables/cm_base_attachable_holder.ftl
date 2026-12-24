@@ -1,2 +1,0 @@
-ent-CMBaseAttachableHolder = { "" }
-    .desc = { "" }

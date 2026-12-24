@@ -10,5 +10,3 @@ ent-RMCEncryptionKeyERT = ключ шифрования ОБР
     .desc = { ent-CMEncryptionKey.desc }
 ent-RMCEncryptionKeyContractor = ключ шифрования подрядчика
     .desc = { ent-CMEncryptionKey.desc }
-ent-RMCEncryptionKeyFreelancer = ключ шифрования фрилансера
-    .desc = { ent-CMEncryptionKey.desc }

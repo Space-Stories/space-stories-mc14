@@ -24,5 +24,3 @@ ent-RMCIDCardColonialDivisionManager = ID-карта менеджера коло
     .desc = Корпоративный голографический значок. Уникальный корпоративный оранжево-белый.
 ent-RMCIDCardFireProtectionSpecialistCorpse = { ent-CMIDCardLanyard }
     .desc = { ent-CMIDCardLanyard.desc }
-ent-CMIDCardBasePolice = ID-карта полиции базы
-    .desc = { ent-CMIDCardStandardDogtag.desc }

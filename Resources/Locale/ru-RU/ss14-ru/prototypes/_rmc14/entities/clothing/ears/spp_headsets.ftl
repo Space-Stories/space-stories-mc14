@@ -32,5 +32,3 @@ ent-RMCHeadsetSPPPVE = гарнитура СПН
 ent-RMCHeadsetSPPLeaderPVE = { ent-RMCHeadsetSPPPVE }
     .desc = { ent-RMCHeadsetSPPPVE.desc }
     .suffix = PVE, Командир отряда
-ent-RMCHeadsetSPPPaP = гарнитура СПН-ОХР
-    .desc = Специальная гарнитура, используемая Народной вооруженной милицией СПН.

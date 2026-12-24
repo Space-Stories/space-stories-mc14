@@ -20,5 +20,3 @@ ent-RMCCrateClothingDropPouchBlack = ящик черных откидных по
     .desc = { ent-RMCCrateBase.desc }
 ent-RMCCrateClothingOfficerOutfit = ящик с офицерской формой
     .desc = { ent-RMCCrateBase.desc }
-ent-RMCCrateClothingWebbingPouch = ящик подсумкок для сброса (x4)
-    .desc = { ent-RMCCrateWeldable.desc }

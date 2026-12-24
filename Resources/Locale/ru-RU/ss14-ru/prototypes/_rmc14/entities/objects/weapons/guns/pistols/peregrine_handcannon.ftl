@@ -26,5 +26,3 @@ ent-RMCBulletPistolHandcannonHI = пуля ( Повышенной мощност
     .desc = { ent-CMBulletBase.desc }
 ent-RMCBulletPistolHandcannonHIAP = пуля ( Бронебойная повышенной мощности .50 )
     .desc = { ent-RMCBulletPistolHandcannonHI.desc }
-ent-RMCWeaponPistolHandcannonWinterWyvern = пистолет-пушка "Зимний виверн"
-    .desc = Пистолет-пушка "Перегрин", изготовленный вручную из лучшей черной стали с рукояткой из слоновой кости, скрепленной золотыми заклепками. Он яркий, неудобный, чрезвычайно тяжелый и отдает, как мул — очень элегантный.

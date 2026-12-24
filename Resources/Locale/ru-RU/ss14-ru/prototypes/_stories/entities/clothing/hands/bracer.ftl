@@ -34,3 +34,6 @@ ent-STBracerHunterLeader = { ent-STBracerHunter }
 ent-STBracerHunterSamurai = { ent-STBracerHunter }
     .desc = { ent-STBracerHunter.desc }
     .suffix = Самурай
+ent-STBracerHunterEnforcer = военизированные наручи
+    .desc = Комплект высокотехнологичных наручей, относительно простых по сравнению с охотничьими: большинство продвинутых функций заменены на систему автоматического самоуничтожения, срабатывающую после смерти.
+    .suffix = { ent-STBracerHunter.suffix }

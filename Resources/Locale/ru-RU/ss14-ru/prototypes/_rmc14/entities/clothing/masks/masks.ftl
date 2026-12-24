@@ -58,5 +58,3 @@ ent-RMCMaskKeffiyehWhite = { ent-RMCMaskKeffiyeh }
     .desc = { ent-RMCMaskKeffiyeh.desc }
 ent-RMCMaskKeffiyehRed = { ent-RMCMaskKeffiyeh }
     .desc = { ent-RMCMaskKeffiyeh.desc }
-ent-RMCMaskBalaclavaPMC = бронированная балаклава M8
-    .desc = Бронированная балаклава, предназначенная для сокрытия личности оперативника и действующая как воздушный фильтр.

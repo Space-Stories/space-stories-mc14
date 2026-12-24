@@ -1,5 +1,8 @@
 ent-RMCWeaponRifleKP71 = автомат KP-71 "Uragan"
     .desc = Основной служебный автомат морской пехоты СПН, KP-71 "Uragan" — эргономичный лёгкий автомат под патрон 5,45x39 мм. В соответствии с доктринальными принципами подавления и превосходства в огне, автомат имеет высокий темп стрельбы и магазин повышенной ёмкости. Несмотря на посредственную точность, встроенный механизм гашения отдачи делает автомат на удивление управляемым при стрельбе очередями.
+ent-RMCWeaponRifleKP71Rifleman = { ent-RMCWeaponRifleKP71 }
+    .desc = { ent-RMCWeaponRifleKP71.desc }
+    .suffix = Стрелок
 ent-RMCWeaponRifleKP71PVE = { ent-RMCWeaponRifleKP71 }
     .desc = { ent-RMCWeaponRifleKP71.desc }
     .suffix = PVE

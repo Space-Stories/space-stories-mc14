@@ -36,5 +36,3 @@ ent-SpawnMobReindeerDoe = спавнер северный олень самка
     .desc = { ent-MarkerBase.desc }
 ent-SpawnMobSlug = спавнер слизняк
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMobMoproach = Moproach Spawner
-    .desc = { ent-MarkerBase.desc }
