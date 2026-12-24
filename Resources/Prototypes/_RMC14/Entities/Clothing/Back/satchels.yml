@@ -1221,6 +1221,22 @@
     - id: RMCGrenadeWebleyMk15
 
 - type: entity
+  parent: RMCSatchelLightpack
+  id: RMCSatchelLightpackFilledCLFSpecialist
+  suffix: Filled, CLF Specialist
+  components:
+  - type: StorageFill
+    contents:
+    - id: CMFirstAidKitFilled
+    - id: RMCFlashlightCombat
+    - id: CMCrowbar
+    - id: RMCMRECLF
+    - id: RMCWeaponLauncherDisposableFolded
+    - id: RMCGrenadeIED
+    - id: RMCGrenadeIED
+    - id: RMCRangefinder
+
+- type: entity
   parent: RMCSatchelLightpack5Slot
   id: RMCSatchelLightpackFilledPara
   suffix: Paramarine, Survivor, Filled
@@ -1366,7 +1382,7 @@
   - type: StorageFill
     contents:
     - id: RMCMRESPP
-    - id: CMDefibrillator
+    - id: RMCDefibrillatorCompact
     - id: CMAdvFirstAidKitFilled
     - id: CMRollerBedSpawnFolded
 
