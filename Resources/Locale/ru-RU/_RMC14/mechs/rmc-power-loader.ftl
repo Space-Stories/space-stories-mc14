@@ -1,5 +1,5 @@
 rmc-power-loader-hands-occupied = Для управления { $mech } вам понадобятся обе свободные руки.
-rmc-power-loader-cant-grab-full = Зажимы { $mech } переполнены! Сначала уроните что-нибудь.
+rmc-power-loader-cant-grab-full = Зажимы { $mech } переполнены! Сначала опустите что-нибудь.
 rmc-power-loader-too-close = Вы не можете разместить что-то так близко!
 rmc-power-loader-too-far = Это слишком далеко!
 rmc-power-loader-cant-drop-occupied = Вы не можете бросить { $drop } здесь, что-то преграждает путь!

@@ -82,7 +82,7 @@ rmc-ert-admin-request-with-extra = { $base } { $extra }
 rmc-ert-success-handheld = Запрос аварийного маяка отправлен: { $recipient }.
 rmc-ert-success-console = Аварийный маяк передан Верховному командованию.
 
-rmc-ert-briefing-title = Брифинг { $team }
+rmc-ert-briefing-title = Брифинг: { $team }
 rmc-ert-briefing-reason = Причина: { $reason }
 rmc-ert-briefing-objectives = Задачи:
 rmc-ert-briefing-bullet = -
