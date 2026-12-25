@@ -98,18 +98,14 @@ jobs:
           <Var name="UseUnicodeNames" value="false" />
           <Var name="HideStrings" value="false" />
           <Var name="OptimizeMethods" value="false" />
-          <Var name="SuppressIldasm" value="true" />
+          <Var name="SuppressIldasm" value="false" />
           <Module file="${IN_PATH}/Content.Client.dll">
-            <SkipType name="*" skipMethods="false" skipProperties="true" skipFields="true" skipEvents="true" />
-          </Module>
-          <Module file="${IN_PATH}/Content.Shared.dll">
             <SkipType name="*" skipMethods="false" skipProperties="true" skipFields="true" skipEvents="true" />
           </Module>
         </Obfuscator>
         EOF
         obfuscar.console obfuscate.xml
         cp -f obf/Content.Client.dll bin/Content.Client/Content.Client.dll
-        cp -f obf/Content.Shared.dll bin/Content.Client/Content.Shared.dll
         rm -rf obfuscate.xml obf
 
     - name: Package client
