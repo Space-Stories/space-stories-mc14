@@ -16,6 +16,9 @@ using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared._RMC14.Xenonids.JoinXeno;
 using Content.Shared._RMC14.Xenonids.Leap;
 using Content.Shared._RMC14.Xenonids.Pheromones;
+// Stories-Xenocult-Start
+using Content.Shared._RMC14.Xenocult;
+// Stories-Xenocult-End
 using Content.Shared._Stories.Hunter.Marking.Components;
 using Content.Shared.Actions;
 using Content.Shared.Atmos.Rotting;
@@ -544,6 +547,15 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
 
     private bool CanInfectPopup(Entity<XenoParasiteComponent> parasite, EntityUid victim, EntityUid user, bool popup = true, bool force = false)
     {
+        // Stories-Xenocult-Start
+        if (TryComp<XenocultMemberComponent>(victim, out var xenocult) &&
+            xenocult.Hive is { } cultHive &&
+            _hive.GetHive(parasite.Owner)?.Owner == cultHive)
+        {
+            return false;
+        }
+        // Stories-Xenocult-End
+
         if (!IsInfectable(parasite, victim))
         {
             var selfMessage = Loc.GetString("rmc-xeno-failed-cant-infect", ("target", Identity.Name(victim, EntityManager, user)));

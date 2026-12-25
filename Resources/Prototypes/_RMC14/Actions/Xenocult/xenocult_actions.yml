@@ -1,0 +1,73 @@
+- type: entity
+  parent: BaseAction
+  id: ActionXenocultHivemind
+  name: Speak to the Hive
+  description: Send a telepathic message to your hive.
+  components:
+  - type: Action
+    icon:
+      sprite: _Stories/Actions/xenocult_actions.rsi
+      state: speak_in_hivemind
+  - type: InstantAction
+    event: !type:XenocultHivemindActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenocultObtainEquipment
+  name: Reveal the Cult
+  description: Don the cult's robes and reveal your allegiance. This cannot be undone.
+  components:
+  - type: Action
+    icon:
+      sprite: _Stories/Actions/xenocult_actions.rsi
+      state: obtain_equipment
+  - type: InstantAction
+    event: !type:XenocultObtainEquipmentActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenocultConvert
+  name: Convert
+  description: Attempt to convert a nearby unshielded humanoid. The ritual takes five seconds and is interrupted by movement or damage.
+  components:
+  - type: Action
+    icon:
+      sprite: _Stories/Actions/xenocult_actions.rsi
+      state: convert
+  - type: TargetAction
+    range: 2
+    checkCanAccess: false
+    deselectOnMiss: false
+  - type: EntityTargetAction
+    event: !type:XenocultConvertActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenocultPsychicStun
+  name: Psychic Stun
+  description: Stun a visible humanoid with a psychic pulse.
+  components:
+  - type: Action
+    useDelay: 40
+    icon:
+      sprite: _Stories/Actions/xenocult_actions.rsi
+      state: psychic_stun
+  - type: TargetAction
+    range: 6
+    checkCanAccess: false
+    deselectOnMiss: false
+  - type: EntityTargetAction
+    event: !type:XenocultPsychicStunActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionXenocultToggleSlashing
+  name: Toggle Restricted Slashing
+  description: Allow or forbid the hive's xenomorphs from attacking cult members.
+  components:
+  - type: Action
+    icon:
+      sprite: _Stories/Actions/xeno_actions.rsi
+      state: xeno_lead
+  - type: InstantAction
+    event: !type:XenocultToggleSlashingActionEvent
