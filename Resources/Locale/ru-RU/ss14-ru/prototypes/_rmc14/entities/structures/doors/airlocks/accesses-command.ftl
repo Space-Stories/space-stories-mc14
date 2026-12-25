@@ -1,6 +1,3 @@
-ent-CMAirlockSecureLockedCommand = { ent-CMAirlockSecure }
-    .desc = { ent-CMAirlockSecure.desc }
-    .suffix = Командный, Закрытый
 ent-CMAirlockCommandLocked = { ent-CMAirlockCommand }
     .desc = { ent-CMAirlockCommand.desc }
     .suffix = Командный, Закрытый

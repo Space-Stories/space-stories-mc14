@@ -1,4 +1,4 @@
-ent-VehicleTankBase = Легкий танк M34A2 "Лонгстрит"
+ent-VehicleTankBase = лёгкий танк M34A2 "Лонгстрит"
     .desc = Огромная гусеничная машина, закованная в толстую броню, с массивным орудием. Вы сами отлично знаете, что с ней делать. Вход расположен сзади. Вмещает экипаж и дополнительно 2 раненых.
 ent-VehicleTankTest = тестовый танк (автовождение)
     .desc = Тестовый танк, который при появлении автоматически едет на восток.
@@ -6,7 +6,7 @@ ent-VehicleTankTest = тестовый танк (автовождение)
 ent-VehicleTank = { ent-VehicleTankBase }
     .desc = { ent-VehicleTankBase.desc }
     .suffix = Управляемый, Танк, Базовый, Отслеживаемый
-ent-VehicleSPPTank = Танк СПН
+ent-VehicleSPPTank = танк СПН
     .desc = Тяжелый основной боевой танк СПН.
     .suffix = Управляемый, Танк, СПН
 ent-VehicleSPPTankCommand = командный танк СПН

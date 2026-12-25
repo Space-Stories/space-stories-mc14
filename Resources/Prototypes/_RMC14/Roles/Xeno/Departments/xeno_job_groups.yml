@@ -11,6 +11,7 @@
     - CMXenoCarrier
     - CMXenoCrusher
     - CMXenoDefender
+    - RMCXenoDespoiler
     - CMXenoDrone
     - CMXenoHivelord
     - CMXenoParasite
@@ -51,6 +52,7 @@
     jobs:
     - CMXenoBoiler
     - CMXenoCrusher
+    - RMCXenoDespoiler
     - CMXenoPraetorian
     - CMXenoRavager
     - RMCXenoDespoiler

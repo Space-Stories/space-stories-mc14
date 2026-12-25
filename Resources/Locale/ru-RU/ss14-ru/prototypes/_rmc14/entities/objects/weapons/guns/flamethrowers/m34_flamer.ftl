@@ -26,6 +26,3 @@ ent-VehicleFlamerTankLZRN = топливный бак LZR-N
     .desc = Топливный бак для огнемётной установки LZR-N. Обращаться с осторожностью.
 ent-RMCCaseFlamer = кейс огнемёта M240A1
     .desc = Оружейный кейс, содержащий установку для сжигания M240A1. Он поставляется заряженным, но вам все равно придется искать дополнительные баки по ходу дела.
-ent-RMCWeaponFlamerExt = { ent-RMCWeaponFlamer }
-    .desc = { ent-RMCWeaponFlamer.desc }
-    .suffix = С огнетушителем

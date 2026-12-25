@@ -7,6 +7,7 @@ using Content.Server.Administration.Managers;
 using Content.Server.Administration.Systems;
 using Content.Server.GameTicking.Events;
 using Content.Server.Ghost;
+using Content.Server.Info;
 using Content.Server.Spawners.Components;
 using Content.Server.Speech.Components;
 using Content.Server.Station.Components;
@@ -49,6 +50,8 @@ namespace Content.Server.GameTicking
         [Dependency] private ISharedPlaytimeManager _playtimeManager = default!; // Stories-AntiGrief
         [Dependency] private MarinePresenceAnnounceSystem _marinePresenceAnnounce = default!;
         [Dependency] private RMCObserverAppearanceSystem _rmcObserverAppearance = default!;
+        // Stories-AntiBot
+        [Dependency] private RulesManager _rulesManager = default!;
 
         public static readonly EntProtoId ObserverPrototypeName = "MobObserver";
         public static readonly EntProtoId AdminObserverPrototypeName = "RMCAdminObserver";
@@ -78,6 +81,18 @@ namespace Content.Server.GameTicking
             Dictionary<NetUserId, HumanoidCharacterProfile> profiles,
             bool force)
         {
+            // Stories-AntiBot-Start
+            for (var i = readyPlayers.Count - 1; i >= 0; i--)
+            {
+                var readyPlayer = readyPlayers[i];
+                if (!_rulesManager.TryKickUnacceptedRules(readyPlayer))
+                    continue;
+
+                readyPlayers.RemoveAt(i);
+                profiles.Remove(readyPlayer.UserId);
+            }
+            // Stories-AntiBot-End
+
             // Allow game rules to spawn players by themselves if needed. (For example, nuke ops or wizard)
             RaiseLocalEvent(new RulePlayerSpawningEvent(readyPlayers, profiles, force));
 
@@ -245,6 +260,15 @@ namespace Content.Server.GameTicking
             var jobBans = _banManager.GetJobBans(player.UserId);
             if (jobBans != null)
                 restrictedRoles.UnionWith(jobBans);
+
+            // Stories-AntiBot-Start
+            if (jobId != null && restrictedRoles.Contains(jobId))
+            {
+                _chatManager.DispatchServerMessage(player,
+                    Loc.GetString("game-ticker-player-no-jobs-available-when-joining"));
+                return;
+            }
+            // Stories-AntiBot-End
 
             // Pick best job best on prefs.
             jobId ??= _stationJobs.PickBestAvailableJobWithPriority(station,
@@ -418,6 +442,11 @@ namespace Content.Server.GameTicking
 
             if (!_userDb.IsLoadComplete(player))
                 return;
+
+            // Stories-AntiBot-Start
+            if (_rulesManager.TryKickUnacceptedRules(player))
+                return;
+            // Stories-AntiBot-End
 
             SpawnPlayer(player, station, jobId, silent: silent);
         }

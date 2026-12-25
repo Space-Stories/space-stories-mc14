@@ -205,6 +205,3 @@ ent-RMCPamphletAdminVehicles3 = учебное пособие по техник�
 ent-RMCPamphletAdminVulture1 = учебное пособие «Стервятника» 1
     .desc = { ent-RMCPamphletAdmin.desc }
     .suffix = { ent-RMCPamphletAdmin.suffix }
-ent-RMCPamphletAdminWeaponsSpecialistQYJ = учебное пособие специалиста по оружию, QYJ
-    .desc = { ent-RMCPamphletAdmin.desc }
-    .suffix = { ent-RMCPamphletAdmin.suffix }

@@ -336,4 +336,32 @@ public sealed class SCCVars
 
     public static readonly CVarDef<float> AutoBalanceMinorXenoWeight =
         CVarDef.Create("stories.auto_balance_minor_xeno_weight", 1.0f, CVar.SERVER | CVar.SERVERONLY);
+
+    /*
+     * AntiBot / Browser Captcha
+     */
+
+    public static readonly CVarDef<bool> AntibotKickUnacceptedRules =
+        CVarDef.Create("stories.antibot.kick_unaccepted_rules", true, CVar.SERVERONLY);
+
+    public static readonly CVarDef<bool> BrowserCaptchaEnabled =
+        CVarDef.Create("stories.browser_captcha.enabled", false, CVar.SERVERONLY);
+
+    public static readonly CVarDef<string> BrowserCaptchaApiUrl =
+        CVarDef.Create("stories.browser_captcha.api_url", "", CVar.SERVERONLY);
+
+    public static readonly CVarDef<string> BrowserCaptchaApiKey =
+        CVarDef.Create("stories.browser_captcha.api_key", "", CVar.SERVERONLY | CVar.CONFIDENTIAL);
+
+    public static readonly CVarDef<int> BrowserCaptchaExemptPlaytimeMinutes =
+        CVarDef.Create("stories.browser_captcha.exempt_playtime_minutes", 120, CVar.SERVERONLY);
+
+    public static readonly CVarDef<bool> BrowserCaptchaCloudflareEnabled =
+        CVarDef.Create("stories.browser_captcha.cloudflare_enabled", true, CVar.SERVERONLY);
+
+    public static readonly CVarDef<bool> BrowserCaptchaYandexEnabled =
+        CVarDef.Create("stories.browser_captcha.yandex_enabled", true, CVar.SERVERONLY);
+
+    public static readonly CVarDef<bool> BrowserCaptchaFailOpen =
+        CVarDef.Create("stories.browser_captcha.fail_open", true, CVar.SERVERONLY);
 }

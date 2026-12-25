@@ -63,10 +63,17 @@ namespace Content.Server.GameTicking.Commands
                 if (!int.TryParse(args[1], out var sid))
                 {
                     shell.WriteError(Loc.GetString("shell-argument-must-be-number"));
+                    return; // Stories-AntiBot
                 }
 
                 var station = _entManager.GetEntity(new NetEntity(sid));
-                var jobPrototype = _prototypeManager.Index<JobPrototype>(id);
+                // Stories-AntiBot-Start
+                if (!_prototypeManager.TryIndex<JobPrototype>(id, out var jobPrototype))
+                {
+                    shell.WriteError(Loc.GetString("shell-argument-must-be-prototype"));
+                    return;
+                }
+                // Stories-AntiBot-End
                 if(stationJobs.TryGetJobSlot(station, jobPrototype, out var slots) == false || slots == 0)
                 {
                     shell.WriteLine($"{jobPrototype.LocalizedName} has no available slots.");

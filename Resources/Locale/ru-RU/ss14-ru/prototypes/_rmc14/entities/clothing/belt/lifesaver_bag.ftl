@@ -23,6 +23,3 @@ ent-RMCBeltMedicBagNV = пояс 276-B медицинский
 ent-RMCBeltMedicBagNVFilledPartial = { ent-RMCBeltMedicBagNV }
     .desc = { ent-RMCBeltMedicBagNV.desc }
     .suffix = Заполненный, Частично
-ent-RMCBeltMedicBagRoyal = { ent-CMBeltMedicBag }
-    .suffix = Заполненный, Королевский
-    .desc = { ent-CMBeltMedicBag.desc }

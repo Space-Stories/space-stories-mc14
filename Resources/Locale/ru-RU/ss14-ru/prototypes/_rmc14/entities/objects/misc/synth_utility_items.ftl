@@ -1,11 +1,2 @@
-ent-CMAirlockCircuitBoard = плата шлюза
-    .desc = Электронная плата, используемая в шлюзах.
-    .suffix = { ent-DoorElectronics.suffix }
 ent-RMCSynthRepairKit = ремонтный набор синтетика
     .desc = Компактный набор полевых инструментов и сменной проводки для ремонта конструкции синтетиков.
-ent-RMCSynthRepairKitFilled = { ent-RMCSynthRepairKit }
-    .desc = { ent-RMCSynthRepairKit.desc }
-    .suffix = Заполненный
-ent-RMCSynthRepairKitEliteFilled = элитный ремонтный набор синтетика
-    .desc = { ent-RMCSynthRepairKit.desc }
-    .suffix = Заполненный

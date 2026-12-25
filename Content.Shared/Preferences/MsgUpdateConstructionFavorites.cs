@@ -18,6 +18,7 @@ public sealed class MsgUpdateConstructionFavorites : NetMessage
     public override void ReadFromBuffer(NetIncomingMessage buffer, IRobustSerializer serializer)
     {
         var length = buffer.ReadVariableInt32();
+        buffer.AssertAtLeastSize((long) length * NetMessageExt.MinSizeOfString); // Stories-NetMessageBoundsCheck
         Favorites.Clear();
         for (var i = 0; i < length; i++)
         {

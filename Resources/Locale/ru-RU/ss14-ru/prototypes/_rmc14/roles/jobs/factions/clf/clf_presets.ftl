@@ -1,0 +1,12 @@
+ent-RMCEntityPresetCLFBase = пресет всего случайного снаряжения КОФ
+    .desc = { "" }
+ent-RMCEntityPresetCLFWeapon = пресет случайного оружия КОФ
+    .desc = { ent-RMCEntityPresetCLFBase.desc }
+ent-RMCEntityPresetCLFSoldier = пресет солдата КОФ
+    .desc = { ent-RMCEntityPresetCLFBase.desc }
+ent-RMCEntityPresetCLFEngineer = пресет инженера КОФ
+    .desc = { "" }
+ent-RMCEntityPresetCLFMedic = пресет снаряжения медика КОФ
+    .desc = { "" }
+ent-RMCEntityPresetCLFSpecialist = пресет специалиста КОФ
+    .desc = { "" }
