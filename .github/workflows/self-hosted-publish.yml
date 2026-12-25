@@ -82,11 +82,14 @@ jobs:
         if ! command -v obfuscar.console >/dev/null 2>&1; then
           dotnet tool install --global Obfuscar.GlobalTool
         fi
-        cat <<'EOF' > obfuscate.xml
+        IN_PATH="$(pwd)/bin/Content.Client"
+        OUT_PATH="$(pwd)/obf"
+        mkdir -p "${OUT_PATH}"
+        cat <<EOF > obfuscate.xml
         <?xml version="1.0" encoding="utf-8"?>
         <Obfuscator>
-          <Var name="InPath" value="./bin/Content.Client" />
-          <Var name="OutPath" value="./obf" />
+          <Var name="InPath" value="${IN_PATH}" />
+          <Var name="OutPath" value="${OUT_PATH}" />
           <Var name="KeepPublicApi" value="true" />
           <Var name="HidePrivateApi" value="true" />
           <Var name="RenameProperties" value="false" />
@@ -96,15 +99,14 @@ jobs:
           <Var name="HideStrings" value="false" />
           <Var name="OptimizeMethods" value="false" />
           <Var name="SuppressIldasm" value="true" />
-          <Module file="$(InPath)/Content.Client.dll">
+          <Module file="${IN_PATH}/Content.Client.dll">
             <SkipType name="*" skipMethods="false" skipProperties="true" skipFields="true" skipEvents="true" />
           </Module>
-          <Module file="$(InPath)/Content.Shared.dll">
+          <Module file="${IN_PATH}/Content.Shared.dll">
             <SkipType name="*" skipMethods="false" skipProperties="true" skipFields="true" skipEvents="true" />
           </Module>
         </Obfuscator>
         EOF
-        mkdir -p obf
         obfuscar.console obfuscate.xml
         cp -f obf/Content.Client.dll bin/Content.Client/Content.Client.dll
         cp -f obf/Content.Shared.dll bin/Content.Client/Content.Shared.dll
