@@ -1,3 +1,4 @@
+# Space Stories
 stories-direction-north = NORTH
 stories-direction-south = SOUTH
 stories-direction-east = EAST

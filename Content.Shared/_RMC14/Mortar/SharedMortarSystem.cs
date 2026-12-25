@@ -699,7 +699,7 @@ public abstract partial class SharedMortarSystem : EntitySystem
             if (distance > range)
                 continue;
 
-            var direction = Loc.GetString($"stories-direction-{distanceVec.GetDir().ToString().ToLowerInvariant()}");
+            var direction = Loc.GetString($"stories-direction-{distanceVec.GetDir().ToString().ToLowerInvariant()}"); // Space Stories
             var msg = distance < 1
                 ? Loc.GetString(warningAbove)
                 : Loc.GetString(warning, ("direction", direction));

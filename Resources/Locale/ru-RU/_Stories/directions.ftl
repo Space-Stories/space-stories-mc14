@@ -1,3 +1,4 @@
+# Space Stories
 stories-direction-north = СЕВЕР
 stories-direction-south = ЮГ
 stories-direction-east = ВОСТОК
