@@ -147,6 +147,9 @@ public sealed partial class ZLevelsSpeakingSystem : EntitySystem
         Timer.Spawn(MessageDelayMilliseconds,
             () =>
             {
+                if (TerminatingOrDeleted(transmit))
+                    return;
+
                 _chat.TrySendInGameICMessage(
                     transmit,
                     message,
