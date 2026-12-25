@@ -430,9 +430,12 @@ namespace Content.Server.Administration.Managers
 
         private async Task<(AdminData dat, int? rankId, bool specialLogin)?> LoadAdminDataCore(ICommonSession session)
         {
+            // Stories-HostLoginFix-Start
+            var hostUser = _cfg.GetCVar(CCVars.ConsoleLoginHostUser);
             var promoteHost = IsLocal(session) && _cfg.GetCVar(CCVars.ConsoleLoginLocal)
                               || _promotedPlayers.Contains(session.UserId)
-                              || session.Name == _cfg.GetCVar(CCVars.ConsoleLoginHostUser);
+                              || !string.IsNullOrWhiteSpace(hostUser) && session.Name == hostUser;
+            // Stories-HostLoginFix-End
 
             if (promoteHost)
             {
