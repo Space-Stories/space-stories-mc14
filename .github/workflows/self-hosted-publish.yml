@@ -71,7 +71,7 @@ jobs:
       shell: bash
       run: |
         rm -rf bin/Content.Client
-        dotnet build Content.Client/Content.Client.csproj -c Release --nologo /v:m /t:Rebuild /p:FullRelease=true /m
+        dotnet build Content.Client/Content.Client.csproj -c Release --nologo /v:m /t:Rebuild /p:FullRelease=true /p:CopyLocalLockFileAssemblies=true /m
       env:
         version: 1
 
