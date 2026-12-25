@@ -1,4 +1,3 @@
-using Content.Shared._Stories.Armor;
 using Content.Shared._RMC14.Hands;
 using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._RMC14.Pulling;
@@ -10,7 +9,6 @@ using Content.Shared.Database;
 using Content.Shared.Effects;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
-using Content.Shared.Inventory;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Popups;
 using Content.Shared.Standing;
@@ -26,23 +24,22 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Tackle;
 
-public sealed partial class TackleSystem : EntitySystem
+public sealed class TackleSystem : EntitySystem
 {
-    [Dependency] private ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedColorFlashEffectSystem _colorFlash = default!;
-    [Dependency] private SharedGunSystem _gunSystem = default!;
-    [Dependency] private SharedHandsSystem _hands = default!;
-    [Dependency] private InventorySystem _inventory = default!;
-    [Dependency] private INetManager _net = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private RMCHandsSystem _rmcHands = default!;
-    [Dependency] private RMCPullingSystem _rmcPulling = default!;
-    [Dependency] private SkillsSystem _skills = default!;
-    [Dependency] private SharedStunSystem _stun = default!;
-    [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private readonly SharedColorFlashEffectSystem _colorFlash = default!;
+    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly SharedStunSystem _stun = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly SkillsSystem _skills = default!;
+    [Dependency] private readonly RMCPullingSystem _rmcPulling = default!;
+    [Dependency] private readonly RMCHandsSystem _rmcHands = default!;
+    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly SharedGunSystem _gunSystem = default!;
 
     private readonly List<EntityUid> _trackersToRemove = new();
 
@@ -87,32 +84,13 @@ public sealed partial class TackleSystem : EntitySystem
 
         var random = _random.NextFloat(0, 1);
 
-        // Stories-TackleResist-Start
-        var min = tackle.Min;
-        var max = tackle.Max;
-        var chance = tackle.Chance;
+        // Stories-Juggernaut-Start
+        var thresholds = new TackleGetThresholdsEvent(tackle.Min, tackle.Max);
+        RaiseLocalEvent(target.Owner, ref thresholds);
 
-        var resist = GetTackleResistMultiplier(target);
-        if (resist <= 0.5f)
-        {
-            max = Math.Max(min, max / 2);
-            chance = Math.Clamp(chance * 2f, 0f, 1f);
-        }
-        else if (resist > 1f)
-        {
-            min = Math.Max(tackle.Min, (int) Math.Round(min * resist));
-            max = Math.Max(min, (int) Math.Round(max * resist));
-            chance = Math.Clamp(chance / resist, 0f, 1f);
-        }
-        else if (resist < 1f)
-        {
-            max = Math.Max(min, (int) Math.Round(max * resist));
-            chance = Math.Clamp(chance / resist, 0f, 1f);
-        }
-        // Stories-TackleResist-End
-
-        if ((tracker.Count < min || chance < random) &&
-            tracker.Count < max)
+        if ((tracker.Count < thresholds.Min || tackle.Chance < random) &&
+            tracker.Count < thresholds.Max)
+        // Stories-Juggernaut-End
         {
             _adminLog.Add(LogType.RMCTackle, $"{ToPrettyString(user)} tried to tackle {ToPrettyString(target)}.");
 
@@ -410,20 +388,4 @@ public sealed partial class TackleSystem : EntitySystem
                 RemCompDeferred<TackledRecentlyComponent>(tackler);
         }
     }
-
-    // Stories-TackleResist-Start
-    private float GetTackleResistMultiplier(EntityUid target)
-    {
-        if (TryComp<TackleResistComponent>(target, out var comp))
-            return comp.Multiplier;
-
-        if (_inventory.TryGetSlotEntity(target, "outerClothing", out var armor) &&
-            TryComp<TackleResistComponent>(armor, out var armorComp))
-        {
-            return armorComp.Multiplier;
-        }
-
-        return 0.5f;
-    }
-    // Stories-TackleResist-End
 }

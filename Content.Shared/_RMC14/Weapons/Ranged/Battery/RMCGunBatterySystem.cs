@@ -20,7 +20,7 @@ public sealed partial class RMCGunBatterySystem : EntitySystem
 
     private void OnDrainBatteryAttemptShoot(Entity<GunDrainBatteryOnShootComponent> ent, ref AttemptShootEvent args)
     {
-        if (args.Cancelled || ent.Comp.Powered)
+        if (args.Cancelled || ent.Comp.Powered || ent.Comp.Drain <= 0)
             return;
 
         args.Cancelled = true;
