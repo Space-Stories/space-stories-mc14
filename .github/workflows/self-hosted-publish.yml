@@ -11,6 +11,9 @@ on:
 jobs:
   build:
     runs-on: self-hosted
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      MSBUILDDISABLENODEREUSE: 1
 
     steps:
     - uses: actions/checkout@v4.2.2
@@ -58,12 +61,12 @@ jobs:
         rm -f patch.diff
 
     - name: Build Packaging
-      run: dotnet build Content.Packaging --configuration Release /m
+      run: nice -n 19 ionice -c 3 dotnet build Content.Packaging --configuration Release /m:4
       env:
         version: 1
 
     - name: Package server
-      run: dotnet run --project Content.Packaging server --platform win-x64 --platform linux-x64 --platform osx-x64 --platform linux-arm64
+      run: nice -n 19 ionice -c 3 dotnet run -c Release --no-build --project Content.Packaging -- server --platform linux-x64
       env:
         version: 1
 
@@ -71,7 +74,7 @@ jobs:
       shell: bash
       run: |
         rm -rf bin/Content.Client
-        dotnet build Content.Client/Content.Client.csproj -c Release --nologo /v:m /t:Rebuild /p:FullRelease=true /p:CopyLocalLockFileAssemblies=true /m
+        nice -n 19 ionice -c 3 dotnet build Content.Client/Content.Client.csproj -c Release --nologo /v:m /t:Rebuild /p:FullRelease=true /p:CopyLocalLockFileAssemblies=true /m:4
       env:
         version: 1
 
@@ -104,12 +107,12 @@ jobs:
           </Module>
         </Obfuscator>
         EOF
-        obfuscar.console obfuscate.xml
+        nice -n 19 ionice -c 3 obfuscar.console obfuscate.xml
         cp -f obf/Content.Client.dll bin/Content.Client/Content.Client.dll
         rm -rf obfuscate.xml obf
 
     - name: Package client
-      run: dotnet run --project Content.Packaging client --no-wipe-release --skip-build
+      run: nice -n 19 ionice -c 3 dotnet run -c Release --no-build --project Content.Packaging -- client --no-wipe-release --skip-build
       env:
         version: 1
 
