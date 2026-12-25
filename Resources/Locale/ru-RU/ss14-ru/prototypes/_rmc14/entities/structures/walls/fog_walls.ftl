@@ -36,6 +36,3 @@ ent-RMCFogShockwave = ударная волна дыма
 ent-RMCFogSpawner15 = блокиратор тумана
     .desc = { ent-MarkerBase.desc }
     .suffix = 15 минут
-ent-RMCFogWallWeed30 = { ent-RMCFogWallWeedPermanent }
-    .desc = Эта смола выглядит гораздо гуще любой другой постройки ксеноидов, и, похоже, она медленно засыхает.
-    .suffix = 30 минут, Стена смолы

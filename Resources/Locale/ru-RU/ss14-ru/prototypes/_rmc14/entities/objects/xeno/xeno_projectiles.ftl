@@ -56,7 +56,3 @@ ent-XenoSpitProjectileDissolverAcidBlob = кислотный сгусток
     .desc = { ent-XenoSpitProjectileDissolverAcidBlobSmall.desc }
 ent-RMCProjectileDespoilerAcidShot = кислотный выстрел
     .desc = { ent-XenoBaseProjectile.desc }
-ent-XenoIchorSpitProjectile = ихорный плевок
-    .desc = { ent-XenoBaseProjectile.desc }
-ent-XenoBombardSpitProjectile = ксено бомба
-    .desc = { ent-XenoBaseProjectile.desc }

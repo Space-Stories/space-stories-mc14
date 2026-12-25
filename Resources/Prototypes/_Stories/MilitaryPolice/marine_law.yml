@@ -65,6 +65,8 @@
 
 - type: entity
   id: st-law-variable-property-damage-minor
+  name: "Damage to USCM Property - minor"
+  description: Damaging the warship or making any unauthorized modifications to it as outlined in Standard Operating Procedure. Materials for repairs should be taken from maintenance storages.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -75,6 +77,8 @@
 
 - type: entity
   id: st-law-variable-property-damage-major
+  name: "Damage to USCM Property - major"
+  description: Damaging the warship or making any unauthorized modifications to it as outlined in Standard Operating Procedure. Materials for repairs should be taken from maintenance storages.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -86,6 +90,8 @@
 
 - type: entity
   id: st-law-variable-insubordination-minor
+  name: "Insubordination - minor"
+  description: "Failure to follow a lawful order from someone of higher rank or position, or disrespect towards a superior who is not an officer. Disrespect towards a superior officer is a minor crime."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -96,6 +102,8 @@
 
 - type: entity
   id: st-law-variable-insubordination-major
+  name: "Insubordination - major"
+  description: "Failure to follow a lawful order from someone of higher rank or position, or disrespect towards a superior who is not an officer. Disrespect towards a superior officer is a minor crime."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -107,6 +115,8 @@
 
 - type: entity
   id: st-law-variable-interference-minor
+  name: "Interference - minor"
+  description: Interfering in a legal arrest being performed.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -117,6 +127,8 @@
 
 - type: entity
   id: st-law-variable-interference-major
+  name: "Interference - major"
+  description: Interfering in a legal arrest being performed.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -128,6 +140,8 @@
 
 - type: entity
   id: st-law-variable-listening-devices-minor
+  name: "Illegal use of Listening Devices - minor"
+  description: The unauthorized use of listening devices in violation of Standard Operating Procedures.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -138,6 +152,8 @@
 
 - type: entity
   id: st-law-variable-listening-devices-major
+  name: "Illegal use of Listening Devices - major"
+  description: The unauthorized use of listening devices in violation of Standard Operating Procedures.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -149,6 +165,8 @@
 
 - type: entity
   id: st-law-minor-procedure
+  name: Failure to Follow Procedure
+  description: Failing to follow the regulations found in the Standard Operating Procedure.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -159,6 +177,8 @@
 
 - type: entity
   id: st-law-minor-smoking
+  name: Smoking in Medical Areas
+  description: "Smoking in areas designated for use by medical personnel, such as the entire medbay and surgical rooms."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -168,6 +188,8 @@
 
 - type: entity
   id: st-law-minor-hooliganism
+  name: Hooliganism
+  description: "Behavior that is generally disruptive to the warship and crew that classifies as low-level shenanigans not deserving of more severe punishment. Things such as excessive window knocking, force-feeding other marines or failing to conduct oneself properly during the briefing, such as climbing the Briefing overview. This can escalate to Disorderly Conduct."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -176,6 +198,8 @@
 
 - type: entity
   id: st-law-minor-trespass
+  name: Trespassing
+  description: Unauthorized access of an area which a person does not normally have access to or without command/superior approval.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -186,6 +210,8 @@
 
 - type: entity
   id: st-law-minor-intoxication
+  name: Intoxication
+  description: "Consuming alcohol or other substances, such as hallucinogenic drugs, which impair the performance of official duties."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -196,6 +222,8 @@
 
 - type: entity
   id: st-law-minor-theft
+  name: Theft
+  description: "Taking items or property from another person or entity without their express permission, or retaining items taken without permission. Includes removing vendors from departmental areas without permission."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -206,6 +234,8 @@
 
 - type: entity
   id: st-law-minor-disrespect
+  name: Disrespecting a Superior Officer
+  description: Using offensive language or being directly disrespectful to an officer of higher rank or position.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -215,6 +245,8 @@
 
 - type: entity
   id: st-law-minor-false-testimony
+  name: False Testimony
+  description: Intentionally and willingly lying to military police or an authorized officer during a criminal investigation with the intent to disrupt it.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -224,6 +256,8 @@
 
 - type: entity
   id: st-law-major-disorderly-conduct
+  name: Disorderly Conduct
+  description: "Directly and intentionally disrupting primary operations of the warship. Fighting in the requisitions line, extensively or repeatedly disrupting the briefing."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -234,6 +268,8 @@
 
 - type: entity
   id: st-law-major-subterfuge
+  name: Subterfuge
+  description: Taking action or being tied to material describing planned actions against the USCM. Strong evidence is required that the person is working against the USCM. Major illegal listening device charges additionally count as subterfuge when the device is associated with a foreign government or terrorist organization.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -245,6 +281,8 @@
 
 - type: entity
   id: st-law-major-neglect
+  name: Neglect of Duty
+  description: "Failure to perform one's role to an acceptable standard. Examples include a commander failing to organize personnel and ensure they receive orders, failing to follow proper procedures to the detriment of one's duties, or shipboard crew leaving the ship or their post without permission from the commander or head of department."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -255,6 +293,8 @@
 
 - type: entity
   id: st-law-major-assault
+  name: Assault
+  description: "Threatening or using physical force against someone with ill intent, but without intent to kill."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -265,6 +305,8 @@
 
 - type: entity
   id: st-law-major-prevarication
+  name: Prevarication
+  description: "Intentionally ordering an arrest on false charges where the person is subsequently found innocent, or imposing an improper or abusive NJP. Includes intentionally arresting someone on false charges on one's own initiative without orders."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -275,6 +317,8 @@
 
 - type: entity
   id: st-law-major-manslaughter
+  name: Manslaughter
+  description: "Killing someone without malicious intent. Manslaughter may be applied if someone dies as a result of a fight where the intent was not to kill. This also includes failing to revive someone without a reasonable attempt, not executed by the execution procedure."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -286,6 +330,8 @@
 
 - type: entity
   id: st-law-major-armed-assault
+  name: Assault with a Deadly Weapon
+  description: "Threatening or using physical force with ill intent and a deadly weapon, such as a sidearm, blade or rifle, but without attempting to kill the victim."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -296,6 +342,8 @@
 
 - type: entity
   id: st-law-major-illegal-confinement
+  name: Illegal Confinement
+  description: "Unlawfully detaining a person against their will. Includes kidnapping, hostage-taking and locking someone in a cell without charging them with a crime. Does not apply to prisoners of war."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -306,6 +354,8 @@
 
 - type: entity
   id: st-law-major-animal-cruelty
+  name: Cruelty to Animals
+  description: "Injuring or killing any domestic animal or wild life with malicious intent. Research monkeys used for chemical research, scientific purposes or hostile wildlife are exempt."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -316,6 +366,8 @@
 
 - type: entity
   id: st-law-major-abuse
+  name: Misuse of Authority
+  description: "The malicious exercise of power by military police or personnel delegated military police authority. Examples include beating a subdued prisoner, excessive harmful or non-lethal force, or other abusive actions causing harm to someone in custody. No more force may be used than necessary to subdue detained suspects."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -326,6 +378,8 @@
 
 - type: entity
   id: st-law-major-unauthorized-deployment
+  name: Unauthorized Deployment
+  description: "Deploying to the area of operations without permission from the relevant head of department or commander, while intending to perform assigned duties, such as a doctor performing field surgery. Deploying without intending to perform assigned duties remains desertion. The head of department or commander may retroactively authorize deployment; the commander may overrule the department head. A replacement may be designated, with military police coordinating to minimize disruption. The maximum delay is five minutes."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -336,6 +390,8 @@
 
 - type: entity
   id: st-law-capital-jailbreak
+  name: Jailbreak/Escape
+  description: "To escape, assist in an escape, attempt escape, or be willfully and knowingly broken out from a cell."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -345,6 +401,8 @@
 
 - type: entity
   id: st-law-capital-attempted-murder
+  name: Attempted Murder
+  description: Attempting to murder a person but failing to do so. Applies if the evidence shows that the arrested person was clearly trying to kill someone with ill intent but failed in the action itself.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -354,6 +412,8 @@
 
 - type: entity
   id: st-law-capital-murder
+  name: Murder / Unauthorized Execution
+  description: "Killing someone with malicious intent, including synthetic units. The charge applies even if the victim is later revived. Executions are authorized only according to the execution procedure. Refusing or preventing revival of anyone not executed under that procedure."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -363,6 +423,8 @@
 
 - type: entity
   id: st-law-capital-sedition
+  name: Sedition
+  description: "Taking action or refusing orders with the intent to overthrow or usurp the legitimate command structure. Creating a large-scale threat to the ship without the commander's knowledge and approval constitutes sedition; the executive officer cannot approve such actions. Proclaiming allegiance to or acting on behalf of the alleged CLF constitutes sedition against the United States."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -372,6 +434,8 @@
 
 - type: entity
   id: st-law-capital-desertion
+  name: Desertion
+  description: "Refusing to carry out the duties essential to one’s post or abandoning post unauthorized, without intent to return. (Retreating from the planet when the FOB is breached is not Desertion, refusing to return when ordered is)."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -381,6 +445,8 @@
 
 - type: entity
   id: st-law-capital-crimes-against-life
+  name: Crimes against Sapient Life
+  description: "Actions violating the rights of sapient life or other heinous acts against it. Examples include torture, cannibalism and forced infection of any kind."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -390,6 +456,8 @@
 
 - type: entity
   id: st-law-optional-resisting-arrest-minor
+  name: "Resisting Arrest - minor"
+  description: Resistance to a lawful arrest or search performed by military police.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -400,6 +468,8 @@
 
 - type: entity
   id: st-law-optional-resisting-arrest-major
+  name: "Resisting Arrest - major"
+  description: Resistance to a lawful arrest or search performed by military police.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -410,6 +480,8 @@
 
 - type: entity
   id: st-law-optional-aiding
+  name: Aiding and Abetting
+  description: "Assisting others in committing a crime, directly or indirectly, or encouraging them to commit one. Any person Aiding and Abetting is required to be told the crimes of the person they aided."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -418,6 +490,8 @@
 
 - type: entity
   id: st-law-optional-confinement-misconduct-minor
+  name: "Disorderly Conduct in Confinement - minor"
+  description: To cause disruption in a significant manner while in Brig and under arrest. This can be added on to any charge.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -429,6 +503,8 @@
 
 - type: entity
   id: st-law-optional-confinement-misconduct-major
+  name: "Disorderly Conduct in Confinement - major"
+  description: To cause disruption in a significant manner while in Brig and under arrest. This can be added on to any charge.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -440,6 +516,8 @@
 
 - type: entity
   id: st-law-precautionary-insanity
+  name: Insanity
+  description: "Declared by the chief medical officer or a synthetic where the offender appears unsound of mind. The subject may be released from this charge once found sound of mind. In the absence of these specialists, the commander or chief military police officer may appoint a medical officer to perform an evaluation. Confirmed suicide or attempted suicide is an exception allowing the charge without evaluation; the subject may appeal or consult any medical personnel."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -448,6 +526,8 @@
 
 - type: entity
   id: st-law-precautionary-prisoner-of-war
+  name: Prisoner of War
+  description: "Being a hostile member of a legitimate, recognized faction. Prisoners of war cannot be executed unless they pose an active threat to others."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -456,6 +536,8 @@
 
 - type: entity
   id: st-law-precautionary-discretionary-detainment
+  name: Discretionary Detainment
+  description: "A discretionary charge used by Commanding Officer to detain personnel for any reason, for the safety and benefit of the operation or security. This is only appealable to the Commanding Officer, or the Provost Marshal Office, and may be lifted at any time by the Commanding Officer."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -463,6 +545,8 @@
     punishment: Permanent
 - type: entity
   id: st-law-civil-terror-association
+  name: Terror Association
+  description: "Being a member of, or providing aid to a member of, a terrorist organisation."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -473,6 +557,8 @@
 
 - type: entity
   id: st-law-civil-terrorism
+  name: Terrorism
+  description: Conducting terror attacks against the United Americas or its allies.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -483,6 +569,8 @@
 
 - type: entity
   id: st-law-civil-insubordination-minor
+  name: "Civil Insubordination - minor"
+  description: Failing to follow a lawful order from a member of the department (if any) to which you have been assigned. Additionally applicable for being disrespectful to the Commander or Duty Officer.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -493,6 +581,8 @@
 
 - type: entity
   id: st-law-civil-insubordination-major
+  name: "Civil Insubordination - major"
+  description: "Failing to follow a lawful order from the Commander or Duty Officer (or assigned department head, if any) during an active Military Operation."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -503,6 +593,8 @@
 
 - type: entity
   id: st-law-civil-black-marketeering
+  name: Blackmarketeering
+  description: "Illegally procuring or selling restricted products, excluding firearms or explosives."
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw
@@ -514,6 +606,8 @@
 
 - type: entity
   id: st-law-civil-arms-dealing
+  name: Arms Dealing
+  description: Illegally procuring or selling firearms or explosives.
   categories: [ HideSpawnMenu ]
   components:
   - type: RMCMarineLaw

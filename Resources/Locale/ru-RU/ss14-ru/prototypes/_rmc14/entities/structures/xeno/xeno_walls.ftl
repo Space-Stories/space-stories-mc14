@@ -26,5 +26,3 @@ ent-WallXenoResinReflective = { ent-BaseWallXenoResinReflective }
     .desc = { ent-BaseWallXenoResinReflective.desc }
 ent-WallXenoResinReflectiveUnstable = ослабленная отражающая стена
     .desc = Странная слизь со странными затвердевшими осколками, застывшая в стену. Похоже, она простоит совсем недолго, прежде чем рухнет.
-ent-WallXenoResinThickSurge = нестабильная толстая смоляная стена
-    .desc = Наспех утолщенная смоляная стена. Долго она не прослужит.

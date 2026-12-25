@@ -13,6 +13,9 @@ CMJobXenoCrusher = Крушитель
 cm-job-name-xeno-defender = Защитник
 CMJobXenoDefender = Защитник
 
+rmc-job-name-xeno-despoiler = Деспойлер
+RMCJobXenoDespoiler = Деспойлер
+
 cm-job-name-xeno-drone = Дрон
 CMJobXenoDrone = Дрон
 

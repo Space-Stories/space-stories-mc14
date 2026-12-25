@@ -15,7 +15,5 @@ ent-RMCMagazineML66DLarge = огромный короб для патронов 
     .desc = Короб из 1500 безгильзовых вольфрамовых патронов калибра 10x28 мм для крупнокалиберного пулемета M56D.
 ent-RMCCartridgeHMG10x28mm = патрон (10x28мм)
     .desc = { ent-CMBaseCartridgeRifle.desc }
-ent-RMCCartridgeHMG10x28mmOffset = патрон (10x28мм)
-    .desc = { ent-RMCCartridgeHMG10x28mm.desc }
 ent-RMCBulletHMG10x28mm = пуля (10x28мм)
     .desc = { ent-CMBulletBase.desc }

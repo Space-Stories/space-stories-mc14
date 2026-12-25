@@ -69,5 +69,3 @@ ent-RMCBootsRoyal = боевые сапоги с узором L10
 ent-RMCBootsRoyalFilled = { ent-RMCBootsRoyal }
     .desc = { ent-RMCBootsRoyal.desc }
     .suffix = Заполненный
-ent-CMShoesLaceup = ботинки на шнуровке
-    .desc = Пик моды, и они предварительно отполированы!

@@ -12,6 +12,7 @@
   - CMXenoCarrier
   - CMXenoCrusher
   - CMXenoDefender
+  - RMCXenoDespoiler
   - CMXenoDrone
   - CMXenoHivelord
   - CMXenoParasite
@@ -25,7 +26,6 @@
   - CMXenoSentinel
   - CMXenoSpitter
   - CMXenoWarrior
-  - RMCXenoDespoiler
   - CMXenoSelectableXeno
   departmentRadio: Hivemind # Unlikely to ever be used, just for completeness
   headOfDepartment: CMXenoQueen # Unlikely to ever be used, just for completeness

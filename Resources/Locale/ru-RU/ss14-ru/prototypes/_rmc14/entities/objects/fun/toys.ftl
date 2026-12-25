@@ -67,5 +67,3 @@ ent-RMCPlushieCrow = плюшевая ворона
 ent-RMCBikeHorn = { ent-BikeHorn }
     .desc = { ent-BikeHorn.desc }
     .suffix = RMC
-ent-CMPlushieYautja = странный плюш
-    .desc = Плюшевая кукла, изображающая что-то вроде высокого двуногого гуманоида...?

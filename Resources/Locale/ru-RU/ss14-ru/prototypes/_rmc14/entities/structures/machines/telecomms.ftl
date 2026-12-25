@@ -3,7 +3,3 @@ ent-CMTelecomServer = телекоммуникационный сервер
 ent-CMTelecomServerFilled = { ent-CMTelecomServer }
     .desc = { ent-CMTelecomServer.desc }
     .suffix = Заполненный
-ent-CMTelecomTowerBroken = сломаная телекоммуникационная вышка
-    .desc = При подаче питания обеспечивает связь по радиогарнитуре.
-ent-CMTelecomTower = телекоммуникационная вышка
-    .desc = При подаче питания обеспечивает связь по радиогарнитуре.
