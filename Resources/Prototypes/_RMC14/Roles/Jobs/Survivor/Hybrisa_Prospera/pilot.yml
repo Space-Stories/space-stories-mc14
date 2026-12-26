@@ -11,7 +11,19 @@
   - RMCAccessWeYaFlight
   - CMAccessColonyLogistics
   ranks:
-    RMCRankWeYaPilotOfficer: []
+    RMCRankWeYaPilotDirector:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 630000 # 175 hours
+    RMCRankWeYaPilotInstructor:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 252000 # 70 hours
+    RMCRankWeYaPilotOfficer:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 90000 # 25 hours
+    RMCRankWeYaPilotSecondaryOfficer: []
   special:
   - !type:AddComponentSpecial
     components:

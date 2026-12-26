@@ -77,23 +77,66 @@
 
 # Lawyers
 - type: rank
+  id: RMCRankWeYaLegalJuniorExecutive
+  name: Младший Юридический Исполнительный
+  prefix: Юр. Мл. Исп.
+  paygrade: WYC2
+  jobIcon: CMJobIconExecJunior
+
+- type: rank
+  id: RMCRankWeYaLegalExecutive
+  name: Юридический Исполнительный
+  prefix: Юр. Исп.
+  paygrade: WYC3
+  jobIcon: CMJobIconLiaison
+
+- type: rank
+  id: RMCRankWeYaLegalSeniorExecutive
+  name: Юридический Старший Исполнительный
+  prefix: Ст. Юр. Исп.
+  paygrade: WYC4
+  jobIcon: CMJobIconExecSenior
+
+- type: rank
   id: RMCRankWeYaLegalSpecialist
   name: Юридический Специалист
   prefix: Юр. Спц.
   paygrade: WYC5
+  jobIcon: CMJobIconExecSpec
 
 - type: rank
   id: RMCRankWeYaLegalSupervisor
   name: Юридический Супервайзер
   prefix: Юр. Спвайз.
   paygrade: WYC6
+  jobIcon: CMJobIconExecSuper
 
 # Pilots
+- type: rank
+  id: RMCRankWeYaPilotSecondaryOfficer
+  name: 2-й капитан
+  prefix: Пилот
+  paygrade: WYPO1
+
 - type: rank
   id: RMCRankWeYaPilotOfficer
   name: Капитан
   prefix: Капитан
   paygrade: WYPO2
+
+- type: rank
+  id: RMCRankWeYaPilotInstructor
+  name: Пилот-Инструктор
+  prefix: Пилот-Инстр.
+  paygrade: WYPO3
+
+- type: rank
+  id: RMCRankWeYaPilotDirector
+  name: Директор Полётов
+  prefix: Дир. Пол.
+  paygrade: WYPO4
+
+
 
 # Synthetics
 # A/N: probably not particularly useful, but I want some variety
@@ -114,3 +157,81 @@
   name: Административный синтетик
   prefix: Адм. син.
   paygrade: WYS3
+
+- type: rank
+  id: RMCRankWeYaPersonalProtectionSynth # Bodyguards of high level execs
+  name: Телохранитель-синтетик
+  prefix: Синт.ТХ.
+  paygrade: WY-SEC-SYNTH
+  jobIcon: RMCJobIconExecutiveBodyguardDPO
+
+# Trijent corp.
+- type: rank
+  id: RMCRankTrijentJuniorSpecialist
+  name: Младший Специалист
+  prefix: Мл. Спц.
+  paygrade: TRJC2
+  jobIcon: RMCJobIconExecJunior
+ 
+- type: rank
+  id: RMCRankTrijentSpecialist
+  name: Специалист
+  prefix: Cпц.
+  paygrade: TRJC3
+  jobIcon: CMJobIconExecSpec
+
+- type: rank
+  id: RMCRankTrijentSeniorSpecialist
+  name: Старший Специалист
+  prefix: Ст. Cпц.
+  paygrade: TRJC4
+  jobIcon: RMCJobIconExecSenior
+
+- type: rank
+  id: RMCRankTrijentExecutiveSpecialist
+  name: Исполнительный Специалист 
+  prefix: Исп. Спц.
+  paygrade: TRJC5
+  jobIcon: CMJobIconExecSpec
+
+- type: rank
+  id: RMCRankTrijentExecutiveSupervisor
+  name: Исполнительный Супервайзер
+  prefix: Исп. Спвайз.
+  paygrade: TRJC6
+  jobIcon: CMJobIconExecSuper
+
+- type: rank
+  id: RMCRankTrijentAssistantManager
+  name: Ассистент Менеджера
+  prefix: Ассист. Мндж.
+  paygrade: TRJC7
+  jobIcon: CMJobIconExecAssMan
+
+- type: rank
+  id: RMCRankTrijentDivisionManager
+  name: Менеджер Подразделения
+  prefix: Подр. Мндж.
+  paygrade: TRJC8
+  jobIcon: CMJobIconExecDivMan
+
+- type: rank
+  id: RMCRankTrijentChiefExecutive
+  name: Главный Руководитель
+  prefix: Гл. Рук.
+  paygrade: TRJC9
+  jobIcon: CMJobIconExecChief
+
+- type: rank
+  id: RMCRankTrijentDeputyDirector
+  name: Заместитель Директора
+  prefix: Зам. Директор
+  paygrade: TRJC10
+  jobIcon: CMJobIconDepDirector
+
+- type: rank
+  id: RMCRankTrijentDirector
+  name: Директор
+  prefix: Директор
+  paygrade: TRJC11
+  jobIcon: CMJobIconDirector

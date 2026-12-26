@@ -5,7 +5,15 @@
   spawnMenuRoleName: Interstellar Commerce Bureau Liaison (Survivor)
   icon: "RMCJobIconICBLiaison"
   ranks:
-    RMCRankICBCorporateLiaison: []
+    RMCRankICBComissioner:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 630000 # 175 hours
+    RMCRankICBSeniorAgent:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 252000 # 70 hours
+    RMCRankICBAgent: []
   startingGear: RMCGearSurvivorICB
   special:
   - !type:AddComponentSpecial
