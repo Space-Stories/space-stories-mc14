@@ -5,6 +5,7 @@ using Content.Shared._RMC14.Deferred;
 using Content.Shared._RMC14.Pulling;
 using Content.Shared._RMC14.Stun;
 using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared.Climbing.Systems;
 using Content.Shared.Damage;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
@@ -21,6 +22,7 @@ namespace Content.Shared._RMC14.Xenonids.Tumble;
 public sealed partial class XenoTumbleSystem : EntitySystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private ClimbSystem _climb = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private RMCDeferredPhysicsSystem _deferredPhysics = default!;
     [Dependency] private SharedXenoHiveSystem _hive = default!;
@@ -128,6 +130,9 @@ public sealed partial class XenoTumbleSystem : EntitySystem
 
     private void OnXenoTumbleLand(Entity<XenoTumbleComponent> xeno, ref LandEvent args)
     {
+        // Если после переката ксенос оказался на столе, раме и т.п., он остаётся "сверху"
+        _climb.SyncClimbingState(xeno);
+
         if (xeno.Comp.Target == null)
             return;
 

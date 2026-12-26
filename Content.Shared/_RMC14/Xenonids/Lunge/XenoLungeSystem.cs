@@ -7,6 +7,7 @@ using Content.Shared._RMC14.Pulling;
 using Content.Shared._RMC14.Stun;
 using Content.Shared._RMC14.Weapons.Melee;
 using Content.Shared._RMC14.Xenonids.Leap;
+using Content.Shared.Climbing.Systems;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Movement.Pulling.Systems;
@@ -41,6 +42,7 @@ public sealed partial class XenoLungeSystem : EntitySystem
     [Dependency] private RMCObstacleSlammingSystem _rmcObstacleSlamming = default!;
     [Dependency] private XenoLeapSystem _leap = default!;
     [Dependency] private RMCSizeStunSystem _size = default!;
+    [Dependency] private ClimbSystem _climb = default!;
 
     private EntityQuery<PhysicsComponent> _physicsQuery;
 
@@ -158,6 +160,7 @@ public sealed partial class XenoLungeSystem : EntitySystem
     {
         if (!_mobState.IsAlive(xeno) || HasComp<StunnedComponent>(xeno))
         {
+            _climb.SyncClimbingState(xeno);
             RemCompDeferred<XenoActiveLungeComponent>(xeno);
             return;
         }
@@ -170,6 +173,8 @@ public sealed partial class XenoLungeSystem : EntitySystem
         if (!_pulling.IsPulling(ent))
             ApplyLungeHitEffects(ent.AsNullable(), ent.Comp.Target, false);
 
+        // Если после броска ксенос оказался на столе, раме и т.п., он остаётся "сверху"
+        _climb.SyncClimbingState(ent);
         RemCompDeferred<XenoActiveLungeComponent>(ent);
     }
 
@@ -240,6 +245,7 @@ public sealed partial class XenoLungeSystem : EntitySystem
         }
 
         _pulling.TryStartPull(xeno, targetId);
+        _climb.SyncClimbingState(xeno);
         RemCompDeferred<XenoActiveLungeComponent>(xeno);
         return true;
 
