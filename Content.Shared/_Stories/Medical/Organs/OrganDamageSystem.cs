@@ -10,9 +10,11 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.FixedPoint;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Rejuvenate;
+using Content.Shared.Stunnable;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -31,11 +33,13 @@ public sealed partial class OrganDamageSystem : EntitySystem
     [Dependency] private BlindableSystem _blindable = default!;
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SkillsSystem _skills = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     private readonly List<Entity<OrganDamageComponent>> _organBuffer = new();
@@ -92,11 +96,12 @@ public sealed partial class OrganDamageSystem : EntitySystem
         var brute = args.BruteDelta.Float();
         _armor.GetZoneArmor(args.Body, limb.Zone, out _, out _, out _, out var internalDmg);
         var endurance = _skills.GetSkill(args.Body, EnduranceSkill);
-        var armor = internalDmg + endurance * 5f;
-        if (args.Context.Sharp)
-            armor *= 0.5f;
-
-        var reduced = Math.Max(0f, brute * (1f - Math.Clamp(armor / 100f, 0f, 0.9f)));
+        var reduced = MedicalArmorHelper.CalculateInternalDamageReduction(
+            brute,
+            internalDmg + endurance * 5f,
+            args.Context.Sharp ? 10f : 0f,
+            limb.Brute.Float(),
+            limb.MaxDamage.Float());
         var chance = Math.Clamp((reduced * (2f / 9f) + limb.Brute.Float() * 0.05f) / 100f, 0f, 1f);
 
         if (!_random.Prob(chance))
@@ -110,6 +115,9 @@ public sealed partial class OrganDamageSystem : EntitySystem
     {
         if (amount <= 0f)
             return;
+
+        if (organ.Comp.Robot)
+            amount *= 0.8f;
 
         organ.Comp.Damage = Math.Clamp(organ.Comp.Damage + amount, 0f, organ.Comp.MaxDamage);
         Dirty(organ);
@@ -142,16 +150,10 @@ public sealed partial class OrganDamageSystem : EntitySystem
             if (!TryComp<OrganDamageComponent>(organId, out var organ) || organ.Kind != OrganKind.Heart)
                 continue;
 
-            return organ.Status switch
-            {
-                OrganStatus.Healthy => 1f,
-                OrganStatus.Bruised => 0.6f,
-                OrganStatus.Broken => 0.2f,
-                _ => 1f,
-            };
+            return Math.Clamp(100f - 2f * organ.Damage, 30f, 100f) / 100f;
         }
 
-        return 0.2f;
+        return 0f;
     }
 
     private void SyncEyeDamage(EntityUid mob, OrganDamageComponent eyes)
@@ -232,8 +234,6 @@ public sealed partial class OrganDamageSystem : EntitySystem
             switch (organ.Kind)
             {
                 case OrganKind.Heart:
-                    if (status >= OrganStatus.Bruised)
-                        oxy += status >= OrganStatus.Broken ? 4f : 1.5f;
                     break;
                 case OrganKind.Lungs:
                     if (status >= OrganStatus.Broken)
@@ -242,23 +242,24 @@ public sealed partial class OrganDamageSystem : EntitySystem
                         oxy += 1f;
                     break;
                 case OrganKind.Liver:
-                    if (status >= OrganStatus.Broken)
-                        poison += 1.5f;
-                    else if (status >= OrganStatus.Bruised)
-                        poison += 0.5f;
+                    if (status >= OrganStatus.Bruised && _random.Prob(0.25f))
+                        poison += 0.1f * (organ.Damage / 2f);
+                    if (status >= OrganStatus.Broken && _random.Prob(0.25f))
+                        poison += 0.2f * (organ.Damage / 2f);
                     break;
                 case OrganKind.Kidneys:
-                    if (status >= OrganStatus.Broken)
-                        poison += 1.5f;
-                    else if (status >= OrganStatus.Bruised)
-                        poison += 0.5f;
+                    if (status >= OrganStatus.Bruised && _random.Prob(0.25f))
+                        poison += 0.1f * (organ.Damage / 3f);
+                    if (status >= OrganStatus.Broken && _random.Prob(0.25f))
+                        poison += 0.1f * (organ.Damage / 3f);
                     break;
                 case OrganKind.Brain:
-                    if (status >= OrganStatus.Broken)
+                    if (status >= OrganStatus.Bruised && _random.Prob(0.05f))
+                        _hands.TryDrop(mob);
+                    if (status >= OrganStatus.Broken && _random.Prob(0.05f))
                     {
-                        oxy += 1f;
-                        if (_random.Prob(0.25f))
-                            _popup.PopupEntity(Loc.GetString("st-organ-brain-throb"), mob, mob, PopupType.MediumCaution);
+                        _stun.TryParalyze(mob, TimeSpan.FromSeconds(2), refresh: true);
+                        _popup.PopupEntity(Loc.GetString("st-organ-brain-throb"), mob, mob, PopupType.MediumCaution);
                     }
                     break;
             }

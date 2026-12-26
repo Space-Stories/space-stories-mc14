@@ -33,5 +33,5 @@ public sealed partial class PainComponent : Component
     public bool InPainCrit;
 
     [DataField]
-    public float PainCritThreshold = 110f;
+    public float PainCritThreshold = 140f;
 }

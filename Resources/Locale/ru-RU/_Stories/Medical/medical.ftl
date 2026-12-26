@@ -236,3 +236,11 @@ ui-options-function-st-target-left-leg = Цель: Левая нога / Сто�
 ui-options-function-st-target-right-leg = Цель: Правая нога / Стопа
 ui-options-function-st-target-left-foot = Цель: Левая стопа
 ui-options-function-st-target-right-foot = Цель: Правая стопа
+
+# Метки контейнеров
+st-oxycodone-container-label-text = OX
+st-tramadol-container-label-text = TR
+st-paracetamol-container-label-text = PA
+st-peridaxon-container-label-text = PE
+st-quickclot-container-label-text = QC
+st-spaceacillin-container-label-text = SP

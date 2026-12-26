@@ -15,6 +15,7 @@ public enum ChemEffectFlags : uint
     Cardiostabilizing = 1 << 6,
     NoPain = 1 << 7,
     StunImmune = 1 << 8,
+    ResistFracture = 1 << 9,
 }
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]

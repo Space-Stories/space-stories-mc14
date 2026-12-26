@@ -236,3 +236,11 @@ ui-options-function-st-target-left-leg = Target: Left Leg / Foot
 ui-options-function-st-target-right-leg = Target: Right Leg / Foot
 ui-options-function-st-target-left-foot = Target: Left Foot
 ui-options-function-st-target-right-foot = Target: Right Foot
+
+# Medical Icon Labels
+st-oxycodone-container-label-text = OX
+st-tramadol-container-label-text = TR
+st-paracetamol-container-label-text = PA
+st-peridaxon-container-label-text = PE
+st-quickclot-container-label-text = QC
+st-spaceacillin-container-label-text = SP

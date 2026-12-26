@@ -379,7 +379,10 @@ public sealed partial class CMArmorSystem : EntitySystem
 
             if (!immuneToAP)
             {
-                ev.Melee -= armorPiercing;
+                // Stories-NewMed-Start
+                if (!HasComp<MeleeWeaponComponent>(args.Tool))
+                    ev.Melee -= armorPiercing;
+                // Stories-NewMed-End
                 ev.Bullet -= armorPiercing;
                 ev.Bio -= armorPiercing;
             }

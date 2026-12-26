@@ -159,36 +159,39 @@ public sealed partial class PainSystem : EntitySystem
 
             var rawPain = ComputeRawPain(mob);
             var hasStatus = TryComp<MedicalStatusComponent>(mob, out var status);
+            var reduction = 0f;
 
             if (hasStatus && status != null)
             {
                 var receptorFactor = 1f - Math.Clamp(status.OpiateReceptorDeficiency, 0f, 0.8f);
-                if (status.HasChemEffect(ChemEffectFlags.NoPain | ChemEffectFlags.Oxycodone))
-                    rawPain = 0f;
+                if (status.HasChemEffect(ChemEffectFlags.NoPain))
+                    reduction = 200f;
+                else if (status.HasChemEffect(ChemEffectFlags.Oxycodone))
+                    reduction = 160f * receptorFactor;
                 else if (status.HasChemEffect(ChemEffectFlags.Tramadol))
-                    rawPain = Math.Max(0f, rawPain - 55f * receptorFactor);
+                    reduction = 100f * receptorFactor;
                 else if (status.HasChemEffect(ChemEffectFlags.Paracetamol))
-                    rawPain = Math.Max(0f, rawPain - 25f * receptorFactor);
+                    reduction = 40f * receptorFactor;
             }
 
-            var newReduction = Math.Max(0f, pain.PainReduction - 0.25f);
-            var newPain = Math.Max(0f, rawPain - newReduction);
+            var newReduction = Math.Max(0f, reduction - 0.25f * rawPain);
+            var newPain = Math.Clamp(rawPain - newReduction, 0f, 200f);
 
             var newLevel = newPain switch
             {
-                >= 100f => PainLevel.Horrible,
-                >= 70f => PainLevel.Severe,
-                >= 45f => PainLevel.High,
-                >= 25f => PainLevel.Moderate,
-                >= 10f => PainLevel.Low,
+                >= 160f => PainLevel.Horrible,
+                >= 140f => PainLevel.Severe,
+                >= 120f => PainLevel.High,
+                >= 80f => PainLevel.Moderate,
+                >= 40f => PainLevel.Low,
                 _ => PainLevel.None,
             };
 
             var inPainCrit = newPain >= pain.PainCritThreshold &&
                              (!hasStatus || status == null || !status.HasChemEffect(ChemEffectFlags.StunImmune));
 
-            if (inPainCrit)
-                _stun.TryParalyze(mob, TimeSpan.FromSeconds(3), refresh: true);
+            if (inPainCrit && (newPain >= 160f || !pain.InPainCrit))
+                _stun.TryParalyze(mob, TimeSpan.FromSeconds(newPain >= 160f ? 3.5 : 3), refresh: true);
 
             var levelChanged = newLevel != pain.Level;
             var painCritChanged = inPainCrit != pain.InPainCrit;
@@ -258,13 +261,25 @@ public sealed partial class PainSystem : EntitySystem
             if (l.Status.HasFlag(LimbStatusFlags.Robot))
                 continue;
 
-            total += l.Brute.Float() * 0.5f + l.Burn.Float() * 0.6f;
+            if (l.Status.HasFlag(LimbStatusFlags.Destroyed) && !l.Status.HasFlag(LimbStatusFlags.Amputated))
+            {
+                total += 40f;
+                continue;
+            }
+
+            total += l.Brute.Float() + l.Burn.Float() * 1.2f;
 
             if (l.Status.HasFlag(LimbStatusFlags.Broken))
-                total += l.Status.HasFlag(LimbStatusFlags.Splinted) ? 10f : 35f;
+                total += l.Status.HasFlag(LimbStatusFlags.Splinted) ? 10f : 25f;
 
             if (l.Status.HasFlag(LimbStatusFlags.Eschar))
-                total += 15f;
+                total += 10f;
+        }
+
+        if (TryComp<DamageableComponent>(mob, out var damageable) &&
+            damageable.DamagePerGroup.TryGetValue("Toxin", out var toxin))
+        {
+            total += toxin.Float() * 1.5f;
         }
 
         foreach (var (organId, _) in _body.GetBodyOrgans(mob))
@@ -272,16 +287,8 @@ public sealed partial class PainSystem : EntitySystem
             if (!TryComp<OrganDamageComponent>(organId, out var organ) || organ.Robot)
                 continue;
 
-            total += organ.Status switch
-            {
-                OrganStatus.Broken => 35f,
-                OrganStatus.Bruised => 15f,
-                _ => 0f,
-            };
+            total += organ.Damage * 2f;
         }
-
-        if (HasComp<ActiveBleedingComponent>(mob))
-            total += 15f;
 
         return total;
     }

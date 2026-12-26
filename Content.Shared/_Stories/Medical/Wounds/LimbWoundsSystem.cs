@@ -74,23 +74,22 @@ public sealed partial class LimbWoundsSystem : EntitySystem
             var isCut = !isRobot && (args.Context.Sharp || _random.Prob(Math.Clamp(args.BruteDelta.Float() * 0.02f, 0f, 1f)));
             var kind = isCut ? WoundKind.Cut : WoundKind.Bruise;
 
-            AddWound(args.Limb, kind, args.BruteDelta);
+            var widened = AddWound(args.Limb, kind, args.BruteDelta);
 
-            if (args.BruteDelta >= BleedThreshold)
+            if (args.BruteDelta >= BleedThreshold || widened)
                 _bleeding.AddExternalBleeding(body.Owner, args.Limb, args.BruteDelta.Float());
 
             if (_net.IsServer && !isRobot && args.BruteDelta > BleedThreshold)
             {
                 _armor.GetZoneArmor(body.Owner, args.Limb.Comp.Zone, out _, out _, out _, out var internalDmg);
                 var endurance = _skills.GetSkill(body.Owner, EnduranceSkill);
-                var armor = internalDmg + endurance * 5f;
-                var reduced = (2f * args.BruteDelta.Float() / 3f) * (1f - Math.Clamp(armor / 100f, 0f, 0.9f));
-                var prevBrute = (args.Limb.Comp.Brute - args.BruteDelta).Float();
-                var healthFactor = args.Limb.Comp.MaxDamage > FixedPoint2.Zero
-                    ? Math.Clamp((args.Limb.Comp.MaxDamage.Float() - prevBrute) / args.Limb.Comp.MaxDamage.Float(), 0.1f, 1f)
-                    : 1f;
-                var ibProb = Math.Clamp(reduced * healthFactor / 100f, 0f, 1f);
-                if (_random.Prob(ibProb))
+                var reduced = MedicalArmorHelper.CalculateInternalDamageReduction(
+                    2f * args.BruteDelta.Float() / 3f,
+                    internalDmg + endurance * 5f,
+                    0f,
+                    args.Limb.Comp.Brute.Float(),
+                    args.Limb.Comp.MaxDamage.Float());
+                if (_random.Prob(Math.Clamp(reduced / 100f, 0f, 1f)))
                     _bleeding.AddInternalBleeding(body.Owner, args.Limb, 40f);
             }
 
@@ -112,7 +111,7 @@ public sealed partial class LimbWoundsSystem : EntitySystem
         }
     }
 
-    private void AddWound(Entity<LimbDamageComponent> limb, WoundKind kind, FixedPoint2 damage)
+    private bool AddWound(Entity<LimbDamageComponent> limb, WoundKind kind, FixedPoint2 damage)
     {
         var comp = EnsureComp<LimbWoundsComponent>(limb);
 
@@ -130,7 +129,7 @@ public sealed partial class LimbWoundsSystem : EntitySystem
                         w.Treated = false;
                         comp.Wounds[i] = w;
                         Dirty(limb, comp);
-                        return;
+                        return true;
                     }
                 }
             }
@@ -151,12 +150,13 @@ public sealed partial class LimbWoundsSystem : EntitySystem
                 other.CreatedAt = entry.CreatedAt;
                 comp.Wounds[i] = other;
                 Dirty(limb, comp);
-                return;
+                return false;
             }
         }
 
         comp.Wounds.Add(entry);
         Dirty(limb, comp);
+        return false;
     }
 
     private void ReduceWounds(Entity<LimbDamageComponent> limb, WoundType type, FixedPoint2 amount)

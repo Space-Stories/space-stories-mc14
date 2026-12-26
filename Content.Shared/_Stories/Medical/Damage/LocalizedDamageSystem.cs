@@ -1,6 +1,7 @@
 using Content.Shared._RMC14.Armor;
 using Content.Shared._RMC14.Damage;
 using Content.Shared._RMC14.Medical.Defibrillator;
+using Content.Shared._RMC14.Weapons.Ranged;
 using Content.Shared._Stories.Medical.BodyZones;
 using Content.Shared._Stories.Medical.Shrapnel;
 using Content.Shared._Stories.Medical.Surgery;
@@ -308,7 +309,9 @@ public sealed partial class LocalizedDamageSystem : EntitySystem
         if (context.Distribution == DamageDistribution.Single && context.TargetZone is { } z)
             targetZone = BodyZoneHelper.ToPhysicalZone(z);
         else if (args.Origin is { } origin && TryComp<StoriesTargetingComponent>(origin, out var targeting))
-            targetZone = BodyZoneHelper.RollRandZone(_random, targeting.SelectedZone);
+            targetZone = args.Tool is { } hitTool && HasComp<RMCBulletComponent>(hitTool)
+                ? BodyZoneHelper.RollRandZone(_random, targeting.SelectedZone)
+                : BodyZoneHelper.ToPhysicalZone(targeting.SelectedZone);
         else
             targetZone = BodyZoneHelper.PickRandomZone(_random);
 
@@ -395,12 +398,13 @@ public sealed partial class LocalizedDamageSystem : EntitySystem
         if (!ignoreResistances)
         {
             _armor.GetZoneArmor(body.Owner, zone, out var meleeArmor, out _, out var bioArmor, out _);
+            var armorMod = TryComp<RMCArmorModifierComponent>(body.Owner, out var modComp) ? modComp : null;
 
             if (brute > FixedPoint2.Zero && bruteReducedBy >= 0 && meleeArmor > bruteReducedBy)
             {
                 var diffSpec = new DamageSpecifier();
                 diffSpec.DamageDict[DefaultBruteType] = brute;
-                _armor.ApplyArmorResist(diffSpec, meleeArmor - bruteReducedBy, BruteGroup, 1);
+                _armor.ApplyArmorResist(diffSpec, meleeArmor - bruteReducedBy, BruteGroup, armorMod?.MeleeArmorModifier ?? 5);
                 brute = diffSpec.DamageDict[DefaultBruteType];
                 bruteReducedBy = meleeArmor;
             }
@@ -409,7 +413,7 @@ public sealed partial class LocalizedDamageSystem : EntitySystem
             {
                 var diffSpec = new DamageSpecifier();
                 diffSpec.DamageDict[DefaultBurnType] = burn;
-                _armor.ApplyArmorResist(diffSpec, bioArmor - burnReducedBy, BurnGroup, 1);
+                _armor.ApplyArmorResist(diffSpec, bioArmor - burnReducedBy, BurnGroup, armorMod?.RangedArmorModifier ?? 4);
                 burn = diffSpec.DamageDict[DefaultBurnType];
                 burnReducedBy = bioArmor;
             }

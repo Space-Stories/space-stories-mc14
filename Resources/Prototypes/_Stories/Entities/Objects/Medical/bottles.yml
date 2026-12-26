@@ -1,0 +1,118 @@
+- type: entity
+  parent: CMBottleFilled
+  id: STBottleOxycodone
+  name: oxycodone bottle
+  description: A small bottle. Contains oxycodone - a powerful opioid analgesic that suppresses severe pain.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: STOxycodone
+          Quantity: 60
+  - type: CMRefillableSolution
+    reagents:
+      STOxycodone: 60
+
+- type: entity
+  parent: CMBottleFilled
+  id: STBottleTramadol
+  name: tramadol bottle
+  description: A small bottle. Contains tramadol - a synthetic analgesic effective against moderate to high pain.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: STTramadol
+          Quantity: 60
+  - type: CMRefillableSolution
+    reagents:
+      STTramadol: 60
+
+- type: entity
+  parent: CMBottleFilled
+  id: STBottleParacetamol
+  name: paracetamol bottle
+  description: A small bottle. Contains paracetamol - a mild painkiller.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: STParacetamol
+          Quantity: 60
+  - type: CMRefillableSolution
+    reagents:
+      STParacetamol: 60
+
+- type: entity
+  parent: CMBottleFilled
+  id: STBottlePeridaxon
+  name: peridaxon bottle
+  description: A small bottle. Contains peridaxon - encourages internal organ recovery and halts organ failure.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: STPeridaxon
+          Quantity: 60
+  - type: CMRefillableSolution
+    reagents:
+      STPeridaxon: 60
+
+- type: entity
+  parent: CMBottleFilled
+  id: STBottleAlkysine
+  name: alkysine bottle
+  description: A small bottle. Contains alkysine - a neuro-regenerative agent for treating brain trauma.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: STAlkysine
+          Quantity: 60
+  - type: CMRefillableSolution
+    reagents:
+      STAlkysine: 60
+
+- type: entity
+  parent: CMBottleFilled
+  id: STBottleQuickclot
+  name: quickclot bottle
+  description: A small bottle. Contains quickclot - rapidly promotes hemostasis and helps seal internal bleeding.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: STQuickclot
+          Quantity: 60
+  - type: CMRefillableSolution
+    reagents:
+      STQuickclot: 60
+
+- type: entity
+  parent: CMBottleFilled
+  id: STBottleSpaceacillin
+  name: spaceacillin bottle
+  description: A small bottle. Contains spaceacillin - a broad-spectrum antibiotic.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: STSpaceacillin
+          Quantity: 60
+  - type: CMRefillableSolution
+    reagents:
+      STSpaceacillin: 60

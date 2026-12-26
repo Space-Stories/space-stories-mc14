@@ -24,6 +24,8 @@
       - Brutepack
       - CMBloodPack
       #      - TODO RMC14 splint
+      # Stories-NewMed
+      - STSplint
       - RMCPenlight
       - CMAutoInjector
       - CMFireExtinguisherPortable
@@ -48,6 +50,8 @@
     contents:
     - id: CMHealthAnalyzer
       # splint
+    # Stories-NewMed
+    - id: STSplint5
     - id: CMBurnKit10
     - id: CMTraumaKit10
 
@@ -59,6 +63,8 @@
   - type: StorageFill
     contents:
     # TODO RMC14 pill bottle tramadol
+    # Stories-NewMed
+    - id: STPillCanisterTramadol
     - id: CMPillCanisterBicaridine
     - id: CMPillCanisterKelotane
     - id: CMPillCanisterDexalin

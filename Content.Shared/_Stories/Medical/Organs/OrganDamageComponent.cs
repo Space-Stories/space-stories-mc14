@@ -36,7 +36,7 @@ public sealed partial class OrganDamageComponent : Component
     public float Damage;
 
     [DataField, AutoNetworkedField]
-    public float MinBruisedDamage = 15f;
+    public float MinBruisedDamage = 10f;
 
     [DataField, AutoNetworkedField]
     public float MinBrokenDamage = 30f;

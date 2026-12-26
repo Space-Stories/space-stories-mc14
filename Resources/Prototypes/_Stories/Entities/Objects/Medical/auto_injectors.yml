@@ -1,0 +1,122 @@
+- type: entity
+  parent: CMAutoInjector
+  id: STOxycodoneAutoInjector
+  name: oxycodone autoinjector
+  description: An autoinjector loaded with 3 uses of Oxycodone, a powerful opioid analgesic that suppresses severe pain.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 45
+        reagents:
+        - ReagentId: STOxycodone
+          Quantity: 45
+  - type: CMRefillableSolution
+    reagents:
+      STOxycodone: 45
+  - type: IconLabel
+    labelTextLocId: st-oxycodone-container-label-text
+
+- type: entity
+  parent: CMAutoInjector
+  id: STTramadolAutoInjector
+  name: tramadol autoinjector
+  description: An autoinjector loaded with 3 uses of Tramadol, a synthetic analgesic effective against moderate to high pain.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 45
+        reagents:
+        - ReagentId: STTramadol
+          Quantity: 45
+  - type: CMRefillableSolution
+    reagents:
+      STTramadol: 45
+  - type: IconLabel
+    labelTextLocId: st-tramadol-container-label-text
+
+- type: entity
+  parent: CMAutoInjector
+  id: STParacetamolAutoInjectorNoSkill
+  name: EZ single-dose pain-stop autoinjector
+  description: An autoinjector loaded with a single dose of Paracetamol for mild pain relief. Doesn't require any training to use.
+  components:
+  - type: MedicallyUnskilledDoAfter
+    min: 0
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 15
+        reagents:
+        - ReagentId: STParacetamol
+          Quantity: 15
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    fillBaseName: autoinjector
+    emptySpriteName: autoinjector
+    changeColor: true
+  - type: CMRefillableSolution
+    reagents:
+      STParacetamol: 15
+  - type: IconLabel
+    labelTextLocId: st-paracetamol-container-label-text
+
+- type: entity
+  parent: CMAutoInjector
+  id: STPeridaxonAutoInjector
+  name: peridaxon autoinjector
+  description: An autoinjector loaded with 3 uses of Peridaxon, used to halt organ failure and repair internal organs.
+  components:
+  - type: Hypospray
+    transferAmount: 10
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 30
+        reagents:
+        - ReagentId: STPeridaxon
+          Quantity: 30
+  - type: CMRefillableSolution
+    reagents:
+      STPeridaxon: 30
+  - type: IconLabel
+    labelTextLocId: st-peridaxon-container-label-text
+
+- type: entity
+  parent: CMAutoInjector
+  id: STQuickclotAutoInjector
+  name: quickclot autoinjector
+  description: An autoinjector loaded with 3 uses of Quickclot, which rapidly promotes hemostasis and helps seal internal bleeding.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 45
+        reagents:
+        - ReagentId: STQuickclot
+          Quantity: 45
+  - type: CMRefillableSolution
+    reagents:
+      STQuickclot: 45
+  - type: IconLabel
+    labelTextLocId: st-quickclot-container-label-text
+
+- type: entity
+  parent: CMAutoInjector
+  id: STSpaceacillinAutoInjector
+  name: spaceacillin autoinjector
+  description: An autoinjector loaded with 3 uses of Spaceacillin, a broad-spectrum antibiotic.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 45
+        reagents:
+        - ReagentId: STSpaceacillin
+          Quantity: 45
+  - type: CMRefillableSolution
+    reagents:
+      STSpaceacillin: 45
+  - type: IconLabel
+    labelTextLocId: st-spaceacillin-container-label-text

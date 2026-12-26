@@ -24,6 +24,8 @@
         - Brutepack
         - CMBloodPack
         # - TODO RMC14 splint
+        # Stories-NewMed
+        - STSplint
         - CMAutoInjector
         - RMCSyringeCase
         - CMSurgicalCase
@@ -58,6 +60,8 @@
       - Brutepack
       - CMBloodPack
       #      - TODO RMC14 splint
+      # Stories-NewMed
+      - STSplint
       - CMAutoInjector
       - RMCSyringeCase
       - CMSurgicalCase
@@ -89,6 +93,8 @@
     - id: CMTraumaKit10
     - id: CMBurnKit10
     # splint
+    # Stories-NewMed
+    - id: STSplint5
     - id: CMBicaridineAutoInjector
     - id: CMKelotaneAutoInjector
 
@@ -106,6 +112,8 @@
     - id: CMBurnKit10
     - id: CMBurnKit10
 #    - id: CMSplints5 # TODO RMC14
+    # Stories-NewMed
+    - id: STSplint5
 
 - type: entity
   parent: RMCPouchMedkit
@@ -141,6 +149,8 @@
     - id: CMBloodPackFull
     - id: CMBloodPackFull
     # TODO RMC14: splint nano
+    # Stories-NewMed
+    - id: STNanoSplint5
 
 - type: entity
   parent: RMCPouchMedkitPMC
@@ -156,6 +166,8 @@
     - id: CMOintment10
     - id: CMOintment10
     # TODO RMC14: splints
+    # Stories-NewMed
+    - id: STSplint5
 
 - type: entity
   parent: RMCPouchMedkit
@@ -165,9 +177,13 @@
   - type: StorageFill
     contents:
     #    - id: CMSplints5 # TODO RMC14
+    # Stories-NewMed
+    - id: STSplint5
     - id: CMTraumaKit10
     - id: CMBurnKit10
     #    - id: CMOxycodoneAutoInjector # TODO RMC14
+    # Stories-NewMed
+    - id: STOxycodoneAutoInjector
     - id: CMBicaridineAutoInjector
     - id: CMKelotaneAutoInjector
     - id: CMHealthAnalyzer
@@ -186,3 +202,5 @@
     - id: CMBurnKit10
     - id: CMBurnKit10
     #- id: RMCSplints5 # TODO RMC14
+    # Stories-NewMed
+    - id: STSplint5

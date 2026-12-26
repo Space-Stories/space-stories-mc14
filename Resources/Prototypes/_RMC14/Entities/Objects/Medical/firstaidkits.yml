@@ -32,6 +32,9 @@
       - Brutepack
       - Bloodpack
       #      - TODO RMC14 splint
+      # Stories-NewMed-Start
+      - STSplint
+      # Stories-NewMed-End
       - RMCPenlight
       - CMAutoInjector
       - RMCSyringeCase
@@ -110,6 +113,9 @@
       - Brutepack
       - Bloodpack
       #      - TODO RMC14 splint
+      # Stories-NewMed-Start
+      - STSplint
+      # Stories-NewMed-End
       - RMCPenlight
       - CMAutoInjector
       - RMCSyringeCase
@@ -135,10 +141,14 @@
     - id: CMHealthAnalyzer
     - id: CMTricordrazineAutoInjectorNoSkill
 #    - id: CMPainStopAutoInjectorNoSkill
+    # Stories-NewMed
+    - id: STParacetamolAutoInjectorNoSkill
     - id: CMInaprovalineAutoInjector
     - id: CMGauze10
     - id: CMOintment10
 #    - id: CMMedicalSplint5
+    # Stories-NewMed
+    - id: STSplint5
 
 - type: entity
   parent: CMFirstAidKit
@@ -151,9 +161,13 @@
     - id: CMPillCanisterBicaridine
     - id: CMPillCanisterKelotane
     #    - id: CMPillCanisterTramadol # TODO RMC14
+    # Stories-NewMed
+    - id: STPillCanisterTramadol
     - id: CMGauze10
     - id: CMBurnKit10
 #    - id: CMSplints5 # TODO RMC14
+    # Stories-NewMed
+    - id: STSplint5
 
 - type: entity
   parent: CMFirstAidKitSurgery
@@ -170,6 +184,10 @@
     - id: CMRetractor
 #    - id: CMOxycodoneAutoinjector # TODO RMC14
 #    - id: CMOxycodoneAutoinjector # TODO RMC14
+    # Stories-NewMed-Start
+    - id: STOxycodoneAutoInjector
+      amount: 2
+    # Stories-NewMed-End
 
 - type: entity
   parent: CMFirstAidKit
@@ -199,6 +217,8 @@
     - id: CMKelotaneAutoInjector
       amount: 3
 #    - id: CMPainStopAutoInjectorNoSkill
+    # Stories-NewMed
+    - id: STParacetamolAutoInjectorNoSkill
 
 - type: entity
   parent: CMFirstAidKit
@@ -257,6 +277,8 @@
     - id: CMBurnKit10
       amount: 2
 #    - id: CMMedicalSplints5
+    # Stories-NewMed
+    - id: STSplint5
 
 - type: entity
   parent: CMAdvFirstAidKit
@@ -270,6 +292,8 @@
     - id: CMPortableSurgicalBedSpawnFolded
     - id: RMCSurgicalCaseFilledCommandoElite
     - id: RMCSyringeCaseFilledCommandoERT
+    # Stories-NewMed
+    - id: STNanoSplint5
 
 - type: entity
   parent: CMFirstAidKit
@@ -394,6 +418,10 @@
     - id: CMBurnKit10
 #   - id: CMMedicalSplint5
 #   - id: CMOxycodoneAutoInjector
+    # Stories-NewMed-Start
+    - id: STSplint5
+    - id: STOxycodoneAutoInjector
+    # Stories-NewMed-End
     - id: CMDexalinPlusAutoInjector
 
 - type: entity
@@ -443,6 +471,8 @@
     - id: CMTraumaKit10
     - id: CMTraumaKit10
 #   - id: CMMedicalSplint5
+    # Stories-NewMed
+    - id: STSplint5
     - id: CMSurgicalLine
     - id: RMCIronAutoInjector
     - id: CMBicaridineAutoInjector
@@ -497,3 +527,5 @@
     - id: RMCDermalineAutoInjector
     - id: CMKelotaneAutoInjector
 #   - id: CMOxycodoneAutoInjector
+    # Stories-NewMed
+    - id: STOxycodoneAutoInjector

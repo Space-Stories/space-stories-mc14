@@ -6,7 +6,7 @@ namespace Content.Shared._RMC14.Armor;
 public sealed partial class RMCArmorModifierComponent : Component
 {
     [DataField]
-    public int MeleeArmorModifier = 4;
+    public int MeleeArmorModifier = 5; // Stories-NewMed
 
     [DataField]
     public int RangedArmorModifier = 4;

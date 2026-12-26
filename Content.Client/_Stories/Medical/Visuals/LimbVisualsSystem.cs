@@ -87,6 +87,7 @@ public sealed partial class LimbVisualsSystem : EntitySystem
 
             SetLayer(
                 sprite,
+                l.Zone,
                 $"st_stump_{part}",
                 severed && canStump && (l.Status & LimbStatusFlags.Amputated) == 0 && !parentDestroyed,
                 $"stump_{part}_blood",
@@ -95,6 +96,7 @@ public sealed partial class LimbVisualsSystem : EntitySystem
             var bruteLevel = severed ? 0 : GetDamageLevel(l.Brute, l.MaxDamage);
             SetLayer(
                 sprite,
+                l.Zone,
                 $"st_brute_{part}",
                 !severed && bruteLevel > 0,
                 $"grayscale_{part}_{Math.Max(1, bruteLevel)}",
@@ -103,6 +105,7 @@ public sealed partial class LimbVisualsSystem : EntitySystem
             var burnLevel = severed ? 0 : GetDamageLevel(l.Burn, l.MaxDamage);
             SetLayer(
                 sprite,
+                l.Zone,
                 $"st_burn_{part}",
                 !severed && burnLevel > 0,
                 $"burn_{part}_{Math.Max(1, burnLevel)}",
@@ -123,6 +126,7 @@ public sealed partial class LimbVisualsSystem : EntitySystem
 
             SetLayer(
                 sprite,
+                l.Zone,
                 $"st_bandage_{part}",
                 !severed && hasBandage,
                 $"grayscale_{part}_1",
@@ -131,6 +135,7 @@ public sealed partial class LimbVisualsSystem : EntitySystem
             var splinted = !severed && (l.Status & LimbStatusFlags.Splinted) != 0;
             SetLayer(
                 sprite,
+                l.Zone,
                 $"st_splint_{part}",
                 splinted,
                 $"bone_{part}",
@@ -141,6 +146,7 @@ public sealed partial class LimbVisualsSystem : EntitySystem
             var wide = hasIncision && surg!.SkinRetracted;
             SetLayer(
                 sprite,
+                l.Zone,
                 $"st_incision_{part}",
                 hasIncision,
                 wide ? $"incision_wide_{part}" : $"incision_{part}",
@@ -150,6 +156,7 @@ public sealed partial class LimbVisualsSystem : EntitySystem
 
     private void SetLayer(
         Entity<SpriteComponent> sprite,
+        BodyZone zone,
         string key,
         bool visible,
         string state,
@@ -162,10 +169,29 @@ public sealed partial class LimbVisualsSystem : EntitySystem
             return;
         }
 
-        var idx = _sprite.LayerMapReserve(sprite.AsNullable(), key);
+        var idx = EnsureLayerUnderEquipment(sprite, key, zone);
         _sprite.LayerSetSprite(sprite.AsNullable(), idx, new SpriteSpecifier.Rsi(DamRsi, state));
         _sprite.LayerSetColor(sprite.AsNullable(), idx, color);
         _sprite.LayerSetVisible(sprite.AsNullable(), idx, true);
+    }
+
+    private int EnsureLayerUnderEquipment(Entity<SpriteComponent> sprite, string key, BodyZone zone)
+    {
+        if (_sprite.LayerMapTryGet(sprite.AsNullable(), key, out var existing, false))
+            return existing;
+
+        var anchorKey = zone is BodyZone.LeftHand or BodyZone.RightHand or BodyZone.LeftFoot or BodyZone.RightFoot
+            ? "gloves"
+            : "jumpsuit";
+
+        if (_sprite.LayerMapTryGet(sprite.AsNullable(), anchorKey, out var anchorIdx, false))
+        {
+            _sprite.AddBlankLayer(sprite, anchorIdx);
+            _sprite.LayerMapSet(sprite.AsNullable(), key, anchorIdx);
+            return anchorIdx;
+        }
+
+        return _sprite.LayerMapReserve(sprite.AsNullable(), key);
     }
 
     private static int GetDamageLevel(FixedPoint2 dmg, FixedPoint2 max)

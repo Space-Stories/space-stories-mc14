@@ -3,9 +3,12 @@ using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._Stories.Medical.Bleeding;
 using Content.Shared._Stories.Medical.BodyZones;
 using Content.Shared._Stories.Medical.Damage;
+using Content.Shared._Stories.Medical.Organs;
 using Content.Shared._Stories.Medical.Targeting;
+using Content.Shared.Body.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.FixedPoint;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Movement.Systems;
@@ -13,6 +16,7 @@ using Content.Shared.Popups;
 using Content.Shared.Rejuvenate;
 using Content.Shared.Stacks;
 using Content.Shared.Standing;
+using Content.Shared.Stunnable;
 using Content.Shared.Verbs;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -28,19 +32,24 @@ public sealed partial class FractureSystem : EntitySystem
 
     [Dependency] private CMArmorSystem _armor = default!;
     [Dependency] private BleedingSystem _bleeding = default!;
+    [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private LocalizedBodySystem _localizedBody = default!;
     [Dependency] private LocalizedDamageSystem _localizedDamage = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
     [Dependency] private INetManager _net = default!;
+    [Dependency] private OrganDamageSystem _organs = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SkillsSystem _skills = default!;
     [Dependency] private SharedStackSystem _stacks = default!;
     [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     private readonly List<Entity<LimbDamageComponent>> _limbBuffer = new();
+    private readonly List<Entity<OrganDamageComponent>> _organBuffer = new();
 
     public override void Initialize()
     {
@@ -71,7 +80,8 @@ public sealed partial class FractureSystem : EntitySystem
 
         if (limb.Status.HasFlag(LimbStatusFlags.Splinted) &&
             !limb.Status.HasFlag(LimbStatusFlags.SplintedIndestructible) &&
-            args.BruteDelta > 5)
+            args.BruteDelta > 5 &&
+            _random.Prob(Math.Clamp((50f + args.BruteDelta.Float() * 2.5f) / 100f, 0f, 1f)))
         {
             limb.Status &= ~LimbStatusFlags.Splinted;
             Dirty(args.Limb);
@@ -82,26 +92,33 @@ public sealed partial class FractureSystem : EntitySystem
         if (args.BruteDelta <= FixedPoint2.Zero)
             return;
 
-        if (limb.Status.HasFlag(LimbStatusFlags.Broken) ||
-            limb.Status.HasFlag(LimbStatusFlags.Destroyed) ||
-            limb.Status.HasFlag(LimbStatusFlags.Amputated))
+        if ((limb.Status & (LimbStatusFlags.Broken | LimbStatusFlags.Destroyed | LimbStatusFlags.Amputated | LimbStatusFlags.Robot | LimbStatusFlags.Synthskin)) != 0)
+            return;
+
+        if (TryComp<MedicalStatusComponent>(args.Body, out var status) &&
+            (status.NoPermanentDamage || status.HasChemEffect(ChemEffectFlags.ResistFracture)))
         {
             return;
         }
 
-        if (TryComp<MedicalStatusComponent>(args.Body, out var status) && status.NoPermanentDamage)
+        if (limb.Brute <= limb.MinBrokenDamage)
             return;
 
         var endurance = _skills.GetSkill(args.Body, EnduranceSkill);
         _armor.GetZoneArmor(args.Body, limb.Zone, out _, out _, out _, out var internalDmg);
-        var threshold = limb.MinBrokenDamage + internalDmg + endurance * 5;
+        var armor = internalDmg + endurance * 5f;
+        var reduced = MedicalArmorHelper.CalculateInternalDamageReduction(
+            args.BruteDelta.Float() * 3f,
+            armor,
+            0f,
+            limb.Brute.Float(),
+            limb.MaxDamage.Float());
 
-        if (limb.Brute < threshold)
+        if (!_random.Prob(Math.Clamp(reduced * 2f / 100f, 0f, 1f)))
             return;
 
         var denom = Math.Clamp(endurance - 1, 1, 100);
-        var chance = 1f / denom;
-        if (_random.Prob(chance))
+        if (_random.Prob(1f / denom))
             BreakLimb(args.Body, args.Limb);
     }
 
@@ -290,22 +307,66 @@ public sealed partial class FractureSystem : EntitySystem
         _limbBuffer.Clear();
         _localizedBody.GetLimbs(ent.Owner, _limbBuffer);
 
+        var leftLegCrippled = false;
+        var rightLegCrippled = false;
+
         foreach (var limb in _limbBuffer)
         {
-            if (!limb.Comp.Status.HasFlag(LimbStatusFlags.Broken) ||
-                limb.Comp.Status.HasFlag(LimbStatusFlags.Splinted))
+            var isSevered = (limb.Comp.Status & (LimbStatusFlags.Destroyed | LimbStatusFlags.Amputated)) != 0;
+            var isBrokenUnsplinted = limb.Comp.Status.HasFlag(LimbStatusFlags.Broken) &&
+                                     !limb.Comp.Status.HasFlag(LimbStatusFlags.Splinted);
+
+            if (isSevered || isBrokenUnsplinted)
             {
+                if (limb.Comp.Zone is BodyZone.LeftLeg or BodyZone.LeftFoot)
+                    leftLegCrippled = true;
+                else if (limb.Comp.Zone is BodyZone.RightLeg or BodyZone.RightFoot)
+                    rightLegCrippled = true;
+            }
+
+            if (!isBrokenUnsplinted || isSevered)
                 continue;
+
+            if (limb.Comp.Zone is BodyZone.LeftArm or BodyZone.LeftHand or BodyZone.RightArm or BodyZone.RightHand &&
+                _random.Prob(0.15f))
+            {
+                var handName = limb.Comp.Zone is BodyZone.LeftArm or BodyZone.LeftHand ? "left" : "right";
+                foreach (var hand in _hands.EnumerateHands(ent.Owner))
+                {
+                    if (hand.Contains(handName, StringComparison.OrdinalIgnoreCase))
+                    {
+                        _hands.TryDrop(ent.Owner, hand);
+                        break;
+                    }
+                }
             }
 
             if (_random.Prob(0.15f))
-                _localizedDamage.ApplyLimbDamage(ent, limb, 1, FixedPoint2.Zero);
+            {
+                var physicalZone = BodyZoneHelper.ToPhysicalZone(limb.Comp.Zone);
+                _organBuffer.Clear();
+                foreach (var (organId, _) in _body.GetBodyOrgans(ent.Owner))
+                {
+                    if (TryComp<OrganDamageComponent>(organId, out var organ) &&
+                        BodyZoneHelper.ToPhysicalZone(organ.Zone) == physicalZone)
+                    {
+                        _organBuffer.Add((organId, organ));
+                    }
+                }
+
+                if (_organBuffer.Count > 0)
+                {
+                    var picked = _random.Pick(_organBuffer);
+                    _organs.TakeOrganDamage(ent.Owner, picked, _random.Next(3, 6));
+                }
+            }
 
             if (_random.Prob(0.02f))
-                _bleeding.AddInternalBleeding(ent, limb, 30f);
-
-            break;
+                _bleeding.AddInternalBleeding(ent, limb, 40f);
         }
+
+        if (leftLegCrippled && rightLegCrippled && _random.Prob(0.02f))
+            _stun.TryKnockdown(ent.Owner, TimeSpan.FromSeconds(3), refresh: true);
     }
 
     private void OnRefreshMovementSpeed(Entity<ActiveFractureComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
@@ -316,14 +377,22 @@ public sealed partial class FractureSystem : EntitySystem
         var mult = 1f;
         foreach (var limb in _limbBuffer)
         {
-            if (!limb.Comp.Status.HasFlag(LimbStatusFlags.Broken))
-                continue;
-
+            var isBroken = limb.Comp.Status.HasFlag(LimbStatusFlags.Broken);
+            var isEschar = limb.Comp.Status.HasFlag(LimbStatusFlags.Eschar);
             var zone = limb.Comp.Zone;
-            if (zone is not (BodyZone.LeftLeg or BodyZone.RightLeg or BodyZone.LeftFoot or BodyZone.RightFoot))
-                continue;
 
-            mult *= limb.Comp.Status.HasFlag(LimbStatusFlags.Splinted) ? 0.9f : 0.7f;
+            if (isBroken && zone is BodyZone.LeftLeg or BodyZone.RightLeg or BodyZone.LeftFoot or BodyZone.RightFoot)
+            {
+                mult *= limb.Comp.Status.HasFlag(LimbStatusFlags.Splinted) ? 0.9f : 0.7f;
+            }
+            else if (isBroken && zone is BodyZone.Chest or BodyZone.Groin or BodyZone.Head)
+            {
+                mult *= limb.Comp.Status.HasFlag(LimbStatusFlags.Splinted) ? 0.92f : 0.78f;
+            }
+            else if (isEschar)
+            {
+                mult *= 0.92f;
+            }
         }
 
         if (mult < 1f)

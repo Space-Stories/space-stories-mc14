@@ -5,6 +5,9 @@
   spawn: STSplint1
   maxCount: 5
 
+- type: Tag
+  id: STSplint
+
 - type: entity
   parent: CMBaseHealingItem
   id: STSplint1
@@ -12,6 +15,9 @@
   description: A rigid splint used to immobilize broken bones.
   suffix: One
   components:
+  - type: Tag
+    tags:
+    - STSplint
   - type: Sprite
     sprite: _Stories/Objects/Medical/splints.rsi
     state: splint

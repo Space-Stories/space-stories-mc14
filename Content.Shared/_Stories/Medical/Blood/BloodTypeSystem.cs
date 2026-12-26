@@ -7,6 +7,7 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Stunnable;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -18,6 +19,7 @@ public sealed partial class BloodTypeSystem : EntitySystem
 {
     private const float DefaultBloodMaxVolume = 560f;
     private static readonly ProtoId<DamageTypePrototype> AsphyxiationType = "Asphyxiation";
+    private static readonly ProtoId<DamageTypePrototype> PoisonType = "Poison";
     private static readonly TimeSpan ProcessInterval = TimeSpan.FromSeconds(2);
 
     [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
@@ -26,6 +28,7 @@ public sealed partial class BloodTypeSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private OrganDamageSystem _organs = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     private TimeSpan _nextProcessTime;
@@ -117,20 +120,49 @@ public sealed partial class BloodTypeSystem : EntitySystem
             var bloodVol = _bloodstream.GetBloodLevelPercentage((mob, bloodstream)) * DefaultBloodMaxVolume;
             var effectiveBlood = bloodVol * _organs.GetHeartEfficiency(mob);
 
-            var oxy = effectiveBlood switch
+            if (effectiveBlood <= 122f)
             {
-                < 122f => 5f,
-                < 224f => 2f,
-                < 336f => 0.75f,
-                < 501f => 0.2f,
-                _ => 0f,
-            };
+                var fatalSpec = new DamageSpecifier();
+                fatalSpec.DamageDict[AsphyxiationType] = FixedPoint2.New(200);
+                _damageable.TryChangeDamage(mob, fatalSpec, ignoreResistances: true, interruptsDoAfters: false);
+                continue;
+            }
 
-            if (oxy <= 0f)
+            if (effectiveBlood > 501f)
+                continue;
+
+            var bloodPct = effectiveBlood / 5.6f;
+            var currentOxy = TryComp<DamageableComponent>(mob, out var dmg)
+                ? dmg.Damage.DamageDict.GetValueOrDefault(AsphyxiationType).Float()
+                : 0f;
+            var maxOxy = Math.Clamp((100f - bloodPct) / 2f, currentOxy, 100f);
+            var oxy = currentOxy < maxOxy
+                ? MathF.Floor(Math.Max(0f, (100f - bloodPct) / 5f))
+                : 0f;
+            var poison = 0f;
+
+            if (effectiveBlood <= 224f)
+            {
+                oxy += 8f;
+                poison += 3f;
+                if (_random.Prob(0.15f))
+                    _stun.TryParalyze(mob, TimeSpan.FromSeconds(2), refresh: true);
+            }
+            else if (effectiveBlood <= 336f)
+            {
+                oxy += 3f;
+                if (_random.Prob(0.15f))
+                    _stun.TryParalyze(mob, TimeSpan.FromSeconds(2), refresh: true);
+            }
+
+            if (oxy <= 0f && poison <= 0f)
                 continue;
 
             var spec = new DamageSpecifier();
-            spec.DamageDict[AsphyxiationType] = FixedPoint2.New(oxy);
+            if (oxy > 0f)
+                spec.DamageDict[AsphyxiationType] = FixedPoint2.New(oxy);
+            if (poison > 0f)
+                spec.DamageDict[PoisonType] = FixedPoint2.New(poison);
             _damageable.TryChangeDamage(mob, spec, ignoreResistances: true, interruptsDoAfters: false);
         }
     }

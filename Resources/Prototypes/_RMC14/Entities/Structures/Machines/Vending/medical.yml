@@ -63,6 +63,11 @@
 #    - CMOxycodone # TODO RMC14
 #    - CMTramadol # TODO RMC14
 #    - CMPeridaxon # TODO RMC14
+    # Stories-NewMed-Start
+    - STOxycodone
+    - STTramadol
+    - STPeridaxon
+    # Stories-NewMed-End
     whitelist:
       components:
       - Hypospray
@@ -88,6 +93,14 @@
         amount: 10
 #      - id: CMSplints10 # TODO RMC14
 #        amount: 10
+      # Stories-NewMed-Start
+      - id: STSplint5
+        amount: 10
+      - id: STNanoSplint5
+        amount: 3
+      - id: STBloodPackOMinus
+        amount: 5
+      # Stories-NewMed-End
     - name: Автоинъекторы
       entries:
       - id: CMBicaridineAutoInjector
@@ -108,6 +121,20 @@
 #        amount: 5
 #      - id: CMTramadolAutoinjector # TODO RMC14
 #        amount: 5
+      # Stories-NewMed-Start
+      - id: STOxycodoneAutoInjector
+        amount: 5
+      - id: STPeridaxonAutoInjector
+        amount: 5
+      - id: STTramadolAutoInjector
+        amount: 5
+      - id: STParacetamolAutoInjectorNoSkill
+        amount: 5
+      - id: STQuickclotAutoInjector
+        amount: 5
+      - id: STSpaceacillinAutoInjector
+        amount: 5
+      # Stories-NewMed-End
       - id: CMTricordrazineAutoInjector
         amount: 5
     - name: Бутылки С Жидкостью
@@ -128,6 +155,22 @@
 #        amount: 3
 #      - id: CMBottleTramadol # TODO RMC14
 #        amount: 3
+      # Stories-NewMed-Start
+      - id: STBottleOxycodone
+        amount: 3
+      - id: STBottlePeridaxon
+        amount: 3
+      - id: STBottleTramadol
+        amount: 3
+      - id: STBottleParacetamol
+        amount: 3
+      - id: STBottleAlkysine
+        amount: 3
+      - id: STBottleQuickclot
+        amount: 3
+      - id: STBottleSpaceacillin
+        amount: 3
+      # Stories-NewMed-End
     - name: Таблетницы
       entries:
       - id: CMPillCanisterBicaridine
@@ -146,6 +189,20 @@
 #        amount: 3
 #      - id: CMPillCanisterTramadol # TODO RMC14
 #        amount: 4
+      # Stories-NewMed-Start
+      - id: STPillCanisterOxycodone
+        amount: 3
+      - id: STPillCanisterPeridaxon
+        amount: 3
+      - id: STPillCanisterTramadol
+        amount: 4
+      - id: STPillCanisterParacetamol
+        amount: 4
+      - id: STPillCanisterAlkysine
+        amount: 3
+      - id: STPillCanisterQuickclot
+        amount: 3
+      # Stories-NewMed-End
     - name: Медицинские Утилиты
       entries:
       - id: CMDefibrillator
@@ -196,6 +253,14 @@
         amount: 10
 #      - id: CMSplints10 # TODO RMC14
 #        amount: 10
+      # Stories-NewMed-Start
+      - id: STSplint5
+        amount: 10
+      - id: STNanoSplint5
+        amount: 3
+      - id: STBloodPackOMinus
+        amount: 5
+      # Stories-NewMed-End
     - name: Autoinjectors
       entries:
       - id: CMBicaridineAutoInjector
@@ -216,6 +281,20 @@
 #        amount: 5
 #      - id: CMTramadolAutoinjector # TODO RMC14
 #        amount: 5
+      # Stories-NewMed-Start
+      - id: STOxycodoneAutoInjector
+        amount: 5
+      - id: STPeridaxonAutoInjector
+        amount: 5
+      - id: STTramadolAutoInjector
+        amount: 5
+      - id: STParacetamolAutoInjectorNoSkill
+        amount: 5
+      - id: STQuickclotAutoInjector
+        amount: 5
+      - id: STSpaceacillinAutoInjector
+        amount: 5
+      # Stories-NewMed-End
       - id: CMTricordrazineAutoInjector
         amount: 5
     - name: Liquid bottles
@@ -236,6 +315,22 @@
 #        amount: 3
 #      - id: CMBottleTramadol # TODO RMC14
 #        amount: 3
+      # Stories-NewMed-Start
+      - id: STBottleOxycodone
+        amount: 3
+      - id: STBottlePeridaxon
+        amount: 3
+      - id: STBottleTramadol
+        amount: 3
+      - id: STBottleParacetamol
+        amount: 3
+      - id: STBottleAlkysine
+        amount: 3
+      - id: STBottleQuickclot
+        amount: 3
+      - id: STBottleSpaceacillin
+        amount: 3
+      # Stories-NewMed-End
     - name: Pill bottles
       entries:
       - id: RMCPillCanisterMeralyneBicaridine
@@ -260,6 +355,20 @@
 #        amount: 3
 #      - id: CMPillCanisterTramadol # TODO RMC14
 #        amount: 4
+      # Stories-NewMed-Start
+      - id: STPillCanisterOxycodone
+        amount: 3
+      - id: STPillCanisterPeridaxon
+        amount: 3
+      - id: STPillCanisterTramadol
+        amount: 4
+      - id: STPillCanisterParacetamol
+        amount: 4
+      - id: STPillCanisterAlkysine
+        amount: 3
+      - id: STPillCanisterQuickclot
+        amount: 3
+      # Stories-NewMed-End
     - name: Medical utilities
       entries:
       - id: CMSurgicalLine
@@ -318,6 +427,22 @@
 #        amount: 6
 #      - id: CMBottleTramadol # TODO RMC14
 #        amount: 6
+      # Stories-NewMed-Start
+      - id: STBottleOxycodone
+        amount: 6
+      - id: STBottlePeridaxon
+        amount: 6
+      - id: STBottleTramadol
+        amount: 6
+      - id: STBottleParacetamol
+        amount: 6
+      - id: STBottleAlkysine
+        amount: 6
+      - id: STBottleQuickclot
+        amount: 6
+      - id: STBottleSpaceacillin
+        amount: 6
+      # Stories-NewMed-End
     - name: Разное
       entries:
       - id: CMBeaker
@@ -366,6 +491,8 @@
     reagents:
     - CMTricordrazine
 #    - CMTramadol # TODO RMC14
+    # Stories-NewMed
+    - STTramadol
     whitelist:
       components:
       - Hypospray
@@ -379,6 +506,10 @@
         amount: 5
 #      - id: CMPainStopAutoinjector
 #        amount: 5
+      # Stories-NewMed-Start
+      - id: STParacetamolAutoInjectorNoSkill
+        amount: 5
+      # Stories-NewMed-End
     - name: Устройства
       entries:
       - id: CMHealthAnalyzer
@@ -393,6 +524,10 @@
         amount: 8
 #      - id: CMMedicalSplints5
 #        amount: 8
+      # Stories-NewMed-Start
+      - id: STSplint5
+        amount: 8
+      # Stories-NewMed-End
 
 - type: entity
   parent: ColMarTechMarineMedical
@@ -437,6 +572,8 @@
     reagents:
     - CMTricordrazine
 #    - CMTramadol # TODO RMC14
+    # Stories-NewMed
+    - STTramadol
     whitelist:
       components:
       - Hypospray
@@ -452,12 +589,20 @@
         amount: 2
 #      - id: CMPainStopAutoinjector
 #        amount: 2
+      # Stories-NewMed-Start
+      - id: STParacetamolAutoInjectorNoSkill
+        amount: 2
+      # Stories-NewMed-End
       - id: CMGauze10
         amount: 4
       - id: CMOintment10
         amount: 4
 #      - id: CMMedicalSplints5
 #        amount: 4
+      # Stories-NewMed-Start
+      - id: STSplint5
+        amount: 4
+      # Stories-NewMed-End
     - name: Утилиты
       entries:
       - id: CMHealthAnalyzer
@@ -480,6 +625,8 @@
     reagents:
     - CMTricordrazine
     #- CMTramadol TODO RMC14
+    # Stories-NewMed
+    - STTramadol
     whitelist:
       components:
       - Hypospray
@@ -504,6 +651,11 @@
 #      - id: CMPainStopAutoinjector
 #        name: Pain-Stop Autoinjector
 #        amount: 2
+      # Stories-NewMed-Start
+      - id: STParacetamolAutoInjectorNoSkill
+        name: Pain-Stop Autoinjector
+        amount: 2
+      # Stories-NewMed-End
       - id: CMGauze10
         name: Roll of Gauze
         amount: 4
@@ -513,6 +665,11 @@
       #- id: CMMedicalSplints5
       #  name: Medical Splints
       #  amount: 4
+      # Stories-NewMed-Start
+      - id: STSplint5
+        name: Medical Splints
+        amount: 4
+      # Stories-NewMed-End
     - name: Utility
       entries:
       - id: CMHealthAnalyzer
@@ -572,6 +729,10 @@
       entries:
       - id: CMBloodPackFull
         amount: 30 # 6 blood types, 5 each
+      # Stories-NewMed-Start
+      - id: STBloodPackOMinus
+        amount: 10
+      # Stories-NewMed-End
     - name: Разное
       entries:
       - id: CMBloodPack

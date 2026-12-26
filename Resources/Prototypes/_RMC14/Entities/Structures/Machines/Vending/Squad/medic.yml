@@ -105,6 +105,20 @@
 #        points: 2
 #      - id: CMAutoinjectorTramadol
 #        points: 1
+      # Stories-NewMed-Start
+      - id: STOxycodoneAutoInjector
+        points: 2
+      - id: STTramadolAutoInjector
+        points: 1
+      - id: STParacetamolAutoInjectorNoSkill
+        points: 1
+      - id: STPeridaxonAutoInjector
+        points: 2
+      - id: STQuickclotAutoInjector
+        points: 2
+      - id: STSpaceacillinAutoInjector
+        points: 2
+      # Stories-NewMed-End
       - id: CMTricordrazineAutoInjector
         points: 1
     - name: Medical Utilities
