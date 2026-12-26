@@ -497,7 +497,10 @@ public abstract partial class SharedZLevelsSystem
 
         foreach (var uid in _ladderLookupEntities)
         {
-            if (_zLadderQuery.HasComp(uid) || _rmcLadderQuery.HasComp(uid) || _zHighGroundQuery.HasComp(uid))
+            if (_zLadderQuery.HasComp(uid) ||
+                _rmcLadderQuery.HasComp(uid) ||
+                (_zHighGroundQuery.TryComp(uid, out var hg) &&
+                 (hg.Stick || hg.Corner || (hg.HeightCurve.Count >= 2 && MathF.Abs(hg.HeightCurve[^1] - hg.HeightCurve[0]) >= 0.1f))))
             {
                 var targetPos = _transform.GetWorldPosition(uid);
                 if (Vector2.Distance(originCoords.Position, targetPos) <= maxDist)
