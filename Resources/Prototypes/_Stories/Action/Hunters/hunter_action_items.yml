@@ -180,6 +180,36 @@
 
 - type: entity
   parent: STActionHunterBase
+  id: STActionControlFalconDrone
+  name: Control falcon drone
+  description: Deploy or recall your falcon drone for reconnaissance.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon:
+      sprite: _Stories/Actions/hunter_actions.rsi
+      state: falcon_drone
+    useDelay: 0.5
+  - type: InstantAction
+    event: !type:FalconControlActionEvent
+
+- type: entity
+  parent: STActionHunterBase
+  id: STActionRecallFalconDrone
+  name: Recall falcon drone
+  description: Recall your deployed falcon drone.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon:
+      sprite: _Stories/Actions/hunter_actions.rsi
+      state: falcon_drone
+    useDelay: 0.5
+  - type: InstantAction
+    event: !type:FalconRecallActionEvent
+
+- type: entity
+  parent: STActionHunterBase
   id: STActionToggleDualPlasmaCaster
   name: Deploy Dual Plasma Cannons
   description: Deploy or retract your dual plasma cannons. If they are dropped, they will retract back into your pack.
@@ -189,7 +219,7 @@
     icon:
       sprite: _Stories/Actions/hunter_actions.rsi
       state: plasma_caster
-    useDelay: 1.0
+    useDelay: 0.5
   - type: InstantAction
     event: !type:ToggleDualPlasmaCannonsEvent
 

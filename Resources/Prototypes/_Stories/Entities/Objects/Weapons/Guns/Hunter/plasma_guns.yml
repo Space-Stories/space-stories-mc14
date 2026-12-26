@@ -45,7 +45,7 @@
       fireRate: 2.2
     - proto: STPistolBoltIncendiary
       fireCost: 5
-      fireRate: 1.5
+      fireRate: 1.8
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 0.5
@@ -213,7 +213,7 @@
     recoilWielded: 0
     scatterWielded: 0
     scatterUnwielded: 5
-    baseFireRate: 1.7
+    baseFireRate: 1.8
   - type: Wieldable
   - type: ProjectileBatteryAmmoProvider
     proto: STSpikeProjectile
@@ -223,7 +223,7 @@
     startingCharge: 12
   - type: BatterySelfRecharger
     autoRecharge: true
-    autoRechargeRate: 0.4
+    autoRechargeRate: 0.75
   - type: Appearance
   - type: GenericVisualizer
     visuals:

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": ".Taken from cmss13 at https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/items/hunter/prey_items.dmi.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "boiler_skull"
+    },
+    {
+      "name": "burrower_skull"
+    },
+    {
+        "name": "carrier_skull"
+    },
+    {
+        "name": "crusher_skull"
+    },
+    {
+        "name": "defender_skull"
+    },
+    {
+        "name": "despoiler_skull"
+    },
+    {
+        "name": "drone_skull"
+    },
+    {
+        "name": "hivelord_skull"
+    },
+    {
+        "name": "hunter_skull"
+    },
+    {
+        "name": "king_skull"
+    },
+    {
+        "name": "lurker_skull"
+    },
+    {
+        "name": "praetorian_skull"
+    },
+    {
+        "name": "predalien_skull"
+    },
+    {
+        "name": "queen_skull"
+    },
+    {
+        "name": "ravager_skull"
+    },
+    {
+        "name": "runner_skull"
+    },
+    {
+        "name": "sentinel_skull"
+    },
+    {
+        "name": "spitter_skull"
+    },
+    {
+        "name": "warrior_skull"
+    }
+  ]
+}

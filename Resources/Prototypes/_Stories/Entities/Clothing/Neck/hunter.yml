@@ -79,7 +79,7 @@
   description: A unique necklace by hunters with mini skulls.
   components:
   - type: Item
-    size: Huge
+    size: Tiny
   - type: Clothing
     quickEquip: false
     slots:
@@ -96,7 +96,7 @@
   description: A unique necklace by hunters.
   components:
   - type: Item
-    size: Huge
+    size: Tiny
   - type: Clothing
     quickEquip: false
     slots:
