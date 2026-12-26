@@ -7,6 +7,24 @@
   - ColonistCorporate
   spawnMenuRoleName: Corporate Liaison (Fiorina Survivor)
   icon: "CMJobIconLiaison"
+  ranks:
+    RMCRankWeYaLegalSupervisor:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 1260000 # 350 hours
+    RMCRankWeYaLegalSpecialist:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 630000 # 175 hours
+    RMCRankWeYaLegalSpecialist:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 252000 # 70 hours
+    RMCRankWeYaLegalExecutive:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 90000 # 25 hours
+    RMCRankWeYaLegalJuniorExecutive: []
 
 - type: startingGear
   parent: RMCGearSurvivorCorporate

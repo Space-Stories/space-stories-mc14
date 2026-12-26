@@ -3,6 +3,8 @@
   id: RMCSyntheticColonyHybrisaExecBodyguard
   startingGear: RMCGearSyntheticColonistHybrisaExecBodyguard
   spawnMenuRoleName: Executive Bodyguard Synth (Hybrisa Survivor)
+  ranks:
+  RMCRankWeYaPersonalProtectionSynth: []
   special:
   - !type:AddComponentSpecial
     components:
