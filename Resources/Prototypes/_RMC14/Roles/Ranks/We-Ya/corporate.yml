@@ -81,35 +81,35 @@
   name: Младший Юридический Исполнительный
   prefix: Юр. Мл. Исп.
   paygrade: WYC2
-  jobicon: CMJobIconExecJunior
+  jobIcon: CMJobIconExecJunior
 
 - type: rank
   id: RMCRankWeYaLegalExecutive
   name: Юридический Исполнительный
   prefix: Юр. Исп.
   paygrade: WYC3
-  jobicon: CMJobIconLiaison
+  jobIcon: CMJobIconLiaison
 
 - type: rank
-  id: RMCRankWeYaLegalSpecialist
+  id: RMCRankWeYaLegalSeniorExecutive
   name: Юридический Старший Исполнительный
   prefix: Ст. Юр. Исп.
   paygrade: WYC4
-  jobicon: CMJobIconExecSenior
+  jobIcon: CMJobIconExecSenior
 
 - type: rank
   id: RMCRankWeYaLegalSpecialist
   name: Юридический Специалист
   prefix: Юр. Спц.
   paygrade: WYC5
-  jobicon: CMJobIconExecSpec
+  jobIcon: CMJobIconExecSpec
 
 - type: rank
   id: RMCRankWeYaLegalSupervisor
   name: Юридический Супервайзер
   prefix: Юр. Спвайз.
   paygrade: WYC6
-  jobicon: CMJobIconExecSuper
+  jobIcon: CMJobIconExecSuper
 
 # Pilots
 - type: rank

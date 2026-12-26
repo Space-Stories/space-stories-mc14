@@ -16,7 +16,7 @@
     - !type:RoleTimeRequirement
       role: CMJobSurvivorCorporate
       time: 630000 # 175 hours
-    RMCRankWeYaLegalSpecialist:
+    RMCRankWeYaLegalSeniorExecutive:
     - !type:RoleTimeRequirement
       role: CMJobSurvivorCorporate
       time: 252000 # 70 hours

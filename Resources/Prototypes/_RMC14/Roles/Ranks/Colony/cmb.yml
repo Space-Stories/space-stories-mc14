@@ -71,7 +71,7 @@
   prefix: МБТ Пред.
   paygrade: МБТКС
 
-  type: rank
+- type: rank
   id: RMCRankICBComissioner
   name: Комиссар Межзвездного Бюро Торговли
   prefix: МБТ Ком.
