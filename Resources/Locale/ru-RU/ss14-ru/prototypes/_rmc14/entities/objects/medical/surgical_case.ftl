@@ -6,3 +6,6 @@ ent-CMSurgicalCaseFilled = { ent-CMSurgicalCase }
 ent-RMCSurgicalCaseRCM = хирургический чемоданчик Королевской Морской Пехоты
     .desc = Усовершенствованный хирургический футляр, используемый Королевской морской пехотой, вмещающий больше инструментов.
     .suffix = Королевский
+ent-RMCSurgicalCaseRCMFilled = { ent-RMCSurgicalCaseRCM }
+    .desc = { ent-RMCSurgicalCaseRCM.desc }
+    .suffix = Заполненный

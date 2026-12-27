@@ -1,5 +1,7 @@
 ent-CMBaseWindowIndestructible = { ent-CMBaseStructureCorrodible }
     .desc = { ent-CMBaseStructureCorrodible.desc }
+ent-CMBaseWindow = { ent-CMBaseWindowIndestructible }
+    .desc = { ent-CMBaseWindowIndestructible.desc }
 ent-CMWindowReinforcedAlmayerHull = корпусное окно
     .desc = Стеклянный иллюминатор со специальной стержневой матрицей внутри стеновой рамы. Это окно было сделано из экзотических материалов, чтобы предотвратить пробоины в корпусе. Проникнуть сюда невозможно.
 ent-RMCWindowReinforcedAIHull = корпусное окно
