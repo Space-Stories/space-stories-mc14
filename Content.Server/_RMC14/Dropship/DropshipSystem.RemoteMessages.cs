@@ -33,7 +33,7 @@ public sealed partial class DropshipSystem
         if (!TryDropshipLaunchPopup(ent, user, false))
             return;
 
-        if (!TryDropshipHijackPopup(ent, user, false))
+        if (!TryDropshipHijackPopup(ent, user, false, checkPlanetMarines: false)) // Stories-HijackBlockWithMarines
             return;
 
         if (!TryResolveRemoteLinkedLandingZone(ent, out var landingZone))

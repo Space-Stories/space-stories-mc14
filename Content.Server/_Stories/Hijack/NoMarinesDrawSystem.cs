@@ -1,12 +1,9 @@
 using Content.Server._RMC14.Rules.DistressSignal;
 using Content.Server.RoundEnd;
 using Content.Shared._RMC14.Dropship;
-using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Rules;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
-using Content.Shared.Mobs;
-using Content.Shared.Mobs.Components;
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Timing;
 
@@ -14,7 +11,7 @@ namespace Content.Server._Stories.Hijack;
 
 public sealed class NoMarinesDrawSystem : EntitySystem
 {
-    [Dependency] private readonly RMCPlanetSystem _planet = default!;
+    [Dependency] private readonly SharedDropshipSystem _dropship = default!;
     [Dependency] private readonly RoundEndSystem _roundEnd = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
 
@@ -69,7 +66,7 @@ public sealed class NoMarinesDrawSystem : EntitySystem
             return;
         }
 
-        if (HasDropshipInFlight() || HasLivingMarineOnPlanet())
+        if (HasDropshipInFlight() || _dropship.HasActiveOperationMarinesExceedingLimit())
         {
             _emptyPlanetSince = null;
             return;
@@ -112,20 +109,5 @@ public sealed class NoMarinesDrawSystem : EntitySystem
     {
         var dropships = EntityQueryEnumerator<DropshipComponent, FTLComponent>();
         return dropships.MoveNext(out _, out _, out _);
-    }
-
-    private bool HasLivingMarineOnPlanet()
-    {
-        var query = EntityQueryEnumerator<MarineComponent, MobStateComponent, TransformComponent>();
-        while (query.MoveNext(out _, out _, out var mobState, out var xform))
-        {
-            if (mobState.CurrentState == MobState.Dead)
-                continue;
-
-            if (_planet.IsOnPlanet(xform))
-                return true;
-        }
-
-        return false;
     }
 }

@@ -9,6 +9,8 @@ namespace Content.Shared._Stories.Hijack;
 
 public sealed class QueenOvipositorRevealSystem : EntitySystem
 {
+    [Dependency] private readonly RMCPlanetSystem _planet = default!;
+
     private static readonly ProtoId<NpcFactionPrototype> MarineFaction = "UNMC";
     private static readonly ProtoId<NpcFactionPrototype> XenoFaction = "RMCXeno";
 
@@ -23,7 +25,7 @@ public sealed class QueenOvipositorRevealSystem : EntitySystem
         while (query.MoveNext(out _, out _, out var xform))
         {
             var onDropship = xform.GridUid is { } grid && HasComp<DropshipComponent>(grid);
-            var offPlanet = xform.MapUid is { } map && !HasComp<RMCPlanetComponent>(map);
+            var offPlanet = !_planet.IsOnPlanet(xform);
             if (!onDropship && !offPlanet)
                 continue;
 
