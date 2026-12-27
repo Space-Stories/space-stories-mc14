@@ -272,9 +272,6 @@
     - pattern: '\bОПР\b'
       replacedWith: 'оператор'
       isRegex: true
-    - pattern: '\bСИЛ\b'
-      replacedWith: 'силовик'
-      isRegex: true
     - pattern: '\bСПЦТ\b'
       replacedWith: 'специалист транспорта'
       isRegex: true
@@ -312,10 +309,152 @@
       replacedWith: 'руководитель полевых операций'
       isRegex: true
     - pattern: '\bКС\b'
-      replacedWith: 'командир сил'
+      replacedWith: 'кэ эс'
       isRegex: true
     - pattern: '\bЭЛИД\b'
       replacedWith: 'элитный лидер группы'
       isRegex: true
-    - pattern: '\bВП\b'
-      replacedWith: 'военная полиция'
+    - pattern: '\bбт\b'
+      replacedWith: 'бэ тэ'
+      isRegex: true
+    - pattern: '\bбтр\b'
+      replacedWith: 'бэ тэ эр'
+      isRegex: true
+    - pattern: '\bбмп\b'
+      replacedWith: 'бэ эм пэ'
+      isRegex: true
+    - pattern: '\bбрм\b'
+      replacedWith: 'бэ эр эм'
+      isRegex: true
+    - pattern: '\bсг\b'
+      replacedWith: 'эс гэ'
+      isRegex: true
+    - pattern: '\bкмп\b'
+      replacedWith: 'кэ эм пэ'
+      isRegex: true
+    - pattern: '\bмк\b'
+      replacedWith: 'эм ка'
+      isRegex: true
+    - pattern: '\bвп\b'
+      replacedWith: 'вэ пэ'
+      isRegex: true
+    - pattern: '\bвн\b'
+      replacedWith: 'вэ эн'
+      isRegex: true
+    - pattern: '\bнвп\b'
+      replacedWith: 'эн вэ пэ'
+      isRegex: true
+    - pattern: '\bгв\b'
+      replacedWith: 'гэ вэ'
+      isRegex: true
+    - pattern: '\bовп\b'
+      replacedWith: 'о вэ пэ'
+      isRegex: true
+    - pattern: '\bитс\b'
+      replacedWith: 'и тэ эс'
+      isRegex: true
+    - pattern: '\bитспд\b'
+      replacedWith: 'и тэ эс пэ дэ'
+      isRegex: true
+    - pattern: '\bбкм\b'
+      replacedWith: 'бэ ка эм'
+      isRegex: true
+    - pattern: '\bчвк\b'
+      replacedWith: 'че вэ ка'
+      isRegex: true
+    - pattern: '\bрхбз\b'
+      replacedWith: 'эр хэ бэ зэ'
+      isRegex: true      
+    - pattern: '\bвк\b'
+      replacedWith: 'вэ ка'
+      isRegex: true
+    - pattern: '\bокг\b'
+      replacedWith: 'о кэ гэ'
+      isRegex: true
+    - pattern: '\bзкг\b'
+      replacedWith: 'зэ кэ гэ'
+      isRegex: true
+    - pattern: '\bфкг\b'
+      replacedWith: 'фэ кэ гэ'
+      isRegex: true
+    - pattern: '\bбвг\b'
+      replacedWith: 'бэ вэ гэ'
+      isRegex: true
+    - pattern: '\bпнв\b'
+      replacedWith: 'пэ эн вэ'
+      isRegex: true
+    - pattern: '\bбк\b'
+      replacedWith: 'бэ ка'
+      isRegex: true
+    - pattern: '\bбп\b'
+      replacedWith: 'бэ пэ'
+      isRegex: true
+    - pattern: '\bбб\b'
+      replacedWith: 'бэ бэ'
+      isRegex: true
+    - pattern: '\bбг\b'
+      replacedWith: 'бэ гэ'
+      isRegex: true
+    - pattern: '\bкм\b'
+      replacedWith: 'ка эм'
+      isRegex: true
+    - pattern: '\bм2с\b'
+      replacedWith: 'эм два эс'
+      isRegex: true
+    - pattern: '\bм56д\b'
+      replacedWith: 'эм пятьдесят шесть дэ'
+      isRegex: true
+    - pattern: '\bпп\b'
+      replacedWith: 'пэ пэ'
+      isRegex: true
+    - pattern: '\bдк\b'
+      replacedWith: 'дэ ка'
+      isRegex: true
+    - pattern: '\bсл\b'
+      replacedWith: 'эс эл'
+      isRegex: true
+    - pattern: '\bсла\b'
+      replacedWith: 'эсэла'
+      isRegex: true
+    - pattern: '\bслов\b'
+      replacedWith: 'эсэлов'
+      isRegex: true
+    - pattern: '\bслы\b'
+      replacedWith: 'эсэлы'
+      isRegex: true
+    - pattern: '\bлцу\b'
+      replacedWith: 'эл цэ у'
+      isRegex: true
+    - pattern: '\bирп\b'
+      replacedWith: 'и эр пэ'
+      isRegex: true
+    - pattern: '\bзп\b'
+      replacedWith: 'зэ пэ'
+      isRegex: true
+    - pattern: '\bсп\b'
+      replacedWith: 'эс пэ'
+      isRegex: true
+    - pattern: '\bсв\b'
+      replacedWith: 'эс вэ'
+      isRegex: true
+    - pattern: '\bсз\b'
+      replacedWith: 'сэ зэ'
+      isRegex: true
+    - pattern: '\bюв\b'
+      replacedWith: 'ю вэ'
+      isRegex: true
+    - pattern: '\bюз\b'
+      replacedWith: 'ю зэ'
+      isRegex: true
+    - pattern: '\bод\b'
+      replacedWith: 'о дэ'
+      isRegex: true
+    - pattern: '\bслр\b'
+      replacedWith: 'эс эл эр'
+      isRegex: true
+    - pattern: '\bлкп\b'
+      replacedWith: 'эл ка пэ'
+      isRegex: true
+    - pattern: '\+'
+      replacedWith: ' плюс '
+      isRegex: true
