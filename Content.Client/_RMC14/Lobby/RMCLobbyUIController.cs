@@ -74,10 +74,12 @@ public sealed partial class RMCLobbyUIController : UIController, IOnSystemChange
         if (larva == 0)
         {
             _joinXenoWindow.Label.Text = Loc.GetString("rmc-lobby-no-burrowed-larva");
+            _joinXenoWindow.LarvaQueueButton.Disabled = true; // Stories-LarvaQueue
         }
         else
         {
             _joinXenoWindow.Label.Text = Loc.GetString("rmc-lobby-burrowed-larva-available");
+            _joinXenoWindow.LarvaQueueButton.Disabled = false; // Stories-LarvaQueue
         }
 
         system.RequestBurrowedLarvaStatus();

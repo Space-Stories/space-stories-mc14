@@ -3,6 +3,7 @@ using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Entrenching;
 using Content.Shared._RMC14.Xenonids.DeployTrap;
 using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.Actions;
 using Content.Shared.Damage;
 using Content.Shared.Mobs.Components;
@@ -25,6 +26,8 @@ public sealed class RMCXenoDeployAcidMineSystem : EntitySystem
     [Dependency] private readonly SharedXenoHiveSystem _hive = default!;
     [Dependency] private readonly SharedActionsSystem _actions = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!; // Stories-LadderNoBuild
+    [Dependency] private readonly SharedZLevelsSystem _zLevels = default!; // Stories-LadderNoBuild
 
     private EntityQuery<RMCXenoAcidMineImmuneComponent> _immuneQuery;
     private EntityQuery<BarricadeComponent> _barricadeQuery;
@@ -138,6 +141,11 @@ public sealed class RMCXenoDeployAcidMineSystem : EntitySystem
     {
         if (args.Handled)
             return;
+
+        // Stories-LadderNoBuild-Start
+        if (_zLevels.IsNearLadderOrStairs(_transform.ToMapCoordinates(args.Target), 2f))
+            return;
+        // Stories-LadderNoBuild-End
 
         if (!_rmcActions.TryUseAction(args))
             return;

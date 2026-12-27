@@ -5,10 +5,12 @@ using Content.Shared._RMC14.Pulling;
 using Content.Shared._RMC14.Slow;
 using Content.Shared._RMC14.Stamina;
 using Content.Shared._RMC14.Xenonids.Rest;
+using Content.Shared._Stories.Explosion;
 using Content.Shared.Coordinates;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Flash;
 using Content.Shared.Interaction;
+using Content.Shared.Physics;
 using Content.Shared.Pointing;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
@@ -20,6 +22,7 @@ using Content.Shared.Throwing;
 using Content.Shared.Whitelist;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
+using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
@@ -37,6 +40,7 @@ public sealed partial class RMCSizeStunSystem : EntitySystem
     private static readonly ProtoId<StatusEffectPrototype> KnockedOut = "Unconscious";
 
     [Dependency] private RMCDazedSystem _dazed = default!;
+    [Dependency] private ExplosionBoundsPushbackSystem _boundsPushback = default!; // Stories-ExplosionKnockbackFix
     [Dependency] private EntityLookupSystem _entityLookup = default!;
     [Dependency] private EntityWhitelistSystem _entityWhitelist = default!;
     [Dependency] private SharedFlashSystem _flash = default!;
@@ -201,7 +205,27 @@ public sealed partial class RMCSizeStunSystem : EntitySystem
         if (vec.Length() != 0)
         {
             var knockBackPower = _random.NextFloat(knockBackPowerMin, knockBackPowerMax);
-            var direction = vec.Normalized() * knockBackPower;
+            // Stories-ExplosionKnockbackFix-Start
+            knockBackSpeed = MathF.Min(knockBackSpeed, 15f);
+            var targetXform = Transform(target);
+            var originMap = _transform.GetMapCoordinates(target, targetXform);
+            var sign = knockBackPower < 0f ? -1f : 1f;
+            var absPower = MathF.Abs(knockBackPower);
+            var rayDir = vec.Normalized() * sign;
+
+            var ray = new CollisionRay(originMap.Position, rayDir, (int) (CollisionGroup.Impassable | CollisionGroup.HighImpassable));
+            foreach (var hit in _physics.IntersectRay(originMap.MapId, ray, absPower, target, returnOnFirstHit: true))
+            {
+                absPower = MathF.Max(0f, hit.Distance - 0.5f);
+                break;
+            }
+
+            if (absPower <= 0.05f)
+                return;
+
+            _boundsPushback.TrackExplosionThrow(target, targetXform, originMap.Position);
+            var direction = rayDir * absPower;
+            // Stories-ExplosionKnockbackFix-End
 
             // TODO RMC14: add camera shake when the effect is implemented.
             if (TryComp(target, out PhysicsComponent? physics))

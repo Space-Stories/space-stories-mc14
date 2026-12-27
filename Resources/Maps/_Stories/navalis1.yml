@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 264.0.2-fix-physics
+  engineVersion: 298.0.3
   forkId: ""
   forkVersion: ""
-  time: 12/16/2026 05:24:54
-  entityCount: 7751
+  time: 12/26/2026 15:58:30
+  entityCount: 7812
 maps:
 - 1
 grids:
@@ -90,9 +90,22 @@ entities:
     - type: MetaData
       name: Платформа Навалис [1]
     - type: Transform
+    - type: OccluderTree
     - type: Map
       mapPaused: True
-    - type: GridTree
+    - type: Roof
+      data: {}
+    - type: Gravity
+      inherent: True
+      gravityShakeSound: !type:SoundPathSpecifier
+        path: /Audio/Effects/alert.ogg
+      enabled: True
+    - type: GridAtmosphere
+      version: 2
+      data:
+        chunkSize: 4
+    - type: GridPathfinding
+    - type: ImplicitRoof
     - type: MapGrid
       chunks:
         0,1:
@@ -500,20 +513,11 @@ entities:
           tiles: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
           version: 7
     - type: Broadphase
-    - type: OccluderTree
-    - type: MapLight
-    - type: Roof
-      data: {}
     - type: RMCAmbientLightEffects
-    - type: SpreaderGrid
-    - type: ImplicitRoof
-    - type: GridPathfinding
-    - type: Gravity
-      inherent: True
-      gravityShakeSound: !type:SoundPathSpecifier
-        path: /Audio/Effects/alert.ogg
-      enabled: True
+    - type: RadiationGridResistance
     - type: StationInfiniteBatteryTarget
+    - type: SpreaderGrid
+    - type: GridTree
     - type: MapAtmosphere
       space: False
       mixture:
@@ -533,12 +537,27 @@ entities:
         - 0
         - 0
         immutable: True
-    - type: GridAtmosphere
-      version: 2
-      data:
-        chunkSize: 4
-    - type: GasTileOverlay
-    - type: RadiationGridResistance
+    - type: MapLight
+    - type: ChunkContainer
+      chunkEntities:
+      - 6637
+      - 6638
+      - 6639
+      - 6640
+      - 6641
+      - 6642
+      - 6643
+      - 6644
+      - 6645
+      - 6646
+      - 6647
+      - 6648
+      - 6649
+      - 6650
+      - 6651
+      - 6652
+      - 6653
+      - 6654
     - type: AreaGrid
       labels: {}
       colors: {}
@@ -12460,26 +12479,7 @@ entities:
         80,33: STAreaNavalisOutOfBounds
         80,34: STAreaNavalisOutOfBounds
       areaEntities: {}
-    - type: ChunkContainer
-      chunkEntities:
-      - 6637
-      - 6638
-      - 6639
-      - 6640
-      - 6641
-      - 6642
-      - 6643
-      - 6644
-      - 6645
-      - 6646
-      - 6647
-      - 6648
-      - 6649
-      - 6650
-      - 6651
-      - 6652
-      - 6653
-      - 6654
+    - type: GasTileOverlay
     - type: ZLevelsLaddersCache
 - proto: ChunkEntity
   entities:
@@ -16384,6 +16384,38 @@ entities:
     - type: Transform
       parent: 1
       pos: 198.5,43.5
+- proto: RMCBlockerVehicle
+  entities:
+  - uid: 7794
+    components:
+    - type: Transform
+      parent: 1
+      pos: 140.5,-35.5
+  - uid: 7808
+    components:
+    - type: Transform
+      parent: 1
+      pos: 123.5,-47.5
+  - uid: 7809
+    components:
+    - type: Transform
+      parent: 1
+      pos: 152.5,-34.5
+  - uid: 7810
+    components:
+    - type: Transform
+      parent: 1
+      pos: 133.5,28.5
+  - uid: 7811
+    components:
+    - type: Transform
+      parent: 1
+      pos: 128.5,-47.5
+  - uid: 7812
+    components:
+    - type: Transform
+      parent: 1
+      pos: 138.5,8.5
 - proto: RMCCableHeavy
   entities:
   - uid: 560
@@ -50751,6 +50783,446 @@ entities:
     - type: Transform
       parent: 1
       pos: 148.5,74.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7752
+    components:
+    - type: Transform
+      parent: 1
+      pos: 123.5,27.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7753
+    components:
+    - type: Transform
+      parent: 1
+      pos: 141.5,19.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7754
+    components:
+    - type: Transform
+      parent: 1
+      pos: 141.5,18.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7755
+    components:
+    - type: Transform
+      parent: 1
+      pos: 141.5,17.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7756
+    components:
+    - type: Transform
+      parent: 1
+      pos: 140.5,19.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7757
+    components:
+    - type: Transform
+      parent: 1
+      pos: 140.5,18.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7758
+    components:
+    - type: Transform
+      parent: 1
+      pos: 140.5,17.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7759
+    components:
+    - type: Transform
+      parent: 1
+      pos: 139.5,19.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7760
+    components:
+    - type: Transform
+      parent: 1
+      pos: 139.5,18.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7761
+    components:
+    - type: Transform
+      parent: 1
+      pos: 139.5,17.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7762
+    components:
+    - type: Transform
+      parent: 1
+      pos: 138.5,19.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7763
+    components:
+    - type: Transform
+      parent: 1
+      pos: 138.5,18.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7764
+    components:
+    - type: Transform
+      parent: 1
+      pos: 138.5,17.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7765
+    components:
+    - type: Transform
+      parent: 1
+      pos: 137.5,19.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7766
+    components:
+    - type: Transform
+      parent: 1
+      pos: 137.5,18.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7767
+    components:
+    - type: Transform
+      parent: 1
+      pos: 137.5,17.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7768
+    components:
+    - type: Transform
+      parent: 1
+      pos: 136.5,19.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7769
+    components:
+    - type: Transform
+      parent: 1
+      pos: 136.5,18.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7770
+    components:
+    - type: Transform
+      parent: 1
+      pos: 136.5,17.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7771
+    components:
+    - type: Transform
+      parent: 1
+      pos: 135.5,19.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7772
+    components:
+    - type: Transform
+      parent: 1
+      pos: 135.5,18.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7773
+    components:
+    - type: Transform
+      parent: 1
+      pos: 135.5,17.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7774
+    components:
+    - type: Transform
+      parent: 1
+      pos: 137.5,15.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7775
+    components:
+    - type: Transform
+      parent: 1
+      pos: 137.5,16.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7776
+    components:
+    - type: Transform
+      parent: 1
+      pos: 138.5,15.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7777
+    components:
+    - type: Transform
+      parent: 1
+      pos: 138.5,16.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7778
+    components:
+    - type: Transform
+      parent: 1
+      pos: 139.5,15.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7779
+    components:
+    - type: Transform
+      parent: 1
+      pos: 139.5,16.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7780
+    components:
+    - type: Transform
+      parent: 1
+      pos: 136.5,16.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7781
+    components:
+    - type: Transform
+      parent: 1
+      pos: 140.5,16.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7782
+    components:
+    - type: Transform
+      parent: 1
+      pos: 139.5,21.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7783
+    components:
+    - type: Transform
+      parent: 1
+      pos: 139.5,20.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7784
+    components:
+    - type: Transform
+      parent: 1
+      pos: 138.5,21.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7785
+    components:
+    - type: Transform
+      parent: 1
+      pos: 138.5,20.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7786
+    components:
+    - type: Transform
+      parent: 1
+      pos: 137.5,21.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7787
+    components:
+    - type: Transform
+      parent: 1
+      pos: 137.5,20.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7788
+    components:
+    - type: Transform
+      parent: 1
+      pos: 136.5,20.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7789
+    components:
+    - type: Transform
+      parent: 1
+      pos: 140.5,20.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7790
+    components:
+    - type: Transform
+      parent: 1
+      pos: 124.5,28.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7791
+    components:
+    - type: Transform
+      parent: 1
+      pos: 125.5,29.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7792
+    components:
+    - type: Transform
+      parent: 1
+      pos: 126.5,30.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7793
+    components:
+    - type: Transform
+      parent: 1
+      pos: 73.5,12.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7795
+    components:
+    - type: Transform
+      parent: 1
+      pos: 73.5,11.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7796
+    components:
+    - type: Transform
+      parent: 1
+      pos: 72.5,11.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7797
+    components:
+    - type: Transform
+      parent: 1
+      pos: 72.5,10.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7798
+    components:
+    - type: Transform
+      parent: 1
+      pos: 72.5,9.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7799
+    components:
+    - type: Transform
+      parent: 1
+      pos: 72.5,8.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7800
+    components:
+    - type: Transform
+      parent: 1
+      pos: 72.5,7.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7801
+    components:
+    - type: Transform
+      parent: 1
+      pos: 72.5,6.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7802
+    components:
+    - type: Transform
+      parent: 1
+      pos: 72.5,5.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7803
+    components:
+    - type: Transform
+      parent: 1
+      pos: 72.5,4.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7804
+    components:
+    - type: Transform
+      parent: 1
+      pos: 72.5,3.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7805
+    components:
+    - type: Transform
+      parent: 1
+      pos: 72.5,2.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7806
+    components:
+    - type: Transform
+      parent: 1
+      pos: 62.5,14.5
+      anchored: False
+    - type: Physics
+      bodyType: Dynamic
+  - uid: 7807
+    components:
+    - type: Transform
+      parent: 1
+      pos: 63.5,14.5
       anchored: False
     - type: Physics
       bodyType: Dynamic

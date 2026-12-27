@@ -98,6 +98,7 @@ public sealed class StoriesSynthGripSystem : EntitySystem
             BreakOnMove = false,
             BreakOnDamage = false,
             NeedHand = false,
+            CancelDuplicate = false,
             DuplicateCondition = DuplicateConditions.SameEvent,
         };
         _doAfter.TryStartDoAfter(doAfter);

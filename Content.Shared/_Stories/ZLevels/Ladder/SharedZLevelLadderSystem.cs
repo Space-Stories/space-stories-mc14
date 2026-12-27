@@ -724,6 +724,12 @@ public abstract class SharedZLevelLadderSystem : EntitySystem
         if (Transform(args.Dragged).Anchored)
             return;
 
+        if (args.Dragged == args.User)
+        {
+            args.Handled = TryInteractLadder(ent, args.User);
+            return;
+        }
+
         args.Handled = TrySendEntityThroughLadder(ent, args.Dragged, args.User);
     }
 

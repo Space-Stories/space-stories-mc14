@@ -406,6 +406,15 @@ public sealed partial class SentrySystem : EntitySystem
             return false;
         }
 
+        // Stories-LadderNoBuild-Start
+        if (_zLevels.IsNearLadderOrStairs(mapCoords, 2f))
+        {
+            var msg = Loc.GetString("rmc-sentry-need-open-area", ("sentry", sentry));
+            _popup.PopupClient(msg, user, user, PopupType.SmallCaution);
+            return false;
+        }
+        // Stories-LadderNoBuild-End
+
         return true;
     }
 

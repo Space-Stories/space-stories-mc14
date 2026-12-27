@@ -55,10 +55,11 @@ public sealed partial class RMCWeatherSystem
         {
             var (uid, effect) = job;
             // Stories-ZLevels-Start
+            if (TerminatingOrDeleted(uid) || Paused(uid))
+                continue;
+
             var entMapId = Transform(uid).MapID;
-            if (TerminatingOrDeleted(uid) ||
-                Paused(uid) ||
-                !IsSameMapOrZNetwork(entMapId, mapId) ||
+            if (!IsSameMapOrZNetwork(entMapId, mapId) ||
                 !IsWeatherExposed(uid, entMapId))
             // Stories-ZLevels-End
             {

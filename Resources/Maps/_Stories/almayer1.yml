@@ -4,7 +4,7 @@ meta:
   engineVersion: 264.0.2-fix-physics
   forkId: ""
   forkVersion: ""
-  time: 12/16/2026 05:03:42
+  time: 12/20/2026 18:52:33
   entityCount: 14999
 maps:
 - 1
@@ -116147,7 +116147,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -11748.278
+      secondsUntilStateChange: -12639.32
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116166,7 +116166,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -11766.778
+      secondsUntilStateChange: -12657.82
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116185,7 +116185,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -11762.578
+      secondsUntilStateChange: -12653.62
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116204,7 +116204,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -11775.711
+      secondsUntilStateChange: -12666.753
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116223,7 +116223,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -11771.512
+      secondsUntilStateChange: -12662.554
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116242,7 +116242,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -11753.278
+      secondsUntilStateChange: -12644.32
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116261,7 +116261,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -11758.178
+      secondsUntilStateChange: -12649.22
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116280,7 +116280,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -11786.812
+      secondsUntilStateChange: -12677.854
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116299,7 +116299,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -11780.444
+      secondsUntilStateChange: -12671.486
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116318,7 +116318,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -11783.512
+      secondsUntilStateChange: -12674.554
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116338,7 +116338,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -11793.545
+      secondsUntilStateChange: -12684.587
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116358,7 +116358,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -11799.078
+      secondsUntilStateChange: -12690.12
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -116378,7 +116378,7 @@ entities:
       airBlocked: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -11790.111
+      secondsUntilStateChange: -12681.153
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -117020,6 +117020,15 @@ entities:
       parent: 1
       pos: 20.5,19.75
       anchored: False
+- proto: STZLadder
+  entities:
+  - uid: 11878
+    components:
+    - type: Transform
+      parent: 1
+      pos: 25.5,-6.5
+    - type: Fixtures
+      fixtures: {}
 - proto: STZLadderThrough
   entities:
   - uid: 11870
@@ -117076,13 +117085,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -5.5,-25.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 11878
-    components:
-    - type: Transform
-      parent: 1
-      pos: 25.5,-6.5
     - type: Fixtures
       fixtures: {}
   - uid: 11879

@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Shared._RMC14.Scoping;
 using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Follower;
+using Content.Shared.Follower.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Components;
@@ -88,19 +89,21 @@ public sealed class GhostSpectateSystem : SharedGhostSpectateSystem
             return;
         }
 
-        var hadComp = TryComp<GhostSpectateComponent>(ghost, out var comp);
-        if (!hadComp)
-        {
-            comp = AddComp<GhostSpectateComponent>(ghost);
-            if (TryComp<EyeComponent>(ghost, out var ghostEye))
-                SetPreviousEyeState(comp, ghostEye.DrawFov, ghostEye.DrawLight);
+        if (TryComp<FollowerComponent>(ghost, out var existingFollower))
+            _follower.StopFollowingEntity(ghost, existingFollower.Following);
 
-            if (TryComp<ContentEyeComponent>(ghost, out var ghostContentEye))
-                SetPreviousTargetZoom(comp, ghostContentEye.TargetZoom);
-        }
+        if (HasComp<GhostSpectateComponent>(ghost))
+            RemComp<GhostSpectateComponent>(ghost);
+
+        var comp = AddComp<GhostSpectateComponent>(ghost);
+        if (TryComp<EyeComponent>(ghost, out var ghostEye))
+            SetPreviousEyeState(comp, ghostEye.DrawFov, ghostEye.DrawLight);
+
+        if (TryComp<ContentEyeComponent>(ghost, out var ghostContentEye))
+            SetPreviousTargetZoom(comp, ghostContentEye.TargetZoom);
 
         _follower.StartFollowingEntity(ghost, target);
-        SetSpectateTarget(ghost, comp!, target);
+        SetSpectateTarget(ghost, comp, target);
         _eye.SetTarget(ghost, target);
 
         if (TryComp<EyeComponent>(target, out var targetEye))
@@ -113,14 +116,24 @@ public sealed class GhostSpectateSystem : SharedGhostSpectateSystem
         if (TryComp<ContentEyeComponent>(target, out var targetContentEye))
             _contentEye.SetZoom(ghost, targetContentEye.TargetZoom, true);
 
-        UpdateRelaySubscription(ghost, comp!, target);
+        UpdateRelaySubscription(ghost, comp, target);
         _eye.RefreshVisibilityMask(ghost);
     }
 
     public override void StopSpectating(EntityUid ghost)
     {
+        if (TryComp<FollowerComponent>(ghost, out var follower))
+            _follower.StopFollowingEntity(ghost, follower.Following);
+
         if (!HasComp<GhostSpectateComponent>(ghost))
+        {
+            if (TryComp<EyeComponent>(ghost, out var eye) && eye.Target != null)
+            {
+                _eye.SetTarget(ghost, null, eye);
+                _eye.RefreshVisibilityMask(ghost);
+            }
             return;
+        }
 
         RemComp<GhostSpectateComponent>(ghost);
     }

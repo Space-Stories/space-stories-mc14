@@ -34,11 +34,27 @@ public sealed partial class ZLevelsSystem
         SubscribeLocalEvent<ZLevelViewerComponent, MapUidChangedEvent>(OnViewerMapUidChanged);
     }
 
+    private EntityUid GetObservedEntity(EntityUid viewerUid)
+    {
+        if (TryComp<EyeComponent>(viewerUid, out var eye) &&
+            eye.Target is { } target &&
+            Exists(target) &&
+            !TerminatingOrDeleted(target))
+        {
+            return target;
+        }
+
+        return viewerUid;
+    }
+
     protected override void OnViewerMove(Entity<ZLevelViewerComponent> ent, ref MoveEvent args)
     {
         base.OnViewerMove(ent, ref args);
 
         if (TerminatingOrDeleted(ent) || !_transform.IsValid(args.NewPosition))
+            return;
+
+        if (GetObservedEntity(ent.Owner) != ent.Owner)
             return;
 
         var worldPosition = _transform.ToMapCoordinates(args.NewPosition).Position;
@@ -60,7 +76,9 @@ public sealed partial class ZLevelsSystem
         var query = EntityQueryEnumerator<ZLevelViewerComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var viewer, out var xform))
         {
-            if (xform.MapUid is not { } mapUid ||
+            var observed = GetObservedEntity(uid);
+            var observedMap = observed == uid ? xform.MapUid : Transform(observed).MapUid;
+            if (observedMap is not { } mapUid ||
                 !TryComp<ZMapComponent>(mapUid, out var zMap) ||
                 zMap.NetworkUid != ent.Owner)
                 continue;
@@ -78,7 +96,15 @@ public sealed partial class ZLevelsSystem
         var query = EntityQueryEnumerator<ZLevelViewerComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var viewer, out var xform))
         {
-            var worldPosition = _transform.GetWorldPosition(xform);
+            var observed = GetObservedEntity(uid);
+            var observedXform = observed == uid ? xform : Transform(observed);
+            if (observedXform.MapUid != viewer.LastObservedMap)
+            {
+                UpdateViewer((uid, viewer));
+                continue;
+            }
+
+            var worldPosition = _transform.GetWorldPosition(observedXform);
 
             foreach (var eye in viewer.Eyes)
             {
@@ -141,8 +167,10 @@ public sealed partial class ZLevelsSystem
         if (!TryComp<ActorComponent>(ent, out var actor))
             return;
 
-        var xform = Transform(ent);
+        var observed = GetObservedEntity(ent.Owner);
+        var xform = Transform(observed);
         var map = xform.MapUid;
+        ent.Comp.LastObservedMap = map;
 
         if (map is null)
             return;

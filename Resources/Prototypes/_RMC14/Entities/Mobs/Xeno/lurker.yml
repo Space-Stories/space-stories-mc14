@@ -240,5 +240,5 @@
     ventCrawlIcon: vampire
   - type: RMCActionOrder
     id: RMCXenoLurkerVampire
-  - type: XenoFishing
-    failChance: 0.9 # Slashing at the water has mixed results
+  # - type: XenoFishing # Stories-NoXenoFishing
+  #   failChance: 0.9 # Slashing at the water has mixed results

@@ -76,6 +76,31 @@ public abstract partial class SharedZLevelsSystem
     }
 
     /// <summary>
+
+    public bool IsTileShootableDown(EntityUid mapUid, Vector2 worldPos)
+    {
+        if (!TryFindGridAt(mapUid, worldPos, out var gridUid, out var grid))
+            return true;
+
+        var tileIndices = _map.WorldToTile(gridUid, grid, worldPos);
+        if (_map.TryGetTileRef(gridUid, grid, tileIndices, out var tileRef) && !tileRef.Tile.IsEmpty)
+        {
+            var tileDef = (ContentTileDefinition)_tileDef[tileRef.Tile.TypeId];
+            if (!tileDef.Transparent || tileDef.BlocksZDrop)
+                return false;
+        }
+
+        var anchored = _map.GetAnchoredEntitiesEnumerator(gridUid, grid, tileIndices);
+        while (anchored.MoveNext(out var uid))
+        {
+            if (_tag.HasTag(uid.Value, CatwalkTag))
+                return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
     /// Checks whether an opening (empty tile, transparent tile, or grid void) exists
     /// on the barrier floor of upperMapUid within maxRadius of worldPos.
     /// If found, returns true and the world position of the opening.
@@ -468,11 +493,14 @@ public abstract partial class SharedZLevelsSystem
 
         _ladderLookupEntities.Clear();
         var box = Box2.CenteredAround(originCoords.Position, new Vector2(maxDist * 2, maxDist * 2));
-        _lookup.GetEntitiesIntersecting(originCoords.MapId, box, _ladderLookupEntities, LookupFlags.Approximate | LookupFlags.Dynamic | LookupFlags.Static);
+        _lookup.GetEntitiesIntersecting(originCoords.MapId, box, _ladderLookupEntities, LookupFlags.Approximate | LookupFlags.Dynamic | LookupFlags.Static | LookupFlags.Sundries);
 
         foreach (var uid in _ladderLookupEntities)
         {
-            if (_zLadderQuery.HasComp(uid) || _rmcLadderQuery.HasComp(uid) || _zHighGroundQuery.HasComp(uid))
+            if (_zLadderQuery.HasComp(uid) ||
+                _rmcLadderQuery.HasComp(uid) ||
+                (_zHighGroundQuery.TryComp(uid, out var hg) &&
+                 (hg.Stick || hg.Corner || (hg.HeightCurve.Count >= 2 && MathF.Abs(hg.HeightCurve[^1] - hg.HeightCurve[0]) >= 0.1f))))
             {
                 var targetPos = _transform.GetWorldPosition(uid);
                 if (Vector2.Distance(originCoords.Position, targetPos) <= maxDist)

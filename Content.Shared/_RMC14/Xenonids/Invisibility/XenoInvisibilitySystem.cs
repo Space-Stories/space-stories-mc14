@@ -184,7 +184,7 @@ public sealed partial class XenoInvisibilitySystem : EntitySystem
                 if (_hive.FromSameHive(uid, contact))
                     continue;
 
-                if (!_marineQuery.HasComp(uid) && !_xenoQuery.HasComp(contact))
+                if (!_marineQuery.HasComp(contact) && !_xenoQuery.HasComp(contact))
                     continue;
 
                 collidingEnemy = true;

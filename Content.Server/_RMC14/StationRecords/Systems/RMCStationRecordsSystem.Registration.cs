@@ -1,6 +1,8 @@
 using System.Linq;
 using Content.Server.StationRecords;
 using Content.Server.StationRecords.Systems;
+using Content.Shared._RMC14.Survivor;
+using Content.Shared._Stories.Callsign;
 using Content.Shared.Access.Components;
 using Content.Shared.Forensics.Components;
 using Content.Shared.Humanoid;
@@ -170,7 +172,9 @@ public sealed partial class RMCStationRecordsSystem
         var profile = GetProfile(person, humanoid);
         if (linked)
         {
-            general.Name = profile.Name;
+            // Stories-Callsign-Start
+            general.Name = CallsignHelper.SplitNameAndCallsign(Name(person)).CleanName;
+            // Stories-Callsign-End
             general.Age = profile.Age;
             general.Species = profile.Species;
             general.Gender = profile.Gender;
@@ -203,7 +207,15 @@ public sealed partial class RMCStationRecordsSystem
             EnsureComp<StationRecordKeyStorageComponent>(id);
             _record.SetIdKey(id, key);
             if (string.IsNullOrWhiteSpace(Comp<IdCardComponent>(id).FullName))
-                _idCard.TryChangeFullName(id, profile.Name);
+            // Stories-Callsign-Start
+            {
+                var (cleanName, callsign) = CallsignHelper.SplitNameAndCallsign(profile.Name);
+                var idName = !string.IsNullOrEmpty(callsign) && !HasComp<RMCSurvivorComponent>(person)
+                    ? CallsignHelper.FormatIdCardName(cleanName, callsign)
+                    : cleanName;
+                _idCard.TryChangeFullName(id, idName);
+            }
+            // Stories-Callsign-End
         }
         if (created)
             RaiseLocalEvent(new AfterGeneralRecordCreatedEvent(key, general, profile));

@@ -16,6 +16,8 @@ using Content.Shared._RMC14.Weapons.Ranged.Overheat;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Acid;
 using Content.Shared._RMC14.Xenonids.Charge;
+using Content.Shared._RMC14.Weapons.Ranged;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Buckle;
@@ -96,6 +98,7 @@ public abstract partial class SharedWeaponMountSystem : EntitySystem
     [Dependency] private SharedToolSystem _tool = default!;
     [Dependency] private RMCSharedWeaponControllerSystem _weaponController = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!; // Stories-LadderNoBuild
 
     private const string AmmoExamineColor = "yellow";
     private const string FireRateExamineColor = "yellow";
@@ -539,6 +542,15 @@ public abstract partial class SharedWeaponMountSystem : EntitySystem
             _popup.PopupClient(msg, user, user, PopupType.SmallCaution);
             return false;
         }
+
+        // Stories-LadderNoBuild-Start
+        if (_zLevels.IsNearLadderOrStairs(_transform.ToMapCoordinates(coordinates), 2f))
+        {
+            var msg = Loc.GetString("rmc-sentry-need-open-area", ("sentry", ent));
+            _popup.PopupClient(msg, user, user, PopupType.SmallCaution);
+            return false;
+        }
+        // Stories-LadderNoBuild-End
 
         if (_placement.TryFindBlocker(coordinates, ent.Comp.PlacementRestrictions, out var blockingEntity, ent))
         {

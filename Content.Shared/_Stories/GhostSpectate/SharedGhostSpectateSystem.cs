@@ -42,7 +42,7 @@ public abstract class SharedGhostSpectateSystem : EntitySystem
 
         args.Verbs.Add(new AlternativeVerb
         {
-            Priority = 11,
+            Priority = 9,
             Text = Loc.GetString(isSpectatingTarget ? "st-verb-ghost-spectate-stop" : "st-verb-ghost-spectate"),
             Act = () =>
             {
