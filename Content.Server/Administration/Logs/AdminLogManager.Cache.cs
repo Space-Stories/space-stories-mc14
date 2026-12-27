@@ -26,6 +26,12 @@ public sealed partial class AdminLogManager
         "admin_logs_cache_log_count",
         "How many logs are in cache.");
 
+    // Stories-MemoryMetrics-Start
+    private static readonly Gauge CacheTotalLogCount = Metrics.CreateGauge(
+        "admin_logs_cache_total_log_count",
+        "Total number of admin logs cached across all rounds.");
+    // Stories-MemoryMetrics-End
+
     // TODO ADMIN LOGS cache previous {MaxRoundsCached} rounds on startup
     public void CacheNewRound()
     {
@@ -46,6 +52,8 @@ public sealed partial class AdminLogManager
 
         _roundsLogCache[_currentRoundId] = list;
         CacheRoundCount.Set(_roundsLogCache.Count);
+        // Stories-MemoryMetrics
+        UpdateTotalCacheCount();
     }
 
     private void CacheLog(AdminLog log)
@@ -62,6 +70,8 @@ public sealed partial class AdminLogManager
         var cache = _roundsLogCache[_currentRoundId];
         cache.Add(log);
         CacheLogCount.Set(cache.Count);
+        // Stories-MemoryMetrics
+        UpdateTotalCacheCount();
     }
 
     private void CacheLogs(IEnumerable<SharedAdminLog> logs)
@@ -69,7 +79,22 @@ public sealed partial class AdminLogManager
         var cache = _roundsLogCache[_currentRoundId];
         cache.AddRange(logs);
         CacheLogCount.Set(cache.Count);
+        // Stories-MemoryMetrics
+        UpdateTotalCacheCount();
     }
+
+    // Stories-MemoryMetrics-Start
+    private void UpdateTotalCacheCount()
+    {
+        var total = 0;
+        foreach (var list in _roundsLogCache.Values)
+        {
+            total += list.Count;
+        }
+
+        CacheTotalLogCount.Set(total);
+    }
+    // Stories-MemoryMetrics-End
 
     private bool TryGetCache(int roundId, [NotNullWhen(true)] out List<SharedAdminLog>? cache)
     {
