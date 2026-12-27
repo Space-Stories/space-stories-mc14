@@ -1,6 +1,6 @@
 ent-CMPelletShotgunBase = { ent-CMBulletBase }
     .desc = { ent-CMBulletBase.desc }
-ent-CMPelletShotgunBuckshot = картечь
+ent-CMPelletShotgunBuckshot = дробь
     .desc = { ent-CMPelletShotgunBase.desc }
 ent-CMPelletShotgunSlug = ружейная пуля
     .desc = { ent-CMPelletShotgunBase.desc }
@@ -10,7 +10,7 @@ ent-CMPelletShotgunBeanbag = резиновая пуля
     .desc = { ent-CMPelletShotgunBase.desc }
 ent-CMPelletShotgunFlechette = флешетта
     .desc = { ent-CMPelletShotgunBase.desc }
-ent-CMPelletShotgunIncendiaryBuckshot = зажигательная картечь
+ent-CMPelletShotgunIncendiaryBuckshot = зажигательная дробь
     .desc = { ent-CMPelletShotgunBuckshot.desc }
 ent-RMCPelletShotgunBreaching = лёгкий пробивной патрон
     .desc = { ent-CMPelletShotgunBase.desc }
