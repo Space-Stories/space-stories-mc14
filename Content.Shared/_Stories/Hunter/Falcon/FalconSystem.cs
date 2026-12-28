@@ -42,7 +42,6 @@ public sealed class FalconSystem : EntitySystem
         SubscribeLocalEvent<FalconDroneComponent, GetItemActionsEvent>(OnFalconDroneGetItemActions);
 
         SubscribeLocalEvent<FalconDroneComponent, FalconControlActionEvent>(OnFalconControl);
-        SubscribeLocalEvent<FalconDroneComponent, FalconRecallActionEvent>(OnFalconRecall);
 
         SubscribeLocalEvent<MobStateChangedEvent>(OnAnyMobStateChanged);
         SubscribeLocalEvent<GetFalconDroneByControllerEvent>(OnGetFalconDroneByController);
@@ -67,12 +66,7 @@ public sealed class FalconSystem : EntitySystem
         if (args.InHands)
             return;
 
-        _actions.AddAction(args.User, ref drone.Comp.RecallAction, drone.Comp.RecallActionId, drone.Owner);
-
-        if (args.SlotFlags != null && (args.SlotFlags.Value & SlotFlags.EARS) != 0)
-        {
-            _actions.AddAction(args.User, ref drone.Comp.ControlAction, drone.Comp.ControlActionId, drone.Owner);
-        }
+        _actions.AddAction(args.User, ref drone.Comp.ControlAction, drone.Comp.ControlActionId, drone.Owner);
     }
     private void OnFalconControl(Entity<FalconDroneComponent> drone, ref FalconControlActionEvent args)
     {
@@ -104,24 +98,6 @@ public sealed class FalconSystem : EntitySystem
         DeployFalconDrone(drone, user);
     }
 
-    private void OnFalconRecall(Entity<FalconDroneComponent> drone, ref FalconRecallActionEvent args)
-    {
-        if (args.Handled || !_rmcActions.TryUseAction(args))
-            return;
-
-        if (!_bracer.IsHunterWithBracer(args.Performer, out var bracer)
-            || !_bracer.IsAuthorized(args.Performer, bracer.Value.Comp))
-            return;
-
-        args.Handled = true;
-
-        if (drone.Comp.Controller == args.Performer)
-        {
-            ReturnDrone(drone);
-            _popup.PopupEntity(Loc.GetString("stories-falcon-drone-recalled"), args.Performer, args.Performer);
-        }
-    }
-
     private void DeployFalconDrone(Entity<FalconDroneComponent> drone, EntityUid user)
     {
         EntityUid? previousEyeTarget = user;
@@ -147,9 +123,8 @@ public sealed class FalconSystem : EntitySystem
         if (eye != null && TryComp<ActorComponent>(user, out var actor) && actor.PlayerSession != null)
             _eye.SetTarget(user, deployed, eye);
 
-        // Add Control and Recall actions to the user so they persist after deployment
+        // Add Control action to the user so it persists after deployment
         _actions.AddAction(user, ref drone.Comp.ControlAction, drone.Comp.ControlActionId, drone.Owner);
-        _actions.AddAction(user, ref drone.Comp.RecallAction, drone.Comp.RecallActionId, drone.Owner);
 
         _popup.PopupEntity(Loc.GetString("stories-falcon-drone-deployed"), user, user);
     }
@@ -191,7 +166,7 @@ public sealed class FalconSystem : EntitySystem
                 _eye.SetTarget(user, drone.Comp.PreviousEyeTarget.Value, eye);
         }
 
-        // Remove movement relay from the user — the OnRelayShutdown handler will clean up the target on the drone
+        // Remove movement relay from the user
         if (TryComp<RelayInputMoverComponent>(user, out _))
             RemComp<RelayInputMoverComponent>(user);
 
@@ -200,11 +175,9 @@ public sealed class FalconSystem : EntitySystem
         if (TryComp<InteractionRelayComponent>(user, out _))
             RemComp<InteractionRelayComponent>(user);
 
-        // Remove Control and Recall actions from the user
+        // Remove Control action from the user
         if (drone.Comp.ControlAction.HasValue)
             _actions.RemoveAction((user, null), (drone.Comp.ControlAction.Value, null));
-        if (drone.Comp.RecallAction.HasValue)
-            _actions.RemoveAction((user, null), (drone.Comp.RecallAction.Value, null));
 
         // Return the drone to its original slot (with fallbacks)
         ReturnToSlot(drone);
@@ -323,11 +296,9 @@ public sealed class FalconSystem : EntitySystem
             if (TryComp<InteractionRelayComponent>(controller, out _))
                 RemComp<InteractionRelayComponent>(controller);
 
-            // Remove Control and Recall actions from the controller
+            // Remove Control action from the controller
             if (drone.Comp.ControlAction.HasValue)
                 _actions.RemoveAction((controller, null), (drone.Comp.ControlAction.Value, null));
-            if (drone.Comp.RecallAction.HasValue)
-                _actions.RemoveAction((controller, null), (drone.Comp.RecallAction.Value, null));
         }
 
         drone.Comp.Controller = EntityUid.Invalid;

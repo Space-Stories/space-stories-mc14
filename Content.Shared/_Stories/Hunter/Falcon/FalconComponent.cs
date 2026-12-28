@@ -22,9 +22,6 @@ public sealed partial class FalconDroneComponent : Component
     [DataField]
     public EntProtoId ControlActionId = "STActionControlFalconDrone";
 
-    [DataField]
-    public EntProtoId RecallActionId = "STActionRecallFalconDrone";
-
     [DataField, AutoNetworkedField]
     public EntityUid Controller;
 
@@ -36,9 +33,6 @@ public sealed partial class FalconDroneComponent : Component
 
     [ViewVariables]
     public EntityUid? ControlAction;
-
-    [ViewVariables]
-    public EntityUid? RecallAction;
 }
 
 [RegisterComponent]
@@ -47,5 +41,3 @@ public sealed partial class FalconSourceBracerComponent : Component
     [DataField]
     public EntityUid? Controller;
 }
-
-

@@ -195,21 +195,6 @@
 
 - type: entity
   parent: STActionHunterBase
-  id: STActionRecallFalconDrone
-  name: Recall falcon drone
-  description: Recall your deployed falcon drone.
-  components:
-  - type: Action
-    itemIconStyle: NoItem
-    icon:
-      sprite: _Stories/Actions/hunter_actions.rsi
-      state: falcon_drone
-    useDelay: 0.5
-  - type: InstantAction
-    event: !type:FalconRecallActionEvent
-
-- type: entity
-  parent: STActionHunterBase
   id: STActionToggleDualPlasmaCaster
   name: Deploy Dual Plasma Cannons
   description: Deploy or retract your dual plasma cannons. If they are dropped, they will retract back into your pack.
@@ -237,3 +222,17 @@
     useDelay: 0.5
   - type: InstantAction
     event: !type:TogglePowerArmorApBoostEvent
+
+- type: entity
+  id: STActionGhostJoinHunter
+  name: Join the Hunt
+  description: Join the hunt as a Yautja hunter.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon:
+      sprite: _Stories/Actions/hunter_actions.rsi
+      state: join_pred
+    useDelay: 0.5
+  - type: InstantAction
+    event: !type:HunterGhostJoinActionEvent
