@@ -11,15 +11,15 @@
   ranks:
     RMCRankWeYaBodyguardPPC:
     - !type:RoleTimeRequirement
-      role: RMCJobWeYaExecutiveBodyguard
+      role: CMSurvivorSecurity
       time: 630000 # 175 hours
     RMCRankWeYaBodyguardPPS:
     - !type:RoleTimeRequirement
-      role: RMCJobWeYaExecutiveBodyguard
+      role: CMSurvivorSecurity
       time: 252000 # 70 hours
     RMCRankWeYaBodyguardPPO:
     - !type:RoleTimeRequirement
-      role: RMCJobWeYaExecutiveBodyguard
+      role: CMSurvivorSecurity
       time: 36000 # 10 hours
     RMCRankWeYaBodyguardTPPO: []
   special:

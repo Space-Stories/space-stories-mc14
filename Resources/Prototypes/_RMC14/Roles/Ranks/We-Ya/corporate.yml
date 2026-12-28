@@ -135,7 +135,7 @@
   name: Директор Полётов
   prefix: Дир. Пол.
   paygrade: WYPO4
-  JobIcon: RMCJobIconColonyAdministrator
+  jobIcon: RMCJobIconColonyAdministrator
 
 
 
@@ -244,31 +244,35 @@
   name: Рекрут Корпоративной Безопасности
   prefix: Рекрут
   paygrade: WYSO1
+  jobIcon: RMCJobIconPMCGoonStandard
 
 - type: rank
   id: RMCRankWeYaGoonOfficer
   name: Офицер Корпоративной Безопасности
   prefix: Офиц. СБ.
   paygrade: WYSO2
+  jobIcon: RMCJobIconPMCGoonStandard
 
 - type: rank
   id: RMCRankWeYaGoonSeniorOfficer
   name: Старший Офицер Корпоративной Безопасности
   prefix: Ст. Офиц. СБ.
   paygrade: WYSO3
+  jobIcon: RMCJobIconPMCGoonStandard
 
 - type: rank
   id: RMCRankWeYaGoonSpecialist
   name: Специалист Корпоративной Безопасности
   prefix: Спец. СБ.
   paygrade: WYSO4
+  jobIcon: RMCJobIconPMCGoonStandard
 
 - type: rank
   id: RMCRankWeYaGoonCommander
   name: Командир Отряда
   prefix: Командир СБ.
   paygrade: WYSO5
-  JobIcon: RMCJobIconPMCGoonLead
+  jobIcon: RMCJobIconPMCGoonLead
 
 - type: rank
   id: RMCRankWeYaGoonSynthetic
