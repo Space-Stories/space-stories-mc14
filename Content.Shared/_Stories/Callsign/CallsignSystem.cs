@@ -1,9 +1,14 @@
+using Content.Shared._RMC14.Examine;
+using Content.Shared._RMC14.IdentityManagement;
 using Content.Shared.Examine;
+using Content.Shared.Whitelist;
 
 namespace Content.Shared._Stories.Callsign;
 
 public sealed class CallsignSystem : EntitySystem
 {
+    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+
     public override void Initialize()
     {
         SubscribeLocalEvent<CallsignComponent, ExaminedEvent>(OnExamined);
@@ -22,6 +27,15 @@ public sealed class CallsignSystem : EntitySystem
     {
         if (string.IsNullOrWhiteSpace(ent.Comp.Callsign))
             return;
+
+        if (HasComp<BlockIdExamineComponent>(args.Examiner))
+            return;
+
+        if (TryComp<FixedIdentityComponent>(ent, out var fixedIdentity) &&
+            _whitelist.IsWhitelistPass(fixedIdentity.Whitelist, args.Examiner))
+        {
+            return;
+        }
 
         if (ent.Comp.IsColonist)
         {

@@ -94,6 +94,13 @@ public sealed partial class XenoTailSeizeSystem : EntitySystem
             : -(dis - hook.Comp.TargetStopDistance);
         _obstacleSlamming.MakeImmune(hit);
         _size.KnockBack(hit, mapCoords, knockBackDistance, knockBackDistance, 10, true);
+        // Stories-HookZLevelFix-Start
+        if (!HasComp<ThrownItemComponent>(hit))
+        {
+            RemCompDeferred<XenoHookedComponent>(hit);
+            return;
+        }
+        // Stories-HookZLevelFix-End
         EnsureComp<VictimTailSeizedComponent>(hit);
     }
 

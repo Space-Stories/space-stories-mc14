@@ -33,6 +33,7 @@ using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.NameModifier.EntitySystems;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
@@ -119,6 +120,7 @@ public sealed partial class RMCGhostTargetSystem : EntitySystem
             OnTrackedDamageChanged,
             after: [typeof(MobThresholdSystem)]);
         SubscribeLocalEvent<RMCGhostTargetTrackedComponent, EntityTerminatingEvent>(OnTrackedTerminating);
+        SubscribeLocalEvent<RMCGhostTargetTrackedComponent, NameModifiersRefreshedEvent>(OnNameModifiersRefreshed); // Stories-GhostWarpNameFix
 
         SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<PlayerDetachedEvent>(OnPlayerDetached);
@@ -468,6 +470,13 @@ public sealed partial class RMCGhostTargetSystem : EntitySystem
     {
         RefreshEntry(args.Following);
     }
+
+    // Stories-GhostWarpNameFix-Start
+    private void OnNameModifiersRefreshed(Entity<RMCGhostTargetTrackedComponent> ent, ref NameModifiersRefreshedEvent args)
+    {
+        RefreshTarget(ent.Owner);
+    }
+    // Stories-GhostWarpNameFix-End
 
     private void OnGhostVisibilityChanged(Entity<GhostComponent> ent, ref GhostCanInteractChangedEvent args)
     {

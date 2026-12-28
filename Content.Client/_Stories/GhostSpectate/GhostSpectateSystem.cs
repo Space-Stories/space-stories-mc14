@@ -96,6 +96,9 @@ public sealed class GhostSpectateSystem : SharedGhostSpectateSystem
         _currentViewed = newViewed;
         _uiManager.GetUIController<StorageUIController>().CloseAllReadOnlyStorage();
 
+        var ev = new ViewedEntityChangedEvent(oldViewed, newViewed);
+        RaiseLocalEvent(ref ev);
+
         if (wasSpectating && !isSpectating)
         {
             _lightManager.Enabled = true;
@@ -120,9 +123,6 @@ public sealed class GhostSpectateSystem : SharedGhostSpectateSystem
             _savedHalfBright = false;
             _savedThreeQuartersBright = false;
         }
-
-        var ev = new ViewedEntityChangedEvent(oldViewed, newViewed);
-        RaiseLocalEvent(ref ev);
     }
 
     public override void FrameUpdate(float frameTime)

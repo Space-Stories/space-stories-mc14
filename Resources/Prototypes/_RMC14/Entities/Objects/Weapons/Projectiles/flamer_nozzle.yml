@@ -20,6 +20,8 @@
     soundHit:
       path: /Audio/Weapons/Guns/Hits/bullet_hit.ogg
   - type: IgnoreArc
+  - type: ProjectileCoverInteraction # Stories-FlamerNozzleBarricade
+    ignoreCover: true
   - type: RMCProjectileAccuracy
     accuracy: 100
   - type: Fixtures

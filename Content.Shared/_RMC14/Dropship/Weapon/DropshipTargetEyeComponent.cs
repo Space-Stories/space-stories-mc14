@@ -2,7 +2,7 @@
 
 namespace Content.Shared._RMC14.Dropship.Weapon;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)] // Stories-DropshipCameraRefresh
 [Access(typeof(SharedDropshipWeaponSystem))]
 public sealed partial class DropshipTargetEyeComponent : Component
 {

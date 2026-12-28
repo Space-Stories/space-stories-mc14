@@ -40,11 +40,6 @@ public sealed partial class JoinXenoFromLobbySystem : EntitySystem
                 continue;
             }
 
-            // Stories-LarvaQueue-Start
-            if (hive.BurrowedLarva <= 0)
-                return;
-            // Stories-LarvaQueue-End
-
             _gameTicker.JoinAsObserver(args.SenderSession);
             _larvaQueue.AddToLarvaQueueBack((comp.Hive, hive), args.SenderSession.UserId);
             break;

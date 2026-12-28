@@ -6,6 +6,7 @@ using Content.Shared.Follower.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Systems;
 using Robust.Server.GameObjects;
 using Robust.Server.GameStates;
@@ -26,9 +27,16 @@ public sealed class GhostSpectateSystem : SharedGhostSpectateSystem
         base.Initialize();
 
         SubscribeLocalEvent<GhostSpectateComponent, ExpandPvsEvent>(OnExpandPvs);
+        SubscribeLocalEvent<GhostSpectateComponent, MoveInputEvent>(OnMoveInput);
         SubscribeLocalEvent<GhostSpectateComponent, StoppedFollowingEntityEvent>(OnStoppedFollowing);
         SubscribeLocalEvent<GhostSpectateComponent, PlayerDetachedEvent>(OnPlayerDetached);
         SubscribeLocalEvent<GhostSpectateComponent, ComponentShutdown>(OnSpectateShutdown);
+    }
+
+    private void OnMoveInput(Entity<GhostSpectateComponent> ent, ref MoveInputEvent args)
+    {
+        if (args.HasDirectionalMovement)
+            StopSpectating(ent.Owner);
     }
 
     private void OnExpandPvs(Entity<GhostSpectateComponent> ent, ref ExpandPvsEvent args)
@@ -103,6 +111,12 @@ public sealed class GhostSpectateSystem : SharedGhostSpectateSystem
             SetPreviousTargetZoom(comp, ghostContentEye.TargetZoom);
 
         _follower.StartFollowingEntity(ghost, target);
+        if (!TryComp<FollowerComponent>(ghost, out var newFollower) || newFollower.Following != target)
+        {
+            StopSpectating(ghost);
+            return;
+        }
+
         SetSpectateTarget(ghost, comp, target);
         _eye.SetTarget(ghost, target);
 
@@ -163,7 +177,11 @@ public sealed class GhostSpectateSystem : SharedGhostSpectateSystem
         var query = EntityQueryEnumerator<GhostSpectateComponent, EyeComponent>();
         while (query.MoveNext(out var uid, out var comp, out var eye))
         {
-            if (comp.Target is not { } target || !Exists(target) || TerminatingOrDeleted(target))
+            if (comp.Target is not { } target ||
+                !Exists(target) ||
+                TerminatingOrDeleted(target) ||
+                !TryComp<FollowerComponent>(uid, out var follower) ||
+                follower.Following != target)
             {
                 StopSpectating(uid);
                 continue;

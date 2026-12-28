@@ -208,6 +208,10 @@ public abstract partial class SharedZLevelsSystem
         }
     }
 
+    protected virtual void OnViewerLookUpChanged(Entity<ZLevelViewerComponent> ent)
+    {
+    }
+
     [PublicAPI]
     public void ToggleLookUp(Entity<ZLevelViewerComponent?> entity)
     {
@@ -222,6 +226,7 @@ public abstract partial class SharedZLevelsSystem
                 DirtyField(entity, entity.Comp, nameof(ZLevelViewerComponent.LookUp));
                 if (entity.Comp.ActionEntity != null)
                     _actions.SetToggled(entity.Comp.ActionEntity, false);
+                OnViewerLookUpChanged((entity.Owner, entity.Comp));
             }
             UpdateLookUpAlert((entity.Owner, entity.Comp));
             return;
@@ -231,6 +236,7 @@ public abstract partial class SharedZLevelsSystem
         DirtyField(entity, entity.Comp, nameof(ZLevelViewerComponent.LookUp));
         if (entity.Comp.ActionEntity != null)
             _actions.SetToggled(entity.Comp.ActionEntity, entity.Comp.LookUp);
+        OnViewerLookUpChanged((entity.Owner, entity.Comp));
         UpdateLookUpAlert((entity.Owner, entity.Comp));
     }
 
@@ -283,6 +289,7 @@ public abstract partial class SharedZLevelsSystem
             DirtyField(entity, entity.Comp, nameof(ZLevelViewerComponent.LookUp));
             if (entity.Comp.ActionEntity != null)
                 _actions.SetToggled(entity.Comp.ActionEntity, false);
+            OnViewerLookUpChanged(entity);
         }
 
         short severity = (short)(canLookUp ? 1 : 0);

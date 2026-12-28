@@ -72,6 +72,7 @@ public abstract class SharedGhostSpectateSystem : EntitySystem
         target = default;
         if (viewer == null ||
             !TryComp<GhostSpectateComponent>(viewer.Value, out var comp) ||
+            comp.LifeStage > ComponentLifeStage.Running ||
             comp.Target is not { } spectated ||
             !Exists(spectated) ||
             TerminatingOrDeleted(spectated))
