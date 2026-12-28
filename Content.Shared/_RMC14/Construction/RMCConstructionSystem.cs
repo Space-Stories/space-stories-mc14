@@ -89,6 +89,11 @@ public sealed partial class RMCConstructionSystem : EntitySystem
         var query = EntityQueryEnumerator<RMCReplaceOnHijackLandComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
+            // Stories-HijackReplaceFix-Start
+            if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
+                continue;
+            // Stories-HijackReplaceFix-End
+
             if (!TryComp(uid, out TransformComponent? xform) || xform.MapUid != ev.Map)
                 continue;
 

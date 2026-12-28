@@ -14,10 +14,10 @@ namespace Content.Server._Stories.ZLevels.Core;
 
 public sealed partial class ZLevelsSystem
 {
-    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
-    [Dependency] private ViewSubscriberSystem _viewSubscriber = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ViewSubscriberSystem _viewSubscriber = default!;
 
     private readonly EntProtoId _zEyeProto = "STZLevelEye";
 
@@ -122,6 +122,11 @@ public sealed partial class ZLevelsSystem
         UpdateLookUpAlert(ent);
     }
 
+    protected override void OnViewerLookUpChanged(Entity<ZLevelViewerComponent> ent)
+    {
+        UpdateViewer(ent);
+    }
+
     private void OnCompRemove(Entity<ZLevelViewerComponent> ent, ref ComponentRemove args)
     {
         _alerts.ClearAlert(ent, LookUpAlert);
@@ -129,8 +134,12 @@ public sealed partial class ZLevelsSystem
             _actions.RemoveAction(ent.Comp.ActionEntity);
         _meta.RemoveFlag(ent, MetaDataFlags.ExtraTransformEvents);
 
+        TryComp<ActorComponent>(ent, out var actor);
         foreach (var eye in ent.Comp.Eyes)
         {
+            if (actor != null && !TerminatingOrDeleted(eye))
+                _viewSubscriber.RemoveViewSubscriber(eye, actor.PlayerSession);
+
             QueueDel(eye);
         }
     }
@@ -157,14 +166,18 @@ public sealed partial class ZLevelsSystem
     private void UpdateViewer(Entity<ZLevelViewerComponent> ent)
     {
         var eyes = ent.Comp.Eyes;
+        TryComp<ActorComponent>(ent, out var actor);
         foreach (var eye in ent.Comp.Eyes)
         {
+            if (actor != null && !TerminatingOrDeleted(eye))
+                _viewSubscriber.RemoveViewSubscriber(eye, actor.PlayerSession);
+
             if (!TerminatingOrDeleted(eye))
                 QueueDel(eye);
         }
         eyes.Clear();
 
-        if (!TryComp<ActorComponent>(ent, out var actor))
+        if (actor == null)
             return;
 
         var observed = GetObservedEntity(ent.Owner);
@@ -189,8 +202,8 @@ public sealed partial class ZLevelsSystem
             eyes.Add(newEye);
         }
 
-        // We constantly load the upper z-levels for the client so that you can quickly look up and climb stairs without PVS lag.
-        for (var i = 1; i <= MaxZLevelsAboveRendering; i++)
+        var maxAbove = ent.Comp.LookUp ? MaxZLevelsAboveRendering : Math.Min(1, MaxZLevelsAboveRendering);
+        for (var i = 1; i <= maxAbove; i++)
         {
             if (!TryMapOffset(map.Value, i, out var mapUidAbove))
                 break;

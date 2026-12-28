@@ -223,7 +223,8 @@ public sealed partial class RMCSizeStunSystem : EntitySystem
             if (absPower <= 0.05f)
                 return;
 
-            _boundsPushback.TrackExplosionThrow(target, targetXform, originMap.Position);
+            if (knockBackPower > 0f)
+                _boundsPushback.TrackExplosionThrow(target, targetXform, originMap.Position);
             var direction = rayDir * absPower;
             // Stories-ExplosionKnockbackFix-End
 

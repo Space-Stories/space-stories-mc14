@@ -360,8 +360,14 @@ public sealed partial class XenoNestSystem : EntitySystem
             _ => Vector2.Zero,
         };
 
-        var nest = SpawnAttachedTo(ent.Comp.Nest, nestCoordinates, rotation: direction.Value.ToAngle());
-        _transform.SetCoordinates(nest, nestCoordinates.Offset(offset));
+        // Stories-NestWallRotationFix-Start
+        var wallRot = Transform(ent.Owner).LocalRotation;
+        var localOffset = (-wallRot).RotateVec(offset);
+        var localRotation = direction.Value.ToAngle() - wallRot;
+
+        var nest = SpawnAttachedTo(ent.Comp.Nest, nestCoordinates, rotation: localRotation);
+        _transform.SetCoordinates(nest, nestCoordinates.Offset(localOffset));
+        // Stories-NestWallRotationFix-End
 
         _hive.SetSameHive(args.User, nest);
 

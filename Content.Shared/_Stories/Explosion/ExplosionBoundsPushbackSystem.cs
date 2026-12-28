@@ -27,6 +27,7 @@ public sealed class ExplosionBoundsPushbackSystem : VirtualController
 
     private EntityQuery<FixturesComponent> _fixturesQuery;
     private EntityQuery<MapGridComponent> _gridQuery;
+    private EntityQuery<PhysicsComponent> _physicsQuery;
 
     private readonly List<EntityUid> _finished = new();
 
@@ -38,8 +39,10 @@ public sealed class ExplosionBoundsPushbackSystem : VirtualController
 
         _fixturesQuery = GetEntityQuery<FixturesComponent>();
         _gridQuery = GetEntityQuery<MapGridComponent>();
+        _physicsQuery = GetEntityQuery<PhysicsComponent>();
 
         SubscribeLocalEvent<ExplosionBoundsPushbackComponent, PreventCollideEvent>(OnPreventCollide);
+        SubscribeLocalEvent<ExplosionBoundsPushbackComponent, StopThrowEvent>(OnStopThrow);
         SubscribeLocalEvent<ExplosionBoundsPushbackComponent, UpdateCanMoveEvent>(OnUpdateCanMove);
         SubscribeLocalEvent<ExplosionBoundsPushbackComponent, TileFrictionEvent>(OnTileFriction);
     }
@@ -129,6 +132,9 @@ public sealed class ExplosionBoundsPushbackSystem : VirtualController
         var anchored = _map.GetAnchoredEntitiesEnumerator(gridUid, grid, indices);
         while (anchored.MoveNext(out var ent))
         {
+            if (!_physicsQuery.TryComp(ent, out var entPhysics) || !entPhysics.CanCollide)
+                continue;
+
             if (!_fixturesQuery.TryComp(ent, out var fixtures))
                 continue;
 
@@ -146,6 +152,12 @@ public sealed class ExplosionBoundsPushbackSystem : VirtualController
     {
         if (ent.Comp.PushingBack && args.OurFixture.Hard && args.OtherFixture.Hard)
             args.Cancelled = true;
+    }
+
+    private void OnStopThrow(Entity<ExplosionBoundsPushbackComponent> ent, ref StopThrowEvent args)
+    {
+        if (!ent.Comp.PushingBack && !IsOutOfBounds(Transform(ent)))
+            RemCompDeferred<ExplosionBoundsPushbackComponent>(ent);
     }
 
     private void OnUpdateCanMove(Entity<ExplosionBoundsPushbackComponent> ent, ref UpdateCanMoveEvent args)

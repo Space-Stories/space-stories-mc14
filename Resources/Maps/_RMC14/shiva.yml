@@ -144,30 +144,7 @@ entities:
     - type: Roof
       data: {}
     - type: RMCWeatherCycle
-      weatherEvents:
-      - weatherType: STWeatherSnow
-        screenOverlay: None
-        name: Snow
-        lightningSound: !type:SoundCollectionSpecifier
-          collection: RMCThunder
-        lightningEffects:
-        - RMCColorSequenceLightningSharpPeak
-        - RMCColorSequenceLightningFlicker
-        duration: 600
-        displayName: rmc-weather-name-snow
-        cleansDecals: False
-      - weatherType: STWeatherSnowstorm
-        screenOverlay: High
-        name: Snowstorm
-        lightningSound: !type:SoundCollectionSpecifier
-          collection: RMCThunder
-        lightningEffects:
-        - RMCColorSequenceLightningSharpPeak
-        - RMCColorSequenceLightningFlicker
-        fireSmotheringStrength: 1
-        duration: 360
-        displayName: rmc-weather-name-snowstorm
-        cleansDecals: False
+      weatherEvents: []
       minTimeBetweenEvents: 1200
       minTimeBetweenChecks: 0
       minCheckVariance: 0

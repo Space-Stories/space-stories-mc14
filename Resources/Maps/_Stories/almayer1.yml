@@ -282,9 +282,9 @@ tilemap:
   176: RMCFloorKutjevoGrey4_2
   178: RMCFloorKutjevoGrey4_3
   126: RMCFloorMono
-  168: RMCFloorPlateNoBuild
+  168: CMFloorPlate
   166: RMCFloorPlatingCorsat
-  119: RMCFloorPlatingNoBuild
+  119: CMFloorPlating
   99: RMCFloorPlatingNorthEast
   112: RMCFloorResearchContainmentCornerVar1ContainmentCornerVariant2
   202: RMCFloorResearchContainmentCornerVar1East
@@ -302,8 +302,8 @@ tilemap:
   131: RMCFloorSupplyPadDelta
   129: RMCFloorSupplyPadEcho
   137: RMCFloorTComms
-  169: RMCFloorUnderplatingNoBuild
-  100: RMCFloorUnderplatingNoWeeds
+  169: CMFloorSteel
+  100: CMFloorPlating
   135: RMCWoodInside
 entities:
 - proto: ""

@@ -124,7 +124,8 @@ namespace Content.Server.Ghost
         private void OnGhostVis(Entity<GhostComponent> ent, ref GetVisMaskEvent args)
         {
             // Stories-GhostSpectate-Start
-            if (HasComp<GhostSpectateComponent>(ent))
+            if (TryComp<GhostSpectateComponent>(ent, out var spectate) &&
+                spectate.LifeStage <= ComponentLifeStage.Running)
                 return;
             // Stories-GhostSpectate-End
 
