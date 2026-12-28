@@ -248,30 +248,30 @@
 - type: rank
   id: RMCRankWeYaGoonOfficer
   name: Офицер Корпоративной Безопасности
-  prefix: Офицер
+  prefix: Офиц. СБ.
   paygrade: WYSO2
 
 - type: rank
   id: RMCRankWeYaGoonSeniorOfficer
   name: Старший Офицер Корпоративной Безопасности
-  prefix: Ст. Офиц.
+  prefix: Ст. Офиц. СБ.
   paygrade: WYSO3
 
 - type: rank
   id: RMCRankWeYaGoonSpecialist
   name: Специалист Корпоративной Безопасности
-  prefix: Спец.
+  prefix: Спец. СБ.
   paygrade: WYSO4
 
 - type: rank
   id: RMCRankWeYaGoonCommander
   name: Командир Отряда
-  prefix: Командир
+  prefix: Командир СБ.
   paygrade: WYSO5
   JobIcon: RMCJobIconPMCGoonLead
 
--type: rank
+- type: rank
   id: RMCRankWeYaGoonSynthetic
   name: Синтетик Корпоративной Безопасности
-  prefix: Синт.
+  prefix: Синт. СБ.
   paygrade: WYSO-SYNTH
