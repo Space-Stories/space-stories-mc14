@@ -58,12 +58,13 @@
 - type: rank
   id: RMCRankICBAgent
   name: Агент Межзвездного Бюро Торговли
-  prefix: Агент 
+  prefix: МБТ
 
 - type: rank
   id: RMCRankICBSeniorAgent
   name: Старший Агент Межзвездного Бюро Торговли
   prefix: Ст. Агент
+  paygrade: МБТ
 
 - type: rank
   id: RMCRankICBCorporateLiaison

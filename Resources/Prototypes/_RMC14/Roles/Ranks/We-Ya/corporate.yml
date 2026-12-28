@@ -81,7 +81,7 @@
   name: Младший Юридический Исполнительный
   prefix: Юр. Мл. Исп.
   paygrade: WYC2
-  jobIcon: CMJobIconExecJunior
+  jobIcon: RMCJobIconExecJunior
 
 - type: rank
   id: RMCRankWeYaLegalExecutive
@@ -95,7 +95,7 @@
   name: Юридический Старший Исполнительный
   prefix: Ст. Юр. Исп.
   paygrade: WYC4
-  jobIcon: CMJobIconExecSenior
+  jobIcon: RMCJobIconExecSenior
 
 - type: rank
   id: RMCRankWeYaLegalSpecialist
@@ -163,7 +163,7 @@
   name: Телохранитель-синтетик
   prefix: Синт.ТХ.
   paygrade: WY-SEC-SYNTH
-  jobIcon: RMCJobIconExecutiveBodyguardDPO
+  jobIcon: RMCJobIconWeYaGoonSynthetic
 
 # Trijent corp.
 - type: rank
@@ -178,7 +178,7 @@
   name: Специалист
   prefix: Cпц.
   paygrade: TRJC3
-  jobIcon: CMJobIconExecSpec
+  jobIcon: CMJobIconLiaison
 
 - type: rank
   id: RMCRankTrijentSeniorSpecialist
