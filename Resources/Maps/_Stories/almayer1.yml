@@ -284,7 +284,7 @@ tilemap:
   126: RMCFloorMono
   168: CMFloorPlate
   166: RMCFloorPlatingCorsat
-  119: CMFloorPlating
+  119: RMCFloorPlatingNorthEast
   99: RMCFloorPlatingNorthEast
   112: RMCFloorResearchContainmentCornerVar1ContainmentCornerVariant2
   202: RMCFloorResearchContainmentCornerVar1East
@@ -303,7 +303,7 @@ tilemap:
   129: RMCFloorSupplyPadEcho
   137: RMCFloorTComms
   169: CMFloorSteel
-  100: CMFloorPlating
+  100: RMCFloorPlatingNorthEast
   135: RMCWoodInside
 entities:
 - proto: ""
