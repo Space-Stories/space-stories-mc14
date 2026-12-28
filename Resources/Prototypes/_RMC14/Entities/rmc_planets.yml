@@ -282,6 +282,7 @@
   id: RMCPlanetShiva
   name: Снежный Шар Шивы # Stories-Translate
   components:
+  - type: SnowfallPlanet # Stories-Snowfall
   - type: RMCPlanetMapPrototype
     map: /Maps/_RMC14/shiva.yml
     camouflage: Snow
