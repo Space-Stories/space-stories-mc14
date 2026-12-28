@@ -1,4 +1,4 @@
-﻿# Components
+# Components
 - type: entity
   abstract: true
   parent: CMMREComponentBase
@@ -381,24 +381,24 @@
 - type: flavor
   id: BonelessPorkRibs
   flavorType: Complex
-  description: like boneless pork ribs
+  description: как свиные рёбрышки без костей
 
 - type: flavor
   id: GrilledChicken
   flavorType: Complex
-  description: like grilled chicken
+  description: как жареная курочка
 
 - type: flavor
   id: PizzaSquare
   flavorType: Complex
-  description: like pizza
+  description: как пицца
 
 - type: flavor
   id: SpaghettiChunks
   flavorType: Complex
-  description: like spaghetti
+  description: как спагетти
 
 - type: flavor
   id: ChickenTender
   flavorType: Complex
-  description: like chicken
+  description: как курочка

@@ -1,4 +1,4 @@
-﻿# Components
+# Components
 - type: entity
   abstract: true
   parent: CMMREComponentBase
@@ -163,19 +163,19 @@
 - type: flavor
   id: Cracker
   flavorType: Complex
-  description: like crackers
+  description: как крекеры
 
 - type: flavor
   id: RiceOnigiri
   flavorType: Complex
-  description: like rice
+  description: как рис
 
 - type: flavor
   id: Potato
   flavorType: Complex
-  description: like potatoes
+  description: как картошка
 
 - type: flavor
   id: Risotto
   flavorType: Complex
-  description: like risotto
+  description: как ризотто

@@ -1,4 +1,4 @@
-﻿# Components
+# Components
 - type: entity
   abstract: true
   parent: CMMREComponentBase
@@ -291,39 +291,39 @@
 - type: flavor
   id: SpicedApples
   flavorType: Complex
-  description: like spiced apples
+  description: как пряные яблоки
 
 - type: flavor
   id: ChocolateBrownie
   flavorType: Complex
-  description: like chocolate brownies
+  description: как шоколадные брауни
 
 - type: flavor
   id: SugarCookie
   flavorType: Complex
-  description: like sugar cookie
+  description: как сахарные печеньки
 
 - type: flavor
   id: CocoBar
   flavorType: Complex
-  description: like chocolate
+  description: как шоколад
 
 - type: flavor
   id: Flan
   flavorType: Complex
-  description: like flan
+  description: как флан
 
 - type: flavor
   id: HoneyFlan
   flavorType: Complex
-  description: like honey flan
+  description: как медовый флан
 
 - type: flavor
   id: StrawberryCake
   flavorType: Complex
-  description: like strawberries and vanilla cake
+  description: как клубника и ванильный торт
 
 - type: flavor
   id: WhiteChocolate
   flavorType: Complex
-  description: like white chocolate
+  description: как белый шоколад
