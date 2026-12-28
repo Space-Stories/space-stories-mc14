@@ -11,7 +11,7 @@ rmc-prevent-pull-alive = Нельзя тянуть { $target }, пока { SUBJE
     [male] жив
     [female] жива
     [epicene] живы
-   *[other] живо
+    *[other] живо
 }!
 rmc-xeno-pull-cant-override = Вы не можете так скоро отбирать эту добычу у другой сестры, если вы не Лидер улья или Королева.
 

@@ -1,4 +1,4 @@
-ent-RMCCartridge458SOCOM = горсть пуль .458 SOCOM
+ent-RMCCartridge458SOCOM = горсть патронов .458 SOCOM
     .desc = { ent-CMShellShotgunBase.desc }
 ent-RMCCartridge4570 = горсть патронов .45-70
     .desc = { ent-CMShellShotgunBase.desc }
