@@ -3,12 +3,24 @@
   id: CMSurvivorLV624SecurityGuard
   name: rmc-job-name-pmc-corporate-goon-secguard
   startingGear: RMCGearSurvivorLV624SecurityGuard
-  hasIcon: true
-  icon: RMCJobIconWeYaSec
   spawnMenuRoleName: We-Ya Security Guard (LV624 Survivor)
   accessGroups:
   - ColonistSec
   - ColonistCorporate
+  ranks:
+    RMCRankWeYaBodyguardPPC:
+    - !type:RoleTimeRequirement
+      role: RMCJobWeYaExecutiveBodyguard
+      time: 630000 # 175 hours
+    RMCRankWeYaBodyguardPPS:
+    - !type:RoleTimeRequirement
+      role: RMCJobWeYaExecutiveBodyguard
+      time: 252000 # 70 hours
+    RMCRankWeYaBodyguardPPO:
+    - !type:RoleTimeRequirement
+      role: RMCJobWeYaExecutiveBodyguard
+      time: 36000 # 10 hours
+    RMCRankWeYaBodyguardTPPO: []
   special:
   - !type:AddComponentSpecial
     components:
