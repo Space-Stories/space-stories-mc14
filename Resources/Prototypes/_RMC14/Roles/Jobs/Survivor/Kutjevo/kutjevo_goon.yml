@@ -3,7 +3,6 @@
   id: RMCSurvivorKutjevoGoon
   name: rmc-job-name-pmc-corporate-goon
   startingGear: RMCGearSurvivorKutjevoGoon
-  hasIcon: true
   spawnMenuRoleName: We-Ya Goon (Kutjevo Survivor)
   ranks:
     RMCRankWeYaGoonCommander:
@@ -20,7 +19,6 @@
       time: 90000 # 25 hours
     RMCRankWeYaGoonOfficer: []
 
-  accessGroups:
 - type: startingGear
   parent: RMCGearSurvivorGoon
   id: RMCGearSurvivorKutjevoGoon
