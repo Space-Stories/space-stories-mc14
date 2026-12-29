@@ -11,6 +11,8 @@
   - type: CMArmor
     bio: 30
     #rad: 50
+    coverage: Chest, Groin, LeftLeg, RightLeg, LeftArm, RightArm, LeftHand, RightHand, LeftFoot, RightFoot # Stories-NewMed
+    internalDamage: 10 # Stories-NewMed
   - type: ClothingSpeedModifier
     walkModifier: .5
     sprintModifier: .5

@@ -132,12 +132,15 @@ public sealed partial class CMSurgeryBui : BoundUserInterface
                 {
                     BodyPartType.Head => 1,
                     BodyPartType.Torso => 2,
-                    BodyPartType.Arm => 3,
-                    BodyPartType.Hand => 4,
-                    BodyPartType.Leg => 5,
-                    BodyPartType.Foot => 6,
-                    BodyPartType.Tail => 7,
-                    BodyPartType.Other => 8,
+                    // Stories-NewMed-Start
+                    BodyPartType.Groin => 3,
+                    // Stories-NewMed-End
+                    BodyPartType.Arm => 4,
+                    BodyPartType.Hand => 5,
+                    BodyPartType.Leg => 6,
+                    BodyPartType.Foot => 7,
+                    BodyPartType.Tail => 8,
+                    BodyPartType.Other => 9,
                     _ => 0
                 };
             }

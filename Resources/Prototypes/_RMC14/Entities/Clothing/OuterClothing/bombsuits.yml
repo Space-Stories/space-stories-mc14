@@ -17,6 +17,8 @@
     speedTier: light
   - type: CMArmor
     explosionArmor: 50
+    coverage: Chest, Groin, LeftLeg, RightLeg, LeftFoot, RightFoot, LeftArm, RightArm, LeftHand, RightHand # Stories-NewMed
+    internalDamage: 10 # Stories-NewMed
 
 - type: entity
   parent: RMCSuitBombSuit

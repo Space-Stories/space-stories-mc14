@@ -25,10 +25,11 @@
       - CMScalpel
       - CMHemostat
       - CMRetractor
+      # Stories-NewMed
+      - FixOVein
       tags:
       - CMSurgicalLine
       - CMSynthGraft
-      #TODO FixoVein
   - type: FixedItemSizeStorage
   - type: Tag
     tags:

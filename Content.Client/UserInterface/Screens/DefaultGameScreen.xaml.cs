@@ -22,6 +22,9 @@ public sealed partial class DefaultGameScreen : InGameScreen
         SetAnchorAndMarginPreset(Hotbar, LayoutPreset.BottomWide, margin: 5);
         SetAnchorAndMarginPreset(Chat, LayoutPreset.TopRight, margin: 10);
         SetAnchorAndMarginPreset(Alerts, LayoutPreset.TopRight, margin: 10);
+        SetAnchorAndMarginPreset(TargetingDoll, LayoutPreset.BottomRight, margin: 10);
+        SetGrowHorizontal(TargetingDoll, GrowDirection.Begin);
+        SetGrowVertical(TargetingDoll, GrowDirection.Begin);
 
         Chat.OnResized += ChatOnResized;
         Chat.OnChatResizeFinish += ChatOnResizeFinish;

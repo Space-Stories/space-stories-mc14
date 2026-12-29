@@ -208,9 +208,11 @@ public partial class SharedBodySystem
         BodyComponent? body = null,
         BodyPartComponent? rootPart = null)
     {
+        // Stories-NewMed-Start
         if (!Resolve(id, ref body, logMissing: false)
-            || body.RootContainer.ContainedEntity is null
+            || body.RootContainer?.ContainedEntity is null
             || !Resolve(body.RootContainer.ContainedEntity.Value, ref rootPart))
+        // Stories-NewMed-End
         {
             yield break;
         }
@@ -231,10 +233,12 @@ public partial class SharedBodySystem
         BodyComponent? body = null,
         BodyPartComponent? rootPart = null)
     {
+        // Stories-NewMed-Start
         if (id is null
             || !Resolve(id.Value, ref body, logMissing: false)
-            || body.RootContainer.ContainedEntity is null
+            || body.RootContainer?.ContainedEntity is null
             || !Resolve(body.RootContainer.ContainedEntity.Value, ref rootPart))
+        // Stories-NewMed-End
         {
             yield break;
         }

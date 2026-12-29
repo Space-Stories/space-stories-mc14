@@ -1,0 +1,88 @@
+- type: reagent
+  parent: CMReagentMedicine
+  id: STOxycodone
+  name: reagent-name-stoxycodone
+  desc: reagent-desc-stoxycodone
+  physicalDesc: reagent-physical-desc-st-powdery
+  color: "#C4A484"
+  overdose: 20
+  criticalOverdose: 30
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.05
+      effects:
+      - !type:ApplyChemEffect
+        flag: Oxycodone
+        duration: 4
+        opiateTolerance: 0.02
+
+- type: reagent
+  parent: CMReagentMedicine
+  id: STTramadol
+  name: reagent-name-sttramadol
+  desc: reagent-desc-sttramadol
+  physicalDesc: reagent-physical-desc-st-crystalline
+  color: "#9B8EC7"
+  overdose: 30
+  criticalOverdose: 50
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.05
+      effects:
+      - !type:ApplyChemEffect
+        flag: Tramadol
+        duration: 4
+        opiateTolerance: 0.01
+
+- type: reagent
+  parent: CMReagentMedicine
+  id: STParacetamol
+  name: reagent-name-stparacetamol
+  desc: reagent-desc-stparacetamol
+  physicalDesc: reagent-physical-desc-st-powdery
+  color: "#E8E8E8"
+  overdose: 60
+  criticalOverdose: 90
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.05
+      effects:
+      - !type:ApplyChemEffect
+        flag: Paracetamol
+        duration: 4
+
+- type: reagent
+  parent: CMReagentMedicine
+  id: STPeridaxon
+  name: reagent-name-stperidaxon
+  desc: reagent-desc-stperidaxon
+  physicalDesc: reagent-physical-desc-st-viscous
+  color: "#561EC3"
+  overdose: 15
+  criticalOverdose: 25
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.05
+      effects:
+      - !type:ApplyChemEffect
+        flag: Peridaxon
+        duration: 4
+      - !type:HealOrganDamage
+        amount: 1.5
+
+- type: reagent
+  parent: CMReagentMedicine
+  id: STAlkysine
+  name: reagent-name-stalkysine
+  desc: reagent-desc-stalkysine
+  physicalDesc: reagent-physical-desc-st-clear
+  color: "#43998F"
+  overdose: 30
+  criticalOverdose: 50
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.05
+      effects:
+      - !type:HealOrganDamage
+        organ: Brain
+        amount: 1.5

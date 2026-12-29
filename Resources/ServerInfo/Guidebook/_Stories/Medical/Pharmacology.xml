@@ -1,0 +1,341 @@
+<Document>
+  # Фармакология и дозировки
+
+  Препараты вводятся через автоинъекторы, таблетки, бутылочки или гипоспрей. Внимательно следите за порогами передозировки (ОД): два укола подряд по 15 ед. одного препарата с порогом 15–20 ед. немедленно вызывают передозировку.
+
+  ## Справочник препаратов CM13
+  <Table Columns="4">
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Иконка[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Препарат[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Назначение[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]ОД / крит. ОД[/bold]
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMBicaridineAutoInjector" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#C22D2D][bold]Бикаридин[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Механические повреждения (базовый препарат).
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        30 ед. / 50 ед.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMKelotaneAutoInjector" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#FFA852][bold]Келотан[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Ожоги (базовый препарат).
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        30 ед. / 50 ед.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="RMCDermalineAutoInjector" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#FF8800][bold]Дермалин[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Усиленное лечение ожогов.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        15 ед. / 25 ед.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMDexalinPlusAutoInjector" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#4AA8FF][bold]Дексалин Плюс[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Мгновенное восстановление кислорода.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        15 ед. / 25 ед.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="RMCDyloveneAutoInjector" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#25CA4C][bold]Диловен[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Антитоксин, выводит яды и лечит токсинный урон.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        30 ед. / 50 ед.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMInaprovalineAutoInjector" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#8FA8FF][bold]Инапровалин[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Экстренная стабилизация пациентов в крите.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        60 ед. / 90 ед.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMEpinephrineAutoInjector" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#FF6666][bold]Эпинефрин[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Стимулятор сердца для реанимации (5.25 ед. за дозу).
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        10.5 ед. / 20 ед.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMTricordrazineAutoInjector" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#99CCFF][bold]Трикордразин[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Универсальный мягкий препарат для всех типов урона.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        30 ед. / 50 ед.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="STParacetamolAutoInjectorNoSkill" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#E8E8E8][bold]Парацетамол[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Лёгкое обезболивающее без навыков.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        60 ед. / 90 ед.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="STTramadolAutoInjector" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#9B8EC7][bold]Трамадол[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Эффективное обезболивающее от умеренной и сильной боли.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        30 ед. / 50 ед.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="STOxycodoneAutoInjector" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#C4A484][bold]Оксикодон[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Мощный опиоидный анальгетик для тяжёлых ран и операций.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        20 ед. / 30 ед.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="STPeridaxonAutoInjector" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#9C6BFF][bold]Перидаксон[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Останавливает отказ и восстанавливает внутренние органы.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        15 ед. / 25 ед.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="STPillCanisterAlkysine" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#43998F][bold]Алкизин[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Нейрорегенерация при травмах мозга.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        30 ед. / 50 ед.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="RMCPillCanisterImidazoline" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#C8A6FF][bold]Имидазолин[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Восстановление зрения при травмах глаз.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        30 ед. / 50 ед.
+      </Box>
+    </ColorBox>
+  </Table>
+
+  ## Карточки реагентов (метаболизм и эффекты)
+  <GuideReagentEmbed Reagent="CMBicaridine"/>
+  <GuideReagentEmbed Reagent="CMMeralyne"/>
+  <GuideReagentEmbed Reagent="CMKelotane"/>
+  <GuideReagentEmbed Reagent="CMDermaline"/>
+  <GuideReagentEmbed Reagent="CMDexalin"/>
+  <GuideReagentEmbed Reagent="CMDexalinPlus"/>
+  <GuideReagentEmbed Reagent="CMDylovene"/>
+  <GuideReagentEmbed Reagent="CMInaprovaline"/>
+  <GuideReagentEmbed Reagent="CMEpinephrine"/>
+  <GuideReagentEmbed Reagent="CMTricordrazine"/>
+  <GuideReagentEmbed Reagent="STParacetamol"/>
+  <GuideReagentEmbed Reagent="STTramadol"/>
+  <GuideReagentEmbed Reagent="STOxycodone"/>
+  <GuideReagentEmbed Reagent="STPeridaxon"/>
+  <GuideReagentEmbed Reagent="STAlkysine"/>
+  <GuideReagentEmbed Reagent="CMImidazoline"/>
+</Document>

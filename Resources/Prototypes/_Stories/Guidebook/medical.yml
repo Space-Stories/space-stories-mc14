@@ -1,0 +1,65 @@
+- type: guideEntry
+  parent: RMC
+  id: STMedicalGuide
+  name: st-guide-entry-medical
+  priority: 1
+  icon:
+    sprite: _RMC14/Objects/Medical/health_analyzer.rsi
+    state: health
+  text: "/ServerInfo/Guidebook/_Stories/Medical/MedicalOverview.xml"
+  children:
+  - STWoundsAndBleeding
+  - STPainBloodOrgans
+  - STPharmacology
+  - STSurgery
+  - STAmputationAndProsthetics
+
+- type: guideEntry
+  parent: RMC
+  id: STWoundsAndBleeding
+  name: st-guide-entry-wounds-and-bleeding
+  priority: 2
+  icon:
+    sprite: _RMC14/Objects/Medical/medical.rsi
+    state: traumakit
+  text: "/ServerInfo/Guidebook/_Stories/Medical/WoundsAndBleeding.xml"
+
+- type: guideEntry
+  parent: RMC
+  id: STPainBloodOrgans
+  name: st-guide-entry-pain-blood-organs
+  priority: 3
+  icon:
+    sprite: _RMC14/Objects/Medical/blood_pack.rsi
+    state: bloodpack
+  text: "/ServerInfo/Guidebook/_Stories/Medical/PainBloodOrgans.xml"
+
+- type: guideEntry
+  parent: RMC
+  id: STPharmacology
+  name: st-guide-entry-pharmacology
+  priority: 4
+  icon:
+    sprite: _RMC14/Objects/Chemistry/pill_canister.rsi
+    state: pill_canister7
+  text: "/ServerInfo/Guidebook/_Stories/Medical/Pharmacology.xml"
+
+- type: guideEntry
+  parent: RMC
+  id: STSurgery
+  name: st-guide-entry-surgery
+  priority: 5
+  icon:
+    sprite: _RMC14/Objects/Medical/Surgery/scalpel.rsi
+    state: scalpel
+  text: "/ServerInfo/Guidebook/_Stories/Medical/Surgery.xml"
+
+- type: guideEntry
+  parent: RMC
+  id: STAmputationAndProsthetics
+  name: st-guide-entry-amputation-and-prosthetics
+  priority: 6
+  icon:
+    sprite: _Stories/Mobs/Human/robotic.rsi
+    state: l_arm
+  text: "/ServerInfo/Guidebook/_Stories/Medical/AmputationAndProsthetics.xml"

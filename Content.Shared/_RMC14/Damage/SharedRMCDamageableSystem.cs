@@ -285,6 +285,11 @@ public abstract partial class SharedRMCDamageableSystem : EntitySystem
 
     private void OnDamageOnPulledMobState(Entity<DamageOnPulledWhileCritComponent> ent, ref MobStateChangedEvent args)
     {
+        // Stories-NewMed-Start
+        if (_timing.ApplyingState)
+            return;
+        // Stories-NewMed-End
+
         if (args.NewMobState != MobState.Critical)
             return;
 

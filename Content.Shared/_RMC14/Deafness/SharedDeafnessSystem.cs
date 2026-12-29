@@ -38,6 +38,11 @@ public abstract partial class SharedDeafnessSystem : EntitySystem
 
     private void OnDeafenWhileCritMobState(Entity<DeafenWhileCritComponent> ent, ref MobStateChangedEvent args)
     {
+        // Stories-NewMed-Start
+        if (_timing.ApplyingState)
+            return;
+        // Stories-NewMed-End
+
         if (args.NewMobState != MobState.Critical)
             return;
 
@@ -46,6 +51,11 @@ public abstract partial class SharedDeafnessSystem : EntitySystem
 
     private void OnActiveDeafenWhileCritMobState(Entity<ActiveDeafenWhileCritComponent> ent, ref MobStateChangedEvent args)
     {
+        // Stories-NewMed-Start
+        if (_timing.ApplyingState)
+            return;
+        // Stories-NewMed-End
+
         if (args.NewMobState != MobState.Critical)
             RemCompDeferred<ActiveDeafenWhileCritComponent>(ent);
     }

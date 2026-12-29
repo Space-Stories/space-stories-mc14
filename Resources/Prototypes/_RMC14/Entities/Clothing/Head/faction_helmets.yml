@@ -16,6 +16,9 @@
     bullet: 30
     bio: 25
     # armor_energy = 15
+    coverage: Head # Stories-NewMed
+    internalDamage: 20 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: CycleableVisor
     containers:
     - rmc_visor_one
@@ -48,6 +51,9 @@
     explosionArmor: 20
     # armor_energy = 15
     # armor_rad = 20
+    coverage: Head # Stories-NewMed
+    internalDamage: 20 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
 
 - type: entity
   parent: RMCArmorHelmetDutch
@@ -105,6 +111,9 @@
     # armor_laser = 10
     # armor_rad = 15
     # armor_internaldamage = 10
+    coverage: Head # Stories-NewMed
+    internalDamage: 10 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
 
 - type: entity
   parent: RMCArmorHelmetSkullcap
@@ -214,6 +223,9 @@
     explosionArmor: 70
     # armor_rad = 30
     # armor_internaldamage = 30
+    coverage: Head # Stories-NewMed
+    internalDamage: 30 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: IgnoreContentsSize
     items:
       components:

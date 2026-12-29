@@ -38,6 +38,21 @@ public static class RMCInputContexts
         CMKeyFunctions.RMCToggleShotgunTube,
         CMKeyFunctions.RMCUnloadWeapon,
         CMKeyFunctions.RMCWeakPushup,
+        // Stories-NewMed-Start
+        CMKeyFunctions.STTargetHead,
+        CMKeyFunctions.STTargetEyes,
+        CMKeyFunctions.STTargetMouth,
+        CMKeyFunctions.STTargetChest,
+        CMKeyFunctions.STTargetGroin,
+        CMKeyFunctions.STTargetLeftArm,
+        CMKeyFunctions.STTargetRightArm,
+        CMKeyFunctions.STTargetLeftHand,
+        CMKeyFunctions.STTargetRightHand,
+        CMKeyFunctions.STTargetLeftLeg,
+        CMKeyFunctions.STTargetRightLeg,
+        CMKeyFunctions.STTargetLeftFoot,
+        CMKeyFunctions.STTargetRightFoot,
+        // Stories-NewMed-End
     ];
 
     public static readonly IReadOnlyList<BoundKeyFunction> XenoFunctions =
@@ -58,6 +73,21 @@ public static class RMCInputContexts
         CMKeyFunctions.RMCXenoPrimaryActionTwo,
         CMKeyFunctions.RMCXenoPurchaseStrain,
         CMKeyFunctions.RMCXenoRest,
+        // Stories-NewMed-Start
+        CMKeyFunctions.STTargetHead,
+        CMKeyFunctions.STTargetEyes,
+        CMKeyFunctions.STTargetMouth,
+        CMKeyFunctions.STTargetChest,
+        CMKeyFunctions.STTargetGroin,
+        CMKeyFunctions.STTargetLeftArm,
+        CMKeyFunctions.STTargetRightArm,
+        CMKeyFunctions.STTargetLeftHand,
+        CMKeyFunctions.STTargetRightHand,
+        CMKeyFunctions.STTargetLeftLeg,
+        CMKeyFunctions.STTargetRightLeg,
+        CMKeyFunctions.STTargetLeftFoot,
+        CMKeyFunctions.STTargetRightFoot,
+        // Stories-NewMed-End
         CMKeyFunctions.RMCXenoScreech,
         CMKeyFunctions.RMCXenoTailStab,
         CMKeyFunctions.RMCXenoWordQueen,

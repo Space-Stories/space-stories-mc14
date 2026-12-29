@@ -1,0 +1,17 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from cmss13 at https://github.com/cmss13-devs/cmss13/blob/e149cb3593da9b4392ceab94fab7a960f1c2f9aa/icons/obj/items/medical_stacks.dmi",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "splint"
+        },
+        {
+            "name": "nanosplint"
+        }
+    ]
+}

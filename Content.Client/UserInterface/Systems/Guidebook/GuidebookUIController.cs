@@ -86,6 +86,9 @@ public sealed partial class GuidebookUIController : UIController, IOnStateEntere
         _guideWindow.OnOpen -= OnWindowOpen;
 
         // shutdown
+        // Stories-Guidebook-Start
+        _guideWindow.SaveWindowSize();
+        // Stories-Guidebook-End
         _guideWindow.Dispose();
         _guideWindow = null;
         CommandBinds.Unregister<GuidebookUIController>();
@@ -147,6 +150,9 @@ public sealed partial class GuidebookUIController : UIController, IOnStateEntere
         {
             _guideWindow.ReturnContainer.Visible = false;
             _lastEntry = _guideWindow.LastEntry;
+            // Stories-Guidebook-Start
+            _guideWindow.SaveWindowSize();
+            // Stories-Guidebook-End
         }
     }
 
@@ -211,9 +217,10 @@ public sealed partial class GuidebookUIController : UIController, IOnStateEntere
         }
         _guideWindow.UpdateGuides(guides, rootEntries, forceRoot, selected);
 
-        // Expand up to depth-2.
-        _guideWindow.Tree.SetAllExpanded(false);
-        _guideWindow.Tree.SetAllExpanded(true, 1);
+        // Stories-Guidebook-Start
+        _guideWindow.ApplySavedExpandedState(selected);
+        _guideWindow.RestoreWindowSize();
+        // Stories-Guidebook-End
 
         _guideWindow.OpenCenteredRight();
     }

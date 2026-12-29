@@ -1,0 +1,27 @@
+- type: entity
+  parent: BaseStructure
+  id: STGelRefiller
+  name: osteomimetic lattice fabricator
+  description: Often called the bone gel refiller, this machine synthesizes and stores bone gel. Use a bone gel bottle on it to refill.
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Sprite
+    sprite: _Stories/Structures/Machines/gel_refiller.rsi
+    state: bone_gel_vendor
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: InteractionOutline
+  - type: GelRefiller

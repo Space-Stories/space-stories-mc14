@@ -44,6 +44,14 @@ public sealed class DazedOverlay : Overlay
         if (localEntity == null)
             return;
 
+        // Stories-NewMed-Start
+        if (!_entManager.TryGetComponent(_playerManager.LocalEntity, out EyeComponent? eyeComp))
+            return;
+        if (args.Viewport.Eye != eyeComp.Eye &&
+            (args.Viewport.Eye is not Content.Client.Viewport.ScalingViewport.ZEye zEye || zEye.Depth != zEye.HighestDepth))
+            return;
+        // Stories-NewMed-End
+
         if (!_statusEffect.TryGetStatusEffect(localEntity.Value, RMCDazedSystem.StatusEffectDazed, out var statusEffect))
             return;
 

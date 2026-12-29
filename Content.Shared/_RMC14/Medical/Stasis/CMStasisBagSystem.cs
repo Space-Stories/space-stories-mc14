@@ -1,4 +1,4 @@
-using Content.Shared._RMC14.Medical.Wounds;
+using Content.Shared._Stories.Medical.Bleeding;
 using Content.Shared._RMC14.Xenonids.Parasite;
 using Content.Shared.Body.Organ;
 using Content.Shared.Coordinates;
@@ -39,7 +39,7 @@ public sealed partial class CMStasisBagSystem : EntitySystem
         SubscribeLocalEvent<CMInStasisComponent, MapInitEvent>(OnInStasisMapInit);
         SubscribeLocalEvent<CMInStasisComponent, ComponentRemove>(OnInStasisRemove);
         SubscribeLocalEvent<CMInStasisComponent, GetInfectedIncubationMultiplierEvent>(OnInStasisGetInfectedIncubationMultiplier);
-        SubscribeLocalEvent<CMInStasisComponent, CMBleedAttemptEvent>(OnInStasisBleedAttempt);
+        SubscribeLocalEvent<CMInStasisComponent, BleedAttemptEvent>(OnInStasisBleedAttempt); // Stories-NewMed
         SubscribeLocalEvent<CMInStasisComponent, StandAttemptEvent>(OnInStasisStandAttempt); // Stories-StasisBagFix
     }
 
@@ -100,7 +100,7 @@ public sealed partial class CMStasisBagSystem : EntitySystem
         }
     }
 
-    private void OnInStasisBleedAttempt(Entity<CMInStasisComponent> ent, ref CMBleedAttemptEvent args)
+    private void OnInStasisBleedAttempt(Entity<CMInStasisComponent> ent, ref BleedAttemptEvent args) // Stories-NewMed
     {
         args.Cancelled = true;
     }

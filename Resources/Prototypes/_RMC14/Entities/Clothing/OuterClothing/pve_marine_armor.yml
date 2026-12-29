@@ -13,6 +13,9 @@
     bullet: 20
     bio: 20
     explosionArmor: 20
+    coverage: Chest, Groin, LeftArm, RightArm, LeftLeg, RightLeg # Stories-NewMed
+    internalDamage: 20 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: RMCArmorSpeedTier
     speedTier: light
   - type: ClothingSpeedModifier
@@ -73,6 +76,9 @@
   - type: CMArmor
     melee: 25
     bio: 25
+    coverage: Chest, Groin, LeftArm, RightArm, LeftLeg, RightLeg # Stories-NewMed
+    internalDamage: 25 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: RMCArmorSpeedTier
     speedTier: medium
   - type: ClothingSpeedModifier

@@ -1,6 +1,6 @@
 using Content.Shared._RMC14.Damage;
 using Content.Shared._RMC14.Medical.Stasis;
-using Content.Shared._RMC14.Medical.Wounds;
+using Content.Shared._Stories.Medical.BodyZones;
 using Content.Shared.Alert;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Events;
@@ -96,6 +96,11 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
                 // Bleed rate is reduced by the bleed reduction amount in the bloodstream component.
                 TryModifyBleedAmount((uid, bloodstream), -bloodstream.BleedReductionAmount);
             }
+
+            // Stories-NewMed-Start
+            if (HasComp<Content.Shared._Stories.Medical.BodyZones.LocalizedBodyComponent>(uid))
+                continue;
+            // Stories-NewMed-End
 
             // deal bloodloss damage if their blood level is below a threshold.
             var bloodPercentage = GetBloodLevelPercentage((uid, bloodstream));
@@ -211,11 +216,10 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         if (_timing.ApplyingState)
             return;
 
-        // RMC14
-        var ev = new CMBleedEvent(args);
-        RaiseLocalEvent(ent, ref ev);
-        if (ev.Handled)
+        // Stories-NewMed-Start
+        if (HasComp<LocalizedBodyComponent>(ent))
             return;
+        // Stories-NewMed-End
 
         if (args.DamageDelta is null || !args.DamageIncreased)
         {

@@ -7,6 +7,12 @@ using Content.Shared._RMC14.Mobs;
 using Content.Shared._RMC14.Power;
 using Content.Shared._RMC14.RMCMedicalRecords;
 using Content.Shared._RMC14.Xenonids.Parasite;
+using Content.Shared._Stories.Medical.Bleeding;
+using Content.Shared._Stories.Medical.BodyZones;
+using Content.Shared._Stories.Medical.Fractures;
+using Content.Shared._Stories.Medical.Organs;
+using Content.Shared._Stories.Medical.Shrapnel;
+using Content.Shared._Stories.Medical.Surgery;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.EntitySystems;
@@ -29,10 +35,21 @@ namespace Content.Server._RMC14.Medical.Autodoc;
 public sealed partial class AutodocSystem : SharedAutodocSystem
 {
     [Dependency] private AudioSystem _audio = default!;
+    // Stories-NewMed-Start
+    [Dependency] private BleedingSystem _bleeding = default!;
+    // Stories-NewMed-End
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private DamageableSystem _damageable = default!;
+    // Stories-NewMed-Start
+    [Dependency] private EmbeddedObjectsSystem _embedded = default!;
+    [Dependency] private FractureSystem _fracture = default!;
+    [Dependency] private LocalizedBodySystem _localizedBody = default!;
+    // Stories-NewMed-End
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private MobThresholdSystem _mobThreshold = default!;
+    // Stories-NewMed-Start
+    [Dependency] private OrganDamageSystem _organs = default!;
+    // Stories-NewMed-End
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedRMCPowerSystem _power = default!;
     [Dependency] private SharedRMCMedicalRecordsSystem _records = default!;
@@ -44,6 +61,9 @@ public sealed partial class AutodocSystem : SharedAutodocSystem
     [Dependency] private UserInterfaceSystem _ui = default!;
 
     private readonly List<ProtoId<ReagentPrototype>> _reagentRemovalBuffer = [];
+    // Stories-NewMed-Start
+    private readonly List<Entity<LimbDamageComponent>> _limbBuffer = [];
+    // Stories-NewMed-End
 
     private static readonly ProtoId<DamageGroupPrototype> BruteGroup = "Brute";
     private static readonly ProtoId<DamageGroupPrototype> BurnGroup = "Burn";
@@ -387,6 +407,10 @@ public sealed partial class AutodocSystem : SharedAutodocSystem
         {
             if (HasComp<CMIncisionOpenComponent>(part.Id))
                 return true;
+            // Stories-NewMed-Start
+            if (TryComp<LimbSurgeryStateComponent>(part.Id, out var surg) && surg.IncisionOpen)
+                return true;
+            // Stories-NewMed-End
         }
         return false;
     }
@@ -404,6 +428,21 @@ public sealed partial class AutodocSystem : SharedAutodocSystem
                 RemCompDeferred<CMRibcageOpenComponent>(part.Id);
                 closedAny = true;
             }
+            // Stories-NewMed-Start
+            if (TryComp<LimbSurgeryStateComponent>(part.Id, out var surg) && surg.IncisionOpen)
+            {
+                surg.IncisionOpen = false;
+                surg.BleedersClamped = false;
+                surg.SkinRetracted = false;
+                surg.BonePrepared = false;
+                surg.BoneAligned = false;
+                if (surg.IsClean)
+                    RemCompDeferred<LimbSurgeryStateComponent>(part.Id);
+                else
+                    Dirty(part.Id, surg);
+                closedAny = true;
+            }
+            // Stories-NewMed-End
         }
 
         if (closedAny)
@@ -696,28 +735,59 @@ public sealed partial class AutodocSystem : SharedAutodocSystem
                         case AutodocSurgeryType.CloseIncision:
                             PerformCloseIncisions(uid, autodoc, occupant);
                             break;
-                        // Stub procedures: not yet implemented; clear them so surgery can complete
+                        // Stories-NewMed-Start
                         case AutodocSurgeryType.ShrapnelRemoval:
+                            _localizedBody.GetLimbs(occupant, _limbBuffer);
+                            foreach (var limb in _limbBuffer)
+                            {
+                                if (TryComp<EmbeddedObjectsComponent>(limb.Owner, out var emb))
+                                {
+                                    for (var i = emb.Items.Count - 1; i >= 0; i--)
+                                    {
+                                        _embedded.RemoveEmbeddedClean(limb, emb.Items[i], occupant);
+                                    }
+                                }
+                            }
+                            _audio.PlayPvs(autodoc.SurgeryStepSound, uid);
                             autodoc.RemoveShrapnel = false;
                             autodoc.CurrentSurgeryType = AutodocSurgeryType.None;
                             Dirty(uid, autodoc);
                             break;
                         case AutodocSurgeryType.InternalBleeding:
+                            _localizedBody.GetLimbs(occupant, _limbBuffer);
+                            foreach (var limb in _limbBuffer)
+                            {
+                                _bleeding.StopInternalBleeding(limb.Owner);
+                            }
+                            _audio.PlayPvs(autodoc.SurgeryStepSound, uid);
                             autodoc.InternalBleeding = false;
                             autodoc.CurrentSurgeryType = AutodocSurgeryType.None;
                             Dirty(uid, autodoc);
                             break;
                         case AutodocSurgeryType.BrokenBone:
+                            _localizedBody.GetLimbs(occupant, _limbBuffer);
+                            foreach (var limb in _limbBuffer)
+                            {
+                                if ((limb.Comp.Status & LimbStatusFlags.Broken) != 0)
+                                    _fracture.RepairFracture(occupant, limb);
+                            }
+                            _audio.PlayPvs(autodoc.SurgeryStepSound, uid);
                             autodoc.BrokenBone = false;
                             autodoc.CurrentSurgeryType = AutodocSurgeryType.None;
                             Dirty(uid, autodoc);
                             break;
                         case AutodocSurgeryType.OrganDamage:
+                            foreach (var (organId, _) in _body.GetBodyOrgans(occupant))
+                            {
+                                if (TryComp<OrganDamageComponent>(organId, out var organ) && organ.Damage > 0f)
+                                    _organs.RepairOrgan(occupant, (organId, organ), organ.Damage);
+                            }
+                            _audio.PlayPvs(autodoc.SurgeryStepSound, uid);
                             autodoc.OrganDamage = false;
                             autodoc.CurrentSurgeryType = AutodocSurgeryType.None;
                             Dirty(uid, autodoc);
                             break;
-                        // Stub procedures: not yet implemented; clear them so surgery can complete
+                        // Stories-NewMed-End
                         case AutodocSurgeryType.LarvaExtraction:
                             PerformLarvaExtraction(uid, autodoc, occupant);
                             break;

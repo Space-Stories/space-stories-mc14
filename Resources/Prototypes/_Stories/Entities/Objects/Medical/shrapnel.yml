@@ -1,0 +1,11 @@
+- type: entity
+  parent: BaseItem
+  id: STShrapnel
+  name: shrapnel
+  description: A jagged piece of metal shrapnel.
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/Materials/shards.rsi
+    state: shrapnel
+  - type: Item
+    size: Tiny

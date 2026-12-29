@@ -69,6 +69,8 @@
     melee: 40
     bullet: 40
     explosionArmor: 50
+    coverage: LeftHand, RightHand # Stories-NewMed
+    internalDamage: 40 # Stories-NewMed
 
 - type: entity
   parent: CMHandsBlackMarine

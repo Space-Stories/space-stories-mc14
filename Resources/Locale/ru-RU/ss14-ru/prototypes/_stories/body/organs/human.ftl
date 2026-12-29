@@ -1,0 +1,12 @@
+ent-STOrganHumanHeart = { ent-OrganHumanHeart }
+    .desc = { ent-OrganHumanHeart.desc }
+ent-STOrganHumanLungs = { ent-OrganHumanLungs }
+    .desc = { ent-OrganHumanLungs.desc }
+ent-STOrganHumanLiver = { ent-OrganHumanLiver }
+    .desc = { ent-OrganHumanLiver.desc }
+ent-STOrganHumanKidneys = { ent-OrganHumanKidneys }
+    .desc = { ent-OrganHumanKidneys.desc }
+ent-STOrganHumanBrain = { ent-OrganHumanBrain }
+    .desc = { ent-OrganHumanBrain.desc }
+ent-STOrganHumanEyes = { ent-OrganHumanEyes }
+    .desc = { ent-OrganHumanEyes.desc }

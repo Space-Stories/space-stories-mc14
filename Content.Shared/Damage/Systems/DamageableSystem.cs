@@ -2,6 +2,8 @@ using System.Linq;
 using Content.Shared.CCVar;
 using Content.Shared.Chemistry;
 using Content.Shared._RMC14.Damage;
+using Content.Shared._Stories.Medical.BodyZones;
+using Content.Shared._Stories.Medical.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
 using Content.Shared.Inventory;
@@ -182,7 +184,8 @@ namespace Content.Shared.Damage
         ///     null if the user had no applicable components that can take damage.
         /// </returns>
         public DamageSpecifier? TryChangeDamage(EntityUid? uid, DamageSpecifier damage, bool ignoreResistances = false,
-            bool interruptsDoAfters = true, DamageableComponent? damageable = null, EntityUid? origin = null, EntityUid? tool = null, int armorPiercing = 0, bool shouldIgnoreClawLogic = false)
+            bool interruptsDoAfters = true, DamageableComponent? damageable = null, EntityUid? origin = null, EntityUid? tool = null, int armorPiercing = 0, bool shouldIgnoreClawLogic = false,
+            LocalizedDamageContext? localized = null) // Stories-NewMed
         {
             if (!uid.HasValue || !_damageableQuery.Resolve(uid.Value, ref damageable, false))
             {
@@ -201,6 +204,25 @@ namespace Content.Shared.Damage
             if (before.Cancelled)
                 return null;
 
+            // Stories-NewMed-Start
+            var routeEv = new RouteLocalizedDamageEvent(
+                new DamageSpecifier(damage),
+                localized ?? new LocalizedDamageContext(),
+                origin,
+                tool,
+                ignoreResistances,
+                armorPiercing);
+            RaiseLocalEvent(uid.Value, ref routeEv);
+            DamageSpecifier? localizedDelta = null;
+            if (routeEv.Handled)
+            {
+                localizedDelta = routeEv.AppliedDelta;
+                damage = routeEv.Damage;
+                if (damage.Empty)
+                    return localizedDelta ?? new DamageSpecifier();
+            }
+            // Stories-NewMed-End
+
             // Apply resistances
             if (!ignoreResistances)
             {
@@ -212,13 +234,13 @@ namespace Content.Shared.Damage
                     damage = DamageSpecifier.ApplyModifierSet(damage, modifierSet);
                 }
 
-                var ev = new DamageModifyEvent(damage, origin, tool, armorPiercing, shouldIgnoreClawLogic);
+                var ev = new DamageModifyEvent(damage, origin, tool, armorPiercing, shouldIgnoreClawLogic, localized?.TargetZone); // Stories-NewMed
                 RaiseLocalEvent(uid.Value, ev);
                 damage = ev.Damage;
 
                 if (damage.Empty)
                 {
-                    return damage;
+                    return localizedDelta ?? damage; // Stories-NewMed
                 }
             }
 
@@ -228,7 +250,7 @@ namespace Content.Shared.Damage
 
             if (damage.Empty)
             {
-                return damage;
+                return localizedDelta ?? damage; // Stories-NewMed
             }
 
             damage = ApplyUniversalAllModifiers(damage);
@@ -256,6 +278,11 @@ namespace Content.Shared.Damage
 
             if (delta.DamageDict.Count > 0)
                 DamageChanged(uid.Value, damageable, delta, interruptsDoAfters, origin, tool);
+
+            // Stories-NewMed-Start
+            if (localizedDelta != null)
+                delta += localizedDelta;
+            // Stories-NewMed-End
 
             return delta;
         }
@@ -407,8 +434,9 @@ namespace Content.Shared.Damage
         public EntityUid? Tool;
         public int ArmorPiercing;
         public bool ShouldIgnoreClawLogic;
+        public BodyZone? TargetZone; // Stories-NewMed
 
-        public DamageModifyEvent(DamageSpecifier damage, EntityUid? origin = null, EntityUid? tool = null, int armorPiercing = 0, bool shouldIgnoreClawLogic = false)
+        public DamageModifyEvent(DamageSpecifier damage, EntityUid? origin = null, EntityUid? tool = null, int armorPiercing = 0, bool shouldIgnoreClawLogic = false, BodyZone? targetZone = null)
         {
             OriginalDamage = damage;
             Damage = damage;
@@ -416,6 +444,7 @@ namespace Content.Shared.Damage
             Tool = tool;
             ArmorPiercing = armorPiercing;
             ShouldIgnoreClawLogic = shouldIgnoreClawLogic;
+            TargetZone = targetZone; // Stories-NewMed
         }
     }
 

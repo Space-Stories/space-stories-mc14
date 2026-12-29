@@ -33,6 +33,22 @@ public sealed class CMKeyFunctions
     public static readonly BoundKeyFunction RMCQuickEquipInventory = "RMCQuickEquipInventory";
     public static readonly BoundKeyFunction RMCRest = "RMCRest";
     public static readonly BoundKeyFunction RMCResist = "RMCResist";
+
+    // Stories-NewMed-Start
+    public static readonly BoundKeyFunction STTargetHead = "STTargetHead";
+    public static readonly BoundKeyFunction STTargetEyes = "STTargetEyes";
+    public static readonly BoundKeyFunction STTargetMouth = "STTargetMouth";
+    public static readonly BoundKeyFunction STTargetChest = "STTargetChest";
+    public static readonly BoundKeyFunction STTargetGroin = "STTargetGroin";
+    public static readonly BoundKeyFunction STTargetLeftArm = "STTargetLeftArm";
+    public static readonly BoundKeyFunction STTargetRightArm = "STTargetRightArm";
+    public static readonly BoundKeyFunction STTargetLeftHand = "STTargetLeftHand";
+    public static readonly BoundKeyFunction STTargetRightHand = "STTargetRightHand";
+    public static readonly BoundKeyFunction STTargetLeftLeg = "STTargetLeftLeg";
+    public static readonly BoundKeyFunction STTargetRightLeg = "STTargetRightLeg";
+    public static readonly BoundKeyFunction STTargetLeftFoot = "STTargetLeftFoot";
+    public static readonly BoundKeyFunction STTargetRightFoot = "STTargetRightFoot";
+    // Stories-NewMed-End
     public static readonly BoundKeyFunction RMCToggleAutoEject = "RMCToggleAutoEject";
     public static readonly BoundKeyFunction RMCToggleIff = "RMCToggleIff";
     public static readonly BoundKeyFunction RMCUnloadWeapon = "RMCUnloadWeapon";

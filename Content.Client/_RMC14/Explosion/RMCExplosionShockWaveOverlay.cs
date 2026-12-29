@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Shared._RMC14.Explosion.Components;
 using Robust.Client.Graphics;
+using Robust.Client.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 
@@ -9,6 +10,7 @@ namespace Content.Client._RMC14.Explosion;
 public sealed partial class RMCExplosionShockWaveOverlay : Overlay, IEntityEventSubscriber
 {
     [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     private SharedTransformSystem? _xformSystem;
@@ -39,6 +41,14 @@ public sealed partial class RMCExplosionShockWaveOverlay : Overlay, IEntityEvent
     {
         if (args.Viewport.Eye == null || _xformSystem is null && !_entMan.TrySystem(out _xformSystem))
             return false;
+
+        // Stories-NewMed-Start
+        if (!_entMan.TryGetComponent(_playerManager.LocalEntity, out EyeComponent? eyeComp))
+            return false;
+        if (args.Viewport.Eye != eyeComp.Eye &&
+            (args.Viewport.Eye is not Content.Client.Viewport.ScalingViewport.ZEye zEye || zEye.Depth != zEye.HighestDepth))
+            return false;
+        // Stories-NewMed-End
 
         var query = _entMan.EntityQueryEnumerator<RMCExplosionShockWaveComponent, TransformComponent>();
 

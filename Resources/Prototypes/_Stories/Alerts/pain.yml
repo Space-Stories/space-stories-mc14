@@ -1,0 +1,40 @@
+- type: alert
+  id: STPain
+  category: Health
+  icons:
+  - sprite: /Textures/_Stories/Interface/Alerts/pain.rsi
+    state: health0
+  - sprite: /Textures/_Stories/Interface/Alerts/pain.rsi
+    state: health1
+  - sprite: /Textures/_Stories/Interface/Alerts/pain.rsi
+    state: health2
+  - sprite: /Textures/_Stories/Interface/Alerts/pain.rsi
+    state: health3
+  - sprite: /Textures/_Stories/Interface/Alerts/pain.rsi
+    state: health4
+  - sprite: /Textures/_Stories/Interface/Alerts/pain.rsi
+    state: health5
+  - sprite: /Textures/_Stories/Interface/Alerts/pain.rsi
+    state: health6
+  name: alerts-st-pain-name
+  description: alerts-st-pain-desc
+  minSeverity: 0
+  maxSeverity: 6
+
+- type: alert
+  id: STPainNumb
+  category: Health
+  icons:
+  - sprite: /Textures/_Stories/Interface/Alerts/pain.rsi
+    state: health_numb
+  name: alerts-st-pain-numb-name
+  description: alerts-st-pain-numb-desc
+
+- type: alert
+  id: STPainDead
+  category: Health
+  icons:
+  - sprite: /Textures/_Stories/Interface/Alerts/pain.rsi
+    state: health7
+  name: alerts-dead-name
+  description: alerts-dead-desc

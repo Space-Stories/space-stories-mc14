@@ -1,0 +1,9 @@
+ent-STSplint1 = медицинская шина
+    .desc = Жёсткая шина для фиксации сломанных костей.
+    .suffix = Один
+ent-STSplint5 = { ent-STSplint1 }
+    .desc = { ent-STSplint1.desc }
+    .suffix = Пять
+ent-STNanoSplint5 = нано-шина
+    .desc = Неразрушимая нанотехнологическая шина, не ломающаяся от механического урона.
+    .suffix = Пять

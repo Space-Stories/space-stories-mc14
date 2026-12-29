@@ -1,0 +1,227 @@
+<Document>
+  # Раны, кровотечения и переломы
+
+  Каждый механический или ожоговый удар оставляет на конкретной зоне тела локализованную рану. Пока рана не обработана, в анализаторе здоровья её урон выделен фигурными скобками [color=#FF4444][bold]{ }[/bold][/color].
+
+  ## Кровотечения
+  - [bold]Наружное кровотечение \[К\]:[/bold] возникает при сильных механических ударах. Останавливается медицинской марлей, травматологическим набором или хирургической нитью.
+  - [bold]Внутреннее кровотечение \[ВК\]:[/bold] возникает при тяжёлых ударах, движении с незафиксированным переломом, грубом вырывании осколка (20% шанс) или травматическом отрыве конечности. [color=#FF4444][bold]Медицинская марля и наборы его не останавливают[/bold][/color] — требуется [textlink="сосудистая операция" link="STSurgery"].
+  - [bold]Кровотечение на трупах:[/bold] после смерти потеря крови продолжается с [bold]50% скоростью[/bold], пока труп не окажется в стазис-мешке или уровень крови не упадёт до 0%.
+
+  ## Средства обработки ран и переломов
+  <Table Columns="4">
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Иконка[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Предмет[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Тип ран[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Действие[/bold]
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMGauze10" Caption="" Scale="1.3" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Медицинская марля[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Механические
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Перевязывает раны и останавливает наружное кровотечение.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMOintment10" Caption="" Scale="1.3" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Мазь[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Ожоги
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Обрабатывает ожоги (+5 лечения) и снимает ожоги 3-й степени.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMTraumaKit10" Caption="" Scale="1.3" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Травматологический набор[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Механические
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Останавливает кровотечение, запечатывает раны и лечит 12 ед. урона (необученным — 3 ед., 3 с). Применяется один раз до новой раны.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMBurnKit10" Caption="" Scale="1.3" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Набор от ожогов[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Ожоги
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Обрабатывает тяжёлые ожоги, снимает ожоги 3-й степени и лечит 12 ед. урона (необученным — 3 ед., 3 с).
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMSurgicalLine" Caption="" Scale="1.3" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Хирургическая нить[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Механические
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Зашивает до 50% механического урона зоны, останавливает кровотечение и закрывает хирургические разрезы.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMSynthGraft" Caption="" Scale="1.3" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Синтетический трансплантат[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Ожоги
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Закрывает до 50% ожогового урона зоны и снимает ожоги 3-й степени.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="STSplint5" Caption="" Scale="1.3" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Медицинская шина[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Перелом
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Снижает боль и блокирует осложнения при ходьбе, но может сломаться от сильного удара.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="STNanoSplint5" Caption="" Scale="1.3" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Нано-шина[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Перелом
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Неразрушимая шина — не ломается от урона.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="STShrapnel" Caption="" Scale="1.3" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Осколок шрапнели[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Инородное тело
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Извлекается операцией (гемостат / дрель). Грубое вырывание наносит 10 урона и с шансом 20% вызывает внутреннее кровотечение.
+      </Box>
+    </ColorBox>
+  </Table>
+
+  ## Переломы и эшар
+  - Перелом \[П\] возникает при механическом уроне выше [bold]30 ед.[/bold] (с учётом брони и выносливости). Без шины вызывает боль (+25), замедление (до 70%, при обеих сломанных/оторванных ногах персонаж не может встать) и осложнения при ходьбе. Окончательно лечится [textlink="хирургической операцией на кости" link="STSurgery"].
+  - При ожогах выше [bold]30 ед.[/bold] возникают ожоги 3-й степени \[О3\] и затем эшар \[Ст\]. Сначала удалите эшар скальпелем [bold]без разреза[/bold], потом обработайте ожоги 3-й степени мазью, набором от ожогов или костным гелем.
+</Document>

@@ -76,6 +76,10 @@ namespace Content.Shared.Humanoid
                     break;
                 case BodyPartType.Torso:
                     return HumanoidVisualLayers.Chest;
+                // Stories-NewMed-Start
+                case BodyPartType.Groin:
+                    break;
+                // Stories-NewMed-End
                 case BodyPartType.Tail:
                     return HumanoidVisualLayers.Tail;
                 case BodyPartType.Head:

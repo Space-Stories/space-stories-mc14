@@ -1,5 +1,7 @@
 using Content.Client._Stories.GhostSpectate;
 using Content.Shared._Stories.GhostSpectate;
+using Content.Shared._Stories.Medical;
+using Content.Shared._Stories.Medical.Pain;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs;
@@ -12,6 +14,7 @@ using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Shared.Player;
+using Robust.Shared.Timing;
 
 namespace Content.Client.UserInterface.Systems.DamageOverlays;
 
@@ -24,6 +27,7 @@ public sealed partial class DamageOverlayUiController : UIController
     [UISystemDependency] private readonly MobThresholdSystem _mobThresholdSystem = default!;
     [UISystemDependency] private readonly GhostSpectateSystem? _ghostSpectate; // Stories-GhostSpectate
     private Overlays.DamageOverlay _overlay = default!;
+    private float _overlayAccumulator; // Stories-NewMed
 
     public override void Initialize()
     {
@@ -98,6 +102,25 @@ public sealed partial class DamageOverlayUiController : UIController
         _overlay.OxygenLevel = 0f;
     }
 
+    // Stories-NewMed-Start
+    public override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+
+        _overlayAccumulator += args.DeltaSeconds;
+        if (_overlayAccumulator < 0.2f)
+            return;
+
+        _overlayAccumulator = 0f;
+
+        var viewed = _ghostSpectate?.GetViewedEntity(_playerManager.LocalEntity) ?? _playerManager.LocalEntity;
+        if (viewed is not { } entity || !EntityManager.HasComponent<PainComponent>(entity))
+            return;
+
+        UpdateOverlays(entity, null);
+    }
+    // Stories-NewMed-End
+
     //TODO: Jezi: adjust oxygen and hp overlays to use appropriate systems once bodysim is implemented
     private void UpdateOverlays(EntityUid entity, MobStateComponent? mobState, DamageableComponent? damageable = null, MobThresholdsComponent? thresholds = null)
     {
@@ -124,8 +147,29 @@ public sealed partial class DamageOverlayUiController : UIController
             {
                 FixedPoint2 painLevel = 0;
                 _overlay.PainLevel = 0;
+                // Stories-NewMed-Start
+                _overlay.OxygenLevel = 0;
+                _overlay.CritLevel = 0;
 
-                if (!EntityManager.HasComponent<PainNumbnessComponent>(entity))
+                if (EntityManager.TryGetComponent<PainComponent>(entity, out var pain))
+                {
+                    var painNumb = !pain.FeelsPain ||
+                                   EntityManager.HasComponent<PainNumbnessComponent>(entity) ||
+                                   (EntityManager.TryGetComponent<MedicalStatusComponent>(entity, out var med) &&
+                                    med.HasChemEffect(ChemEffectFlags.NoPain | ChemEffectFlags.Oxycodone));
+
+                    if (!painNumb)
+                    {
+                        _overlay.PainLevel = Math.Clamp(pain.Pain / 100f, 0f, 1f);
+                        if (_overlay.PainLevel < 0.05f)
+                            _overlay.PainLevel = 0;
+                    }
+
+                    if (pain.InPainCrit)
+                        _overlay.CritLevel = 0.75f;
+                }
+                else if (!EntityManager.HasComponent<PainNumbnessComponent>(entity))
+                // Stories-NewMed-End
                 {
                     foreach (var painDamageType in damageable.PainDamageGroups)
                     {
@@ -145,7 +189,10 @@ public sealed partial class DamageOverlayUiController : UIController
                     _overlay.OxygenLevel = FixedPoint2.Min(1f, oxyDamage / critThreshold).Float();
                 }
 
-                _overlay.CritLevel = 0;
+                // Stories-NewMed-Start
+                if (!EntityManager.TryGetComponent<PainComponent>(entity, out var pain2) || !pain2.InPainCrit)
+                    _overlay.CritLevel = 0;
+                // Stories-NewMed-End
                 _overlay.DeadLevel = 0;
                 break;
             }

@@ -207,6 +207,14 @@
       effects:
       - !type:Cardiostabilizing
         level: 3
+      # Stories-NewMed-Start
+      - !type:ApplyChemEffect
+        flag: Inaprovaline
+        duration: 4
+      - !type:ApplyChemEffect
+        flag: Cardiostabilizing
+        duration: 4
+      # Stories-NewMed-End
 
 - type: reagent
   parent: [ CMReagentMedicine, Kelotane ]
@@ -290,6 +298,11 @@
       metabolismRate: 0.1
       effects:
       - !type:ChemHealEyeDamage
+      # Stories-NewMed-Start
+      - !type:HealOrganDamage
+        organ: Eyes
+        amount: 1.5
+      # Stories-NewMed-End
       - !type:HealthChange
         conditions:
         - !type:ReagentThreshold

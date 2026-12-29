@@ -476,7 +476,8 @@
       - CMOintment
       - CMTraumaKit
       - CMBurnKit
-      #      - # TODO RMC14 splints
+      # Stories-NewMed
+      - STSplint
       - CMAutoInjector
       - CMRollerItem
       - BodyBag
@@ -1735,7 +1736,8 @@
           - CMOintment
           - CMTraumaKit
           - CMBurnKit
-          #      - # TODO RMC14 splints
+          # Stories-NewMed
+          - STSplint
           - CMAutoInjector
           - CMRollerItem
           - BodyBag

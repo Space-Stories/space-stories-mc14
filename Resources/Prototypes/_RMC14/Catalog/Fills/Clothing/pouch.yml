@@ -449,6 +449,8 @@
     - id: RMCRadioHandheldColony
     - id: RMCM5Bayonet
       # 5 splints
+    # Stories-NewMed
+    - id: STSplint5
 
 - type: entity
   parent: RMCPouchSurvival
@@ -464,6 +466,8 @@
     - id: RMCRadioHandheldColonyOff
     - id: RMCM5Bayonet
       # 5 splints
+    # Stories-NewMed
+    - id: STSplint5
 
 - type: entity
   parent: [ RMCPouchSurvivalBlack, RMCPouchSurvivalFill ]
@@ -500,6 +504,10 @@
       amount: 2
 #    - id: CMTramadolAutoInjector
 #      amount: 2
+    # Stories-NewMed-Start
+    - id: STTramadolAutoInjector
+      amount: 2
+    # Stories-NewMed-End
     - id: CMEmergencyAutoInjector
       amount: 1
 

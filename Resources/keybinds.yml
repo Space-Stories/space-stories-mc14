@@ -774,3 +774,26 @@ binds:
 - function: ToggleLookUp
   type: State
   key: PageUp
+# Stories-NewMed-Start
+- function: STTargetHead
+  type: State
+  key: NumpadNum8
+- function: STTargetChest
+  type: State
+  key: NumpadNum5
+- function: STTargetGroin
+  type: State
+  key: NumpadNum2
+- function: STTargetRightArm
+  type: State
+  key: NumpadNum4
+- function: STTargetLeftArm
+  type: State
+  key: NumpadNum6
+- function: STTargetRightLeg
+  type: State
+  key: NumpadNum1
+- function: STTargetLeftLeg
+  type: State
+  key: NumpadNum3
+# Stories-NewMed-End

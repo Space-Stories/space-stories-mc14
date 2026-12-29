@@ -39,6 +39,7 @@
     wound: Burn
     treats: true
     consumable: true
+    clearsThirdDegreeBurns: true # Stories-NewMed
     group: Burn
     damage: -5
     unskilledDamage: -5
@@ -174,6 +175,7 @@
     treats: false
     group: Brute
     consumable: false
+    isSuture: true # Stories-NewMed
     scalingDoAfter: 0.25
     damage: -10
     canUseUnskilled: false
@@ -218,6 +220,7 @@
     treats: false
     group: Burn
     consumable: false
+    isSuture: true # Stories-NewMed
     scalingDoAfter: 0.25
     damage: -10
     canUseUnskilled: false
@@ -269,6 +272,7 @@
     treats: true
     group: Burn
     consumable: true
+    clearsThirdDegreeBurns: true # Stories-NewMed
     damage: -12
     unskilledDamage: -3
     canUseUnskilled: true
@@ -394,6 +398,7 @@
     treats: true
     group: Burn
     consumable: true
+    clearsThirdDegreeBurns: true # Stories-NewMed
     damage: -36
     unskilledDamage: -9
     canUseUnskilled: true

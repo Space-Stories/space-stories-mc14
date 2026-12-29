@@ -1409,6 +1409,8 @@
         - CMSynthGraft
         components:
         - CMSurgeryTool
+        # Stories-NewMed
+        - Nanopaste
     - type: FixedItemSizeStorage
   - type: Storage
     maxItemSize: Small
@@ -1421,10 +1423,14 @@
       - CMSynthGraft
       components:
       - CMSurgeryTool
+      # Stories-NewMed
+      - Nanopaste
   - type: FixedItemSizeStorage
   - type: StorageFill
     contents:
-    #- PICT System
+    # Stories-NewMed-Start
+    - id: CMScalpelPICT
+    # Stories-NewMed-End
     - id: CMScalpel
     - id: CMHemostat
     - id: CMRetractor
@@ -1434,8 +1440,10 @@
     - id: CMSurgicalDrill
     - id: CMBoneGel
     - id: CMBonesetter
-    #- FixOVein
-    #- Nanopaste
+    # Stories-NewMed-Start
+    - id: STFixOVein
+    - id: STNanopaste10
+    # Stories-NewMed-End
     - id: CMSurgicalLine
     - id: CMSynthGraft
 
@@ -1473,6 +1481,8 @@
         - CMSynthGraft
         components:
         - CMSurgeryTool
+        # Stories-NewMed
+        - Nanopaste
     - type: FixedItemSizeStorage
   - type: Storage
     maxItemSize: Small
@@ -1485,6 +1495,8 @@
       - CMSynthGraft
       components:
       - CMSurgeryTool
+      # Stories-NewMed
+      - Nanopaste
   - type: FixedItemSizeStorage
 
 - type: entity
@@ -1494,7 +1506,9 @@
   components:
   - type: StorageFill
     contents:
-#     - PICT System
+      # Stories-NewMed-Start
+      - id: CMScalpelPICT
+      # Stories-NewMed-End
       - id: CMScalpel
       - id: CMHemostat
       - id: CMRetractor
@@ -1504,8 +1518,10 @@
       - id: CMSurgicalDrill
       - id: CMBoneGel
       - id: CMBonesetter
-#     - FixOVein
-#     - Nanopaste
+      # Stories-NewMed-Start
+      - id: STFixOVein
+      - id: STNanopaste10
+      # Stories-NewMed-End
       - id: CMSurgicalLine
       - id: CMSynthGraft
 

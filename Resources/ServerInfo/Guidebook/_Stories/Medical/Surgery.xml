@@ -1,0 +1,331 @@
+<Document>
+  # Хирургия и операционный стол
+
+  Все операции выполняются хирургическими инструментами по пациенту с учётом зоны, выбранной на кукле прицеливания (или клавишами Numpad). При нескольких доступных шагах открывается радиальное меню.
+
+  ## Подготовка к операции
+  - Пациент должен лежать (на полу или операционном столе). На операционном столе операции идут быстрее на [bold]25%[/bold].
+  - Перед операцией на [bold]груди или пахе[/bold] снимите броню. Перед операцией на [bold]голове, глазах или рту[/bold] снимите шлем (маска анестезии не мешает).
+  - При самостоятельном укладывании на операционный стол появится окно подтверждения надевания маски анестезии.
+  - После снятия маски или опустошения баллона пациент просыпается постепенно (около 5 секунд).
+
+  ## Набор инструментов
+  <Box>
+    <GuideEntityEmbed Entity="RMCSurgicalTray"/>
+    <GuideEntityEmbed Entity="CMScalpel"/>
+    <GuideEntityEmbed Entity="CMScalpelPICT"/>
+    <GuideEntityEmbed Entity="CMHemostat"/>
+    <GuideEntityEmbed Entity="CMRetractor"/>
+    <GuideEntityEmbed Entity="CMCircularSaw"/>
+    <GuideEntityEmbed Entity="CMBonesetter"/>
+    <GuideEntityEmbed Entity="CMBoneGel"/>
+    <GuideEntityEmbed Entity="CMCautery"/>
+    <GuideEntityEmbed Entity="CMSurgicalDrill"/>
+    <GuideEntityEmbed Entity="STFixOVein"/>
+    <GuideEntityEmbed Entity="CMOperatingTable"/>
+    <GuideEntityEmbed Entity="STAnestheticTank"/>
+    <GuideEntityEmbed Entity="STMaskBreathMedical"/>
+  </Box>
+
+  ## Пошаговые рецепты операций
+  <Table Columns="3">
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Операция[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Последовательность инструментов[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Пояснение[/bold]
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Базовый доступ[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMScalpel" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMHemostat" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMRetractor" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Разрез, пережатие сосудов и раздвижение кожи. Ретрактор можно применить и сразу после разреза.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Закрытие разреза[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMCautery" Caption="" Scale="1.2" Margin="1 1"/>
+        /
+        <GuideEntityEmbed Entity="CMSurgicalLine" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Прижигатель быстро закрывает разрез; хирургическая нить закрывает и одновременно накладывает швы.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Внутреннее кровотечение[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMScalpel" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMHemostat" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMRetractor" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="STFixOVein" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMCautery" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Вместо Фикс-О-Вейн подойдут гемостат, хирургическая нить или прижигатель.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Перелом[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMScalpel" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMHemostat" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMRetractor" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMBoneGel" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMBonesetter" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMCautery" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Костный гель расходуется (5% за шаг). Пополняется в заправщике геля.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Органы (грудь / пах)[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMScalpel" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMRetractor" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMCircularSaw" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMRetractor" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMBoneGel" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMCautery" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        После распила рёбер раскройте полость ретрактором. Лечить орган можно гелем, гемостатом или медицинской марлей (кибер-орган — прижигателем).
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Травма мозга[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMScalpel" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMRetractor" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMCircularSaw" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMRetractor" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMHemostat" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMCautery" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Снимите шлем. Гемостатом удаляется гематома или осколки кости.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Травма глаз[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMScalpel" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMHemostat" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMRetractor" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMHemostat" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMCautery" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Зона: Глаза (снять шлем). Отделение роговицы, подъём, раскрытие, восстановление, закрытие.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Осколки / шрапнель[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMScalpel" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMRetractor" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMHemostat" Caption="" Scale="1.2" Margin="1 1"/>
+        /
+        <GuideEntityEmbed Entity="CMSurgicalDrill" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMCautery" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Безопасное извлечение без лишнего урона и риска внутреннего кровотечения.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Эшар[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMScalpel" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Выполняется [bold]без разреза[/bold] — срезает обугленную ткань.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Ожоги 3-й степени[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMBoneGel" Caption="" Scale="1.2" Margin="1 1"/>
+        /
+        <GuideEntityEmbed Entity="CMBurnKit10" Caption="" Scale="1.2" Margin="1 1"/>
+        /
+        <GuideEntityEmbed Entity="CMOintment10" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        После удаления эшара (если он был). Пересадка кожи снимает ограничение лечения ожогов.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Удаление личинки[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMScalpel" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMRetractor" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMCircularSaw" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMRetractor" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMHemostat" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMCautery" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Зона: Грудь (снять броню).
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Имплант-полость[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMScalpel" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMRetractor" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMSurgicalDrill" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMHemostat" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMCautery" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Позволяет спрятать или извлечь предмет в груди, пахе или голове.
+      </Box>
+    </ColorBox>
+  </Table>
+
+  ## Полевая (гетто) хирургия и пропуск шагов
+  В экстренной ситуации часть шагов можно пропустить или выполнить подручными инструментами (медленнее и с повышенным риском провала):
+  - [bold]Нож / скальпель (2 клика):[/bold] первый клик делает разрез, второй клик сразу раздвигает кожу (без пережатия сосудов — рана продолжит кровоточить).
+  - [bold]Гемостат / кусачки:[/bold] могут и пережать сосуды, и раздвинуть кожу.
+  - [bold]Режущее оружие (нож, мачете, топор):[/bold] способно распилить кость и завершить ампутацию.
+  - [bold]Система PICT:[/bold] работает как скальпель и прижигатель.
+  - [bold]Отвёртка:[/bold] замена костному гелю для подготовки кости.
+  - [bold]Сварка / зажигалка:[/bold] замена прижигателю.
+</Document>

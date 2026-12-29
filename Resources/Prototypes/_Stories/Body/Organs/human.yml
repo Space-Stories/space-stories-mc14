@@ -1,0 +1,50 @@
+- type: entity
+  parent: OrganHumanHeart
+  id: STOrganHumanHeart
+  components:
+  - type: OrganDamage
+    kind: Heart
+    zone: Chest
+    vital: true
+
+- type: entity
+  parent: OrganHumanLungs
+  id: STOrganHumanLungs
+  components:
+  - type: OrganDamage
+    kind: Lungs
+    zone: Chest
+    vital: true
+
+- type: entity
+  parent: OrganHumanLiver
+  id: STOrganHumanLiver
+  components:
+  - type: OrganDamage
+    kind: Liver
+    zone: Chest
+
+- type: entity
+  parent: OrganHumanKidneys
+  id: STOrganHumanKidneys
+  components:
+  - type: OrganDamage
+    kind: Kidneys
+    zone: Groin
+
+- type: entity
+  parent: OrganHumanBrain
+  id: STOrganHumanBrain
+  components:
+  - type: OrganDamage
+    kind: Brain
+    zone: Head
+    vital: true
+
+- type: entity
+  parent: OrganHumanEyes
+  id: STOrganHumanEyes
+  components:
+  - type: OrganDamage
+    kind: Eyes
+    zone: Eyes

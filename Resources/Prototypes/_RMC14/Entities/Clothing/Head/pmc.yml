@@ -16,6 +16,9 @@
     explosionArmor: 20
     # armor_energy = 15
     # armor_internaldamage = 10
+    coverage: Head # Stories-NewMed
+    internalDamage: 10 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
 
 - type: entity
   parent: ArmorHelmetPMC
@@ -50,6 +53,9 @@
     bullet: 25
     bio: 15
     # armor_internaldamage = 15
+    coverage: Head, Mouth, Eyes # Stories-NewMed
+    internalDamage: 15 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: HideLayerClothing
     slots:
     - Hair
@@ -85,6 +91,9 @@
     bullet: 25
     bio: 15
     # armor_internaldamage = 15
+    coverage: Head # Stories-NewMed
+    internalDamage: 15 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
 
 - type: entity
   parent: RMCArmorHelmetPMCTactical
@@ -321,6 +330,8 @@
     # armor_energy = 10
     # armor_rad = 10
     # armor_internaldamage = 20
+    coverage: Head # Stories-NewMed
+    internalDamage: 20 # Stories-NewMed
 
 - type: entity
   parent: ArmorHelmetPMCDirector
@@ -335,6 +346,8 @@
   - type: CMArmor
     melee: 15
     bullet: 10
+    coverage: Head # Stories-NewMed
+    internalDamage: 20 # Stories-NewMed
 
 - type: entity
   parent: RMCHeadCapFlippable

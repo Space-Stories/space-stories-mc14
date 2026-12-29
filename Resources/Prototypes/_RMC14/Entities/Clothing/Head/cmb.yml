@@ -16,6 +16,9 @@
     bio: 10
     explosionArmor: 25
     # armor_energy = 30
+    coverage: Head # Stories-NewMed
+    internalDamage: 20 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: RMCEarProtection
 
 - type: entity

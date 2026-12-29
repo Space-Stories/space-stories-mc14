@@ -11,6 +11,9 @@
     bullet: 30 # CLOTHING_ARMOR_HIGH
     bio: 15 # CLOTHING_ARMOR_MEDIUMLOW
     explosionArmor: 20 # CLOTHING_ARMOR_MEDIUM
+    coverage: Chest, Groin, LeftArm, RightArm, LeftLeg, RightLeg # Stories-NewMed
+    internalDamage: 30 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: RMCArmorSpeedTier
     speedTier: medium
   - type: ClothingSpeedModifier # Stories-Balance
@@ -50,6 +53,9 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/SPP/support.rsi
   - type: CMArmor
     melee: 30 # CLOTHING_ARMOR_HIGH
+    coverage: Chest, Groin, LeftArm, RightArm, LeftLeg, RightLeg # Stories-NewMed
+    internalDamage: 30 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: RMCArmorSpeedTier
     speedTier: light
   - type: ClothingSpeedModifier # Stories-Balance
@@ -142,6 +148,8 @@
     bullet: 35 # CLOTHING_ARMOR_HIGHPLUS (bullets)
     bio: 20 # CLOTHING_ARMOR_MEDIUM
     explosionArmor: 30 # CLOTHING_ARMOR_HIGH
+    internalDamage: 35 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: Storage
     grid:
     - 0,0,5,1 # 3 slots
@@ -196,6 +204,8 @@
     #rad: 20 # CLOTHING_ARMOR_MEDIUM
     explosionArmor: 15 # CLOTHING_ARMOR_MEDIUMLOW
     #internal: 20 # CLOTHING_ARMOR_MEDIUM
+    internalDamage: 20 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: ItemCamouflage
     camouflageVariations: { }
 

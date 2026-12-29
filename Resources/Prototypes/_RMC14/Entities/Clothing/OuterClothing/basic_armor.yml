@@ -20,6 +20,9 @@
     melee: 30
     bullet: 30
     explosionArmor: 10
+    coverage: Chest, Groin, LeftLeg, RightLeg, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 20 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: CMHardArmor
   - type: RMCNameItemOnVend
     item: Armor
@@ -39,6 +42,9 @@
     melee: 30
     bullet: 10
     explosionArmor: 10
+    coverage: Chest, Groin, LeftLeg, RightLeg, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 20 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
 
 - type: entity
   parent: CMArmorRiot

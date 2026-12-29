@@ -5,6 +5,8 @@ using Content.Shared._RMC14.Medical.CryoCell;
 using Content.Shared._RMC14.Medical.Unrevivable;
 using Content.Shared._RMC14.Stun;
 using Content.Shared._RMC14.Temperature;
+using Content.Shared._Stories.Medical.Bleeding;
+using Content.Shared._Stories.Medical.BodyZones;
 using Content.Shared.Atmos;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -25,8 +27,10 @@ namespace Content.Server._RMC14.Medical.CryoCell;
 
 public sealed partial class CryoCellSystem : SharedCryoCellSystem
 {
+    [Dependency] private BleedingSystem _bleeding = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private LocalizedBodySystem _localizedBody = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private MobThresholdSystem _mobThreshold = default!;
     [Dependency] private SharedRMCBloodstreamSystem _rmcBloodstream = default!;
@@ -47,6 +51,9 @@ public sealed partial class CryoCellSystem : SharedCryoCellSystem
     private static readonly ProtoId<ReagentPrototype> Clonexadone = "CMClonexadone";
 
     private readonly List<CryoCellBeakerReagent> _beakerReagentBuffer = [];
+    // Stories-NewMed-Start
+    private readonly List<Entity<LimbDamageComponent>> _limbBuffer = [];
+    // Stories-NewMed-End
 
     public override void Initialize()
     {
@@ -321,6 +328,17 @@ public sealed partial class CryoCellSystem : SharedCryoCellSystem
                         var toxinHeal = _rmcDamageable.DistributeHealingCached(occupant, ToxinGroup, toxinHealAmt);
                         _damageable.TryChangeDamage(occupant, toxinHeal, true, false);
                     }
+
+                    // Stories-NewMed-Start
+                    if (_rmcBloodstream.TryGetChemicalSolution(occupant, out _, out var occupantChems) && HasCryo(occupantChems))
+                    {
+                        _localizedBody.GetLimbs(occupant, _limbBuffer);
+                        foreach (var limb in _limbBuffer)
+                        {
+                            _bleeding.ReduceInternalBleeding(limb.Owner, 0.67f);
+                        }
+                    }
+                    // Stories-NewMed-End
                 }
             }
         }

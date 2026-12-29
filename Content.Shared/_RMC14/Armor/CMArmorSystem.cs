@@ -7,6 +7,7 @@ using Content.Shared._RMC14.Synth;
 using Content.Shared._RMC14.Weapons.Ranged;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Projectile.Spit.Slowing;
+using Content.Shared._Stories.Medical.BodyZones;
 using Content.Shared.Alert;
 using Content.Shared.Armor;
 using Content.Shared.Clothing.Components;
@@ -46,6 +47,16 @@ public sealed partial class CMArmorSystem : EntitySystem
     private static readonly ProtoId<DamageGroupPrototype> ArmorGroup = "Brute";
     private static readonly ProtoId<DamageGroupPrototype> BioGroup = "Burn";
     private static readonly int MaxXenoArmor = 55;
+    // Stories-NewMed-Start
+    private const SlotFlags ZonalArmorSlots = SlotFlags.HEAD |
+                                              SlotFlags.MASK |
+                                              SlotFlags.EYES |
+                                              SlotFlags.OUTERCLOTHING |
+                                              SlotFlags.INNERCLOTHING |
+                                              SlotFlags.GLOVES |
+                                              SlotFlags.FEET |
+                                              SlotFlags.LEGS;
+    // Stories-NewMed-End
 
     private EntityQuery<RMCAllowSuitStorageUserWhitelistComponent> _rmcAllowSuitStorageUserWhitelistQuery;
 
@@ -168,11 +179,17 @@ public sealed partial class CMArmorSystem : EntitySystem
             args.Melee += armored.Comp.Melee;
             args.Bullet += armored.Comp.Bullet;
             args.Bio += armored.Comp.Bio;
+            args.InternalDamage += armored.Comp.InternalDamage; // Stories-NewMed
         }
     }
 
     private void OnGetArmorRelayed(Entity<CMArmorComponent> armored, ref InventoryRelayedEvent<CMGetArmorEvent> args)
     {
+        // Stories-NewMed-Start
+        if (args.Args.TargetZone is { } targetFlags && (GetCoverage(armored) & targetFlags) == 0)
+            return;
+        // Stories-NewMed-End
+
         args.Args.ExplosionArmor += armored.Comp.ExplosionArmor;
         args.Args.FrontalArmor += armored.Comp.FrontalArmor;
         args.Args.SideArmor += armored.Comp.SideArmor;
@@ -186,6 +203,7 @@ public sealed partial class CMArmorSystem : EntitySystem
             args.Args.Melee += armored.Comp.Melee;
             args.Args.Bullet += armored.Comp.Bullet;
             args.Args.Bio += armored.Comp.Bio;
+            args.Args.InternalDamage += armored.Comp.InternalDamage; // Stories-NewMed
         }
     }
 
@@ -328,8 +346,13 @@ public sealed partial class CMArmorSystem : EntitySystem
 
     private void ModifyDamage(EntityUid ent, ref DamageModifyEvent args)
     {
-        // TODO RMC14 the slot should depend on the part that is receiving the damage once part damage is in
-        var ev = new CMGetArmorEvent(SlotFlags.OUTERCLOTHING | SlotFlags.INNERCLOTHING);
+        // Stories-NewMed-Start
+        var targetFlags = args.TargetZone is { } zone
+            ? BodyZoneHelper.ToFlags(BodyZoneHelper.ToPhysicalZone(zone))
+            : (BodyZoneFlags?) null;
+        var slots = targetFlags != null ? ZonalArmorSlots : (SlotFlags.OUTERCLOTHING | SlotFlags.INNERCLOTHING);
+        var ev = new CMGetArmorEvent(slots, TargetZone: targetFlags);
+        // Stories-NewMed-End
         RaiseLocalEvent(ent, ref ev);
 
         var armorPiercing = args.ArmorPiercing;
@@ -356,7 +379,10 @@ public sealed partial class CMArmorSystem : EntitySystem
 
             if (!immuneToAP)
             {
-                ev.Melee -= armorPiercing;
+                // Stories-NewMed-Start
+                if (!HasComp<MeleeWeaponComponent>(args.Tool))
+                    ev.Melee -= armorPiercing;
+                // Stories-NewMed-End
                 ev.Bullet -= armorPiercing;
                 ev.Bio -= armorPiercing;
             }
@@ -449,6 +475,92 @@ public sealed partial class CMArmorSystem : EntitySystem
             }
         }
     }
+
+    // Stories-NewMed-Start
+    public static BodyZoneFlags GetDefaultCoverage(SlotFlags slots)
+    {
+        var flags = BodyZoneFlags.None;
+        if ((slots & SlotFlags.HEAD) != 0)
+            flags |= BodyZoneFlags.Head;
+        if ((slots & SlotFlags.MASK) != 0)
+            flags |= BodyZoneFlags.Head | BodyZoneFlags.Mouth;
+        if ((slots & SlotFlags.EYES) != 0)
+            flags |= BodyZoneFlags.Head | BodyZoneFlags.Eyes;
+        if ((slots & SlotFlags.GLOVES) != 0)
+            flags |= BodyZoneFlags.Hands;
+        if ((slots & SlotFlags.FEET) != 0)
+            flags |= BodyZoneFlags.Feet;
+        if ((slots & SlotFlags.OUTERCLOTHING) != 0)
+            flags |= BodyZoneFlags.Chest | BodyZoneFlags.Groin;
+        if ((slots & SlotFlags.INNERCLOTHING) != 0)
+            flags |= BodyZoneFlags.Chest | BodyZoneFlags.Groin | BodyZoneFlags.Arms | BodyZoneFlags.Legs;
+        if ((slots & SlotFlags.LEGS) != 0)
+            flags |= BodyZoneFlags.Legs;
+        return flags;
+    }
+
+    public BodyZoneFlags GetCoverage(Entity<CMArmorComponent> armor)
+    {
+        if (armor.Comp.Coverage is { } coverage)
+            return coverage;
+
+        if (TryComp(armor, out ClothingComponent? clothing))
+            return GetDefaultCoverage(clothing.Slots);
+
+        return BodyZoneFlags.FullBody;
+    }
+
+    public void GetZoneArmor(EntityUid ent, BodyZone zone, out int melee, out int bullet, out int bio, out int internalDmg)
+    {
+        var targetFlags = BodyZoneHelper.ToFlags(BodyZoneHelper.ToPhysicalZone(zone));
+        var ev = new CMGetArmorEvent(ZonalArmorSlots, TargetZone: targetFlags);
+        RaiseLocalEvent(ent, ref ev);
+        melee = (int)(ev.Melee * ev.ArmorModifier);
+        bullet = (int)(ev.Bullet * ev.ArmorModifier);
+        bio = (int)(ev.Bio * ev.ArmorModifier);
+        internalDmg = ev.InternalDamage;
+    }
+
+    public EntityUid? GetSharpObjectBlocker(EntityUid ent, BodyZone zone)
+    {
+        if (!TryComp(ent, out InventoryComponent? inventory))
+            return null;
+
+        var targetFlags = BodyZoneHelper.ToFlags(BodyZoneHelper.ToPhysicalZone(zone));
+        var slots = _inventory.GetSlotEnumerator((ent, inventory), ZonalArmorSlots);
+        while (slots.MoveNext(out var slot))
+        {
+            if (slot.ContainedEntity is not { } item)
+                continue;
+
+            if (!TryComp(item, out CMArmorComponent? armor) || !armor.BlocksSharpObjects)
+                continue;
+
+            if ((GetCoverage((item, armor)) & targetFlags) != 0)
+                return item;
+        }
+
+        return null;
+    }
+
+    public DamageSpecifier ModifyDamageForZone(
+        EntityUid ent,
+        BodyZone zone,
+        DamageSpecifier damage,
+        EntityUid? origin = null,
+        EntityUid? tool = null,
+        int armorPiercing = 0)
+    {
+        var ev = new DamageModifyEvent(new DamageSpecifier(damage), origin, tool, armorPiercing, targetZone: zone);
+        ModifyDamage(ent, ref ev);
+        return ev.Damage;
+    }
+
+    public void ApplyArmorResist(DamageSpecifier damage, int armor, ProtoId<DamageGroupPrototype> group, int mult)
+    {
+        Resist(damage, armor, group, mult);
+    }
+    // Stories-NewMed-End
 
     public void SetArmorPiercing(Entity<CMArmorPiercingComponent> ent, int amount)
     {

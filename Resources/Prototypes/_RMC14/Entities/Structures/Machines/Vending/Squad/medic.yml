@@ -27,11 +27,17 @@
       - id: CMTraumaKit10
         points: 2
         recommended: true
-    #    CMMedicalSplints: 1P
-#        recommended: true
-      - id: CMBloodPackFull # TODO RMC14 O-
+      # Stories-NewMed-Start
+      - id: STSplint5
+        points: 1
+        recommended: true
+      - id: STBloodPackOMinus
         name: blood bag (O-)
         points: 4
+      # - id: CMBloodPackFull # TODO RMC14 O-
+      #   name: blood bag (O-)
+      #   points: 4
+      # Stories-NewMed-End
     - name: Firstaid Kits
       entries:
       - id: CMAdvFirstAidKitFilled
@@ -61,6 +67,16 @@
       - id: CMPillCanisterKelotane
         points: 5
         recommended: true
+      # Stories-NewMed-Start
+      - id: STPillCanisterOxycodone
+        points: 5
+        recommended: true
+      - id: STPillCanisterPeridaxon
+        points: 5
+      - id: STPillCanisterTramadol
+        points: 5
+        recommended: true
+      # Stories-NewMed-End
 #      - id: CMPillCanisterPeridaxon
 #        points: 5
 #      - id: CMPillCanisterTramadol
@@ -72,6 +88,10 @@
         points: 1
       - id: CMDexalinPlusAutoInjector
         points: 1
+      # Stories-NewMed-Start
+      - id: RMCDyloveneAutoInjector
+        points: 1
+      # Stories-NewMed-End
       - id: CMEpinephrineAutoInjector
         points: 2
       - id: CMInaprovalineAutoInjector
@@ -82,12 +102,24 @@
 #        points: 2
 #      - id: CMAutoinjectorTramadol
 #        points: 1
+      # Stories-NewMed-Start
+      - id: STOxycodoneAutoInjector
+        points: 1
+      - id: STPeridaxonAutoInjector
+        points: 1
+      - id: STTramadolAutoInjector
+        points: 1
+      # Stories-NewMed-End
       - id: CMTricordrazineAutoInjector
         points: 1
     - name: Medical Utilities
       entries:
       - id: CMMiniTank
         points: 6
+      # Stories-NewMed-Start
+      - id: STFixOVein
+        points: 7
+      # Stories-NewMed-End
      # FixOVien: 7P
       - id: CMRollerBedSpawnFolded
         points: 4

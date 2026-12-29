@@ -1,0 +1,320 @@
+<Document>
+  # Боль, группы крови и органы
+
+  ## Боль и болевой крит
+  Локализованные раны, переломы, ожоги, открытые разрезы и повреждения органов накапливают [bold]боль[/bold]. При достижении порога [bold]140 ед.[/bold] пациент падает в [color=#FF4444][bold]болевой крит[/bold][/color] (не может стоять и действовать, пока боль не будет снижена или раны не стабилизированы).
+
+  - [bold]Парацетамол[/bold] — лёгкое обезболивающее, безопасно для полевого применения.
+  - [bold]Трамадол[/bold] — среднее/сильное обезболивающее, стандарт для медиков.
+  - [bold]Оксикодон[/bold] — мощнейший опиоидный анальгетик для тяжёлых ран и операций без стола (будьте осторожны с передозировкой от 20 ед.!).
+
+  ## Пакеты крови и капельница
+  Группа крови каждого бойца указывается на его армейском жетоне. Перед переливанием всегда проверяйте группу крови пациента!
+  <Box>
+    <GuideEntityEmbed Entity="STBloodPackOMinus" Caption="Пакет крови"/>
+    <GuideEntityEmbed Entity="RMCIVStand"/>
+  </Box>
+
+  ## Совместимость групп крови
+  <Table Columns="9">
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]Пациент / Донор[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]O−[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]O+[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]A−[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]A+[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]B−[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]B+[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]AB−[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]AB+[/bold]
+      </Box>
+    </ColorBox>
+
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [color=#FF6666][bold]O−[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]O+[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]A−[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]A+[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]B−[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]B+[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [bold]AB−[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#4A1C1C"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#FF6666]✗[/color]</Box></ColorBox>
+
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3">
+        [color=#55FF77][bold]AB+[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+    <ColorBox Color="#1E4D2B"><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2">[color=#55FF77][bold]+[/bold][/color]</Box></ColorBox>
+  </Table>
+  - [color=#FF6666][bold]O−[/bold][/color] — универсальный донор (подходит всем).
+  - [color=#55FF77][bold]AB+[/bold][/color] — универсальный реципиент (принимает любую группу).
+  - Несовместимое переливание вызывает тяжёлое токсическое отравление.
+
+  ## Повреждения внутренних органов
+  Повреждённые органы видны только на [bold]стационарном сканере тела[/bold].
+
+  <Table Columns="4">
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Орган[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Зона[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Симптомы[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Лечение[/bold]
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Сердце[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Грудь
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Падение эффективности крови и удушье (+0.5 ушиб / +3 разрыв).
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#9C6BFF][bold]Перидаксон[/bold][/color] + операция на груди
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Лёгкие[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Грудь
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Прогрессирующее кислородное голодание.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#9C6BFF][bold]Перидаксон[/bold][/color] + операция на груди
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Печень / Почки[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Грудь / Пах
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Накопление токсинов и замедленный вывод препаратов.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#9C6BFF][bold]Перидаксон[/bold][/color] + операция
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Мозг[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Голова
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Шанс выронить предмет, паралич при разрыве, головная боль.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#43998F][bold]Алкизин[/bold][/color] + операция на голове
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Глаза[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Глаза
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Потеря чёткости зрения при ушибе, слепота при разрыве.
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#C8A6FF][bold]Имидазолин[/bold][/color] + операция на глазах
+      </Box>
+    </ColorBox>
+  </Table>
+
+  ## Ключевые препараты (обезболивание и органы)
+  <GuideReagentEmbed Reagent="STParacetamol"/>
+  <GuideReagentEmbed Reagent="STTramadol"/>
+  <GuideReagentEmbed Reagent="STOxycodone"/>
+  <GuideReagentEmbed Reagent="STPeridaxon"/>
+  <GuideReagentEmbed Reagent="STAlkysine"/>
+  <GuideReagentEmbed Reagent="CMImidazoline"/>
+</Document>

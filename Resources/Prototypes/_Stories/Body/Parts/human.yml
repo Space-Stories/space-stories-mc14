@@ -1,0 +1,187 @@
+- type: entity
+  id: STBaseGroin
+  name: "groin"
+  parent: BasePart
+  abstract: true
+  components:
+  - type: BodyPart
+    partType: Groin
+    vital: true
+
+- type: entity
+  id: STTorsoHuman
+  name: "human torso"
+  parent: TorsoHuman
+  components:
+  - type: LimbDamage
+    zone: Chest
+    maxDamage: 200
+    minBrokenDamage: 30
+    minEscharDamage: 30
+    vital: true
+    canBleedInternally: true
+    childZones:
+    - Head
+    - Groin
+    - LeftArm
+    - RightArm
+    encased: ribcage
+    cavity: thoracic cavity
+
+- type: entity
+  id: STGroinHuman
+  name: "human groin"
+  parent: [PartHuman, STBaseGroin]
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/parts.rsi
+    state: "torso_m"
+  - type: LimbDamage
+    zone: Groin
+    maxDamage: 200
+    minBrokenDamage: 30
+    minEscharDamage: 30
+    vital: true
+    canBleedInternally: true
+    parentZone: Chest
+    childZones:
+    - LeftLeg
+    - RightLeg
+    encased: pelvis
+    cavity: abdominopelvic cavity
+
+- type: entity
+  id: STHeadHuman
+  name: "human head"
+  parent: HeadHuman
+  components:
+  - type: LimbDamage
+    zone: Head
+    maxDamage: 60
+    minBrokenDamage: 30
+    minEscharDamage: 30
+    vital: true
+    canBleedInternally: true
+    parentZone: Chest
+    encased: skull
+    cavity: cranial cavity
+
+- type: entity
+  id: STLeftArmHuman
+  name: "left human arm"
+  parent: LeftArmHuman
+  components:
+  - type: LimbDamage
+    zone: LeftArm
+    maxDamage: 35
+    minBrokenDamage: 20
+    minEscharDamage: 20
+    vital: false
+    canBleedInternally: true
+    parentZone: Chest
+    childZones:
+    - LeftHand
+
+- type: entity
+  id: STRightArmHuman
+  name: "right human arm"
+  parent: RightArmHuman
+  components:
+  - type: LimbDamage
+    zone: RightArm
+    maxDamage: 35
+    minBrokenDamage: 20
+    minEscharDamage: 20
+    vital: false
+    canBleedInternally: true
+    parentZone: Chest
+    childZones:
+    - RightHand
+
+- type: entity
+  id: STLeftHandHuman
+  name: "left human hand"
+  parent: LeftHandHuman
+  components:
+  - type: LimbDamage
+    zone: LeftHand
+    maxDamage: 30
+    minBrokenDamage: 20
+    minEscharDamage: 20
+    vital: false
+    canBleedInternally: false
+    parentZone: LeftArm
+
+- type: entity
+  id: STRightHandHuman
+  name: "right human hand"
+  parent: RightHandHuman
+  components:
+  - type: LimbDamage
+    zone: RightHand
+    maxDamage: 30
+    minBrokenDamage: 20
+    minEscharDamage: 20
+    vital: false
+    canBleedInternally: false
+    parentZone: RightArm
+
+- type: entity
+  id: STLeftLegHuman
+  name: "left human leg"
+  parent: LeftLegHuman
+  components:
+  - type: LimbDamage
+    zone: LeftLeg
+    maxDamage: 35
+    minBrokenDamage: 20
+    minEscharDamage: 20
+    vital: false
+    canBleedInternally: true
+    parentZone: Groin
+    childZones:
+    - LeftFoot
+
+- type: entity
+  id: STRightLegHuman
+  name: "right human leg"
+  parent: RightLegHuman
+  components:
+  - type: LimbDamage
+    zone: RightLeg
+    maxDamage: 35
+    minBrokenDamage: 20
+    minEscharDamage: 20
+    vital: false
+    canBleedInternally: true
+    parentZone: Groin
+    childZones:
+    - RightFoot
+
+- type: entity
+  id: STLeftFootHuman
+  name: "left human foot"
+  parent: LeftFootHuman
+  components:
+  - type: LimbDamage
+    zone: LeftFoot
+    maxDamage: 30
+    minBrokenDamage: 20
+    minEscharDamage: 20
+    vital: false
+    canBleedInternally: false
+    parentZone: LeftLeg
+
+- type: entity
+  id: STRightFootHuman
+  name: "right human foot"
+  parent: RightFootHuman
+  components:
+  - type: LimbDamage
+    zone: RightFoot
+    maxDamage: 30
+    minBrokenDamage: 20
+    minEscharDamage: 20
+    vital: false
+    canBleedInternally: false
+    parentZone: RightLeg

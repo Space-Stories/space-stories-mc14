@@ -40,6 +40,9 @@
   - type: CMArmor
     melee: 10 # CLOTHING_ARMOR_LOW
     bio: 10 # CLOTHING_ARMOR_LOW
+    coverage: Head, Mouth, Eyes # Stories-NewMed
+    internalDamage: 0 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: RemoveComponents
     components:
     - type: IngestionBlocker

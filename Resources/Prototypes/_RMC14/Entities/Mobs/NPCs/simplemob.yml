@@ -30,7 +30,7 @@
     deadText: rmc-medical-examine-dead-simple-mob
   - type: RMCHealthIcons
   - type: CrashLandable
-  - type: Woundable
+#  - type: Woundable # Stories-NewMed
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: null

@@ -238,6 +238,8 @@
   - type: CMArmor
     melee: 10
     bullet: 10
+    coverage: Chest, LeftArm, RightArm, LeftLeg, RightLeg, Groin # Stories-NewMed
+    internalDamage: 10 # Stories-NewMed
 
 - type: entity
   parent: RMCJacketWindbreaker

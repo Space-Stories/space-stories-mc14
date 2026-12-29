@@ -49,6 +49,8 @@
     # bullet: 15
     bio: 10
     # explosionArmor: 10
+    coverage: Chest, Groin, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 10 # Stories-NewMed
 
 - type: entity
   parent: RMCCoatBureauDeputy

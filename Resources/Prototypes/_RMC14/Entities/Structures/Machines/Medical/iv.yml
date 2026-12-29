@@ -68,6 +68,8 @@
   suffix: CM, empty
   components:
   - type: BloodPack
+  - type: BloodType # Stories-NewMed
+    randomizeOnInit: false
   - type: Sprite
     sprite: _RMC14/Objects/Medical/blood_pack.rsi
     layers:

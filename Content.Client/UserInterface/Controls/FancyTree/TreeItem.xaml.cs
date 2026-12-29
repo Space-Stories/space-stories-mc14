@@ -21,6 +21,9 @@ public sealed partial class TreeItem : PanelContainer
     public FancyTree Tree = default!;
     public event Action<TreeItem>? OnSelected;
     public event Action<TreeItem>? OnDeselected;
+    // Stories-Guidebook-Start
+    public event Action<TreeItem, bool>? OnExpandedChanged;
+    // Stories-Guidebook-End
 
     public bool Expanded { get; private set; } = false;
 
@@ -63,6 +66,9 @@ public sealed partial class TreeItem : PanelContainer
         Body.Visible = Expanded && Body.ChildCount > 0;
         UpdateIcon();
         Tree.QueueRowStyleUpdate();
+        // Stories-Guidebook-Start
+        OnExpandedChanged?.Invoke(this, Expanded);
+        // Stories-Guidebook-End
     }
 
     public void SetSelected(bool value)

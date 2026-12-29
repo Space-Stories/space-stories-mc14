@@ -2,7 +2,7 @@ using Content.Server._RMC14.Decals;
 using Content.Server.Spawners.Components;
 using Content.Shared._RMC14.Chemistry;
 using Content.Shared._RMC14.Medical.Vomit;
-using Content.Shared._RMC14.Medical.Wounds;
+using Content.Shared._Stories.Medical.Bleeding;
 using Content.Shared.Coordinates;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -17,16 +17,16 @@ public sealed partial class RMCBloodSplatterSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<RMCBloodSplattererComponent, RMCWoundAddedEvent>(OnWoundAdded);
+        SubscribeLocalEvent<RMCBloodSplattererComponent, BleedTickEvent>(OnBleedTick);
         SubscribeLocalEvent<RMCBloodSplattererComponent, RMCVomitEvent>(OnVomit);
     }
 
-    public void OnWoundAdded(Entity<RMCBloodSplattererComponent> ent, ref RMCWoundAddedEvent args)
+    public void OnBleedTick(Entity<RMCBloodSplattererComponent> ent, ref BleedTickEvent args)
     {
-        if (args.Wound.Type != WoundType.Brute)
+        if (args.Internal)
             return;
 
-        if (args.Wound.Damage < ent.Comp.MinimalTriggerDamage)
+        if (args.Amount < ent.Comp.MinimalTriggerDamage.Float())
         {
             SpawnDecal(ent, ent.Comp.BloodMinorDecal);
             return;

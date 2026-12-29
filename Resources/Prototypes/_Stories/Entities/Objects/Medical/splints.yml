@@ -1,0 +1,51 @@
+- type: stack
+  id: STSplint
+  name: medical splint
+  icon: { sprite: _Stories/Objects/Medical/splints.rsi, state: splint }
+  spawn: STSplint1
+  maxCount: 5
+
+- type: Tag
+  id: STSplint
+
+- type: entity
+  parent: CMBaseHealingItem
+  id: STSplint1
+  name: medical splint
+  description: A rigid splint used to immobilize broken bones.
+  suffix: One
+  components:
+  - type: Tag
+    tags:
+    - STSplint
+  - type: Sprite
+    sprite: _Stories/Objects/Medical/splints.rsi
+    state: splint
+  - type: Item
+    sprite: _Stories/Objects/Medical/splints.rsi
+  - type: Stack
+    stackType: STSplint
+    count: 1
+  - type: Splint
+    indestructible: false
+
+- type: entity
+  parent: STSplint1
+  id: STSplint5
+  suffix: Five
+  components:
+  - type: Stack
+    count: 5
+
+- type: entity
+  parent: STSplint5
+  id: STNanoSplint5
+  name: nano splint
+  description: An indestructible nanotechnology splint that cannot snap under brute trauma.
+  suffix: Five
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Medical/splints.rsi
+    state: nanosplint
+  - type: Splint
+    indestructible: true

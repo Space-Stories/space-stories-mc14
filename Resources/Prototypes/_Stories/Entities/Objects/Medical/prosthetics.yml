@@ -1,0 +1,64 @@
+- type: entity
+  parent: BaseItem
+  id: STProstheticBase
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Stories/Mobs/Human/robotic.rsi
+    layers:
+    - state: l_arm
+    - state: l_hand
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: STProstheticBase
+  id: STProstheticLeftArm
+  name: robotic left arm
+  components:
+  - type: Sprite
+    sprite: _Stories/Mobs/Human/robotic.rsi
+    layers:
+    - state: l_arm
+    - state: l_hand
+  - type: LimbProsthetic
+    zone: LeftArm
+
+- type: entity
+  parent: STProstheticBase
+  id: STProstheticRightArm
+  name: robotic right arm
+  components:
+  - type: Sprite
+    sprite: _Stories/Mobs/Human/robotic.rsi
+    layers:
+    - state: r_arm
+    - state: r_hand
+  - type: LimbProsthetic
+    zone: RightArm
+
+- type: entity
+  parent: STProstheticBase
+  id: STProstheticLeftLeg
+  name: robotic left leg
+  components:
+  - type: Sprite
+    sprite: _Stories/Mobs/Human/robotic.rsi
+    layers:
+    - state: l_leg
+    - state: l_foot
+  - type: LimbProsthetic
+    zone: LeftLeg
+
+- type: entity
+  parent: STProstheticBase
+  id: STProstheticRightLeg
+  name: robotic right leg
+  components:
+  - type: Sprite
+    sprite: _Stories/Mobs/Human/robotic.rsi
+    layers:
+    - state: r_leg
+    - state: r_foot
+  - type: LimbProsthetic
+    zone: RightLeg

@@ -23,6 +23,9 @@ public sealed partial class SeparatedChatGameScreen : InGameScreen
         SetAnchorAndMarginPreset(Ghost, LayoutPreset.BottomWide, margin: 80);
         SetAnchorAndMarginPreset(Hotbar, LayoutPreset.BottomWide, margin: 5);
         SetAnchorAndMarginPreset(Alerts, LayoutPreset.CenterRight, margin: 10);
+        SetAnchorAndMarginPreset(TargetingDoll, LayoutPreset.BottomRight, margin: 10);
+        SetGrowHorizontal(TargetingDoll, GrowDirection.Begin);
+        SetGrowVertical(TargetingDoll, GrowDirection.Begin);
 
         // RMC14
         SetGrowVertical(Alerts, GrowDirection.Both);

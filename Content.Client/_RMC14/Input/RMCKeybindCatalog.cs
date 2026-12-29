@@ -22,6 +22,21 @@ public static class RMCKeybindCatalog
             CMKeyFunctions.RMCMarineCycleHelmetHud,
             CMKeyFunctions.RMCToggleAutoEject,
             CMKeyFunctions.RMCToggleIff,
+            // Stories-NewMed-Start
+            CMKeyFunctions.STTargetHead,
+            CMKeyFunctions.STTargetEyes,
+            CMKeyFunctions.STTargetMouth,
+            CMKeyFunctions.STTargetChest,
+            CMKeyFunctions.STTargetGroin,
+            CMKeyFunctions.STTargetLeftArm,
+            CMKeyFunctions.STTargetRightArm,
+            CMKeyFunctions.STTargetLeftHand,
+            CMKeyFunctions.STTargetRightHand,
+            CMKeyFunctions.STTargetLeftLeg,
+            CMKeyFunctions.STTargetRightLeg,
+            CMKeyFunctions.STTargetLeftFoot,
+            CMKeyFunctions.STTargetRightFoot,
+            // Stories-NewMed-End
         ]),
         new("ui-options-header-rmc-combat",
         [

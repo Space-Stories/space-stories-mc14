@@ -1,0 +1,50 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from cmss13 at https://github.com/cmss13-devs/cmss13/blob/e149cb3593da9b4392ceab94fab7a960f1c2f9aa/icons/mob/hud/zone_sel.dmi",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "chest"
+        },
+        {
+            "name": "groin"
+        },
+        {
+            "name": "r_hand"
+        },
+        {
+            "name": "l_hand"
+        },
+        {
+            "name": "r_arm"
+        },
+        {
+            "name": "l_arm"
+        },
+        {
+            "name": "r_foot"
+        },
+        {
+            "name": "l_foot"
+        },
+        {
+            "name": "r_leg"
+        },
+        {
+            "name": "l_leg"
+        },
+        {
+            "name": "eyes"
+        },
+        {
+            "name": "mouth"
+        },
+        {
+            "name": "head"
+        }
+    ]
+}

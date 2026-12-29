@@ -43,6 +43,7 @@
   - type: Destructible
     thresholds: []
   - type: RMCMedicalExamine
+  - type: StoriesTargeting # Stories-NewMed
     simple: true
     deadText: rmc-medical-examine-dead-xeno
   - type: RMCBlockMedicalExamine

@@ -1,26 +1,25 @@
 <Document>
+  # Медицина
 
-  #Medical
+  ## СЛР (сердечно-лёгочная реанимация)
+  - Снимите маску с пациента.
+  - Нажмите на пациента, чтобы начать СЛР.
+  - Проведение СЛР раз в 7 секунд снижает урон от кислородного голодания.
+  - Это также немного продлевает время, в течение которого тело можно реанимировать.
 
-  ##CPR
-  - Remove their mask.
-  - Click on a patient to attempt CPR.
-  - Doing this once every 7 seconds will lower their oxygen damage.
-  - This will also slightly extend the period of which bodies can be revived each time.
+  ## Обработка ран
+  - При получении урона у бойца появляются раны, доступные для обработки.
+  - Необработанные раны обозначаются фигурными скобками [bold]"{  }"[/bold] вокруг чисел урона.
+  - После обработки раны начинают медленно заживать самостоятельно.
+  - Обработка ран также останавливает наружное кровотечение.
+  - Применение лекарств значительно ускоряет заживление.
+  - [textlink="Лекарства" link="RMCMedicine"]
 
-  ##Treating {wounds}
-  - When a marine takes damage, they will recieve treatable wounds.
-  - Untreated wounds are indicated by [bold]"{  }"[/bold] around their damage numbers.
-  - When wounds are treated, the marine will begin to passively heal, very slowly.
-  - Treating wounds will also stop any bleeding.
-  - Using medicine will speed up damage healing.
-  - [textlink="Medicines" link="RMCMedicine"]
-
-  ##Items that treat {wounds}
-  - Trauma and burn kits will treat all wounds when used, and provide minor bonus healing.
-  - Surgical line and synth graft will treat some wounds each time used, with some healing each use.
-  - Gauze and ointment will treat all wounds when used, but only ointment provides minor bonus healing.
-  - Surgical line and synth graft can still be used after applying a trauma or burn kit.
+  ## Средства для обработки ран
+  - Травматологический набор и набор от ожогов обрабатывают раны и дают небольшой бонус к лечению.
+  - Хирургическая нить и синтетический трансплантат зашивают часть ран за каждое применение и дополнительно лечат.
+  - Медицинская марля и мазь обрабатывают раны, но бонусное лечение даёт только мазь.
+  - Хирургическую нить и синтетический трансплантат можно использовать и после травматологического набора или набора от ожогов.
   <Box>
     <GuideEntityEmbed Entity="CMTraumaKit10"/>
     <GuideEntityEmbed Entity="CMBurnKit10"/>
@@ -32,41 +31,40 @@
   <Box>
     <GuideEntityEmbed Entity="CMGauze10"/>
     <GuideEntityEmbed Entity="CMOintment10"/>
-  </Box>\n
+  </Box>
 
-  ##Blood and bloodloss
-  - When a marine has a low blood level, they will begin to take oxygen damage.
-  - To replenish blood, use blood packs.
-  - They can be inserted into a patient by hand, or injected by an IV.
-  - To use a blood pack in hand, click it on the patient.
-  - Click the patient again to remove the injector.
-  - To use an IV, insert the bag, then drag the IV sprite over the patient.
-  - Click the IV to remove the IV from the patient.
+  ## Кровь и кровопотеря
+  - При низком уровне крови боец начинает получать урон от кислородного голодания.
+  - Для восполнения крови используйте пакеты крови.
+  - Их можно подключить вручную или через штатив для капельницы.
+  - Чтобы использовать пакет крови с рук, нажмите им на пациента.
+  - Нажмите на пациента ещё раз, чтобы отсоединить пакет.
+  - Чтобы использовать капельницу, вставьте пакет в штатив и перетащите его спрайт на пациента.
+  - Нажмите на штатив, чтобы отключить капельницу от пациента.
 
   <Box>
     <GuideEntityEmbed Entity="CMBloodPackFull"/>
     <GuideEntityEmbed Entity="RMCIVStand"/>
-  </Box>\n
+  </Box>
 
-  ##Defibs
-  - Defibs can be used to revive a marine below 200 damage.
-  - Epinephrine can be used to heal a marine when they are defibbed.
+  ## Дефибрилляторы
+  - Дефибриллятор можно использовать для реанимации бойца с суммарным уроном ниже 200.
+  - Эпинефрин помогает стабилизировать и подлечить бойца после реанимации.
 
   <Box>
     <GuideEntityEmbed Entity="CMDefibrillator"/>
     <GuideEntityEmbed Entity="CMEpinephrineAutoInjector"/>
-  </Box>\n
+  </Box>
 
-  ##Surgery
-  - To begin surgery, use a surgical tool on the patient.
-  - Select a body part to work on, then follow the steps of your chosen surgery.
-  - For larva removal, ensure you are a trained doctor and not a nurse or corpsman.
-  - Place the patient on an operating table, then begin the operation.
+  ## Хирургия
+  - Чтобы начать операцию, примените хирургический инструмент на пациенте.
+  - Выберите зону тела на кукле прицеливания и следуйте шагам нужной операции.
+  - Для удаления личинки необходим навык квалифицированного врача.
+  - Положите пациента на операционный стол перед началом процедуры.
 
   <Box>
     <GuideEntityEmbed Entity="CMCrateSecureSurgery"/>
     <GuideEntityEmbed Entity="CMScalpel"/>
     <GuideEntityEmbed Entity="CMOperatingTable"/>
-  </Box>\n
-
+  </Box>
 </Document>

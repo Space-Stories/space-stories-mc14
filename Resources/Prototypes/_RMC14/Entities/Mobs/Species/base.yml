@@ -71,7 +71,11 @@
       types:
         Bloodloss: -1
     damageBleedModifiers: CMBloodlossHuman
-  - type: Woundable
+#  - type: Woundable # Stories-NewMed
+  - type: MedicalStatus # Stories-NewMed
+  - type: BloodType # Stories-NewMed
+  - type: Pain # Stories-NewMed
+  - type: StoriesTargeting # Stories-NewMed
   - type: RMCBloodSplatterer
   - type: StatusEffects
     allowed:
@@ -125,8 +129,10 @@
   - type: Thirst
     baseDecayRate: 0.01666666666
   - type: Body
-    prototype: Human
+#    prototype: Human # Stories-NewMed
+    prototype: STHuman # Stories-NewMed
     requiredLegs: 2
+  - type: LocalizedBody # Stories-NewMed
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: null
@@ -167,7 +173,7 @@
     damage:
       types:
         Blunt: 5
-  - type: CMSurgeryTarget
+#  - type: CMSurgeryTarget # Stories-NewMed
   - type: UserInterface
     interfaces:
       enum.VoiceMaskUIKey.Key:

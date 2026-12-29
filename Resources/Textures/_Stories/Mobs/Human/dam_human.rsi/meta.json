@@ -1,0 +1,443 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from cmss13 at https://github.com/cmss13-devs/cmss13/blob/e149cb3593da9b4392ceab94fab7a960f1c2f9aa/icons/mob/humans/dam_human.dmi",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "stump_l_hand_blood",
+            "directions": 4
+        },
+        {
+            "name": "stump_r_hand_blood",
+            "directions": 4
+        },
+        {
+            "name": "stump_l_arm_blood",
+            "directions": 4
+        },
+        {
+            "name": "stump_r_arm_blood",
+            "directions": 4
+        },
+        {
+            "name": "stump_l_foot_blood",
+            "directions": 4
+        },
+        {
+            "name": "stump_r_foot_blood",
+            "directions": 4
+        },
+        {
+            "name": "stump_l_leg_blood",
+            "directions": 4
+        },
+        {
+            "name": "stump_r_leg_blood",
+            "directions": 4
+        },
+        {
+            "name": "stump_head_blood",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_head_1",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_head_2",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_head_3",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_torso_1",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_torso_2",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_torso_3",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_groin_1",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_groin_2",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_groin_3",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_l_arm_1",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_l_arm_2",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_l_arm_3",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_r_arm_1",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_r_arm_2",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_r_arm_3",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_l_hand_1",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_l_hand_2",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_l_hand_3",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_r_hand_1",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_r_hand_2",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_r_hand_3",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_l_leg_1",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_l_leg_2",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_l_leg_3",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_r_leg_1",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_r_leg_2",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_r_leg_3",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_l_foot_1",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_l_foot_2",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_l_foot_3",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_r_foot_1",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_r_foot_2",
+            "directions": 4
+        },
+        {
+            "name": "grayscale_r_foot_3",
+            "directions": 4
+        },
+        {
+            "name": "burn_head_1",
+            "directions": 4
+        },
+        {
+            "name": "burn_head_2",
+            "directions": 4
+        },
+        {
+            "name": "burn_head_3",
+            "directions": 4
+        },
+        {
+            "name": "burn_torso_1",
+            "directions": 4
+        },
+        {
+            "name": "burn_torso_2",
+            "directions": 4
+        },
+        {
+            "name": "burn_torso_3",
+            "directions": 4
+        },
+        {
+            "name": "burn_groin_1",
+            "directions": 4
+        },
+        {
+            "name": "burn_groin_2",
+            "directions": 4
+        },
+        {
+            "name": "burn_groin_3",
+            "directions": 4
+        },
+        {
+            "name": "burn_l_arm_1",
+            "directions": 4
+        },
+        {
+            "name": "burn_l_arm_2",
+            "directions": 4
+        },
+        {
+            "name": "burn_l_arm_3",
+            "directions": 4
+        },
+        {
+            "name": "burn_r_arm_1",
+            "directions": 4
+        },
+        {
+            "name": "burn_r_arm_2",
+            "directions": 4
+        },
+        {
+            "name": "burn_r_arm_3",
+            "directions": 4
+        },
+        {
+            "name": "burn_l_hand_1",
+            "directions": 4
+        },
+        {
+            "name": "burn_l_hand_2",
+            "directions": 4
+        },
+        {
+            "name": "burn_l_hand_3",
+            "directions": 4
+        },
+        {
+            "name": "burn_r_hand_1",
+            "directions": 4
+        },
+        {
+            "name": "burn_r_hand_2",
+            "directions": 4
+        },
+        {
+            "name": "burn_r_hand_3",
+            "directions": 4
+        },
+        {
+            "name": "burn_l_leg_1",
+            "directions": 4
+        },
+        {
+            "name": "burn_l_leg_2",
+            "directions": 4
+        },
+        {
+            "name": "burn_l_leg_3",
+            "directions": 4
+        },
+        {
+            "name": "burn_r_leg_1",
+            "directions": 4
+        },
+        {
+            "name": "burn_r_leg_2",
+            "directions": 4
+        },
+        {
+            "name": "burn_r_leg_3",
+            "directions": 4
+        },
+        {
+            "name": "burn_l_foot_1",
+            "directions": 4
+        },
+        {
+            "name": "burn_l_foot_2",
+            "directions": 4
+        },
+        {
+            "name": "burn_l_foot_3",
+            "directions": 4
+        },
+        {
+            "name": "burn_r_foot_1",
+            "directions": 4
+        },
+        {
+            "name": "burn_r_foot_2",
+            "directions": 4
+        },
+        {
+            "name": "burn_r_foot_3",
+            "directions": 4
+        },
+        {
+            "name": "incision_head",
+            "directions": 4
+        },
+        {
+            "name": "incision_torso",
+            "directions": 4
+        },
+        {
+            "name": "incision_groin",
+            "directions": 4
+        },
+        {
+            "name": "incision_l_arm",
+            "directions": 4
+        },
+        {
+            "name": "incision_r_arm",
+            "directions": 4
+        },
+        {
+            "name": "incision_l_hand",
+            "directions": 4
+        },
+        {
+            "name": "incision_r_hand",
+            "directions": 4
+        },
+        {
+            "name": "incision_l_leg",
+            "directions": 4
+        },
+        {
+            "name": "incision_r_leg",
+            "directions": 4
+        },
+        {
+            "name": "incision_l_foot",
+            "directions": 4
+        },
+        {
+            "name": "incision_r_foot",
+            "directions": 4
+        },
+        {
+            "name": "incision_wide_head",
+            "directions": 4
+        },
+        {
+            "name": "incision_wide_torso",
+            "directions": 4
+        },
+        {
+            "name": "incision_wide_groin",
+            "directions": 4
+        },
+        {
+            "name": "incision_wide_l_arm",
+            "directions": 4
+        },
+        {
+            "name": "incision_wide_r_arm",
+            "directions": 4
+        },
+        {
+            "name": "incision_wide_l_hand",
+            "directions": 4
+        },
+        {
+            "name": "incision_wide_r_hand",
+            "directions": 4
+        },
+        {
+            "name": "incision_wide_l_leg",
+            "directions": 4
+        },
+        {
+            "name": "incision_wide_r_leg",
+            "directions": 4
+        },
+        {
+            "name": "incision_wide_l_foot",
+            "directions": 4
+        },
+        {
+            "name": "incision_wide_r_foot",
+            "directions": 4
+        },
+        {
+            "name": "bone_head",
+            "directions": 4
+        },
+        {
+            "name": "bone_torso",
+            "directions": 4
+        },
+        {
+            "name": "bone_groin",
+            "directions": 4
+        },
+        {
+            "name": "bone_l_arm",
+            "directions": 4
+        },
+        {
+            "name": "bone_r_arm",
+            "directions": 4
+        },
+        {
+            "name": "bone_l_hand",
+            "directions": 4
+        },
+        {
+            "name": "bone_r_hand",
+            "directions": 4
+        },
+        {
+            "name": "bone_l_leg",
+            "directions": 4
+        },
+        {
+            "name": "bone_r_leg",
+            "directions": 4
+        },
+        {
+            "name": "bone_l_foot",
+            "directions": 4
+        },
+        {
+            "name": "bone_r_foot",
+            "directions": 4
+        }
+    ]
+}

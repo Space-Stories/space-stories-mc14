@@ -28,6 +28,9 @@
     # armor_energy = 10
     # armor_rad = 10
     # armor_internaldamage = 20
+    coverage: Head # Stories-NewMed
+    internalDamage: 20 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: CMHardArmor
   - type: Appearance
   - type: ItemTogglePointLight

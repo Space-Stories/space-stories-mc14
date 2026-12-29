@@ -215,6 +215,9 @@
     melee: 25
     explosionArmor: 20
     # armor_internaldamage = 30
+    coverage: Head # Stories-NewMed
+    internalDamage: 30 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: CycleableVisor
     containers:
     - rmc_visor_one

@@ -273,6 +273,8 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/cmp.rsi
   - type: CMArmor
     melee: 10
+    coverage: Chest, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 0 # Stories-NewMed
 
 
 # Military Warden
@@ -288,6 +290,8 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/warden.rsi
   - type: CMArmor
     melee: 10
+    coverage: Chest, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 0 # Stories-NewMed
 
 # Military Police
 - type: entity
@@ -302,6 +306,8 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/mp.rsi
   - type: CMArmor
     melee: 10
+    coverage: Chest, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 0 # Stories-NewMed
 
 # Logistics Officer
 - type: entity
@@ -329,6 +335,8 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/chef.rsi
   - type: CMArmor
     melee: 10
+    coverage: Chest, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 10 # Stories-NewMed
 
 # Tanker
 - type: entity
@@ -343,6 +351,8 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/tanker.rsi
   - type: CMArmor
     melee: 10
+    coverage: Chest, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 0 # Stories-NewMed
 
 # Auxiliary Supply Officer
 - type: entity
@@ -357,6 +367,8 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/aso/jungle.rsi
   - type: CMArmor
     melee: 10
+    coverage: Chest # Stories-NewMed
+    internalDamage: 0 # Stories-NewMed
   - type: Appearance
   - type: ItemCamouflage
     camouflageVariations:
@@ -435,6 +447,8 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/pilot.rsi
   - type: CMArmor
     melee: 10
+    coverage: Chest, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 0 # Stories-NewMed
   - type: FoldableClothing
     foldedEquippedPrefix: jacket
     foldedHeldPrefix: jacket
@@ -452,6 +466,8 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/CO/jacket.rsi
   - type: CMArmor
     melee: 10
+    coverage: Chest, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 10 # Stories-NewMed
 
 - type: entity
   parent: CMCoatCO
@@ -465,6 +481,8 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/CO/bomber.rsi
   - type: CMArmor
     melee: 10
+    coverage: Chest, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 10 # Stories-NewMed
   - type: Appearance
   - type: Foldable
     canFoldInsideContainer: true
@@ -544,6 +562,8 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/CO/formal_black.rsi
   - type: CMArmor
     melee: 10
+    coverage: Chest, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 10 # Stories-NewMed
 
 - type: entity
   parent: CMCoatCO
@@ -569,6 +589,8 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/CO/formal_white.rsi
   - type: CMArmor
     melee: 10
+    coverage: Chest, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 10 # Stories-NewMed
 
 - type: entity
   parent: CMCoatCO
@@ -628,6 +650,8 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/coat_formal.rsi
   - type: CMArmor
     melee: 10
+    coverage: Chest, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 10 # Stories-NewMed
 
 - type: entity
   parent: RMCBaseJacket
@@ -654,6 +678,8 @@
   - type: CMArmor
     melee: 10
     bullet: 10
+    coverage: Chest, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 0 # Stories-NewMed
   - type: Appearance
   - type: ItemCamouflage
     camouflageVariations:
@@ -1063,6 +1089,8 @@
   #   explosionArmor: 0
   # TODO give temperature protection
   # TODO 10 internal damage armor
+    coverage: Chest, Groin, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 10 # Stories-NewMed
 
 - type: entity
   parent: RMCCoatSnow
@@ -1094,6 +1122,8 @@
     # bullet: 20
     bio: 20
     # explosionArmor: 0
+    coverage: Chest, Groin, LeftArm, RightArm # Stories-NewMed
+    internalDamage: 10 # Stories-NewMed
   - type: ClothingSpeedModifier # SLOWDOWN_ARMOR_VERY_LIGHT
     walkModifier: 0.897
     sprintModifier: 0.897

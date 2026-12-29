@@ -1,5 +1,4 @@
-﻿using Content.Server._RMC14.Medical.Wounds;
-using Content.Server.Body.Systems;
+﻿using Content.Server.Body.Systems;
 using Content.Server.Chat.Systems;
 using Content.Server.Popups;
 using Content.Shared._RMC14.Stun;
@@ -8,8 +7,9 @@ using Content.Shared._RMC14.Medical.Surgery;
 using Content.Shared._RMC14.Medical.Surgery.Conditions;
 using Content.Shared._RMC14.Medical.Surgery.Effects.Step;
 using Content.Shared._RMC14.Medical.Surgery.Tools;
-using Content.Shared._RMC14.Medical.Wounds;
 using Content.Shared._RMC14.Xenonids.Organs;
+using Content.Shared._Stories.Medical.Bleeding;
+using Content.Shared._Stories.Medical.BodyZones;
 using Content.Shared._RMC14.Xenonids.Parasite;
 using Content.Shared.Interaction;
 using Content.Shared.Prototypes;
@@ -31,7 +31,7 @@ public sealed partial class CMSurgerySystem : SharedCMSurgerySystem
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private SkillsSystem _skills = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
-    [Dependency] private WoundsSystem _wounds = default!;
+    [Dependency] private BleedingSystem _bleeding = default!; // Stories-NewMed
 
     private readonly List<EntProtoId> _surgeries = new();
 
@@ -124,12 +124,17 @@ public sealed partial class CMSurgerySystem : SharedCMSurgerySystem
 
     private void OnStepBleedComplete(Entity<CMSurgeryStepBleedEffectComponent> ent, ref CMSurgeryStepEvent args)
     {
-        _wounds.AddWound(args.Body, ent.Comp.Damage, WoundType.Surgery, TimeSpan.MaxValue);
+        // Stories-NewMed-Start
+        if (TryComp<LimbDamageComponent>(args.Part, out var limb))
+            _bleeding.AddExternalBleeding(args.Body, (args.Part, limb), ent.Comp.Damage);
+        // Stories-NewMed-End
     }
 
     private void OnStepClampBleedComplete(Entity<CMSurgeryClampBleedEffectComponent> ent, ref CMSurgeryStepEvent args)
     {
-        _wounds.RemoveWounds(args.Body, WoundType.Surgery);
+        // Stories-NewMed-Start
+        _bleeding.StopExternalBleeding(args.Part);
+        // Stories-NewMed-End
     }
 
     private void OnStepScreamComplete(Entity<CMSurgeryStepEmoteEffectComponent> ent, ref CMSurgeryStepEvent args)

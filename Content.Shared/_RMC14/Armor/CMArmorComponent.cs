@@ -1,3 +1,4 @@
+using Content.Shared._Stories.Medical.BodyZones;
 using Robust.Shared.GameStates;
 
 namespace Content.Shared._RMC14.Armor;
@@ -32,4 +33,15 @@ public sealed partial class CMArmorComponent : Component
 
     [DataField, AutoNetworkedField]
     public bool ImmuneToAP = false;
+
+    // Stories-NewMed-Start
+    [DataField, AutoNetworkedField]
+    public BodyZoneFlags? Coverage;
+
+    [DataField, AutoNetworkedField]
+    public int InternalDamage;
+
+    [DataField, AutoNetworkedField]
+    public bool BlocksSharpObjects;
+    // Stories-NewMed-End
 }

@@ -25,7 +25,9 @@
     bloodDecal: RMCDecalSpawnerSyntheticBloodSplatters
     bloodMinorDecal: RMCDecalSpawnerSyntheticBloodDrip
   - type: EyeProtection
-  - type: WoundableUntreatable
+#  - type: WoundableUntreatable # Stories-NewMed
+  - type: MedicalStatus # Stories-NewMed
+    noPermanentDamage: true
   - type: Insulated
   - type: ZombieImmune
   - type: Unparalyzable # Stories-Hunter
@@ -54,6 +56,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: CMSurgeryTarget
+  - type: Pain # Stories-NewMed
   - type: Infectable
   - type: Hunger
   - type: Thirst

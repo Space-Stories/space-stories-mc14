@@ -5,6 +5,9 @@
             <BoxContainer Orientation="Horizontal">
                 <Control Name="Padding" Access="Public"/>
                 <TextureRect Name="Icon" Access="Public" Stretch="KeepCentered" Visible="False"/>
+                <!-- Stories-Guidebook-Start -->
+                <TextureRect Name="EntryIcon" Access="Public" Stretch="KeepAspectCentered" SetSize="18 18" Margin="2 0 2 0" Visible="False"/>
+                <!-- Stories-Guidebook-End -->
                 <Label Margin="2 0 2 0" Name="Label" Access="Public"/>
             </BoxContainer>
         </ContainerButton>

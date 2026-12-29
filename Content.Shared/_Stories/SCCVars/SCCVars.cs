@@ -364,4 +364,23 @@ public sealed class SCCVars
 
     public static readonly CVarDef<bool> BrowserCaptchaFailOpen =
         CVarDef.Create("stories.browser_captcha.fail_open", true, CVar.SERVERONLY);
+
+    /*
+     * Guidebook QOL
+     */
+
+    public static readonly CVarDef<string> GuidebookPinnedEntries =
+        CVarDef.Create("stories.guidebook.pinned_entries", "", CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<string> GuidebookExpandedEntries =
+        CVarDef.Create("stories.guidebook.expanded_entries", "", CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<bool> GuidebookHasSavedExpanded =
+        CVarDef.Create("stories.guidebook.has_saved_expanded", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<float> GuidebookWindowWidth =
+        CVarDef.Create("stories.guidebook.window_width", 900f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<float> GuidebookWindowHeight =
+        CVarDef.Create("stories.guidebook.window_height", 700f, CVar.CLIENTONLY | CVar.ARCHIVE);
 }

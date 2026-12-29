@@ -13,6 +13,8 @@
     melee: 40
     bullet: 40
     explosionArmor: 20
+    coverage: LeftHand, RightHand # Stories-NewMed
+    internalDamage: 30 # Stories-NewMed
   - type: Insulated
 
 # SPP

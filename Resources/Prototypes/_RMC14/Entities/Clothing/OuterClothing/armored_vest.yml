@@ -53,6 +53,8 @@
     bullet: 20
     bio: 10
     explosionArmor: 10
+    coverage: Chest, Groin # Stories-NewMed
+    internalDamage: 20 # Stories-NewMed
 
 - type: entity
   parent: RMCArmorVest
@@ -88,6 +90,9 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/Armor/bulletproof/vest.rsi
   - type: CMArmor # TODO 20 internal damage armor
     bullet: 30
+    coverage: Chest, Groin # Stories-NewMed
+    internalDamage: 20 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
 
 - type: entity
   parent: RMCArmorBulletproof

@@ -1,0 +1,33 @@
+- type: entity
+  parent: CMPacketPills
+  id: STPacketPillsTramadol
+  name: tramadol pill packet
+  description: This packet contains tramadol pills. Effective against moderate to high pain. Once you take them out, they don't go back in.
+  components:
+  - type: Sprite
+    layers:
+    - state: pill_packet
+    - state: pill_packet_4
+      map: [ "enum.CMItemSlotsLayers.Fill", "enum.RMCPillColorVisuals.Layer" ]
+      color: "#9B8EC7"
+  - type: CMItemSlots
+    startingItem: STPillTramadol
+  - type: IconLabel
+    labelTextLocId: st-tramadol-container-label-text
+
+- type: entity
+  parent: CMPacketPills
+  id: STPacketPillsOxycodone
+  name: oxycodone pill packet
+  description: This packet contains oxycodone pills. Completely suppresses severe pain. Once you take them out, they don't go back in.
+  components:
+  - type: Sprite
+    layers:
+    - state: pill_packet
+    - state: pill_packet_4
+      map: [ "enum.CMItemSlotsLayers.Fill", "enum.RMCPillColorVisuals.Layer" ]
+      color: "#C4A484"
+  - type: CMItemSlots
+    startingItem: STPillOxycodone
+  - type: IconLabel
+    labelTextLocId: st-oxycodone-container-label-text

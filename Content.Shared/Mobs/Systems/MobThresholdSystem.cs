@@ -380,6 +380,11 @@ public sealed partial class MobThresholdSystem : EntitySystem
         if (!threshold.TriggersAlerts)
             return;
 
+        // Stories-NewMed-Start
+        if (TryComp<Content.Shared._Stories.Medical.Pain.PainComponent>(target, out var pain) && pain.FeelsPain)
+            return;
+        // Stories-NewMed-End
+
         var hasIncap = TryGetIncapThreshold(target, out var healthMax, threshold);
         var state = currentMobState;
 

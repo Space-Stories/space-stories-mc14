@@ -1,0 +1,53 @@
+- type: entity
+  parent: CMBaseToolSurgery
+  id: STFixOVein
+  name: FixOVein
+  description: A miraculous surgical tool used to repair broken blood vessels using a bio-analogue membrane.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Medical/fixovein.rsi
+    state: fixovein
+  - type: Item
+    size: Small
+  - type: FixOVein
+  - type: CMSurgeryTool
+
+- type: entity
+  parent: STFixOVein
+  id: STFixOVeinPredator
+  name: vein fixer
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Medical/fixovein.rsi
+    state: predator_fixovein
+
+- type: entity
+  parent: BaseItem
+  id: STNanopaste
+  name: nanopaste
+  description: A tube of paste containing swarms of repair nanites. Effective in repairing robotic limbs.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Medical/nanopaste.rsi
+    state: tube
+  - type: Item
+    size: Small
+  - type: Stack
+    stackType: STNanopaste
+    count: 1
+  - type: Nanopaste
+
+- type: entity
+  parent: STNanopaste
+  id: STNanopaste10
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: stack
+  id: STNanopaste
+  name: nanopaste
+  icon: { sprite: _Stories/Objects/Medical/nanopaste.rsi, state: tube }
+  spawn: STNanopaste
+  maxCount: 10

@@ -38,7 +38,9 @@ public sealed partial class SleeperComponent : Component
     public ProtoId<ReagentPrototype>[] AvailableChemicals =
     [
         "CMInaprovaline",
-        //"RMCParacetamol",
+        // Stories-NewMed-Start
+        "STParacetamol",
+        // Stories-NewMed-End
         "CMDylovene",
         "CMDexalin",
         "CMTricordrazine"
@@ -50,7 +52,9 @@ public sealed partial class SleeperComponent : Component
     [DataField, AutoNetworkedField]
     public ProtoId<ReagentPrototype>[] EmergencyChemicals =
     [
-        //"RMCOxycodone",
+        // Stories-NewMed-Start
+        "STOxycodone",
+        // Stories-NewMed-End
         "CMBicaridine",
         "CMKelotane"
     ];
@@ -63,11 +67,15 @@ public sealed partial class SleeperComponent : Component
     public ProtoId<ReagentPrototype>[] UpgradedChemicals =
     [
         "CMInaprovaline",
-        //"RMCTramadol",
+        // Stories-NewMed-Start
+        "STTramadol",
+        // Stories-NewMed-End
         "CMDylovene",
         "CMDexalinPlus",
         "CMTricordrazine",
-        //"RMCAlkysine",
+        // Stories-NewMed-Start
+        "STAlkysine",
+        // Stories-NewMed-End
         "CMImidazoline"
     ];
 
@@ -78,7 +86,9 @@ public sealed partial class SleeperComponent : Component
     [DataField, AutoNetworkedField]
     public ProtoId<ReagentPrototype>[] UpgradedEmergencyChemicals =
     [
-        //"RMCOxycodone",
+        // Stories-NewMed-Start
+        "STOxycodone",
+        // Stories-NewMed-End
         "CMBicaridine",
         "CMKelotane",
         "CMMeralyne",

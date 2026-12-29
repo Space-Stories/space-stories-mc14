@@ -1,0 +1,326 @@
+<Document>
+  # Обзор новой медицины (CM13)
+
+  Медицинская система [bold]Space Stories[/bold] основана на локализованной медицине CM13: каждый персонаж разделён на отдельные анатомические зоны со своим запасом прочности, состоянием ран, переломами, кровотечениями, болью, группой крови и внутренними органами.
+
+  ## Разделы руководства
+  - [textlink="Раны, кровотечения и переломы" link="STWoundsAndBleeding"] — наружное и внутреннее кровотечение, переломы, шины, эшар, ожоги 3-й степени и осколки.
+  - [textlink="Боль, группы крови и органы" link="STPainBloodOrgans"] — шкала боли, болевой крит, переливание крови, жетоны и симптомы повреждения органов.
+  - [textlink="Фармакология и дозировки" link="STPharmacology"] — препараты CM13, формы выпуска, дозировки и пороги передозировок.
+  - [textlink="Хирургия и операционный стол" link="STSurgery"] — инструменты, анестезия, гетто-хирургия и пошаговые таблицы операций.
+  - [textlink="Ампутация, протезирование и оборудование" link="STAmputationAndProsthetics"] — культи, установка и ремонт протезов, биопринтер, нанопаста и заправщик геля.
+
+  ## Основное оборудование
+  <Box>
+    <GuideEntityEmbed Entity="CMHealthAnalyzer"/>
+    <GuideEntityEmbed Entity="CMOperatingTable"/>
+    <GuideEntityEmbed Entity="RMCSurgicalTray"/>
+    <GuideEntityEmbed Entity="CMTraumaKit10"/>
+    <GuideEntityEmbed Entity="STSplint5"/>
+    <GuideEntityEmbed Entity="STBloodPackOMinus"/>
+    <GuideEntityEmbed Entity="STBioprinter"/>
+  </Box>
+
+  ## 13 зон тела и кукла прицеливания
+  Любые бинты, мази, шины, хирургическая нить, прижигатель и хирургические инструменты применяются [bold]строго к той зоне тела, которая выбрана на кукле прицеливания[/bold].
+
+  <Table Columns="3">
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Клавиша Numpad[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Выбираемые зоны[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Примечание[/bold]
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=cyan][bold]Numpad 8[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Голова → Глаза → Рот
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Циклическое переключение подзон головы
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=cyan][bold]Numpad 5[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Грудь
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Сердце, лёгкие, печень и имплант-полость
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=cyan][bold]Numpad 2[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Пах
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Почки и имплант-полость
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=cyan][bold]Numpad 4[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Правая рука ↔ Кисть
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        При повторном нажатии переключает на кисть
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=cyan][bold]Numpad 6[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Левая рука ↔ Кисть
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        При повторном нажатии переключает на кисть
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=cyan][bold]Numpad 1[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Правая нога ↔ Стопа
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        При повторном нажатии переключает на стопу
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=cyan][bold]Numpad 3[/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Левая нога ↔ Стопа
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        При повторном нажатии переключает на стопу
+      </Box>
+    </ColorBox>
+  </Table>
+
+  ## Сканеры здоровья и минимальный режим
+  - [bold]Ручной анализатор здоровья[/bold] показывает общий урон, состояние конечностей (без дробей), витальные показатели, химикаты и рекомендации.
+  - [bold]Стационарный сканер тела[/bold] дополнительно показывает [bold]повреждённые внутренние органы[/bold].
+  - Числа в фигурных скобках [color=#FF4444][bold]{ }[/bold][/color] означают [bold]необработанные раны[/bold] на этой зоне.
+
+  <Table Columns="3">
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Тег[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Значение[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Что делать[/bold]
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#FF3333][bold]\[К\][/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Наружное кровотечение
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Медицинская марля или травматологический набор
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#FF3333][bold]\[ВК\][/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Внутреннее кровотечение
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Сосудистая операция
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#FFFFFF][bold]\[П\][/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Перелом
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Шина + операция на кости
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#33FF33][bold]\[Ш\][/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Наложена шина
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Плановая операция на кости
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#FF3333][bold]\[О3\][/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Ожоги 3-й степени
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Мазь, набор от ожогов или костный гель
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#FF3333][bold]\[Ст\][/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Эшар (обугленная ткань)
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Удалить скальпелем без разреза
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#5599FF][bold]\[Кб\] / \[Кб!\][/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Протез / Неисправный протез
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Закрепить и откалибровать гемостатом
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#FF3333][bold]\[Р\][/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Открытый хирургический разрез
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Закрыть прижигателем или нитью
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [color=#FFFFFF][bold]\[Ос×N\][/bold][/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Осколки в зоне (N шт.)
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Извлечь гемостатом или дрелью
+      </Box>
+    </ColorBox>
+  </Table>
+
+  ## Зональная защита бронёй
+  Броня защищает только те анатомические зоны, которые покрывает. Шлем закрывает голову, нагрудник — грудь и пах, ботинки — стопы, перчатки — кисти. Удар по незащищённой конечности проходит в полном объёме и быстрее вызывает перелом, кровотечение и отрыв.
+</Document>

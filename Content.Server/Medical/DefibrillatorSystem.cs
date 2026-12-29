@@ -148,6 +148,21 @@ public sealed partial class DefibrillatorSystem : EntitySystem
             }
         }
 
+        // Stories-NewMed-Start
+        var bodySys = EntityManager.System<Content.Shared.Body.Systems.SharedBodySystem>();
+        foreach (var (organId, _) in bodySys.GetBodyOrgans(target))
+        {
+            if (TryComp<Content.Shared._Stories.Medical.Organs.OrganDamageComponent>(organId, out var organ) &&
+                organ.Kind == Content.Shared._Stories.Medical.Organs.OrganKind.Heart &&
+                organ.Status >= Content.Shared._Stories.Medical.Organs.OrganStatus.Broken)
+            {
+                if (user != null)
+                    _popup.PopupEntity(Loc.GetString("st-defib-heart-damaged"), uid, user.Value);
+                return false;
+            }
+        }
+        // Stories-NewMed-End
+
         return true;
     }
 

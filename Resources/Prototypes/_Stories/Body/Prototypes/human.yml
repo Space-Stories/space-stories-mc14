@@ -1,0 +1,54 @@
+- type: body
+  id: STHuman
+  name: "human"
+  root: torso
+  slots:
+    head:
+      part: STHeadHuman
+      connections:
+      - torso
+      organs:
+        brain: STOrganHumanBrain
+        eyes: STOrganHumanEyes
+    torso:
+      part: STTorsoHuman
+      connections:
+      - groin
+      - right_arm
+      - left_arm
+      organs:
+        heart: STOrganHumanHeart
+        lungs: STOrganHumanLungs
+        stomach: OrganHumanStomach
+        liver: STOrganHumanLiver
+    groin:
+      part: STGroinHuman
+      connections:
+      - right_leg
+      - left_leg
+      organs:
+        kidneys: STOrganHumanKidneys
+    right_arm:
+      part: STRightArmHuman
+      connections:
+      - right_hand
+    left_arm:
+      part: STLeftArmHuman
+      connections:
+      - left_hand
+    right_hand:
+      part: STRightHandHuman
+    left_hand:
+      part: STLeftHandHuman
+    right_leg:
+      part: STRightLegHuman
+      connections:
+      - right_foot
+    left_leg:
+      part: STLeftLegHuman
+      connections:
+      - left_foot
+    right_foot:
+      part: STRightFootHuman
+    left_foot:
+      part: STLeftFootHuman

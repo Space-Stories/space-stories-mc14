@@ -38,6 +38,9 @@
     bullet: 20
     bio: 15
     explosionArmor: 15
+    coverage: Head # Stories-NewMed
+    internalDamage: 20 # Stories-NewMed
+    blocksSharpObjects: true # Stories-NewMed
   - type: CMHardArmor
   - type: HideLayerClothing
     layers:

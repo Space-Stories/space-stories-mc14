@@ -15,6 +15,11 @@ public sealed partial class TakeableTagsComponent : Component
 
     [DataField]
     public EntProtoId FallenTag = "RMCDogtagProp";
+
+    // Stories-NewMed-Start
+    [DataField, AutoNetworkedField]
+    public string? BloodType;
+    // Stories-NewMed-End
 }
 
 [Serializable, NetSerializable]

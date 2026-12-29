@@ -11,6 +11,9 @@ namespace Content.Shared.Body.Part
     {
         Other = 0,
         Torso,
+        // Stories-NewMed-Start
+        Groin,
+        // Stories-NewMed-End
         Head,
         Arm,
         Hand,
