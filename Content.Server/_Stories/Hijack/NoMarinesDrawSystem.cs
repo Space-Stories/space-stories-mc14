@@ -11,6 +11,7 @@ namespace Content.Server._Stories.Hijack;
 
 public sealed class NoMarinesDrawSystem : EntitySystem
 {
+    [Dependency] private readonly CMDistressSignalRuleSystem _distressSignal = default!;
     [Dependency] private readonly SharedDropshipSystem _dropship = default!;
     [Dependency] private readonly RoundEndSystem _roundEnd = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
@@ -73,6 +74,9 @@ public sealed class NoMarinesDrawSystem : EntitySystem
         }
 
         _emptyPlanetSince ??= now;
+
+        if (_distressSignal.HasActiveLandingZoneTurrets())
+            return;
 
         if (now - _emptyPlanetSince.Value >= DrawDelay)
         {
