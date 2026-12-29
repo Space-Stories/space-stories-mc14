@@ -434,9 +434,6 @@
     - pattern: '\bсл\b'
       replacedWith: 'эс эл'
       isRegex: true
-    - pattern: '\bсла\b'
-      replacedWith: 'эс эла'
-      isRegex: true
     - pattern: '\bслу\b'
       replacedWith: 'эс элу'
       isRegex: true
