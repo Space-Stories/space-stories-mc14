@@ -396,7 +396,19 @@
       replacedWith: 'бэ гэ'
       isRegex: true
     - pattern: '\bкм\b'
-      replacedWith: 'ка эм'
+      replacedWith: 'кэ эм'
+      isRegex: true
+    - pattern: '\bкму\b'
+      replacedWith: 'кэ эму'
+      isRegex: true
+    - pattern: '\bкма\b'
+      replacedWith: 'кэ эма'
+      isRegex: true
+    - pattern: '\bкмом\b'
+      replacedWith: 'кэ эмом'
+      isRegex: true
+    - pattern: '\bкме\b'
+      replacedWith: 'кэ эме'
       isRegex: true
     - pattern: '\bм2с\b'
       replacedWith: 'эм два эс'
@@ -414,13 +426,36 @@
       replacedWith: 'эс эл'
       isRegex: true
     - pattern: '\bсла\b'
-      replacedWith: 'эсэла'
-      isRegex: true
-    - pattern: '\bслов\b'
-      replacedWith: 'эсэлов'
+      replacedWith: 'эс эла'
       isRegex: true
     - pattern: '\bслы\b'
-      replacedWith: 'эсэлы'
+      replacedWith: 'эс элы'
+      isRegex: true
+    - pattern: '\bсл\b'
+      replacedWith: 'эс эл'
+      isRegex: true
+    - pattern: '\bсла\b'
+      replacedWith: 'эс эла'
+      isRegex: true
+    - pattern: '\bслу\b'
+      replacedWith: 'эс элу'
+      isRegex: true
+    - pattern: '\bслом\b'
+      replacedWith: 'эс элом'
+      isRegex: true
+    - pattern: '\bсле\b'
+      replacedWith: 'эс эле'
+      isRegex: true
+    - pattern: '\bслы\b'
+      replacedWith: 'эс элы'
+    - pattern: '\bслам\b'
+      replacedWith: 'эс элам'
+      isRegex: true
+    - pattern: '\bслами\b'
+      replacedWith: 'эс элами'
+      isRegex: true
+    - pattern: '\bслах\b'
+      replacedWith: 'эс элах'
       isRegex: true
     - pattern: '\bлцу\b'
       replacedWith: 'эл цэ у'
@@ -457,4 +492,7 @@
       isRegex: true
     - pattern: '\+'
       replacedWith: ' плюс '
+      isRegex: true
+    - pattern: '\bкпп\b'
+      replacedWith: 'кэ пэ пэ'
       isRegex: true
