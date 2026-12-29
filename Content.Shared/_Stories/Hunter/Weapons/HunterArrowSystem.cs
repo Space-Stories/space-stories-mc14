@@ -1,4 +1,5 @@
 using Content.Shared._RMC14.Marines.Skills;
+using Content.Shared._RMC14.Projectiles.Penetration;
 using Content.Shared._RMC14.Stun;
 using Content.Shared._RMC14.Weapons.Ranged.Prediction;
 using Content.Shared._RMC14.Xenonids;
@@ -36,7 +37,7 @@ public sealed class HunterArrowSystem : EntitySystem
         SubscribeLocalEvent<HunterArrowComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<HunterArrowComponent, UseInHandEvent>(OnUseInHand);
         SubscribeLocalEvent<HunterArrowComponent, ProjectileHitEvent>(OnProjectileHit);
-        SubscribeLocalEvent<HunterArrowComponent, ProjectileEmbedEvent>(OnProjectileEmbed);
+        SubscribeLocalEvent<HunterArrowComponent, AfterProjectileHitEvent>(OnAfterProjectileHit);
 
         SubscribeLocalEvent<HunterUnpredictedProjectileGunComponent, AmmoShotEvent>(OnUnpredictedGunShot);
     }
@@ -125,12 +126,15 @@ public sealed class HunterArrowSystem : EntitySystem
         _sizeStun.KnockBack(target, from, 1f, 1f);
     }
 
-    private void OnProjectileEmbed(Entity<HunterArrowComponent> ent, ref ProjectileEmbedEvent args)
+    private void OnAfterProjectileHit(Entity<HunterArrowComponent> ent, ref AfterProjectileHitEvent args)
     {
-        if (ent.Comp.Active || !ent.Comp.DetachFromNonHumans || IsHuman(args.Embedded))
+        if (ent.Comp.Active || !ent.Comp.DetachFromNonHumans || IsHuman(args.Target))
             return;
 
-        _projectile.EmbedDetach(ent, null);
+        if (!TryComp(ent, out EmbeddableProjectileComponent? embedded) || embedded.EmbeddedIntoUid != args.Target)
+            return;
+
+        _projectile.EmbedDetach(ent, embedded);
     }
 
     private void OnUnpredictedGunShot(Entity<HunterUnpredictedProjectileGunComponent> ent, ref AmmoShotEvent args)

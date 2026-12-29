@@ -23,8 +23,6 @@ public sealed class ParrySystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
-    private (EntityUid Projectile, EntityUid Defender)? _lastProjectileHit;
-
     public override void Initialize()
     {
         base.Initialize();
@@ -35,18 +33,14 @@ public sealed class ParrySystem : EntitySystem
 
     private void OnProjectileReflectAttempt(Entity<ParryComponent> ent, ref ProjectileReflectAttemptEvent args)
     {
-        if (_net.IsClient || args.Cancelled)
+        if (_net.IsClient || args.Cancelled || args.ParryChecked || args.Component.Shooter is not { } shooter)
             return;
 
         var defender = Transform(ent).ParentUid;
-        if (!defender.IsValid() || args.Component.Shooter is not { } shooter)
+        if (!defender.IsValid())
             return;
 
-        if (_lastProjectileHit == (args.ProjUid, defender))
-            return;
-
-        _lastProjectileHit = (args.ProjUid, defender);
-
+        args.ParryChecked = true;
         if (!TryParry(defender, shooter, args.ProjUid, ParryAttack.Projectile, predicted: false))
             return;
 

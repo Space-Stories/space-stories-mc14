@@ -982,6 +982,11 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
 
     private bool TryEnterRaffle(Entity<XenoEvolutionComponent> xeno, EntProtoId target, List<EntProtoId>? path = null)
     {
+        // Stories-HiveInterference-Start
+        if (IsCasteChangeBlocked(xeno))
+            return false;
+        // Stories-HiveInterference-End
+
         if (!_mobState.IsAlive(xeno) || !_mind.TryGetMind(xeno, out _, out _))
             return false;
 
