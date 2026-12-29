@@ -1,4 +1,6 @@
 using System.Linq;
+using Content.Server._RMC14.NPC.HTN;
+using Content.Server._RMC14.Spawners;
 using Content.Server.GameTicking;
 using Content.Server.Ghost.Roles.Components;
 using Content.Shared._RMC14.Armor.Ghillie;
@@ -47,7 +49,7 @@ public sealed partial class CMDistressSignalRuleSystem
         // Stories-Start
         if (distress.Nuked)
         {
-            EndRound(distress, DistressSignalRuleResult.AllDied, "st-distress-signal-nuked");
+            EndRound(distress, DistressSignalRuleResult.AllDied, "st-distress-signal-nuked", allowBeforeTurretsDespawn: true);
             return;
         }
         // Stories-End
@@ -59,7 +61,7 @@ public sealed partial class CMDistressSignalRuleSystem
 
         if (distress.ForceEndAt != null && Timing.CurTime >= distress.ForceEndAt)
         {
-            EndRound(distress, DistressSignalRuleResult.MinorXenoVictory, "rmc-distress-signal-minorxenovictory-timeout");
+            EndRound(distress, DistressSignalRuleResult.MinorXenoVictory, "rmc-distress-signal-minorxenovictory-timeout", allowBeforeTurretsDespawn: true); // Stories-LandingZoneTurretsRoundEnd
             return;
         }
 
@@ -346,7 +348,23 @@ public sealed partial class CMDistressSignalRuleSystem
     /// <summary>
     /// Ends the round with the specified result, handling victory conditions and announcements.
     /// </summary>
-    private void EndRound(CMDistressSignalRuleComponent rule, DistressSignalRuleResult result, LocId? customMessage = null)
+    // Stories-LandingZoneTurretsRoundEnd-Start
+    public bool HasActiveLandingZoneTurrets()
+    {
+        var pending = EntityQueryEnumerator<TimedDespawnOnLandingComponent>();
+        if (pending.MoveNext(out _, out _))
+            return true;
+
+        var active = EntityQueryEnumerator<WakeNPCOnDropshipLandingComponent>();
+        return active.MoveNext(out _, out _);
+    }
+
+    private void EndRound(
+        CMDistressSignalRuleComponent rule,
+        DistressSignalRuleResult result,
+        LocId? customMessage = null,
+        bool allowBeforeTurretsDespawn = false)
+    // Stories-LandingZoneTurretsRoundEnd-End
     {
         if (!rule.AutoEnd || _disableAutoEnd)
             return;
@@ -354,6 +372,11 @@ public sealed partial class CMDistressSignalRuleSystem
         // TODO RMC14: Refactor round end timing
         if (rule.StartTime == null || Timing.CurTime - rule.StartTime < rule.RoundEndCheckDelay)
             return;
+
+        // Stories-LandingZoneTurretsRoundEnd-Start
+        if (!allowBeforeTurretsDespawn && HasActiveLandingZoneTurrets())
+            return;
+        // Stories-LandingZoneTurretsRoundEnd-End
 
         Log.Info($"Attempting to set {nameof(rule)} result to {result}");
         if (rule.Result != null)
