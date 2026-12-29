@@ -4,10 +4,3 @@
   name: "Глоссарий (Сленг и Термины)"
   priority: 3
   text: "/ServerInfo/Guidebook/_Stories/Guides/STSlangGuide.xml"
-
-- type: guideEntry
-  id: STSurgeryGuide
-  parent: RMCMedical
-  name: "Хирургия (Новая медицина)"
-  priority: 2
-  text: "/ServerInfo/Guidebook/_Stories/Guides/STSurgeryGuide.xml"

@@ -483,9 +483,9 @@ public sealed partial class CMArmorSystem : EntitySystem
         if ((slots & SlotFlags.HEAD) != 0)
             flags |= BodyZoneFlags.Head;
         if ((slots & SlotFlags.MASK) != 0)
-            flags |= BodyZoneFlags.Mouth;
+            flags |= BodyZoneFlags.Head | BodyZoneFlags.Mouth;
         if ((slots & SlotFlags.EYES) != 0)
-            flags |= BodyZoneFlags.Eyes;
+            flags |= BodyZoneFlags.Head | BodyZoneFlags.Eyes;
         if ((slots & SlotFlags.GLOVES) != 0)
             flags |= BodyZoneFlags.Hands;
         if ((slots & SlotFlags.FEET) != 0)

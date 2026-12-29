@@ -1,11 +1,14 @@
 using Content.Shared._RMC14.Damage;
 using Content.Shared._RMC14.Medical.Stasis;
+using Content.Shared._RMC14.Medical.Surgery;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._Stories.Medical.Bleeding;
 using Content.Shared._Stories.Medical.BodyZones;
 using Content.Shared._Stories.Medical.Organs;
+using Content.Shared._Stories.Medical.Surgery;
 using Content.Shared.Alert;
 using Content.Shared.Body.Systems;
+using Content.Shared.Buckle.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
@@ -161,13 +164,20 @@ public sealed partial class PainSystem : EntitySystem
             var hasStatus = TryComp<MedicalStatusComponent>(mob, out var status);
             var reduction = 0f;
 
-            if (hasStatus && status != null)
+            if (TryComp<BuckleComponent>(mob, out var buckle) &&
+                buckle.Buckled &&
+                buckle.BuckledTo is { } strap &&
+                HasComp<CMOperatingTableComponent>(strap))
+            {
+                reduction = 200f;
+            }
+            else if (hasStatus && status != null)
             {
                 var receptorFactor = 1f - Math.Clamp(status.OpiateReceptorDeficiency, 0f, 0.8f);
                 if (status.HasChemEffect(ChemEffectFlags.NoPain))
                     reduction = 200f;
                 else if (status.HasChemEffect(ChemEffectFlags.Oxycodone))
-                    reduction = 160f * receptorFactor;
+                    reduction = 120f * receptorFactor;
                 else if (status.HasChemEffect(ChemEffectFlags.Tramadol))
                     reduction = 100f * receptorFactor;
                 else if (status.HasChemEffect(ChemEffectFlags.Paracetamol))
@@ -236,7 +246,7 @@ public sealed partial class PainSystem : EntitySystem
         }
 
         if (TryComp<MedicalStatusComponent>(mob, out var status) &&
-            status.HasChemEffect(ChemEffectFlags.NoPain | ChemEffectFlags.Oxycodone))
+            status.HasChemEffect(ChemEffectFlags.NoPain))
         {
             _alerts.ShowAlert(mob, PainNumbAlert);
             return;
@@ -274,6 +284,9 @@ public sealed partial class PainSystem : EntitySystem
 
             if (l.Status.HasFlag(LimbStatusFlags.Eschar))
                 total += 10f;
+
+            if (TryComp<LimbSurgeryStateComponent>(limb, out var surg) && surg.IncisionOpen)
+                total += surg.SkinRetracted || surg.BoneSawed ? 35f : 20f;
         }
 
         if (TryComp<DamageableComponent>(mob, out var damageable) &&

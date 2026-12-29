@@ -64,6 +64,32 @@
 
 - type: entity
   parent: CMAutoInjector
+  id: STTramadolAutoInjectorNoSkill
+  name: EZ single-dose pain-stop autoinjector
+  description: An autoinjector loaded with a single dose of Tramadol for pain relief. Doesn't require any training to use.
+  components:
+  - type: MedicallyUnskilledDoAfter
+    min: 0
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 15
+        reagents:
+        - ReagentId: STTramadol
+          Quantity: 15
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    fillBaseName: autoinjector
+    emptySpriteName: autoinjector
+    changeColor: true
+  - type: CMRefillableSolution
+    reagents:
+      STTramadol: 15
+  - type: IconLabel
+    labelTextLocId: st-tramadol-container-label-text
+
+- type: entity
+  parent: CMAutoInjector
   id: STPeridaxonAutoInjector
   name: peridaxon autoinjector
   description: An autoinjector loaded with 3 uses of Peridaxon, used to halt organ failure and repair internal organs.
@@ -82,41 +108,3 @@
       STPeridaxon: 30
   - type: IconLabel
     labelTextLocId: st-peridaxon-container-label-text
-
-- type: entity
-  parent: CMAutoInjector
-  id: STQuickclotAutoInjector
-  name: quickclot autoinjector
-  description: An autoinjector loaded with 3 uses of Quickclot, which rapidly promotes hemostasis and helps seal internal bleeding.
-  components:
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 45
-        reagents:
-        - ReagentId: STQuickclot
-          Quantity: 45
-  - type: CMRefillableSolution
-    reagents:
-      STQuickclot: 45
-  - type: IconLabel
-    labelTextLocId: st-quickclot-container-label-text
-
-- type: entity
-  parent: CMAutoInjector
-  id: STSpaceacillinAutoInjector
-  name: spaceacillin autoinjector
-  description: An autoinjector loaded with 3 uses of Spaceacillin, a broad-spectrum antibiotic.
-  components:
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 45
-        reagents:
-        - ReagentId: STSpaceacillin
-          Quantity: 45
-  - type: CMRefillableSolution
-    reagents:
-      STSpaceacillin: 45
-  - type: IconLabel
-    labelTextLocId: st-spaceacillin-container-label-text

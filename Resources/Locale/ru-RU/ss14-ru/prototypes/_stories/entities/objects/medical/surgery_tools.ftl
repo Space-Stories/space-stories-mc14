@@ -1,0 +1,9 @@
+ent-STFixOVein = сосудистый запаиватель Фикс-О-Вейн
+    .desc = Хирургический инструмент для восстановления повреждённых кровеносных сосудов с помощью биоаналоговой мембраны.
+ent-STFixOVeinPredator = запаиватель сосудов
+    .desc = { ent-STFixOVein.desc }
+ent-STNanopaste = нанопаста
+    .desc = Тюбик пасты с роем ремонтных нанитов. Эффективна для ремонта роботизированных конечностей.
+ent-STNanopaste10 = { ent-STNanopaste }
+    .desc = { ent-STNanopaste.desc }
+    .suffix = 10

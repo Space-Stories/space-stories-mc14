@@ -36,3 +36,16 @@ public sealed class SelectSurgeryStepEvent(
     public BodyZone Zone { get; } = zone;
     public SurgeryStepId StepId { get; } = stepId;
 }
+
+[Serializable, NetSerializable]
+public sealed class OpenOptableAnesthesiaConfirmEvent(NetEntity table) : EntityEventArgs
+{
+    public NetEntity Table { get; } = table;
+}
+
+[Serializable, NetSerializable]
+public sealed class ConfirmOptableAnesthesiaEvent(NetEntity table, bool accept) : EntityEventArgs
+{
+    public NetEntity Table { get; } = table;
+    public bool Accept { get; } = accept;
+}

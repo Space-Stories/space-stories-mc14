@@ -259,9 +259,11 @@
       - CMDexalinPlus
       - CMInaprovaline
       - CMEpinephrine
-      # TODO RMC-14 Peridaxon
-      # TODO RMC-14 Tramadol
-      # TODO RMC-14 Oxycodone
+      # Stories-NewMed-Start
+      - STPeridaxon
+      - STTramadol
+      - STOxycodone
+      # Stories-NewMed-End
       - CMTricordrazine
 
 - type: entity

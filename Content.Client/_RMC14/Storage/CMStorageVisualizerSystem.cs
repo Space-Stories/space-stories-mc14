@@ -88,13 +88,17 @@ public sealed class CMStorageVisualizerSystem : VisualizerSystem<CMStorageVisual
         {
             if (component.StorageOpen != null)
                 args.Sprite.LayerSetVisible(component.StorageOpen, true);
-            if (component.StorageClosed != null)
+            // Stories-SurgicalTray-Start
+            if (component.StorageClosed != null && component.StorageClosed != component.StorageOpen)
                 args.Sprite.LayerSetVisible(component.StorageClosed, false);
+            // Stories-SurgicalTray-End
         }
         else
         {
-            if (component.StorageOpen != null)
+            // Stories-SurgicalTray-Start
+            if (component.StorageOpen != null && component.StorageOpen != component.StorageClosed)
                 args.Sprite.LayerSetVisible(component.StorageOpen, false);
+            // Stories-SurgicalTray-End
             if (component.StorageClosed != null)
                 args.Sprite.LayerSetVisible(component.StorageClosed, true);
         }

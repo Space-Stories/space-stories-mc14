@@ -27,7 +27,8 @@
       - CMOintment
       - CMTraumaKit
       - CMBurnKit
-      #      - # TODO RMC14 splints
+      # Stories-NewMed
+      - STSplint
       - RMCGlovesLatex
       components:
       - Defibrillator
@@ -58,9 +59,17 @@
     - id: CMTraumaKit10
       amount: 2
     - id: CMBurnKit10
-      amount: 2 # TODO RMC14 2x5 splints
+      amount: 2
+    # Stories-NewMed-Start
+    - id: STSplint5
+      amount: 2
+    # Stories-NewMed-End
     - id: CMEpinephrineAutoInjector
-    - id: CMDexalinPlusAutoInjector # TODO RMC14 3 oxycodone autoinjectors
+    - id: CMDexalinPlusAutoInjector
+    # Stories-NewMed-Start
+    - id: STOxycodoneAutoInjector
+      amount: 3
+    # Stories-NewMed-End
     - id: CMPillCanisterBicaridine
       amount: 2
     - id: CMPillCanisterKelotane
@@ -70,7 +79,13 @@
     - id: CMPillCanisterDylovene
       amount: 1
     - id: CMPillCanisterInaprovaline
-      amount: 1 # TODO RMC14 1 pill canister tramadol and peridaxon
+      amount: 1
+    # Stories-NewMed-Start
+    - id: STPillCanisterTramadol
+      amount: 1
+    - id: STPillCanisterPeridaxon
+      amount: 1
+    # Stories-NewMed-End
 
 - type: entity
   parent: CMBeltMedicBag
@@ -96,10 +111,12 @@
     - id: CMTraumaKit10
     - id: CMBurnKit10
     - id: CMBurnKit10
-    # TODO RMC: splints
+    # Stories-NewMed
+    - id: STSplint5
     - id: CMEpinephrineAutoInjector
     - id: CMDexalinPlusAutoInjector
-    # TODO RMC: oxycodone autoinjector
+    # Stories-NewMed
+    - id: STOxycodoneAutoInjector
     - id: CMPillCanisterBicaridine
     - id: CMPillCanisterBicaridine
     - id: CMPillCanisterKelotane
@@ -107,8 +124,10 @@
     - id: CMPillCanisterDexalin
     - id: CMPillCanisterDylovene
     - id: CMPillCanisterInaprovaline
-    # TODO RMC: tramadol pills
-    # TODO RMC: peridaxon
+    # Stories-NewMed-Start
+    - id: STPillCanisterTramadol
+    - id: STPillCanisterPeridaxon
+    # Stories-NewMed-End
 
 - type: entity
   parent: RMCBeltMedicBagSPP
@@ -121,8 +140,10 @@
       amount: 2
     - id: CMUpgradedBurnKit10
       amount: 2
-    # - id: RMCSplint
-    # - id: RMCHyposprayOxycodone
+    # Stories-NewMed-Start
+    - id: STSplint5
+    - id: STOxycodoneAutoInjector
+    # Stories-NewMed-End
     - id: CMPillCanisterBicaridine
     - id: CMPillCanisterKelotane
     - id: CMPillCanisterInaprovaline
@@ -138,19 +159,25 @@
     - id: CMPillCanisterBicaridine
     - id: CMPillCanisterKelotane
     - id: CMPillCanisterKelotane
-    # - id: CMPillCanisterTramadol
-    # - id: CMPillCanisterOxycodone
+    # Stories-NewMed-Start
+    - id: STPillCanisterTramadol
+    - id: STPillCanisterOxycodone
+    # Stories-NewMed-End
     - id: CMPillCanisterDylovene
-    # - id: CMPillCanisterAlkysine
+    # Stories-NewMed
+    - id: STPillCanisterAlkysine
     - id: RMCPillCanisterImidazoline
     - id: CMUpgradedTraumaKit10
       amount: 3
     - id: CMUpgradedBurnKit10
       amount: 3
-    # - id: RMCSplints10
-    #   amount: 3
+    # Stories-NewMed-Start
+    - id: STSplint5
+      amount: 3
+    # Stories-NewMed-End
     - id: CMDexalinPlusAutoInjector
-    #- id: CMOxycodoneAutoInjector
+    # Stories-NewMed
+    - id: STOxycodoneAutoInjector
     - id: CMHealthAnalyzer
 
 - type: entity
@@ -177,17 +204,21 @@
       amount: 2
     - id: CMEpinephrineAutoInjector
     - id: CMDexalinPlusAutoInjector
-    # TODO RMC: oxycodone autoinjector
+    # Stories-NewMed
+    - id: STOxycodoneAutoInjector
     - id: CMPillCanisterBicaridine
     - id: CMPillCanisterDexalin
     - id: CMPillCanisterDylovene
     - id: CMPillCanisterKelotane
     - id: CMPillCanisterInaprovaline
-    # TODO RMC: tramadol pills
-    # TODO RMC: splint nano
+    # Stories-NewMed-Start
+    - id: STPillCanisterTramadol
+    - id: STNanoSplint5
+    # Stories-NewMed-End
     - id: CMHealthAnalyzer
     - id: RMCPillCanisterImidazoline # you're welcome, whoever was here last. fly high, mercenary
-    # TODO RMC: alkysine pills
+    # Stories-NewMed
+    - id: STPillCanisterAlkysine
 
 
 - type: entity
@@ -214,5 +245,7 @@
     - id: CMHealthAnalyzer
     - id: CMPillCanisterBicaridine
     - id: CMPillCanisterKelotane
-    # TODO RMC: tramadol pill bottle
-    # TODO RMC: splints
+    # Stories-NewMed-Start
+    - id: STPillCanisterTramadol
+    - id: STSplint5
+    # Stories-NewMed-End

@@ -1,0 +1,120 @@
+<Document>
+  # Ампутация, протезирование и оборудование
+
+  Тяжело повреждённые, обугленные или оторванные руки и ноги можно заменить роботизированными протезами. [color=#FFB833][bold]Оторванные органические руки и ноги обратно не пришиваются[/bold][/color] — только синтетическая голова, либо отмена ампутации до распила кости.
+
+  ## Оборудование и протезы
+  <Box>
+    <GuideEntityEmbed Entity="STBioprinter"/>
+    <GuideEntityEmbed Entity="STProstheticLeftArm"/>
+    <GuideEntityEmbed Entity="STProstheticRightArm"/>
+    <GuideEntityEmbed Entity="STProstheticLeftLeg"/>
+    <GuideEntityEmbed Entity="STProstheticRightLeg"/>
+    <GuideEntityEmbed Entity="STNanopaste10"/>
+    <GuideEntityEmbed Entity="STGelRefiller"/>
+    <GuideEntityEmbed Entity="CMSheetMetal1"/>
+  </Box>
+
+  ## Пошаговые таблицы процедур
+  <Table Columns="3">
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Процедура[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Последовательность инструментов[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#253549">
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Пояснение[/bold]
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Плановая ампутация[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMScalpel" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMRetractor" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMScalpel" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMCircularSaw" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Перед пересечением мышц и отпиливанием кости запрашивается подтверждение (Да / Нет).
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Закрытие культи[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="CMScalpel" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMHemostat" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMCautery" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Обязательно после травматического отрыва перед установкой протеза.
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Установка протеза (3 шага)[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="STProstheticLeftArm" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMHemostat" Caption="" Scale="1.2" Margin="1 1"/>
+        →
+        <GuideEntityEmbed Entity="CMHemostat" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        1) Подключить протез на ампутированную культю. 2) Закрепить гемостатом (3 с). 3) Откалибровать гемостатом, установщиком костей или дрелью (2.5 с).
+      </Box>
+    </ColorBox>
+
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        [bold]Ремонт протеза[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
+        <GuideEntityEmbed Entity="STNanopaste10" Caption="" Scale="1.2" Margin="1 1"/>
+        /
+        <GuideEntityEmbed Entity="CMCautery" Caption="" Scale="1.2" Margin="1 1"/>
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="4">
+        Обычные бинты и мази на протезы не действуют — используйте нанопасту или прижигатель.
+      </Box>
+    </ColorBox>
+  </Table>
+
+  ## Биопринтер и заправщик костного геля
+  - [bold]Биопринтер протезов:[/bold] загрузите стальные листы (1 лист = [bold]100 ед.[/bold] металла, максимум 500 ед.). Стоимость печати одного протеза — [bold]100 ед.[/bold] металла. При извлечении металл возвращается стаком листов.
+  - [bold]Заправщик костного геля:[/bold] восстанавливает заряд костного геля (+10% за 1 с). Один шаг операции на кости расходует 5%.
+</Document>

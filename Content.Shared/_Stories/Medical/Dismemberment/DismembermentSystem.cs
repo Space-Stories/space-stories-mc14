@@ -4,6 +4,7 @@ using Content.Shared._Stories.Medical.Bleeding;
 using Content.Shared._Stories.Medical.BodyZones;
 using Content.Shared._Stories.Medical.Damage;
 using Content.Shared._Stories.Medical.Pain;
+using Content.Shared._Stories.Medical.Surgery;
 using Content.Shared._Stories.Medical.Targeting;
 using Content.Shared._Stories.Medical.Wounds;
 using Content.Shared.Damage;
@@ -13,12 +14,14 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Markings;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Rejuvenate;
+using Content.Shared.Standing;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
@@ -74,6 +77,7 @@ public sealed partial class DismembermentSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private RMCUnrevivableSystem _unrevivable = default!;
 
@@ -87,6 +91,7 @@ public sealed partial class DismembermentSystem : EntitySystem
 
         SubscribeLocalEvent<PainComponent, LimbDamagedEvent>(OnLimbDamaged);
         SubscribeLocalEvent<LocalizedBodyComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeed);
+        SubscribeLocalEvent<LocalizedBodyComponent, StandAttemptEvent>(OnStandAttempt);
         SubscribeLocalEvent<LocalizedBodyComponent, IsEquippingTargetAttemptEvent>(OnIsEquippingAttempt);
         SubscribeLocalEvent<StoriesTargetingComponent, RejuvenateEvent>(OnRejuvenate);
         SubscribeLocalEvent<LimbProstheticComponent, AfterInteractEvent>(OnProstheticAfterInteract);
@@ -150,14 +155,52 @@ public sealed partial class DismembermentSystem : EntitySystem
         if (limb.Comp.Zone is BodyZone.Chest or BodyZone.Groin)
             return;
 
+        var hasChildExtremity = limb.Comp.Zone switch
+        {
+            BodyZone.LeftArm => !IsLimbMissing(body, BodyZone.LeftHand),
+            BodyZone.RightArm => !IsLimbMissing(body, BodyZone.RightHand),
+            BodyZone.LeftLeg => !IsLimbMissing(body, BodyZone.LeftFoot),
+            BodyZone.RightLeg => !IsLimbMissing(body, BodyZone.RightFoot),
+            _ => false,
+        };
+
         if (_net.IsServer && MetaData(limb.Owner).EntityPrototype?.ID is { } protoId)
         {
             var coords = _transform.GetMapCoordinates(body);
             var offset = new System.Numerics.Vector2(_random.NextFloat(-0.25f, 0.25f), _random.NextFloat(-0.25f, 0.25f));
-            Spawn(protoId, coords.Offset(offset));
+            var spawned = Spawn(protoId, coords.Offset(offset));
+            var visuals = EnsureComp<SeveredLimbVisualsComponent>(spawned);
+            visuals.Zone = limb.Comp.Zone;
+            visuals.IsRobot = limb.Comp.Status.HasFlag(LimbStatusFlags.Robot);
+            visuals.HasChildExtremity = hasChildExtremity;
+            visuals.BruteLevel = GetDamageVisualLevel(limb.Comp.Brute, limb.Comp.MaxDamage);
+            visuals.BurnLevel = GetDamageVisualLevel(limb.Comp.Burn, limb.Comp.MaxDamage);
+
+            if (TryComp<HumanoidAppearanceComponent>(body, out var humanoid))
+            {
+                visuals.SkinColor = humanoid.SkinColor;
+                visuals.EyeColor = humanoid.EyeColor;
+
+                if (humanoid.MarkingSet.Markings.TryGetValue(MarkingCategories.Hair, out var hairList) && hairList.Count > 0)
+                {
+                    visuals.HairStyleId = hairList[0].MarkingId;
+                    visuals.HairColor = hairList[0].MarkingColors.Count > 0 ? hairList[0].MarkingColors[0] : Color.Black;
+                }
+
+                if (humanoid.MarkingSet.Markings.TryGetValue(MarkingCategories.FacialHair, out var facialList) && facialList.Count > 0)
+                {
+                    visuals.FacialHairStyleId = facialList[0].MarkingId;
+                    visuals.FacialHairColor = facialList[0].MarkingColors.Count > 0 ? facialList[0].MarkingColors[0] : Color.Black;
+                }
+            }
+
+            Dirty(spawned, visuals);
         }
 
         MarkSeveredRecursive(body, limb, amputated);
+
+        if (!HasUsableLegs(body))
+            _standing.Down(body, dropHeldItems: false);
 
         if (!amputated &&
             !limb.Comp.Status.HasFlag(LimbStatusFlags.Robot) &&
@@ -287,6 +330,36 @@ public sealed partial class DismembermentSystem : EntitySystem
                (limb.Comp.Status & (LimbStatusFlags.Destroyed | LimbStatusFlags.Amputated)) != 0;
     }
 
+    private bool IsUnsplintedBroken(EntityUid body, BodyZone zone)
+    {
+        return _localizedBody.TryGetLimb(body, zone, out var limb) &&
+               limb.Comp.Status.HasFlag(LimbStatusFlags.Broken) &&
+               !limb.Comp.Status.HasFlag(LimbStatusFlags.Splinted);
+    }
+
+    public bool HasUsableLegs(EntityUid body)
+    {
+        var leftUsable = !IsLimbMissing(body, BodyZone.LeftLeg) &&
+                         !IsLimbMissing(body, BodyZone.LeftFoot) &&
+                         !IsUnsplintedBroken(body, BodyZone.LeftLeg);
+        var rightUsable = !IsLimbMissing(body, BodyZone.RightLeg) &&
+                          !IsLimbMissing(body, BodyZone.RightFoot) &&
+                          !IsUnsplintedBroken(body, BodyZone.RightLeg);
+        return leftUsable || rightUsable;
+    }
+
+    private void OnStandAttempt(Entity<LocalizedBodyComponent> ent, ref StandAttemptEvent args)
+    {
+        if (args.Cancelled)
+            return;
+
+        if (!HasUsableLegs(ent.Owner))
+        {
+            args.Cancel();
+            _popup.PopupClient(Loc.GetString("st-limb-cannot-stand"), ent.Owner, ent.Owner);
+        }
+    }
+
     private void RestoreHand(EntityUid body, BodyZone zone)
     {
         if (zone is not (BodyZone.LeftHand or BodyZone.RightHand))
@@ -356,16 +429,47 @@ public sealed partial class DismembermentSystem : EntitySystem
         _localizedBody.GetLimbs(ent.Owner, _limbBuffer);
 
         var mult = 1f;
+        var missingLegs = 0;
+        var brokenLegs = 0;
+        var splintedLegs = 0;
+
         foreach (var limb in _limbBuffer)
         {
-            if ((limb.Comp.Status & (LimbStatusFlags.Destroyed | LimbStatusFlags.Amputated)) == 0)
-                continue;
+            var status = limb.Comp.Status;
+            var severed = (status & (LimbStatusFlags.Destroyed | LimbStatusFlags.Amputated)) != 0;
+            var zone = limb.Comp.Zone;
 
-            if (limb.Comp.Zone is BodyZone.LeftLeg or BodyZone.RightLeg)
-                mult *= 0.5f;
-            else if (limb.Comp.Zone is BodyZone.LeftFoot or BodyZone.RightFoot)
-                mult *= 0.75f;
+            if (severed)
+            {
+                if (zone is BodyZone.LeftLeg or BodyZone.RightLeg)
+                {
+                    missingLegs++;
+                    mult *= 0.55f;
+                }
+                else if (zone is BodyZone.LeftFoot or BodyZone.RightFoot)
+                {
+                    mult *= 0.75f;
+                }
+                continue;
+            }
+
+            if (zone is BodyZone.LeftLeg or BodyZone.RightLeg && status.HasFlag(LimbStatusFlags.Broken))
+            {
+                if (status.HasFlag(LimbStatusFlags.Splinted))
+                {
+                    splintedLegs++;
+                    mult *= 0.80f;
+                }
+                else
+                {
+                    brokenLegs++;
+                    mult *= 0.65f;
+                }
+            }
         }
+
+        if (missingLegs >= 2 || (missingLegs + brokenLegs) >= 2)
+            mult = Math.Min(mult, 0.50f);
 
         if (mult < 1f)
             args.ModifySpeed(mult, mult);
@@ -379,9 +483,12 @@ public sealed partial class DismembermentSystem : EntitySystem
         if (!_localizedBody.TryGetLimb(target, ent.Comp.Zone, out var limb))
             return;
 
-        if ((limb.Comp.Status & (LimbStatusFlags.Destroyed | LimbStatusFlags.Amputated)) == 0)
+        if (!limb.Comp.Status.HasFlag(LimbStatusFlags.Amputated))
         {
-            _popup.PopupClient(Loc.GetString("st-prosthetic-still-attached"), args.User, args.User);
+            if (limb.Comp.Status.HasFlag(LimbStatusFlags.Destroyed))
+                _popup.PopupClient(Loc.GetString("st-prosthetic-need-stump"), args.User, args.User);
+            else
+                _popup.PopupClient(Loc.GetString("st-prosthetic-still-attached"), args.User, args.User);
             return;
         }
 
@@ -407,32 +514,16 @@ public sealed partial class DismembermentSystem : EntitySystem
         if (!_localizedBody.TryGetLimb(target, args.Zone, out var limb))
             return;
 
-        if ((limb.Comp.Status & (LimbStatusFlags.Destroyed | LimbStatusFlags.Amputated)) == 0)
+        if (!limb.Comp.Status.HasFlag(LimbStatusFlags.Amputated))
             return;
 
         if (_net.IsServer)
         {
-            limb.Comp.Status &= ~(
-                LimbStatusFlags.Organic |
-                LimbStatusFlags.Destroyed |
-                LimbStatusFlags.Amputated |
-                LimbStatusFlags.Broken |
-                LimbStatusFlags.Splinted |
-                LimbStatusFlags.SplintedIndestructible |
-                LimbStatusFlags.ThirdDegreeBurns |
-                LimbStatusFlags.Eschar);
-            limb.Comp.Status |= LimbStatusFlags.Robot;
-            limb.Comp.Brute = FixedPoint2.Zero;
-            limb.Comp.Burn = FixedPoint2.Zero;
-            Dirty(limb);
+            RobotizeLimbRecursive(target, limb, uncalibrated: true);
 
-            if (GetVisualLayer(args.Zone) is { } layer)
-            {
-                _singleLayerBuffer[0] = layer;
-                _humanoid.SetLayersVisibility(target, _singleLayerBuffer, true);
-            }
-
-            RestoreHand(target, args.Zone);
+            var surgeryState = EnsureComp<LimbSurgeryStateComponent>(limb.Owner);
+            surgeryState.ProstheticStage = 1;
+            Dirty(limb.Owner, surgeryState);
 
             if (TryComp<LocalizedBodyComponent>(target, out var bodyComp) &&
                 TryComp<DamageableComponent>(target, out var damageable))
@@ -441,10 +532,51 @@ public sealed partial class DismembermentSystem : EntitySystem
             }
 
             _movementSpeed.RefreshMovementSpeedModifiers(target);
-            _popup.PopupEntity(Loc.GetString("st-prosthetic-attached"), target, args.User, PopupType.Medium);
+            _popup.PopupEntity(Loc.GetString("st-prosthetic-connected"), target, args.User, PopupType.Medium);
             QueueDel(ent);
         }
 
         args.Handled = true;
+    }
+
+    private void RobotizeLimbRecursive(EntityUid body, Entity<LimbDamageComponent> limb, bool uncalibrated)
+    {
+        limb.Comp.Status &= ~(
+            LimbStatusFlags.Organic |
+            LimbStatusFlags.Destroyed |
+            LimbStatusFlags.Amputated |
+            LimbStatusFlags.Broken |
+            LimbStatusFlags.Splinted |
+            LimbStatusFlags.SplintedIndestructible |
+            LimbStatusFlags.ThirdDegreeBurns |
+            LimbStatusFlags.Eschar);
+        limb.Comp.Status |= LimbStatusFlags.Robot;
+        if (uncalibrated)
+            limb.Comp.Status |= LimbStatusFlags.UncalibratedProsthetic;
+        limb.Comp.Brute = FixedPoint2.Zero;
+        limb.Comp.Burn = FixedPoint2.Zero;
+        Dirty(limb);
+
+        RestoreLimbLayers(body, limb.Comp.Zone);
+        RestoreHand(body, limb.Comp.Zone);
+
+        foreach (var childZone in limb.Comp.ChildZones)
+        {
+            if (_localizedBody.TryGetLimb(body, childZone, out var childLimb))
+                RobotizeLimbRecursive(body, childLimb, uncalibrated);
+        }
+    }
+
+    private static byte GetDamageVisualLevel(FixedPoint2 dmg, FixedPoint2 max)
+    {
+        if (dmg <= FixedPoint2.Zero || max <= FixedPoint2.Zero)
+            return 0;
+
+        var ratio = dmg.Float() / max.Float();
+        if (ratio >= 0.66f)
+            return 3;
+        if (ratio >= 0.33f)
+            return 2;
+        return 1;
     }
 }

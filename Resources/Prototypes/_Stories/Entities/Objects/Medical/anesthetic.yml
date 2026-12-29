@@ -1,0 +1,27 @@
+- type: entity
+  parent: BaseItem
+  id: STAnestheticTank
+  name: anesthetic tank
+  description: A pressurized tank filled with anesthetic gas for operating tables.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Medical/anesthetic_tank.rsi
+    state: anesthetic
+  - type: Item
+    size: Normal
+  - type: AnestheticTank
+    pressure: 1013
+    maxPressure: 1013
+
+- type: entity
+  parent: ClothingMaskBreath
+  id: STMaskBreathMedical
+  name: medical breath mask
+  description: A close-fitting sterile breathing mask connected to an operating table's anesthesia system.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Medical/breath_medical.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Stories/Objects/Medical/breath_medical.rsi
+  - type: OptableMask

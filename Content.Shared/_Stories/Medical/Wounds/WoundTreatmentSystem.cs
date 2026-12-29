@@ -75,9 +75,21 @@ public sealed partial class WoundTreatmentSystem : EntitySystem
 
         var delay = TimeSpan.Zero;
         if (!HasRequiredSkills(user, treater))
-            delay = TimeSpan.FromSeconds(1);
+        {
+            var skillDelay = _skills.GetDelay(user, treater.Owner);
+            delay = skillDelay > TimeSpan.Zero ? skillDelay : TimeSpan.FromSeconds(1);
+        }
 
-        if (treater.Comp.ScalingDoAfter > TimeSpan.Zero)
+        if (treater.Comp.IsSuture)
+        {
+            var skillLevel = _skills.GetSkill(user, treater.Comp.DoAfterSkill);
+            var mults = treater.Comp.DoAfterSkillMultipliers;
+            var mult = skillLevel >= 0 && skillLevel < mults.Length ? mults[skillLevel] : 1f;
+            var suturable = _limbWounds.GetAvailableSutureAmount(limb, treater.Comp.Wound);
+            var baseSeconds = Math.Max(0.5f, 0.25f * suturable.Float());
+            delay = TimeSpan.FromSeconds(baseSeconds) * mult;
+        }
+        else if (treater.Comp.ScalingDoAfter > TimeSpan.Zero)
         {
             var skillLevel = _skills.GetSkill(user, treater.Comp.DoAfterSkill);
             var mults = treater.Comp.DoAfterSkillMultipliers;
@@ -96,7 +108,8 @@ public sealed partial class WoundTreatmentSystem : EntitySystem
         {
             BreakOnMove = true,
             NeedHand = true,
-            DuplicateCondition = DuplicateConditions.SameEvent
+            DuplicateCondition = DuplicateConditions.SameEvent,
+            TargetEffect = "RMCEffectHealBusy",
         };
 
         if (_doAfter.TryStartDoAfter(args, out var id))
@@ -155,9 +168,17 @@ public sealed partial class WoundTreatmentSystem : EntitySystem
 
             if (healAmount < FixedPoint2.Zero && TryComp(target, out DamageableComponent? damageable))
             {
+                var actualHeal = healAmount;
+                if (HasComp<LimbSuturesComponent>(limb))
+                {
+                    var suturePortion = -healAmount * 0.5f;
+                    _limbWounds.AddKitSutures(limb, treater.Comp.Wound, suturePortion);
+                    actualHeal = healAmount * 0.5f;
+                }
+
                 var spec = new DamageSpecifier();
                 var defaultType = treater.Comp.Wound == WoundType.Brute ? "Blunt" : "Heat";
-                spec.DamageDict[defaultType] = healAmount;
+                spec.DamageDict[defaultType] = actualHeal;
                 var ctx = new LocalizedDamageContext(limb.Comp.Zone, DamageDistribution.Single);
                 _damageable.TryChangeDamage(target, spec, true, damageable: damageable, origin: user, tool: treater, localized: ctx);
                 treated = true;
@@ -273,16 +294,20 @@ public sealed partial class WoundTreatmentSystem : EntitySystem
         }
         else if (treater.Comp.Wound == WoundType.Brute)
         {
+            var hasWounds = TryComp<LimbWoundsComponent>(limb, out var bruteWounds) && bruteWounds.Wounds.Count > 0;
             if (_limbWounds.HasUntreatedOnLimb(limb, WoundType.Brute) ||
-                (TryComp<LimbBleedingComponent>(limb, out var bleed) && bleed.ExternalLoss > 0f))
+                (TryComp<LimbBleedingComponent>(limb, out var bleed) && bleed.ExternalLoss > 0f) ||
+                (!hasWounds && limb.Comp.Brute > FixedPoint2.Zero))
             {
                 score = limb.Comp.Brute + FixedPoint2.New(1);
             }
         }
         else if (treater.Comp.Wound == WoundType.Burn)
         {
+            var hasWounds = TryComp<LimbWoundsComponent>(limb, out var burnWounds) && burnWounds.Wounds.Count > 0;
             if (_limbWounds.HasUntreatedOnLimb(limb, WoundType.Burn) ||
-                (treater.Comp.ClearsThirdDegreeBurns && (limb.Comp.Status & LimbStatusFlags.ThirdDegreeBurns) != 0))
+                (treater.Comp.ClearsThirdDegreeBurns && (limb.Comp.Status & LimbStatusFlags.ThirdDegreeBurns) != 0) ||
+                (!hasWounds && limb.Comp.Burn > FixedPoint2.Zero))
             {
                 score = limb.Comp.Burn + FixedPoint2.New(1);
             }

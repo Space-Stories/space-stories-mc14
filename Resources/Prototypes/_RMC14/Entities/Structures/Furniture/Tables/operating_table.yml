@@ -9,11 +9,34 @@
     noRot: true
   - type: Sprite
     sprite: _RMC14/Objects/Medical/Surgery/operating_table.rsi
-    state: base
+    layers:
+    - state: idle
+      map: [ "base" ]
     noRot: true
   - type: Icon
     sprite: _RMC14/Objects/Medical/Surgery/operating_table.rsi
-    state: base
+    state: idle
+  # Stories-NewMed-Start
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.OperatingTableVisuals.State:
+        base:
+          Off: { state: base }
+          Idle: { state: idle }
+          Active: { state: active }
+  - type: ItemSlots
+    slots:
+      st_anes_tank:
+        name: anesthetic tank
+        startingItem: STAnestheticTank
+        whitelist:
+          components:
+          - AnestheticTank
+  - type: ContainerContainer
+    containers:
+      st_anes_tank: !type:ContainerSlot
+  # Stories-NewMed-End
   - type: Physics
     bodyType: Static
   - type: Fixtures
@@ -32,6 +55,8 @@
     position: Down
     rotation: -90
     modifyBuckleDrawDepth: false
+    # Stories-NewMed
+    buckleDoafterTime: 2.5
   - type: CMOperatingTable
   - type: BuckleClimbable
   - type: Corrodible

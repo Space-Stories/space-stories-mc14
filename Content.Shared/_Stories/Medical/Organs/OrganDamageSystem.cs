@@ -234,6 +234,10 @@ public sealed partial class OrganDamageSystem : EntitySystem
             switch (organ.Kind)
             {
                 case OrganKind.Heart:
+                    if (status >= OrganStatus.Broken)
+                        oxy += 3f;
+                    else if (status >= OrganStatus.Bruised)
+                        oxy += 0.5f;
                     break;
                 case OrganKind.Lungs:
                     if (status >= OrganStatus.Broken)

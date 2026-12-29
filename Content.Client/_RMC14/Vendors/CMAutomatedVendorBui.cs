@@ -1,8 +1,13 @@
 using System.Linq;
+using System.Numerics;
 using Content.Shared._RMC14.Holiday;
 using Content.Shared._RMC14.Marines.Roles.Ranks;
+using Content.Shared._RMC14.Medical.IV;
 using Content.Shared._RMC14.Medical.Refill;
 using Content.Shared._RMC14.Vendors;
+using Content.Shared.Chemistry;
+using Content.Shared.Chemistry.Components;
+using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Mind;
 using Content.Shared.Roles.Jobs;
@@ -13,7 +18,9 @@ using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using static System.StringComparison;
@@ -28,19 +35,23 @@ public sealed partial class CMAutomatedVendorBui : BoundUserInterface
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IResourceCache _resource = default!;
 
+    private readonly AppearanceSystem _appearance;
     private readonly SharedJobSystem _job;
     private readonly SharedMindSystem _mind;
     private readonly SharedRankSystem _rank;
     private readonly SharedRMCHolidaySystem _rmcHoliday;
+    private readonly SpriteSystem _sprite;
 
     private CMAutomatedVendorWindow? _window;
 
     public CMAutomatedVendorBui(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
+        _appearance = EntMan.System<AppearanceSystem>();
         _job = EntMan.System<SharedJobSystem>();
         _mind = EntMan.System<SharedMindSystem>();
         _rmcHoliday = EntMan.System<SharedRMCHolidaySystem>();
         _rank = EntMan.System<SharedRankSystem>();
+        _sprite = EntMan.System<SpriteSystem>();
     }
 
     protected override void Open()
@@ -98,13 +109,9 @@ public sealed partial class CMAutomatedVendorBui : BoundUserInterface
 
                 if (_prototype.TryIndex(entry.Id, out var entity))
                 {
-                    uiEntry.Texture.Textures = SpriteComponent.GetPrototypeTextures(entity, _resource)
-                        .Select(o => o.Default)
-                        .ToList();
-                    // Stories-AdminbusVendorFix-Start
-                    if (entity.TryGetComponent<SpriteComponent>("Sprite", out var entitySprites))
-                        uiEntry.Texture.Modulate = entitySprites.AllLayers.FirstOrDefault()?.Color ?? entitySprites.Color;
-                    // Stories-AdminbusVendorFix-End
+                    // Stories-VendorIconFix-Start
+                    PopulateVendorIcon(entity, uiEntry.IconContainer);
+                    // Stories-VendorIconFix-End
 
                     uiEntry.Panel.Button.Label.Text = entry.Name?.Replace("\\n", "\n") ?? entity.Name;
 
@@ -171,6 +178,139 @@ public sealed partial class CMAutomatedVendorBui : BoundUserInterface
             _window.Sections.AddChild(uiSection);
         }
     }
+
+    // Stories-VendorIconFix-Start
+    private void PopulateVendorIcon(EntityPrototype entity, Control iconContainer)
+    {
+        iconContainer.RemoveAllChildren();
+
+        if (entity.TryGetComponent<IconComponent>("Icon", out _))
+        {
+            iconContainer.AddChild(new TextureRect
+            {
+                Texture = _sprite.GetPrototypeIcon(entity).Default,
+                Stretch = TextureRect.StretchMode.KeepAspectCentered,
+                SetSize = new Vector2(32, 32),
+            });
+            return;
+        }
+
+        if (!entity.Components.ContainsKey("Sprite"))
+            return;
+
+        var dummy = EntMan.Spawn(entity.ID, MapCoordinates.Nullspace);
+        try
+        {
+            if (!EntMan.TryGetComponent<SpriteComponent>(dummy, out var spriteComp))
+                return;
+
+            if (EntMan.TryGetComponent<SolutionContainerManagerComponent>(dummy, out var solMan) &&
+                solMan.Solutions != null)
+            {
+                if (EntMan.TryGetComponent<SolutionContainerVisualsComponent>(dummy, out var solVis))
+                {
+                    string? solKey = null;
+                    Solution? sol = null;
+                    if (!string.IsNullOrEmpty(solVis.SolutionName))
+                    {
+                        foreach (var (key, candidate) in solMan.Solutions)
+                        {
+                            if (key == solVis.SolutionName)
+                            {
+                                solKey = key;
+                                sol = candidate;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (sol == null)
+                    {
+                        foreach (var (key, candidate) in solMan.Solutions)
+                        {
+                            if (candidate.Volume > 0)
+                            {
+                                solKey = key;
+                                sol = candidate;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (sol != null && solKey != null && sol.MaxVolume > 0)
+                    {
+                        var fraction = Math.Clamp(sol.Volume.Float() / sol.MaxVolume.Float(), 0f, 1f);
+                        var color = sol.GetColor(_prototype);
+                        _appearance.SetData(dummy, SolutionContainerVisuals.SolutionName, solKey);
+                        _appearance.SetData(dummy, SolutionContainerVisuals.FillFraction, fraction);
+                        _appearance.SetData(dummy, SolutionContainerVisuals.Color, color);
+                    }
+                }
+
+                if (EntMan.TryGetComponent<BloodPackComponent>(dummy, out var packComp) &&
+                    _sprite.LayerMapTryGet((dummy, spriteComp), BloodPackVisuals.Fill, out var fillIdx, false))
+                {
+                    Solution? packSol = null;
+                    foreach (var (key, candidate) in solMan.Solutions)
+                    {
+                        if (key == packComp.Solution)
+                        {
+                            packSol = candidate;
+                            break;
+                        }
+                    }
+
+                    if (packSol != null && packSol.MaxVolume > 0)
+                    {
+                        var pct = Math.Clamp(packSol.Volume.Float() / packSol.MaxVolume.Float(), 0f, 1f);
+                        var level = Content.Shared.Rounding.ContentHelpers.RoundToNearestLevels(pct, 1f, packComp.MaxFillLevels);
+                        if (level > 0)
+                        {
+                            _sprite.LayerSetRsiState((dummy, spriteComp), fillIdx, $"{packComp.FillBaseName}{level}");
+                            _sprite.LayerSetVisible((dummy, spriteComp), fillIdx, true);
+                            _sprite.LayerSetColor((dummy, spriteComp), fillIdx, packSol.GetColor(_prototype));
+                        }
+                        else
+                        {
+                            _sprite.LayerSetVisible((dummy, spriteComp), fillIdx, false);
+                        }
+                    }
+                }
+            }
+
+            _appearance.OnChangeData(dummy, spriteComp);
+
+            foreach (var layer in spriteComp.AllLayers)
+            {
+                if (!layer.Visible)
+                    continue;
+
+                Texture? tex = layer.Texture;
+                if (tex == null && layer.RsiState.IsValid)
+                {
+                    var rsi = layer.Rsi ?? spriteComp.BaseRSI;
+                    if (rsi != null && rsi.TryGetState(layer.RsiState, out var state))
+                        tex = state.Frame0;
+                }
+
+                if (tex == null)
+                    continue;
+
+                iconContainer.AddChild(new TextureRect
+                {
+                    Texture = tex,
+                    Stretch = TextureRect.StretchMode.KeepAspectCentered,
+                    SetSize = new Vector2(32, 32),
+                    ModulateSelfOverride = layer.Color * spriteComp.Color,
+                });
+            }
+        }
+        finally
+        {
+            EntMan.DeleteEntity(dummy);
+        }
+    }
+    // Stories-VendorIconFix-End
 
     private bool IsSectionValid(CMVendorSection section)
     {

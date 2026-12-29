@@ -31,16 +31,13 @@
       - id: STSplint5
         points: 1
         recommended: true
-      - id: STNanoSplint5
-        points: 3
       - id: STBloodPackOMinus
-        points: 4
-      # Stories-NewMed-End
-    #    CMMedicalSplints: 1P
-#        recommended: true
-      - id: CMBloodPackFull # TODO RMC14 O-
         name: blood bag (O-)
         points: 4
+      # - id: CMBloodPackFull # TODO RMC14 O-
+      #   name: blood bag (O-)
+      #   points: 4
+      # Stories-NewMed-End
     - name: Firstaid Kits
       entries:
       - id: CMAdvFirstAidKitFilled
@@ -71,18 +68,14 @@
         points: 5
         recommended: true
       # Stories-NewMed-Start
+      - id: STPillCanisterOxycodone
+        points: 5
+        recommended: true
       - id: STPillCanisterPeridaxon
         points: 5
       - id: STPillCanisterTramadol
         points: 5
-      - id: STPillCanisterOxycodone
-        points: 6
-      - id: STPillCanisterParacetamol
-        points: 4
-      - id: STPillCanisterAlkysine
-        points: 5
-      - id: STPillCanisterQuickclot
-        points: 5
+        recommended: true
       # Stories-NewMed-End
 #      - id: CMPillCanisterPeridaxon
 #        points: 5
@@ -95,6 +88,10 @@
         points: 1
       - id: CMDexalinPlusAutoInjector
         points: 1
+      # Stories-NewMed-Start
+      - id: RMCDyloveneAutoInjector
+        points: 1
+      # Stories-NewMed-End
       - id: CMEpinephrineAutoInjector
         points: 2
       - id: CMInaprovalineAutoInjector
@@ -107,17 +104,11 @@
 #        points: 1
       # Stories-NewMed-Start
       - id: STOxycodoneAutoInjector
-        points: 2
-      - id: STTramadolAutoInjector
-        points: 1
-      - id: STParacetamolAutoInjectorNoSkill
         points: 1
       - id: STPeridaxonAutoInjector
-        points: 2
-      - id: STQuickclotAutoInjector
-        points: 2
-      - id: STSpaceacillinAutoInjector
-        points: 2
+        points: 1
+      - id: STTramadolAutoInjector
+        points: 1
       # Stories-NewMed-End
       - id: CMTricordrazineAutoInjector
         points: 1
@@ -125,6 +116,10 @@
       entries:
       - id: CMMiniTank
         points: 6
+      # Stories-NewMed-Start
+      - id: STFixOVein
+        points: 7
+      # Stories-NewMed-End
      # FixOVien: 7P
       - id: CMRollerBedSpawnFolded
         points: 4

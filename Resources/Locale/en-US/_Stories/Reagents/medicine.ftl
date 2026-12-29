@@ -13,12 +13,6 @@ reagent-desc-stperidaxon = Encourages internal organ recovery and halts organ fa
 reagent-name-stalkysine = alkysine
 reagent-desc-stalkysine = A specialized neuro-regenerative agent for treating brain trauma.
 
-reagent-name-stquickclot = quickclot
-reagent-desc-stquickclot = Rapidly promotes hemostasis and helps seal internal bleeding.
-
-reagent-name-stspaceacillin = spaceacillin
-reagent-desc-stspaceacillin = A broad-spectrum antibiotic effective against bacterial and viral infections.
-
 reagent-physical-desc-st-powdery = powdery
 reagent-physical-desc-st-crystalline = crystalline
 reagent-physical-desc-st-viscous = viscous

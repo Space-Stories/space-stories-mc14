@@ -21,6 +21,8 @@ st-organ-brain-throb = Голова нестерпимо пульсирует о
 st-limb-amputated = Конечность аккуратно ампутирована.
 st-limb-severed = Конечность оторвана!
 st-prosthetic-still-attached = Эта конечность ещё на месте.
+st-prosthetic-need-stump = Сначала подготовьте и закройте культю.
+st-prosthetic-connected = Протез присоединён. Закрепите соединения и откалибруйте зажимом.
 st-prosthetic-attached = Вы устанавливаете протез.
 
 # Дефибриллятор
@@ -28,6 +30,8 @@ st-defib-heart-damaged = Сердце цели слишком сильно по�
 
 # Хирургия
 st-surgery-need-down = Пациент должен лежать или находиться на операционном столе.
+st-surgery-remove-armor = Сначала снимите броню с пациента!
+st-surgery-remove-helmet = Сначала снимите шлем или головной убор с пациента!
 st-surgery-no-steps = Нет доступных хирургических операций для этого инструмента в выбранной зоне.
 
 st-surgery-done-open-incision = Разрез выполнен.
@@ -46,6 +50,7 @@ st-surgery-done-remove-shrapnel = Осколок извлечён.
 st-surgery-done-debride-eschar = Эшар удалён.
 st-surgery-done-graft-burns = Глубокие ожоги обработаны.
 st-surgery-done-prepare-stump = Культя подготовлена к протезированию.
+st-surgery-done-tighten-prosthetic = Соединения протеза закреплены. Теперь откалибруйте его.
 st-surgery-done-calibrate-prosthetic = Протез откалиброван.
 st-surgery-done-repair-prosthetic = Протез отремонтирован.
 st-surgery-done-remove-larva = Паразит извлечён!
@@ -98,6 +103,8 @@ st-surgery-step-saw-bones-name = Распилить кость
 st-surgery-step-saw-bones-desc = Распилить кость для доступа к органам.
 st-surgery-step-set-bones-name = Вправить кость
 st-surgery-step-set-bones-desc = Совместить отломки сломанной кости.
+st-surgery-step-tighten-prosthetic-name = Закрепить протез
+st-surgery-step-tighten-prosthetic-desc = Закрепить соединения протеза на культе.
 st-surgery-step-calibrate-prosthetic-name = Калибровать протез
 st-surgery-step-calibrate-prosthetic-desc = Откалибровать повреждённую кибернетику.
 st-surgery-step-seal-bones-name = Скрепить перелом
@@ -148,8 +155,95 @@ st-surgery-step-close-stump-name = Закрыть культю
 st-surgery-step-close-stump-desc = Ушить и обработать травматическую культю.
 
 # Сканер здоровья
+st-scanner-health = Здоровье:
+st-scanner-damage = Урон:
+st-scanner-holocard = Голокарта:
+st-scanner-temperature = Температура тела:
+st-scanner-pulse = Пульс:
+st-scanner-chemicals = Химический состав
+st-scanner-advice = Рекомендации по лечению
 st-scanner-blood = Кровь:
 st-scanner-blood-typed = Кровь ({$type}):
+st-scanner-minimal-ui = Мин. UI
+st-scanner-classic-ui = Полн. UI
+st-scanner-condition = Состояние:
+st-scanner-cond-permadead = Необратимая смерть
+st-scanner-cond-heart-rupture = Разрыв миокарда, требуется операция
+st-scanner-cond-cardiac-arrest = Остановка сердца, возможна дефибрилляция
+st-blood-pack-type = Группа крови: [color=#25B732]{$type}[/color]
+st-scanner-tag-short-bleeding = К
+st-scanner-tag-short-ib = ВК
+st-scanner-tag-short-fractured = П
+st-scanner-tag-short-splinted = Ш
+st-scanner-tag-short-third-degree = О3
+st-scanner-tag-short-eschar = Ст
+st-scanner-tag-short-cybernetic = Кб
+st-scanner-tag-short-cybernetic-broken = Кб!
+st-scanner-tag-short-incision = Р
+st-scanner-tag-short-embedded = Ос×{$count}
+st-limb-cannot-stand = Вы не можете встать без целых ног!
+st-surgery-optable-anesthesia = Вам надевают наркозную маску операционного стола — вы засыпаете.
+st-surgery-open-incision-move = Ваш открытый разрез расходится от движения!
+st-surgery-fail-pain = Пациент дёрнулся от боли во время операции! Используйте обезболивающее или операционный стол!
+st-surgery-fail-improvised = Вы сорвались при работе подручным инструментом!
+st-surgery-amputate-confirm-title = Подтверждение ампутации
+st-surgery-amputate-confirm-body = Вы уверены, что хотите ампутировать: {$zone}?
+st-surgery-amputate-confirm-yes = Да
+st-surgery-amputate-confirm-no = Нет
+st-optable-examine-tank = Подключён баллон анестезии: [color=#55CCFF]{$pressure} кПа[/color].
+st-optable-examine-no-tank = Баллон анестезии не подключён.
+st-optable-insert-tank = Вы подключаете баллон анестезии к операционному столу.
+st-optable-remove-tank = Вы снимаете баллон анестезии с операционного стола.
+st-optable-no-tank = Нет баллона анестезии или он пуст!
+st-optable-unbuckle = Анестезия отключена, маска снята.
+st-optable-tank-empty = Баллон анестезии опустел!
+st-optable-warn-blood = Внимание: критический уровень крови ({$percent}%, группа {$type})!
+st-optable-warn-dead = Внимание: пациент мёртв!
+st-optable-warn-unconscious = Внимание: пациент без сознания!
+st-bonegel-examine = Осталось геля: [color=#55CCFF]{$percent}%[/color].
+st-bonegel-empty = В бутылочке недостаточно костного геля!
+st-gel-refiller-full = Бутылочка с костным гелем уже полна!
+st-gel-refiller-step = Заполнено на {$percent}%.
+st-bioprinter-title = Биопринтер конечностей
+st-bioprinter-metal-label = Запас металла
+st-bioprinter-limbs-header = Протезы конечностей
+st-bioprinter-eject = Выгрузить всё
+st-bioprinter-status-working = Идёт печать: {$name}...
+st-bioprinter-status-idle = Готов к работе
+st-bioprinter-cost-info = {$metal} мет., {$time} с
+st-bioprinter-print-action = Печать
+st-bioprinter-examine = Запас металла: [color=#55CCFF]{$metal}[/color].
+st-bioprinter-full = Принтер уже заполнен металлом!
+st-bioprinter-insert-metal = Вы загружаете металл в биопринтер.
+st-bioprinter-busy = Биопринтер уже занят!
+st-bioprinter-no-metal = Недостаточно металла!
+st-bioprinter-done = Биопринтер завершил печать протеза.
+st-nanopaste-not-robot = Нанопаста работает только на кибер-конечностях!
+st-nanopaste-no-damage = Эта конечность не повреждена.
+st-nanopaste-applied = Вы наносите нанопасту на повреждённый протез.
+st-advice-robo-brute = Отремонтируйте повреждённые кибер-конечности сварочным аппаратом или нанопастой.
+st-advice-robo-burn = Отремонтируйте обожжённые кибер-конечности кабелем или прижигателем.
+st-advice-embedded = Рекомендуется не двигаться пациенту — обнаружены инородные тела.
+st-advice-defib = Подайте разряд дефибриллятором!
+st-advice-defib-repeated = Подавайте повторные разряды дефибриллятором.
+st-advice-trauma-kit = Используйте травматические наборы или хирургическую нить на повреждённые участки.
+st-advice-burn-kit = Используйте ожоговые наборы или синтетический трансплантат на обожжённые участки.
+st-advice-epinephrine = Введите одну дозу эпинефрина.
+st-advice-cpr = Регулярно проводите СЛР для предотвращения смерти мозга.
+st-advice-cpr-crit = Проведите СЛР для стабилизации пациента.
+st-advice-larva-surgery = Доставьте пациента на операционный стол для извлечения эмбриона.
+st-advice-blood-pack = Подключите пациенту пакет крови или капельницу.
+st-advice-food = Дайте пациенту еду или порекомендуйте поесть.
+st-advice-dylovene = Введите одну дозу диловена.
+st-advice-peridaxon = Введите одну дозу перидаксона.
+st-advice-dexalin = Введите одну дозу дексалина.
+st-advice-kelotane = Введите одну дозу келотана и обработайте тяжёлые ожоги наборами.
+st-advice-bicaridine = Введите одну дозу бикаридина.
+st-advice-inaprovaline = Введите одну дозу инапровалина.
+st-advice-tramadol = Введите одну дозу трамадола.
+st-advice-no-tramadol = [color=#FF4444]НЕ вводите трамадол (в крови парацетамол)![/color]
+st-advice-alkysine = Введите одну дозу алкизина.
+st-advice-imidazoline = Введите одну дозу имидазолина.
 st-scanner-pain = Боль:
 st-scanner-limbs-damaged = Повреждённые конечности
 st-scanner-organs-damaged = Повреждённые органы
@@ -206,7 +300,7 @@ st-pain-level-severe = Тяжёлая
 st-pain-level-horrible = Нестерпимая
 st-pain-level-numb = Онемение
 
-st-scanner-advice-ib = [color=#FF4444]Внутреннее кровотечение: введите Quickclot или проведите операцию (зажим/прижигатель).[/color]
+st-scanner-advice-ib = [color=#FF4444]Внутреннее кровотечение: проведите сосудистую операцию (скальпель → зажим → ретрактор → FixOVein → прижигатель).[/color]
 st-scanner-advice-fracture = [color=#FFB833]Перелом: наложите медицинскую шину и проведите операцию на кости.[/color]
 st-scanner-advice-eschar = [color=#FFB833]Обнаружен эшар: удалите обугленную ткань скальпелем перед лечением ожогов.[/color]
 st-scanner-advice-third-degree = [color=#FFB833]Ожоги 3-й степени: обработайте глубокие ожоги костным гелем.[/color]
@@ -242,5 +336,30 @@ st-oxycodone-container-label-text = OX
 st-tramadol-container-label-text = TR
 st-paracetamol-container-label-text = PA
 st-peridaxon-container-label-text = PE
-st-quickclot-container-label-text = QC
-st-spaceacillin-container-label-text = SP
+st-alkysine-container-label-text = AL
+
+st-optable-confirm-title = Маска с анестезией
+st-optable-confirm-body = Надеть маску с анестезией? Вы уснёте и не сможете снять её самостоятельно.
+
+# Эффекты реагентов в гайдбуке
+st-reagent-effect-chem-none = Не оказывает особого медицинского эффекта ({$duration} с)
+st-reagent-effect-chem-inaprovaline = Стабилизирует пациента и снижает расход кислорода на {$duration} с
+st-reagent-effect-chem-oxycodone = Мощно подавляет сильную боль и даёт защиту от болевого крита на {$duration} с
+st-reagent-effect-chem-tramadol = Снижает умеренную и сильную боль на {$duration} с
+st-reagent-effect-chem-paracetamol = Слегка снижает слабую боль на {$duration} с
+st-reagent-effect-chem-peridaxon = Останавливает отказ внутренних органов на {$duration} с
+st-reagent-effect-chem-cardiostabilizing = Стабилизирует работу сердца на {$duration} с
+st-reagent-effect-chem-nopain = Полностью блокирует болевые ощущения на {$duration} с
+st-reagent-effect-chem-stunimmune = Временно даёт иммунитет к оглушению на {$duration} с
+st-reagent-effect-chem-resistfracture = Временно повышает устойчивость к переломам на {$duration} с
+
+st-reagent-effect-heal-organ-any = Восстанавливает {$amount} ед. урона повреждённому внутреннему органу
+st-reagent-effect-heal-organ-specific = Восстанавливает {$amount} ед. урона органу: {$organ}
+st-reagent-effect-stop-internal-bleeding = С шансом {$chance}% останавливает внутреннее кровотечение
+
+st-organ-name-heart = сердце
+st-organ-name-lungs = лёгкие
+st-organ-name-liver = печень
+st-organ-name-kidneys = почки
+st-organ-name-brain = мозг
+st-organ-name-eyes = глаза

@@ -25,6 +25,7 @@ namespace Content.Shared._Stories.Medical.BodyZones;
     typeof(OrganDamageSystem),
     typeof(PainSystem),
     typeof(DismembermentSystem),
+    typeof(NanopasteSystem),
     typeof(StoriesSurgerySystem))]
 public sealed partial class LimbDamageComponent : Component
 {

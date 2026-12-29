@@ -1,3 +1,4 @@
+using Content.Shared._RMC14.Medical.Stasis;
 using Content.Shared._Stories.Medical.BodyZones;
 using Content.Shared.Body.Systems;
 using Content.Shared.FixedPoint;
@@ -183,8 +184,16 @@ public sealed partial class BleedingSystem : EntitySystem
 
             active.NextUpdate = curTime + UpdateInterval;
 
-            if (_mobState.IsDead(uid))
+            if (HasComp<CMInStasisComponent>(uid))
                 continue;
+
+            if (_bloodstream.GetBloodLevelPercentage(uid) <= 0f)
+            {
+                RemCompDeferred<ActiveBleedingComponent>(uid);
+                continue;
+            }
+
+            var rateMult = _mobState.IsDead(uid) ? 0.5f : 1f;
 
             var anyActive = false;
             _localizedBody.GetLimbs(uid, _limbBuffer);
@@ -199,7 +208,7 @@ public sealed partial class BleedingSystem : EntitySystem
                     RaiseLocalEvent(uid, ref extEv);
                     if (!extEv.Cancelled)
                     {
-                        bleed.ExternalBuffer += bleed.ExternalLoss;
+                        bleed.ExternalBuffer += bleed.ExternalLoss * rateMult;
                         bleed.ExternalDuration = Math.Max(0f, bleed.ExternalDuration - 1f);
                         bleed.TickCounter++;
 
@@ -234,8 +243,9 @@ public sealed partial class BleedingSystem : EntitySystem
                     RaiseLocalEvent(uid, ref intEv);
                     if (!intEv.Cancelled)
                     {
-                        _bloodstream.TryModifyBloodLevel(uid, FixedPoint2.New(-bleed.InternalLoss));
-                        var tickEv = new BleedTickEvent(bleed.InternalLoss, true);
+                        var intLoss = bleed.InternalLoss * rateMult;
+                        _bloodstream.TryModifyBloodLevel(uid, FixedPoint2.New(-intLoss));
+                        var tickEv = new BleedTickEvent(intLoss, true);
                         RaiseLocalEvent(uid, ref tickEv);
                     }
 

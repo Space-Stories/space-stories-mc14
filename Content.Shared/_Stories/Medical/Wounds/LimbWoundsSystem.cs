@@ -98,6 +98,11 @@ public sealed partial class LimbWoundsSystem : EntitySystem
         else if (args.BruteDelta < FixedPoint2.Zero)
         {
             ReduceWounds(args.Limb, WoundType.Brute, -args.BruteDelta);
+            if (args.Limb.Comp.Brute <= FixedPoint2.Zero && TryComp(args.Limb, out LimbSuturesComponent? bSutures) && bSutures.SuturedBrute > FixedPoint2.Zero)
+            {
+                bSutures.SuturedBrute = FixedPoint2.Zero;
+                Dirty(args.Limb, bSutures);
+            }
         }
 
         if (args.BurnDelta > FixedPoint2.Zero)
@@ -108,6 +113,11 @@ public sealed partial class LimbWoundsSystem : EntitySystem
         else if (args.BurnDelta < FixedPoint2.Zero)
         {
             ReduceWounds(args.Limb, WoundType.Burn, -args.BurnDelta);
+            if (args.Limb.Comp.Burn <= FixedPoint2.Zero && TryComp(args.Limb, out LimbSuturesComponent? hSutures) && hSutures.SuturedBurn > FixedPoint2.Zero)
+            {
+                hSutures.SuturedBurn = FixedPoint2.Zero;
+                Dirty(args.Limb, hSutures);
+            }
         }
     }
 
@@ -315,7 +325,7 @@ public sealed partial class LimbWoundsSystem : EntitySystem
             sutures.SuturedBurn += amount;
             limb.Comp.Burn = FixedPoint2.Max(FixedPoint2.Zero, limb.Comp.Burn - amount);
             ReduceWounds(limb, WoundType.Burn, amount);
-            SalveLimb(limb, false);
+            SalveLimb(limb, true);
         }
 
         Dirty(limb, sutures);
@@ -325,6 +335,19 @@ public sealed partial class LimbWoundsSystem : EntitySystem
             _localizedDamage.SyncMobDamage((body, locBody), damageable);
 
         return true;
+    }
+
+    public void AddKitSutures(Entity<LimbDamageComponent> limb, WoundType type, FixedPoint2 amount)
+    {
+        if (amount <= FixedPoint2.Zero || !TryComp(limb, out LimbSuturesComponent? sutures))
+            return;
+
+        if (type == WoundType.Brute)
+            sutures.SuturedBrute += amount;
+        else if (type == WoundType.Burn)
+            sutures.SuturedBurn += amount;
+
+        Dirty(limb, sutures);
     }
 
     private void EnsureActiveMarker(EntityUid body)
@@ -409,6 +432,23 @@ public sealed partial class LimbWoundsSystem : EntitySystem
                         comp.Wounds.RemoveAt(i);
                     else
                         comp.Wounds[i] = w;
+                }
+
+                if (TryComp(limb, out LimbSuturesComponent? limbSutures))
+                {
+                    var sutureDirty = false;
+                    if (limb.Comp.Brute <= FixedPoint2.Zero && limbSutures.SuturedBrute > FixedPoint2.Zero)
+                    {
+                        limbSutures.SuturedBrute = FixedPoint2.Zero;
+                        sutureDirty = true;
+                    }
+                    if (limb.Comp.Burn <= FixedPoint2.Zero && limbSutures.SuturedBurn > FixedPoint2.Zero)
+                    {
+                        limbSutures.SuturedBurn = FixedPoint2.Zero;
+                        sutureDirty = true;
+                    }
+                    if (sutureDirty)
+                        Dirty(limb, limbSutures);
                 }
 
                 Dirty(limb, comp);

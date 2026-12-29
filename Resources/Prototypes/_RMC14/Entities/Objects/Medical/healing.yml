@@ -39,6 +39,7 @@
     wound: Burn
     treats: true
     consumable: true
+    clearsThirdDegreeBurns: true # Stories-NewMed
     group: Burn
     damage: -5
     unskilledDamage: -5

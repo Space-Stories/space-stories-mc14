@@ -21,6 +21,8 @@ st-organ-brain-throb = Your head throbs violently!
 st-limb-amputated = The limb is cleanly amputated.
 st-limb-severed = The limb is severed!
 st-prosthetic-still-attached = That limb is still attached.
+st-prosthetic-need-stump = Prepare and close the stump first.
+st-prosthetic-connected = Prosthesis connected. Tighten connections and calibrate with a hemostat.
 st-prosthetic-attached = You attach the prosthetic.
 
 # Defibrillator
@@ -28,6 +30,8 @@ st-defib-heart-damaged = Target's heart is too damaged for defibrillation.
 
 # Surgery
 st-surgery-need-down = The patient must be lying down or on an operating table.
+st-surgery-remove-armor = Remove the patient's armor first!
+st-surgery-remove-helmet = Remove the patient's helmet or headgear first!
 st-surgery-no-steps = No valid surgery step for this tool on that zone.
 
 st-surgery-done-open-incision = Incision opened.
@@ -46,6 +50,7 @@ st-surgery-done-remove-shrapnel = Shrapnel extracted.
 st-surgery-done-debride-eschar = Eschar debrided.
 st-surgery-done-graft-burns = Deep burns treated.
 st-surgery-done-prepare-stump = Stump prepared for prosthetics.
+st-surgery-done-tighten-prosthetic = Prosthesis connections tightened. Now calibrate it.
 st-surgery-done-calibrate-prosthetic = Prosthetic calibrated.
 st-surgery-done-repair-prosthetic = Prosthetic repaired.
 st-surgery-done-remove-larva = Parasite extracted!
@@ -98,6 +103,8 @@ st-surgery-step-saw-bones-name = Saw bone
 st-surgery-step-saw-bones-desc = Cut through bone to access internal organs.
 st-surgery-step-set-bones-name = Set bone
 st-surgery-step-set-bones-desc = Align the fractured bone segments.
+st-surgery-step-tighten-prosthetic-name = Tighten prosthesis
+st-surgery-step-tighten-prosthetic-desc = Tighten the prosthesis' connections to the stump.
 st-surgery-step-calibrate-prosthetic-name = Calibrate prosthetic
 st-surgery-step-calibrate-prosthetic-desc = Recalibrate damaged cybernetics.
 st-surgery-step-seal-bones-name = Seal fracture
@@ -148,8 +155,95 @@ st-surgery-step-close-stump-name = Close stump
 st-surgery-step-close-stump-desc = Close and seal the traumatic stump.
 
 # Health Scanner
+st-scanner-health = Health:
+st-scanner-damage = Damage:
+st-scanner-holocard = Holocard:
+st-scanner-temperature = Body Temperature:
+st-scanner-pulse = Pulse:
+st-scanner-chemicals = Chemical Contents
+st-scanner-advice = Medication Advice
 st-scanner-blood = Blood:
 st-scanner-blood-typed = Blood ({$type}):
+st-scanner-minimal-ui = Minimal UI
+st-scanner-classic-ui = Classic UI
+st-scanner-condition = Condition:
+st-scanner-cond-permadead = Permanently deceased
+st-scanner-cond-heart-rupture = Myocardial rupture, surgical intervention required
+st-scanner-cond-cardiac-arrest = Cardiac arrest, defibrillation possible
+st-blood-pack-type = Blood type: [color=#25B732]{$type}[/color]
+st-scanner-tag-short-bleeding = B
+st-scanner-tag-short-ib = IB
+st-scanner-tag-short-fractured = F
+st-scanner-tag-short-splinted = S
+st-scanner-tag-short-third-degree = 3D
+st-scanner-tag-short-eschar = E
+st-scanner-tag-short-cybernetic = C
+st-scanner-tag-short-cybernetic-broken = C!
+st-scanner-tag-short-incision = I
+st-scanner-tag-short-embedded = Em×{$count}
+st-limb-cannot-stand = You cannot stand without intact legs!
+st-surgery-optable-anesthesia = The operating table's anesthesia mask slips over your face and you drift off.
+st-surgery-open-incision-move = Your open incision tears from moving!
+st-surgery-fail-pain = The patient moved from pain during surgery! Use painkillers or an operating table!
+st-surgery-fail-improvised = You slipped while using an improvised tool!
+st-surgery-amputate-confirm-title = Confirm Amputation
+st-surgery-amputate-confirm-body = Are you sure you want to amputate: {$zone}?
+st-surgery-amputate-confirm-yes = Yes
+st-surgery-amputate-confirm-no = No
+st-optable-examine-tank = Anesthetic tank connected: [color=#55CCFF]{$pressure} kPa[/color].
+st-optable-examine-no-tank = No anesthetic tank connected.
+st-optable-insert-tank = You connect the anesthetic tank to the operating table.
+st-optable-remove-tank = You remove the anesthetic tank from the operating table.
+st-optable-no-tank = No anesthetic tank connected or tank is empty!
+st-optable-unbuckle = Anesthesia turned off, mask removed.
+st-optable-tank-empty = The anesthetic tank is empty!
+st-optable-warn-blood = Warning: dangerously low blood level ({$percent}%, type {$type})!
+st-optable-warn-dead = Warning: patient is deceased!
+st-optable-warn-unconscious = Warning: patient is unconscious!
+st-bonegel-examine = Remaining bone gel: [color=#55CCFF]{$percent}%[/color].
+st-bonegel-empty = Not enough bone gel remaining!
+st-gel-refiller-full = The bone gel bottle is already full!
+st-gel-refiller-step = Refilled to {$percent}%.
+st-bioprinter-title = Synthetic Limb Printer
+st-bioprinter-metal-label = Stored metal
+st-bioprinter-limbs-header = Limbs
+st-bioprinter-eject = Eject all
+st-bioprinter-status-working = Currently printing: {$name}
+st-bioprinter-status-idle = Idle
+st-bioprinter-cost-info = {$metal} metal, {$time} s
+st-bioprinter-print-action = Print
+st-bioprinter-examine = Stored metal: [color=#55CCFF]{$metal}[/color].
+st-bioprinter-full = The bioprinter is already full!
+st-bioprinter-insert-metal = You load metal into the bioprinter.
+st-bioprinter-busy = The bioprinter is busy!
+st-bioprinter-no-metal = Not enough stored metal!
+st-bioprinter-done = The bioprinter spits out a new prosthetic limb.
+st-nanopaste-not-robot = Nanopaste only works on robotic limbs!
+st-nanopaste-no-damage = This limb is not damaged.
+st-nanopaste-applied = You apply nanopaste to the damaged prosthetic.
+st-advice-robo-brute = Use a blowtorch or nanopaste to repair the damaged cybernetic areas.
+st-advice-robo-burn = Use a cable coil or cautery to repair the burned cybernetic areas.
+st-advice-embedded = Recommend that the patient does not move - embedded objects.
+st-advice-defib = Apply shock via defibrillator!
+st-advice-defib-repeated = Apply repeated shocks via defibrillator.
+st-advice-trauma-kit = Use trauma kits or surgical line to repair the lacerated areas.
+st-advice-burn-kit = Use burn kits or synth-graft to repair the burned areas.
+st-advice-epinephrine = Administer a single dose of epinephrine.
+st-advice-cpr = Perform CPR regularly to prevent braindeath.
+st-advice-cpr-crit = Perform CPR to stabilize patient.
+st-advice-larva-surgery = Take patient to a surgical table to perform embryo removal surgery.
+st-advice-blood-pack = Connect blood pack or IV to patient.
+st-advice-food = Administer food or recommend that the patient eat.
+st-advice-dylovene = Administer a single dose of dylovene.
+st-advice-peridaxon = Administer a single dose of peridaxon.
+st-advice-dexalin = Administer a single dose of dexalin.
+st-advice-kelotane = Administer a single dose of kelotane and apply kits to areas with severe burns.
+st-advice-bicaridine = Administer a single dose of bicaridine.
+st-advice-inaprovaline = Administer a single dose of inaprovaline.
+st-advice-tramadol = Administer a single dose of tramadol.
+st-advice-no-tramadol = [color=#FF4444]Do NOT administer tramadol.[/color]
+st-advice-alkysine = Administer a single dose of alkysine.
+st-advice-imidazoline = Administer a single dose of imidazoline.
 st-scanner-pain = Pain:
 st-scanner-limbs-damaged = Limbs Damaged
 st-scanner-organs-damaged = Organ(s) Damaged
@@ -206,7 +300,7 @@ st-pain-level-severe = Severe
 st-pain-level-horrible = Horrible
 st-pain-level-numb = Numb
 
-st-scanner-advice-ib = [color=#FF4444]Internal bleeding detected: administer Quickclot or perform vascular surgery (Hemostat/Cautery).[/color]
+st-scanner-advice-ib = [color=#FF4444]Internal bleeding detected: perform vascular surgery (scalpel → hemostat → retractor → FixOVein → cautery).[/color]
 st-scanner-advice-fracture = [color=#FFB833]Fracture detected: apply a medical splint and perform bone-setting surgery.[/color]
 st-scanner-advice-eschar = [color=#FFB833]Eschar detected: debride charred tissue with a scalpel before treating burns.[/color]
 st-scanner-advice-third-degree = [color=#FFB833]Third-degree burns detected: treat deep burns with bone gel.[/color]
@@ -242,5 +336,30 @@ st-oxycodone-container-label-text = OX
 st-tramadol-container-label-text = TR
 st-paracetamol-container-label-text = PA
 st-peridaxon-container-label-text = PE
-st-quickclot-container-label-text = QC
-st-spaceacillin-container-label-text = SP
+st-alkysine-container-label-text = AL
+
+st-optable-confirm-title = Anesthesia Mask
+st-optable-confirm-body = Put on the anesthesia mask? You will fall asleep and won't be able to remove it yourself.
+
+# Reagent effects in guidebook
+st-reagent-effect-chem-none = Grants no special medical effect ({$duration}s)
+st-reagent-effect-chem-inaprovaline = Stabilizes the patient and reduces oxygen loss for {$duration}s
+st-reagent-effect-chem-oxycodone = Strongly suppresses severe pain and prevents pain crit for {$duration}s
+st-reagent-effect-chem-tramadol = Relieves moderate to severe pain for {$duration}s
+st-reagent-effect-chem-paracetamol = Slightly relieves mild pain for {$duration}s
+st-reagent-effect-chem-peridaxon = Halts internal organ failure for {$duration}s
+st-reagent-effect-chem-cardiostabilizing = Stabilizes heart function for {$duration}s
+st-reagent-effect-chem-nopain = Completely blocks pain sensation for {$duration}s
+st-reagent-effect-chem-stunimmune = Temporarily grants stun immunity for {$duration}s
+st-reagent-effect-chem-resistfracture = Temporarily increases fracture resistance for {$duration}s
+
+st-reagent-effect-heal-organ-any = Heals {$amount} internal organ damage
+st-reagent-effect-heal-organ-specific = Heals {$amount} damage to the {$organ}
+st-reagent-effect-stop-internal-bleeding = Has a {$chance}% chance to stop internal bleeding
+
+st-organ-name-heart = heart
+st-organ-name-lungs = lungs
+st-organ-name-liver = liver
+st-organ-name-kidneys = kidneys
+st-organ-name-brain = brain
+st-organ-name-eyes = eyes

@@ -16,8 +16,11 @@ public sealed partial class HealOrganDamage : EntityEffect
     protected override string ReagentEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
     {
         return Organ is { } kind
-            ? $"Heals {Amount} damage to {kind}."
-            : $"Heals {Amount} internal organ damage.";
+            ? Loc.GetString(
+                "st-reagent-effect-heal-organ-specific",
+                ("amount", Amount),
+                ("organ", Loc.GetString($"st-organ-name-{kind.ToString().ToLowerInvariant()}")))
+            : Loc.GetString("st-reagent-effect-heal-organ-any", ("amount", Amount));
     }
 
     public override void Effect(EntityEffectBaseArgs args)

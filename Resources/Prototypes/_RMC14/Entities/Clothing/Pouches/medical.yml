@@ -17,7 +17,8 @@
       - CMOintment
       - Brutepack
       - CMBloodPack
-      #      - TODO RMC14 splint
+      # Stories-NewMed
+      - STSplint
       - PillCanister
       - DiscreteHealthAnalyzer
       - CMFireExtinguisherPortable
@@ -39,12 +40,14 @@
   - type: StorageFill # todo rmc14 autoinjectors oxycodone
     contents:
     - id: CMHealthAnalyzer
-      # splint
+    # Stories-NewMed
+    - id: STSplint5
     - id: CMTraumaKit10
     - id: CMBurnKit10
     - id: CMKelotaneAutoInjector
     - id: CMBicaridineAutoInjector
-    #- id: CMOxycodoneAutoInjector
+    # Stories-NewMed
+    - id: STOxycodoneAutoInjector
     - id: CMEmergencyAutoInjector
     - id: CMEmergencyAutoInjector
 
@@ -64,14 +67,18 @@
   - type: StorageFill
     contents:
     - id: CMHealthAnalyzer
-      # splint x2
+    # Stories-NewMed-Start
+    - id: STSplint5
+      amount: 2
+    # Stories-NewMed-End
     - id: CMTraumaKit10
       amount: 2
     - id: CMBurnKit10
       amount: 2
-    # todo rmc14 autoinjectors oxycodone x2
-#    - id: CMOxycodoneAutoInjector
-#      amount: 2
+    # Stories-NewMed-Start
+    - id: STOxycodoneAutoInjector
+      amount: 2
+    # Stories-NewMed-End
     - id: CMEmergencyAutoInjector
       amount: 1
 
@@ -83,7 +90,9 @@
   - type: StorageFill # TODO RMC14
     contents:
     - id: CMHealthAnalyzer
-    - id: CMTraumaKit10 # TODO RMC14 Nano Splints
+    # Stories-NewMed
+    - id: STNanoSplint5
+    - id: CMTraumaKit10
     - id: CMUpgradedTraumaKit10
     - id: CMUpgradedBurnKit10
     - id: CMBicaridineAutoInjector

@@ -11,9 +11,11 @@ using Content.Shared._Stories.Medical.Dismemberment;
 using Content.Shared._Stories.Medical.Eschar;
 using Content.Shared._Stories.Medical.Fractures;
 using Content.Shared._Stories.Medical.Organs;
+using Content.Shared._Stories.Medical.Pain;
 using Content.Shared._Stories.Medical.Shrapnel;
 using Content.Shared._Stories.Medical.Targeting;
 using Content.Shared._Stories.Medical.Wounds;
+using Content.Shared.Bed.Sleep;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Buckle.Components;
@@ -22,23 +24,35 @@ using Content.Shared.DoAfter;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
+using Content.Shared.Inventory;
 using Content.Shared.Item;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Standing;
+using Content.Shared.Tools.Components;
+using Content.Shared.Tools.Systems;
 using Content.Shared.Traits.Assorted;
+using Content.Shared.Weapons.Melee;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+using Robust.Shared.Timing;
 
 namespace Content.Shared._Stories.Medical.Surgery;
 
 public sealed partial class StoriesSurgerySystem : EntitySystem
 {
     private static readonly EntProtoId<SkillDefinitionComponent> SurgerySkill = "RMCSkillSurgery";
+    private static readonly TimeSpan OpenIncisionTick = TimeSpan.FromSeconds(2);
 
+    [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private BleedingSystem _bleeding = default!;
     [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private BoneGelSystem _boneGel = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private DismembermentSystem _dismemberment = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
@@ -47,17 +61,24 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
     [Dependency] private FractureSystem _fracture = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private LocalizedBodySystem _localizedBody = default!;
     [Dependency] private LocalizedDamageSystem _localizedDamage = default!;
     [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private OrganDamageSystem _organs = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SkillsSystem _skills = default!;
     [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedToolSystem _tool = default!;
     [Dependency] private RMCUnrevivableSystem _unrevivable = default!;
 
+    private readonly List<Entity<LimbDamageComponent>> _limbBuffer = new();
     private readonly List<SurgeryStepOption> _optionsBuffer = new();
+    private TimeSpan _nextIncisionCheck;
 
     public override void Initialize()
     {
@@ -71,10 +92,67 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
         SubscribeLocalEvent<CMBoneGelComponent, AfterInteractEvent>(OnToolAfterInteract);
         SubscribeLocalEvent<CMCauteryComponent, AfterInteractEvent>(OnToolAfterInteract);
         SubscribeLocalEvent<CMSurgicalDrillComponent, AfterInteractEvent>(OnToolAfterInteract);
+        SubscribeLocalEvent<FixOVeinComponent, AfterInteractEvent>(OnToolAfterInteract);
 
         SubscribeLocalEvent<LocalizedBodyComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<LocalizedBodyComponent, SurgeryDoAfterEvent>(OnSurgeryDoAfter);
+        SubscribeLocalEvent<MedicalStatusComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshSurgerySpeed);
         SubscribeNetworkEvent<SelectSurgeryStepEvent>(OnSelectSurgeryStep);
+    }
+
+    private void OnRefreshSurgerySpeed(Entity<MedicalStatusComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
+    {
+        _limbBuffer.Clear();
+        _localizedBody.GetLimbs(ent.Owner, _limbBuffer);
+
+        var mult = 1f;
+        foreach (var limb in _limbBuffer)
+        {
+            if (TryComp<LimbSurgeryStateComponent>(limb, out var state) && state.IncisionOpen)
+            {
+                mult = Math.Min(mult, state.SkinRetracted || state.BoneSawed ? 0.60f : 0.75f);
+            }
+        }
+
+        if (mult < 1f)
+            args.ModifySpeed(mult, mult);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        if (!_net.IsServer)
+            return;
+
+        var curTime = _timing.CurTime;
+        if (curTime < _nextIncisionCheck)
+            return;
+
+        _nextIncisionCheck = curTime + OpenIncisionTick;
+
+        var query = EntityQueryEnumerator<LocalizedBodyComponent>();
+        while (query.MoveNext(out var mob, out _))
+        {
+            if (_mobState.IsDead(mob) || _standing.IsDown(mob))
+                continue;
+
+            if (TryComp<BuckleComponent>(mob, out var buckle) && buckle.Buckled)
+                continue;
+
+            _limbBuffer.Clear();
+            _localizedBody.GetLimbs(mob, _limbBuffer);
+            foreach (var limb in _limbBuffer)
+            {
+                if (!TryComp<LimbSurgeryStateComponent>(limb, out var state) || !state.IncisionOpen)
+                    continue;
+
+                _bleeding.AddExternalBleeding(mob, limb, 1.5f);
+                _localizedDamage.ApplyLimbDamage(mob, limb, FixedPoint2.New(1.5f), FixedPoint2.Zero);
+                _popup.PopupEntity(Loc.GetString("st-surgery-open-incision-move"), mob, mob, PopupType.MediumCaution);
+                break;
+            }
+        }
     }
 
     private void OnInteractUsing(Entity<LocalizedBodyComponent> target, ref InteractUsingEvent args)
@@ -83,7 +161,23 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
             return;
 
         if (GetToolKind(args.Used) != SurgeryToolKind.None)
+        {
+            if (CanOperateOn(target.Owner) &&
+                !HasComp<WoundTreaterComponent>(args.Used) &&
+                !HasComp<CMScalpelComponent>(args.Used) &&
+                !HasComp<CMHemostatComponent>(args.Used) &&
+                !HasComp<CMRetractorComponent>(args.Used) &&
+                !HasComp<CMBoneSawComponent>(args.Used) &&
+                !HasComp<CMBoneSetterComponent>(args.Used) &&
+                !HasComp<CMBoneGelComponent>(args.Used) &&
+                !HasComp<CMCauteryComponent>(args.Used) &&
+                !HasComp<CMSurgicalDrillComponent>(args.Used))
+            {
+                TryStartToolSurgery(args.User, target.Owner, args.Used, out var handled);
+                args.Handled = handled;
+            }
             return;
+        }
 
         if (!CanOperateOn(target.Owner))
             return;
@@ -179,12 +273,35 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
         if (!_localizedBody.TryGetLimb(target, zone, out var limb))
             return false;
 
+        if (IsZoneBlockedByClothing(target, zone, out _))
+            return false;
+
         _optionsBuffer.Clear();
         GetValidSteps(target, limb, zone, kind, _optionsBuffer);
         if (_optionsBuffer.Count == 0)
             return false;
 
         return TryStartToolSurgery(user, target, item, out _);
+    }
+
+    private bool IsZoneBlockedByClothing(EntityUid target, BodyZone zone, out string popupKey)
+    {
+        popupKey = string.Empty;
+        if (zone is BodyZone.Chest or BodyZone.Groin &&
+            _inventory.TryGetSlotEntity(target, "outerClothing", out _))
+        {
+            popupKey = "st-surgery-remove-armor";
+            return true;
+        }
+
+        if (zone is BodyZone.Head or BodyZone.Eyes or BodyZone.Mouth &&
+            _inventory.TryGetSlotEntity(target, "head", out _))
+        {
+            popupKey = "st-surgery-remove-helmet";
+            return true;
+        }
+
+        return false;
     }
 
     private bool TryStartToolSurgery(EntityUid user, EntityUid target, EntityUid tool, out bool handled)
@@ -204,6 +321,12 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
 
         handled = true;
 
+        if (IsZoneBlockedByClothing(target, zone, out var blockPopup))
+        {
+            _popup.PopupClient(Loc.GetString(blockPopup), target, user, PopupType.SmallCaution);
+            return false;
+        }
+
         _optionsBuffer.Clear();
         GetValidSteps(target, limb, zone, kind, _optionsBuffer);
 
@@ -213,7 +336,7 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
             return false;
         }
 
-        if (_optionsBuffer.Count == 1)
+        if (_optionsBuffer.Count == 1 && !IsAmputationStep(_optionsBuffer[0].StepId))
         {
             StartSurgeryDoAfter(user, target, tool, limb.Comp.Zone, _optionsBuffer[0].StepId);
             return true;
@@ -256,6 +379,12 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
         if (!_localizedBody.TryGetLimb(target.Value, msg.Zone, out var limb))
             return;
 
+        if (IsZoneBlockedByClothing(target.Value, msg.Zone, out var blockPopup))
+        {
+            _popup.PopupEntity(Loc.GetString(blockPopup), target.Value, user, PopupType.SmallCaution);
+            return;
+        }
+
         _optionsBuffer.Clear();
         GetValidSteps(target.Value, limb, msg.Zone, kind, _optionsBuffer);
 
@@ -282,12 +411,27 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
         BodyZone zone,
         SurgeryStepId stepId)
     {
-        var delay = TimeSpan.FromSeconds(3);
+        var delay = stepId switch
+        {
+            SurgeryStepId.TightenProsthetic => TimeSpan.FromSeconds(3.0),
+            SurgeryStepId.CalibrateProsthetic => TimeSpan.FromSeconds(2.5),
+            _ => TimeSpan.FromSeconds(3),
+        };
         var skill = _skills.GetSkill(user, SurgerySkill);
         if (skill > 0)
             delay *= Math.Max(0.4f, 1f - skill * 0.15f);
 
-        delay *= IsOnOperatingTable(target) ? 0.75f : 1.5f;
+        GetToolKind(tool, out var toolMult, out _);
+        if (stepId == SurgeryStepId.RetractSkin && GetToolKind(tool) == SurgeryToolKind.Scalpel)
+            toolMult = Math.Max(toolMult, 1.6f);
+        delay *= toolMult;
+
+        if (IsOnOperatingTable(target))
+            delay *= 0.75f;
+        else if (TryComp<BuckleComponent>(target, out var buckle) && buckle.Buckled)
+            delay *= 1.33f;
+        else
+            delay *= 1.67f;
 
         var ev = new SurgeryDoAfterEvent
         {
@@ -301,9 +445,50 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
             BreakOnDamage = true,
             NeedHand = true,
             DuplicateCondition = DuplicateConditions.SameEvent,
+            TargetEffect = "RMCEffectHealBusy",
         };
 
-        _doAfter.TryStartDoAfter(doAfterArgs);
+        if (_doAfter.TryStartDoAfter(doAfterArgs))
+            _audio.PlayPredicted(GetPreopSound(tool, stepId), target, user);
+    }
+
+    private SoundSpecifier GetPreopSound(EntityUid tool, SurgeryStepId stepId)
+    {
+        var path = stepId switch
+        {
+            SurgeryStepId.FixOrgan or SurgeryStepId.RemoveLarva or SurgeryStepId.TreatHematoma or SurgeryStepId.MendEyes
+                => "/Audio/_RMC14/Medical/Surgery/organ1.ogg",
+            _ => GetToolKind(tool) switch
+            {
+                SurgeryToolKind.Scalpel => "/Audio/_RMC14/Medical/Surgery/scalpel1.ogg",
+                SurgeryToolKind.Hemostat => "/Audio/_RMC14/Medical/Surgery/hemostat1.ogg",
+                SurgeryToolKind.Retractor => "/Audio/_RMC14/Medical/Surgery/retractor1.ogg",
+                SurgeryToolKind.BoneSaw or SurgeryToolKind.SurgicalDrill => "/Audio/_RMC14/Medical/Surgery/saw.ogg",
+                SurgeryToolKind.Cautery => "/Audio/_RMC14/Medical/Surgery/cautery1.ogg",
+                SurgeryToolKind.Suture or SurgeryToolKind.Gauze => "/Audio/_RMC14/Medical/bandage.ogg",
+                _ => "/Audio/_RMC14/Medical/ointment.ogg",
+            },
+        };
+        return new SoundPathSpecifier(path);
+    }
+
+    private static SoundSpecifier GetSuccessSound(SurgeryStepId stepId)
+    {
+        var path = stepId switch
+        {
+            SurgeryStepId.OpenIncision or SurgeryStepId.CutMuscle or SurgeryStepId.SeparateCorneas
+                => "/Audio/_RMC14/Medical/Surgery/scalpel2.ogg",
+            SurgeryStepId.ClampBleeders or SurgeryStepId.LiftCorneas or SurgeryStepId.TightenProsthetic
+                => "/Audio/_RMC14/Medical/Surgery/hemostat1.ogg",
+            SurgeryStepId.RetractSkin or SurgeryStepId.PryRibcage or SurgeryStepId.OpenEyes
+                => "/Audio/_RMC14/Medical/Surgery/retractor2.ogg",
+            SurgeryStepId.CloseIncision or SurgeryStepId.CauterizeIncision or SurgeryStepId.CloseCavity or SurgeryStepId.CloseHeadReattach or SurgeryStepId.CloseEyes or SurgeryStepId.CloseStump
+                => "/Audio/_RMC14/Medical/Surgery/cautery2.ogg",
+            SurgeryStepId.MendBones or SurgeryStepId.SetBones or SurgeryStepId.SealBones or SurgeryStepId.CloseRibcage or SurgeryStepId.FixInternalBleeding
+                => "/Audio/_RMC14/Medical/bandage.ogg",
+            _ => "/Audio/_RMC14/Medical/Surgery/organ2.ogg",
+        };
+        return new SoundPathSpecifier(path);
     }
 
     private void OnSurgeryDoAfter(Entity<LocalizedBodyComponent> target, ref SurgeryDoAfterEvent args)
@@ -348,7 +533,7 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
             return;
         }
 
-        var kind = GetToolKind(tool);
+        var kind = GetToolKind(tool, out _, out var extraFailChance);
         if (kind == SurgeryToolKind.None)
             return;
 
@@ -367,7 +552,46 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
         if (!stillValid)
             return;
 
-        ExecuteStep(args.User, target.Owner, limb, args.StepId);
+        var onTable = IsOnOperatingTable(target.Owner);
+        var sleeping = HasComp<SleepingComponent>(target.Owner) ||
+                       HasComp<ForcedSleepingStatusEffectComponent>(target.Owner);
+
+        if (!_mobState.IsDead(target.Owner) && !sleeping)
+        {
+            var requiredPainReduction = GetRequiredPainReduction(args.StepId);
+            if (requiredPainReduction > 0f &&
+                TryComp<PainComponent>(target.Owner, out var pain) &&
+                pain.FeelsPain &&
+                requiredPainReduction > pain.PainReduction)
+            {
+                var painFailProb = Math.Clamp((requiredPainReduction - pain.PainReduction) * 0.015f, 0f, 0.75f);
+                if (_random.Prob(painFailProb))
+                {
+                    _localizedDamage.ApplyLimbDamage(target.Owner, limb, FixedPoint2.New(10), FixedPoint2.Zero);
+                    _bleeding.AddExternalBleeding(target.Owner, limb, 5f);
+                    _audio.PlayPvs("/Audio/_RMC14/Medical/Surgery/organ2.ogg", target.Owner);
+                    _popup.PopupEntity(Loc.GetString("st-surgery-fail-pain"), target.Owner, args.User, PopupType.LargeCaution);
+                    args.Handled = true;
+                    return;
+                }
+            }
+        }
+
+        if (extraFailChance > 0f)
+        {
+            var adjustedFail = onTable ? extraFailChance * 0.5f : extraFailChance;
+            if (_random.Prob(adjustedFail))
+            {
+                _localizedDamage.ApplyLimbDamage(target.Owner, limb, FixedPoint2.New(8), FixedPoint2.Zero);
+                _bleeding.AddExternalBleeding(target.Owner, limb, 4f);
+                _audio.PlayPvs("/Audio/_RMC14/Medical/Surgery/organ2.ogg", target.Owner);
+                _popup.PopupEntity(Loc.GetString("st-surgery-fail-improvised"), target.Owner, args.User, PopupType.LargeCaution);
+                args.Handled = true;
+                return;
+            }
+        }
+
+        ExecuteStep(args.User, target.Owner, limb, args.StepId, tool);
         args.Handled = true;
     }
 
@@ -384,10 +608,40 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
                HasComp<CMOperatingTableComponent>(table);
     }
 
+    private static bool IsAmputationStep(SurgeryStepId stepId)
+    {
+        return stepId is SurgeryStepId.AmputateLimb or SurgeryStepId.CutMuscle;
+    }
+
+    private static float GetRequiredPainReduction(SurgeryStepId stepId)
+    {
+        return stepId switch
+        {
+            SurgeryStepId.OpenIncision or SurgeryStepId.ClampBleeders or SurgeryStepId.RetractSkin => 40f,
+            SurgeryStepId.CloseIncision or SurgeryStepId.CauterizeIncision => 0f,
+            SurgeryStepId.AmputateLimb or SurgeryStepId.CutMuscle or SurgeryStepId.ReattachHead or SurgeryStepId.MendHeadConnections => 120f,
+            _ => 80f,
+        };
+    }
+
     public SurgeryToolKind GetToolKind(EntityUid tool)
     {
+        return GetToolKind(tool, out _, out _);
+    }
+
+    public SurgeryToolKind GetToolKind(EntityUid tool, out float durationMult, out float extraFailChance)
+    {
+        durationMult = 1f;
+        extraFailChance = 0f;
+
+        if (HasComp<FixOVeinComponent>(tool))
+            return SurgeryToolKind.Suture;
         if (HasComp<CMScalpelComponent>(tool))
+        {
+            if (MetaData(tool).EntityPrototype?.ID == "CMScalpelPICT")
+                durationMult = 1.2f;
             return SurgeryToolKind.Scalpel;
+        }
         if (HasComp<CMHemostatComponent>(tool))
             return SurgeryToolKind.Hemostat;
         if (HasComp<CMRetractorComponent>(tool))
@@ -411,6 +665,56 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
             if (treater.Wound == WoundType.Burn)
                 return SurgeryToolKind.Ointment;
         }
+
+        if (TryComp<ToolComponent>(tool, out var toolComp))
+        {
+            if (_tool.HasQuality(tool, "Sawing", toolComp))
+            {
+                durationMult = 1.5f;
+                extraFailChance = 0.15f;
+                return SurgeryToolKind.BoneSaw;
+            }
+            if (_tool.HasQuality(tool, "Prying", toolComp))
+            {
+                durationMult = 1.4f;
+                extraFailChance = 0.10f;
+                return SurgeryToolKind.Retractor;
+            }
+            if (_tool.HasQuality(tool, "Cutting", toolComp))
+            {
+                durationMult = 1.4f;
+                extraFailChance = 0.10f;
+                return SurgeryToolKind.Hemostat;
+            }
+            if (_tool.HasQuality(tool, "Welding", toolComp))
+            {
+                durationMult = 1.5f;
+                extraFailChance = 0.15f;
+                return SurgeryToolKind.Cautery;
+            }
+            if (_tool.HasQuality(tool, "Screwing", toolComp))
+            {
+                durationMult = 1.5f;
+                extraFailChance = 0.15f;
+                return SurgeryToolKind.SurgicalDrill;
+            }
+            if (_tool.HasQuality(tool, "Anchoring", toolComp))
+            {
+                durationMult = 1.4f;
+                extraFailChance = 0.10f;
+                return SurgeryToolKind.BoneSetter;
+            }
+        }
+
+        if (TryComp<MeleeWeaponComponent>(tool, out var melee) &&
+            melee.Damage.DamageDict.TryGetValue("Slash", out var slash) &&
+            slash > FixedPoint2.Zero)
+        {
+            durationMult = 1.4f;
+            extraFailChance = 0.10f;
+            return SurgeryToolKind.Scalpel;
+        }
+
         return SurgeryToolKind.None;
     }
 
@@ -438,6 +742,7 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
         var corneaStage = state?.CorneaStage ?? 0;
         var amputationStage = state?.AmputationStage ?? 0;
         var stumpStage = state?.StumpStage ?? 0;
+        var prostheticStage = state?.ProstheticStage ?? 0;
 
         var isRobot = limb.Comp.Status.HasFlag(LimbStatusFlags.Robot);
         var isDestroyed = (limb.Comp.Status & (LimbStatusFlags.Destroyed | LimbStatusFlags.Amputated)) != 0;
@@ -459,8 +764,14 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
             case SurgeryToolKind.Scalpel:
                 if (!open && !isRobot && !isDestroyed && zone != BodyZone.Eyes)
                     Add(output, SurgeryStepId.OpenIncision, Loc.GetString("st-surgery-step-open-incision-name"), Loc.GetString("st-surgery-step-open-incision-desc"));
+                if (open && !retracted)
+                    Add(output, SurgeryStepId.RetractSkin, Loc.GetString("st-surgery-step-retract-skin-name"), Loc.GetString("st-surgery-step-retract-skin-desc"));
+                if (open && retracted && !sawed && limb.Comp.Zone is BodyZone.Chest or BodyZone.Head or BodyZone.Groin)
+                    Add(output, SurgeryStepId.SawBones, Loc.GetString("st-surgery-step-saw-bones-name"), Loc.GetString("st-surgery-step-saw-bones-desc"));
                 if (open && retracted && !isDestroyed && amputationStage == 0 && limb.Comp.Zone is not (BodyZone.Chest or BodyZone.Groin))
                     Add(output, SurgeryStepId.CutMuscle, Loc.GetString("st-surgery-step-cut-muscle-name"), Loc.GetString("st-surgery-step-cut-muscle-desc"));
+                if (!isDestroyed && amputationStage == 1 && limb.Comp.Zone is not (BodyZone.Chest or BodyZone.Groin))
+                    Add(output, SurgeryStepId.AmputateLimb, Loc.GetString("st-surgery-step-amputate-name"), Loc.GetString("st-surgery-step-amputate-desc"));
                 if (hasEschar && !open)
                     Add(output, SurgeryStepId.DebrideEschar, Loc.GetString("st-surgery-step-debride-eschar-name"), Loc.GetString("st-surgery-step-debride-eschar-desc"));
                 if (isDestroyed && !isAmputated && stumpStage == 0 && !headReattaching)
@@ -472,6 +783,8 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
             case SurgeryToolKind.Hemostat:
                 if (open && !clamped)
                     Add(output, SurgeryStepId.ClampBleeders, Loc.GetString("st-surgery-step-clamp-bleeders-name"), Loc.GetString("st-surgery-step-clamp-bleeders-desc"));
+                if (open && !retracted)
+                    Add(output, SurgeryStepId.RetractSkin, Loc.GetString("st-surgery-step-retract-skin-name"), Loc.GetString("st-surgery-step-retract-skin-desc"));
                 if (open && clamped && retracted && hasIb)
                     Add(output, SurgeryStepId.FixInternalBleeding, Loc.GetString("st-surgery-step-fix-ib-name"), Loc.GetString("st-surgery-step-fix-ib-desc"));
                 if (open && retracted && hasEmbedded)
@@ -494,10 +807,17 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
                     Add(output, SurgeryStepId.MendHeadConnections, Loc.GetString("st-surgery-step-mend-head-name"), Loc.GetString("st-surgery-step-mend-head-desc"));
                 if (isDestroyed && !isAmputated && stumpStage == 1)
                     Add(output, SurgeryStepId.CloseStumpVeins, Loc.GetString("st-surgery-step-close-stump-veins-name"), Loc.GetString("st-surgery-step-close-stump-veins-desc"));
+                if (isRobot && limb.Comp.Status.HasFlag(LimbStatusFlags.UncalibratedProsthetic))
+                {
+                    if (prostheticStage <= 1)
+                        Add(output, SurgeryStepId.TightenProsthetic, Loc.GetString("st-surgery-step-tighten-prosthetic-name"), Loc.GetString("st-surgery-step-tighten-prosthetic-desc"));
+                    else
+                        Add(output, SurgeryStepId.CalibrateProsthetic, Loc.GetString("st-surgery-step-calibrate-prosthetic-name"), Loc.GetString("st-surgery-step-calibrate-prosthetic-desc"));
+                }
                 break;
 
             case SurgeryToolKind.Retractor:
-                if (open && clamped && !retracted)
+                if (open && !retracted)
                     Add(output, SurgeryStepId.RetractSkin, Loc.GetString("st-surgery-step-retract-skin-name"), Loc.GetString("st-surgery-step-retract-skin-desc"));
                 if (open && retracted && sawed && !cavityOpen)
                     Add(output, SurgeryStepId.PryRibcage, Loc.GetString("st-surgery-step-pry-ribcage-name"), Loc.GetString("st-surgery-step-pry-ribcage-desc"));
@@ -519,7 +839,7 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
             case SurgeryToolKind.BoneSetter:
                 if (open && retracted && isBroken && bonePrepared)
                     Add(output, SurgeryStepId.SetBones, Loc.GetString("st-surgery-step-set-bones-name"), Loc.GetString("st-surgery-step-set-bones-desc"));
-                if (isRobot && limb.Comp.Status.HasFlag(LimbStatusFlags.UncalibratedProsthetic))
+                if (isRobot && limb.Comp.Status.HasFlag(LimbStatusFlags.UncalibratedProsthetic) && prostheticStage >= 2)
                     Add(output, SurgeryStepId.CalibrateProsthetic, Loc.GetString("st-surgery-step-calibrate-prosthetic-name"), Loc.GetString("st-surgery-step-calibrate-prosthetic-desc"));
                 break;
 
@@ -561,7 +881,7 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
                 }
                 if (open && retracted && hasEmbedded)
                     Add(output, SurgeryStepId.RemoveShrapnel, Loc.GetString("st-surgery-step-drill-shrapnel-name"), Loc.GetString("st-surgery-step-drill-shrapnel-desc"));
-                if (isRobot && limb.Comp.Status.HasFlag(LimbStatusFlags.UncalibratedProsthetic))
+                if (isRobot && limb.Comp.Status.HasFlag(LimbStatusFlags.UncalibratedProsthetic) && prostheticStage >= 2)
                     Add(output, SurgeryStepId.CalibrateProsthetic, Loc.GetString("st-surgery-step-calibrate-prosthetic-name"), Loc.GetString("st-surgery-step-calibrate-prosthetic-desc"));
                 break;
 
@@ -703,7 +1023,7 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
         _popup.PopupEntity(Loc.GetString("st-surgery-done-place-cavity"), target, user, PopupType.Medium);
     }
 
-    private void ExecuteStep(EntityUid user, EntityUid target, Entity<LimbDamageComponent> limb, SurgeryStepId stepId)
+    private void ExecuteStep(EntityUid user, EntityUid target, Entity<LimbDamageComponent> limb, SurgeryStepId stepId, EntityUid tool)
     {
         var state = EnsureComp<LimbSurgeryStateComponent>(limb);
 
@@ -711,6 +1031,17 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
         {
             case SurgeryStepId.OpenIncision:
                 state.IncisionOpen = true;
+                var toolProto = MetaData(tool).EntityPrototype?.ID;
+                if (toolProto == "CMScalpelManager")
+                {
+                    state.BleedersClamped = true;
+                    state.SkinRetracted = true;
+                }
+                else if (toolProto != null && toolProto.StartsWith("CMScalpelLaser", StringComparison.Ordinal))
+                {
+                    state.BleedersClamped = true;
+                }
+                _movementSpeed.RefreshMovementSpeedModifiers(target);
                 _popup.PopupEntity(Loc.GetString("st-surgery-done-open-incision"), target, user);
                 break;
             case SurgeryStepId.ClampBleeders:
@@ -719,6 +1050,7 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
                 break;
             case SurgeryStepId.RetractSkin:
                 state.SkinRetracted = true;
+                _movementSpeed.RefreshMovementSpeedModifiers(target);
                 _popup.PopupEntity(Loc.GetString("st-surgery-done-retract-skin"), target, user);
                 break;
             case SurgeryStepId.CloseIncision:
@@ -728,6 +1060,7 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
                 state.SkinRetracted = false;
                 state.BonePrepared = false;
                 state.BoneAligned = false;
+                _movementSpeed.RefreshMovementSpeedModifiers(target);
                 _popup.PopupEntity(Loc.GetString("st-surgery-done-close-incision"), target, user);
                 break;
             case SurgeryStepId.FixInternalBleeding:
@@ -735,10 +1068,20 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
                 _popup.PopupEntity(Loc.GetString("st-surgery-done-fix-ib"), target, user, PopupType.Medium);
                 break;
             case SurgeryStepId.MendBones:
+                if (!_boneGel.TryUseGel(tool))
+                {
+                    _popup.PopupEntity(Loc.GetString("st-bonegel-empty"), target, user, PopupType.MediumCaution);
+                    return;
+                }
                 state.BonePrepared = true;
                 _popup.PopupEntity(Loc.GetString("st-surgery-done-mend-bones"), target, user);
                 break;
             case SurgeryStepId.SetBones:
+                if (!_boneGel.TryUseGel(tool))
+                {
+                    _popup.PopupEntity(Loc.GetString("st-bonegel-empty"), target, user, PopupType.MediumCaution);
+                    return;
+                }
                 state.BonePrepared = false;
                 state.BoneAligned = false;
                 _fracture.RepairFracture(target, limb);
@@ -912,9 +1255,16 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
                 state.StumpStage = 1;
                 _popup.PopupEntity(Loc.GetString("st-surgery-done-prepare-stump"), target, user);
                 break;
+            case SurgeryStepId.TightenProsthetic:
+                state.ProstheticStage = 2;
+                Dirty(limb.Owner, state);
+                _popup.PopupEntity(Loc.GetString("st-surgery-done-tighten-prosthetic"), target, user, PopupType.Medium);
+                break;
             case SurgeryStepId.CalibrateProsthetic:
-                limb.Comp.Status &= ~LimbStatusFlags.UncalibratedProsthetic;
-                Dirty(limb);
+                ClearUncalibratedRecursive(target, limb);
+                state.ProstheticStage = 0;
+                Dirty(limb.Owner, state);
+                _movementSpeed.RefreshMovementSpeedModifiers(target);
                 _popup.PopupEntity(Loc.GetString("st-surgery-done-calibrate-prosthetic"), target, user, PopupType.Medium);
                 break;
             case SurgeryStepId.RepairProsthetic:
@@ -934,9 +1284,26 @@ public sealed partial class StoriesSurgerySystem : EntitySystem
                 break;
         }
 
+        _audio.PlayPvs(GetSuccessSound(stepId), target);
+
         if (state.IsClean)
             RemComp<LimbSurgeryStateComponent>(limb);
         else
             Dirty(limb.Owner, state);
+    }
+
+    private void ClearUncalibratedRecursive(EntityUid target, Entity<LimbDamageComponent> limb)
+    {
+        if (limb.Comp.Status.HasFlag(LimbStatusFlags.UncalibratedProsthetic))
+        {
+            limb.Comp.Status &= ~LimbStatusFlags.UncalibratedProsthetic;
+            Dirty(limb);
+        }
+
+        foreach (var childZone in limb.Comp.ChildZones)
+        {
+            if (_localizedBody.TryGetLimb(target, childZone, out var childLimb))
+                ClearUncalibratedRecursive(target, childLimb);
+        }
     }
 }

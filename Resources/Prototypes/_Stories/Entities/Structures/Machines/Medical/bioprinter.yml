@@ -1,0 +1,42 @@
+- type: entity
+  parent: BaseStructure
+  id: STBioprinter
+  name: Weyland-Yutani synthetic limb printer 2000
+  description: A machine that can produce synthetic limbs using steel sheets.
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Sprite
+    sprite: _Stories/Structures/Machines/bioprinter.rsi
+    layers:
+    - state: bioprinter
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BioprinterVisuals.Working:
+        base:
+          True: { state: bioprinter_working }
+          False: { state: bioprinter }
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: InteractionOutline
+  - type: Bioprinter
+  - type: ActivatableUI
+    key: enum.BioprinterUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.BioprinterUiKey.Key:
+        type: BioprinterBui

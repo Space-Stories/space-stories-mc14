@@ -15,9 +15,13 @@
     size: Large
   - type: Tag # to not inherit case tags
     tags: []
+  # Stories-SurgicalTray-Start
   - type: CMStorageVisualizer
-    storageClosed: empty
+    storageEmpty: empty
+    storageClosed: cover
     storageOpen: cover
+    showOpenClosedWhenEmpty: false
+  # Stories-SurgicalTray-End
   - type: Storage
     maxItemSize: Small
     grid:
@@ -29,7 +33,7 @@
       - CMSynthGraft
       components:
       - CMSurgeryTool
-# TODO Should also be able to have PICT FixOVein and Nanopaste
+      - Nanopaste
   - type: PhysicalComposition
     materialComposition:
       RMCPlastic: 3000
@@ -42,7 +46,9 @@
   components:
   - type: StorageFill
     contents:
-#   - PICT System
+    # Stories-NewMed-Start
+    - id: CMScalpelPICT
+    # Stories-NewMed-End
     - id: CMScalpel
     - id: CMHemostat
     - id: CMRetractor
@@ -52,7 +58,9 @@
     - id: CMSurgicalDrill
     - id: CMBoneGel
     - id: CMBonesetter
-#   - FixOVein
-#   - Nanopaste
+    # Stories-NewMed-Start
+    - id: STFixOVein
+    - id: STNanopaste10
+    # Stories-NewMed-End
     - id: CMSurgicalLine
     - id: CMSynthGraft

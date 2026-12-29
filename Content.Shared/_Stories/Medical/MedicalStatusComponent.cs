@@ -11,7 +11,6 @@ public enum ChemEffectFlags : uint
     Tramadol = 1 << 2,
     Paracetamol = 1 << 3,
     Peridaxon = 1 << 4,
-    Quickclot = 1 << 5,
     Cardiostabilizing = 1 << 6,
     NoPain = 1 << 7,
     StunImmune = 1 << 8,

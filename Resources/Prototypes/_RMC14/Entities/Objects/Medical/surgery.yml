@@ -431,8 +431,24 @@
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Medical/Surgery/bone_gel.rsi
-    state: bone-gel
+    layers:
+    - state: bone-gel
+      map: [ "base" ]
   - type: CMBoneGel
+  # Stories-NewMed-Start
+  - type: StoriesBoneGel
+    remainingGel: 100
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BoneGelVisuals.Level:
+        base:
+          Full: { state: bone-gel }
+          High: { state: bone-gel_75 }
+          Med: { state: bone-gel_50 }
+          Low: { state: bone-gel_25 }
+          Empty: { state: bone-gel_0 }
+  # Stories-NewMed-End
   - type: RMCLoreExaminable
     content: rmc-lore-examinable-bottle-of-bone-gel
   - type: PhysicalComposition
@@ -444,4 +460,9 @@
 - type: entity
   parent: CMBoneGel
   id: RMCBoneGelEmpty
+  # Stories-NewMed-Start
+  components:
+  - type: StoriesBoneGel
+    remainingGel: 0
+  # Stories-NewMed-End
   suffix: Empty # TODO RMC14

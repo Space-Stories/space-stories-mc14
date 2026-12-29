@@ -96,10 +96,6 @@
       # Stories-NewMed-Start
       - id: STSplint5
         amount: 10
-      - id: STNanoSplint5
-        amount: 3
-      - id: STBloodPackOMinus
-        amount: 5
       # Stories-NewMed-End
     - name: Автоинъекторы
       entries:
@@ -127,12 +123,6 @@
       - id: STPeridaxonAutoInjector
         amount: 5
       - id: STTramadolAutoInjector
-        amount: 5
-      - id: STParacetamolAutoInjectorNoSkill
-        amount: 5
-      - id: STQuickclotAutoInjector
-        amount: 5
-      - id: STSpaceacillinAutoInjector
         amount: 5
       # Stories-NewMed-End
       - id: CMTricordrazineAutoInjector
@@ -162,14 +152,6 @@
         amount: 3
       - id: STBottleTramadol
         amount: 3
-      - id: STBottleParacetamol
-        amount: 3
-      - id: STBottleAlkysine
-        amount: 3
-      - id: STBottleQuickclot
-        amount: 3
-      - id: STBottleSpaceacillin
-        amount: 3
       # Stories-NewMed-End
     - name: Таблетницы
       entries:
@@ -196,12 +178,6 @@
         amount: 3
       - id: STPillCanisterTramadol
         amount: 4
-      - id: STPillCanisterParacetamol
-        amount: 4
-      - id: STPillCanisterAlkysine
-        amount: 3
-      - id: STPillCanisterQuickclot
-        amount: 3
       # Stories-NewMed-End
     - name: Медицинские Утилиты
       entries:
@@ -211,10 +187,14 @@
         amount: 2
       - id: CMSynthGraft
         amount: 2
-      - id: CMHyposprayWithVial
+      # Stories-NewMed-Start
+      # - id: CMHyposprayWithVial
+      #   amount: 3
+      # - id: RMCVialTricordrazine
+      #   amount: 3
+      - id: CMHyposprayFilledTricord
         amount: 3
-      - id: RMCVialTricordrazine
-        amount: 3
+      # Stories-NewMed-End
       - id: CMHealthAnalyzer
         amount: 5
       - id: CMBeltMedical
@@ -256,10 +236,6 @@
       # Stories-NewMed-Start
       - id: STSplint5
         amount: 10
-      - id: STNanoSplint5
-        amount: 3
-      - id: STBloodPackOMinus
-        amount: 5
       # Stories-NewMed-End
     - name: Autoinjectors
       entries:
@@ -288,12 +264,6 @@
         amount: 5
       - id: STTramadolAutoInjector
         amount: 5
-      - id: STParacetamolAutoInjectorNoSkill
-        amount: 5
-      - id: STQuickclotAutoInjector
-        amount: 5
-      - id: STSpaceacillinAutoInjector
-        amount: 5
       # Stories-NewMed-End
       - id: CMTricordrazineAutoInjector
         amount: 5
@@ -321,14 +291,6 @@
       - id: STBottlePeridaxon
         amount: 3
       - id: STBottleTramadol
-        amount: 3
-      - id: STBottleParacetamol
-        amount: 3
-      - id: STBottleAlkysine
-        amount: 3
-      - id: STBottleQuickclot
-        amount: 3
-      - id: STBottleSpaceacillin
         amount: 3
       # Stories-NewMed-End
     - name: Pill bottles
@@ -362,12 +324,6 @@
         amount: 3
       - id: STPillCanisterTramadol
         amount: 4
-      - id: STPillCanisterParacetamol
-        amount: 4
-      - id: STPillCanisterAlkysine
-        amount: 3
-      - id: STPillCanisterQuickclot
-        amount: 3
       # Stories-NewMed-End
     - name: Medical utilities
       entries:
@@ -434,14 +390,6 @@
         amount: 6
       - id: STBottleTramadol
         amount: 6
-      - id: STBottleParacetamol
-        amount: 6
-      - id: STBottleAlkysine
-        amount: 6
-      - id: STBottleQuickclot
-        amount: 6
-      - id: STBottleSpaceacillin
-        amount: 6
       # Stories-NewMed-End
     - name: Разное
       entries:
@@ -507,7 +455,7 @@
 #      - id: CMPainStopAutoinjector
 #        amount: 5
       # Stories-NewMed-Start
-      - id: STParacetamolAutoInjectorNoSkill
+      - id: STTramadolAutoInjectorNoSkill
         amount: 5
       # Stories-NewMed-End
     - name: Устройства
@@ -590,7 +538,7 @@
 #      - id: CMPainStopAutoinjector
 #        amount: 2
       # Stories-NewMed-Start
-      - id: STParacetamolAutoInjectorNoSkill
+      - id: STTramadolAutoInjectorNoSkill
         amount: 2
       # Stories-NewMed-End
       - id: CMGauze10
@@ -652,7 +600,7 @@
 #        name: Pain-Stop Autoinjector
 #        amount: 2
       # Stories-NewMed-Start
-      - id: STParacetamolAutoInjectorNoSkill
+      - id: STTramadolAutoInjectorNoSkill
         name: Pain-Stop Autoinjector
         amount: 2
       # Stories-NewMed-End
@@ -727,11 +675,21 @@
     sections:
     - name: Blood Packs
       entries:
-      - id: CMBloodPackFull
-        amount: 30 # 6 blood types, 5 each
       # Stories-NewMed-Start
+      # - id: CMBloodPackFull
+      #   amount: 30 # 6 blood types, 5 each
+      - id: STBloodPackAPlus
+        amount: 5
+      - id: STBloodPackAMinus
+        amount: 5
+      - id: STBloodPackBPlus
+        amount: 5
+      - id: STBloodPackBMinus
+        amount: 5
+      - id: STBloodPackOPlus
+        amount: 5
       - id: STBloodPackOMinus
-        amount: 10
+        amount: 5
       # Stories-NewMed-End
     - name: Разное
       entries:

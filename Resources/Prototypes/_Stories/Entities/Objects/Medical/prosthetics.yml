@@ -4,8 +4,10 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: _Stories/Objects/Medical/prosthetics.rsi
-    state: l_arm
+    sprite: _Stories/Mobs/Human/robotic.rsi
+    layers:
+    - state: l_arm
+    - state: l_hand
   - type: Item
     size: Normal
 
@@ -15,7 +17,10 @@
   name: robotic left arm
   components:
   - type: Sprite
-    state: l_arm
+    sprite: _Stories/Mobs/Human/robotic.rsi
+    layers:
+    - state: l_arm
+    - state: l_hand
   - type: LimbProsthetic
     zone: LeftArm
 
@@ -25,29 +30,12 @@
   name: robotic right arm
   components:
   - type: Sprite
-    state: r_arm
+    sprite: _Stories/Mobs/Human/robotic.rsi
+    layers:
+    - state: r_arm
+    - state: r_hand
   - type: LimbProsthetic
     zone: RightArm
-
-- type: entity
-  parent: STProstheticBase
-  id: STProstheticLeftHand
-  name: robotic left hand
-  components:
-  - type: Sprite
-    state: l_hand
-  - type: LimbProsthetic
-    zone: LeftHand
-
-- type: entity
-  parent: STProstheticBase
-  id: STProstheticRightHand
-  name: robotic right hand
-  components:
-  - type: Sprite
-    state: r_hand
-  - type: LimbProsthetic
-    zone: RightHand
 
 - type: entity
   parent: STProstheticBase
@@ -55,7 +43,10 @@
   name: robotic left leg
   components:
   - type: Sprite
-    state: l_leg
+    sprite: _Stories/Mobs/Human/robotic.rsi
+    layers:
+    - state: l_leg
+    - state: l_foot
   - type: LimbProsthetic
     zone: LeftLeg
 
@@ -65,26 +56,9 @@
   name: robotic right leg
   components:
   - type: Sprite
-    state: r_leg
+    sprite: _Stories/Mobs/Human/robotic.rsi
+    layers:
+    - state: r_leg
+    - state: r_foot
   - type: LimbProsthetic
     zone: RightLeg
-
-- type: entity
-  parent: STProstheticBase
-  id: STProstheticLeftFoot
-  name: robotic left foot
-  components:
-  - type: Sprite
-    state: l_foot
-  - type: LimbProsthetic
-    zone: LeftFoot
-
-- type: entity
-  parent: STProstheticBase
-  id: STProstheticRightFoot
-  name: robotic right foot
-  components:
-  - type: Sprite
-    state: r_foot
-  - type: LimbProsthetic
-    zone: RightFoot

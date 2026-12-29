@@ -3,6 +3,7 @@ using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._Stories.Medical.Bleeding;
 using Content.Shared._Stories.Medical.BodyZones;
 using Content.Shared._Stories.Medical.Damage;
+using Content.Shared._Stories.Medical.Dismemberment;
 using Content.Shared._Stories.Medical.Organs;
 using Content.Shared._Stories.Medical.Targeting;
 using Content.Shared.Body.Systems;
@@ -33,6 +34,7 @@ public sealed partial class FractureSystem : EntitySystem
     [Dependency] private CMArmorSystem _armor = default!;
     [Dependency] private BleedingSystem _bleeding = default!;
     [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private DismembermentSystem _dismemberment = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private LocalizedBodySystem _localizedBody = default!;
@@ -131,6 +133,9 @@ public sealed partial class FractureSystem : EntitySystem
         Dirty(limb);
 
         EnsureComp<ActiveFractureComponent>(body);
+        if (limb.Comp.Zone is BodyZone.LeftLeg or BodyZone.RightLeg && !_dismemberment.HasUsableLegs(body))
+            _standing.Down(body, dropHeldItems: false);
+
         _movementSpeed.RefreshMovementSpeedModifiers(body);
         _popup.PopupEntity(Loc.GetString("st-fracture-break"), body, PopupType.MediumCaution);
     }

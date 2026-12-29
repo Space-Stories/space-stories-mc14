@@ -122,11 +122,15 @@ public sealed partial class IVDripSystem : SharedIVDripSystem
             {
                 if (packSol.Volume < packSol.MaxVolume)
                 {
+                    // Stories-NewMed-Start
+                    var wasEmpty = packSol.Volume <= Content.Shared.FixedPoint.FixedPoint2.Zero;
+                    // Stories-NewMed-End
                     _solutionContainer.TryTransferSolution(packSolEnt.Value, streamSol, ivComp.TransferAmount);
                     Dirty(streamSolEnt.Value);
 
                     // Stories-NewMed-Start
-                    if (TryComp<BloodTypeComponent>(pack, out var packBlood) &&
+                    if (wasEmpty &&
+                        TryComp<BloodTypeComponent>(pack, out var packBlood) &&
                         TryComp<BloodTypeComponent>(attachedTo, out var targetBlood))
                     {
                         packBlood.BloodType = targetBlood.BloodType;
@@ -178,8 +182,22 @@ public sealed partial class IVDripSystem : SharedIVDripSystem
             {
                 if (packSol.Volume < packSol.MaxVolume)
                 {
+                    // Stories-NewMed-Start
+                    var wasEmpty = packSol.Volume <= Content.Shared.FixedPoint.FixedPoint2.Zero;
+                    // Stories-NewMed-End
                     _solutionContainer.TryTransferSolution(packSolEnt.Value, streamSol, packComp.TransferAmount);
                     Dirty(streamSolEnt.Value);
+
+                    // Stories-NewMed-Start
+                    if (wasEmpty &&
+                        TryComp<BloodTypeComponent>(packId, out var packBlood) &&
+                        TryComp<BloodTypeComponent>(attachedTo, out var targetBlood))
+                    {
+                        packBlood.BloodType = targetBlood.BloodType;
+                        packBlood.RandomizeOnInit = false;
+                        Dirty(packId, packBlood);
+                    }
+                    // Stories-NewMed-End
                 }
             }
 

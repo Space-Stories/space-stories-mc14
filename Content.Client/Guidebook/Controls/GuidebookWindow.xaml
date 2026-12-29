@@ -9,10 +9,25 @@
     <SplitContainer Orientation="Horizontal" HorizontalExpand="True" Name="Split" Margin="6 0"> <!--Stories-ui-fix -->
         <!-- Guide select -->
         <BoxContainer Orientation="Horizontal" Name="TreeBox">
-            <fancyTree:FancyTree Name="Tree" VerticalExpand="True" HorizontalExpand="True" Access="Public"/>
+            <!-- Stories-Guidebook-Start -->
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                <BoxContainer Name="PinnedSection" Orientation="Vertical" Visible="False">
+                    <Label Text="{Loc 'st-guidebook-pinned-header'}" StyleClasses="LabelSubText" Margin="4 4 4 2"/>
+                    <BoxContainer Name="PinnedList" Orientation="Vertical"/>
+                    <PanelContainer StyleClasses="LowDivider" Margin="0 4"/>
+                </BoxContainer>
+                <fancyTree:FancyTree Name="Tree" VerticalExpand="True" HorizontalExpand="True" Access="Public"/>
+            </BoxContainer>
+            <!-- Stories-Guidebook-End -->
             <cc:VSeparator StyleClasses="LowDivider" Margin="0 -2"/>
         </BoxContainer>
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+            <!-- Stories-Guidebook-Start -->
+            <BoxContainer Name="PageToolbar" Orientation="Horizontal" Margin="5 4 10 2" Visible="False">
+                <Control HorizontalExpand="True"/>
+                <Button Name="PinButton" ToggleMode="True" Text="{Loc 'st-guidebook-pin'}"/>
+            </BoxContainer>
+            <!-- Stories-Guidebook-End -->
             <BoxContainer Name="SearchContainer" Visible="False" HorizontalExpand="True">
                 <LineEdit
                     Name="SearchBar"

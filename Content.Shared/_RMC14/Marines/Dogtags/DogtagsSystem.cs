@@ -17,20 +17,22 @@ using Robust.Shared.Utility;
 using Content.Shared._RMC14.Marines.Squads;
 using Content.Shared.Coordinates;
 using Content.Shared._RMC14.Medical.Unrevivable;
+using Content.Shared._Stories.Medical.Blood;
 
 namespace Content.Shared._RMC14.Marines.Dogtags;
 
 public sealed partial class DogtagsSystem : EntitySystem
 {
-    [Dependency] private SharedRottingSystem _rotting = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private SkillsSystem _skills = default!;
-    [Dependency] private MobStateSystem _mob = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private BloodTypeSystem _bloodType = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
-    [Dependency] private INetManager _net = default!;
-    [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
+    [Dependency] private MobStateSystem _mob = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedRottingSystem _rotting = default!;
+    [Dependency] private SkillsSystem _skills = default!;
     [Dependency] private RMCUnrevivableSystem _unrevivableSystem = default!;
 
     readonly EntProtoId<SkillDefinitionComponent> Skill = "RMCSkillPolice";
@@ -262,8 +264,21 @@ public sealed partial class DogtagsSystem : EntitySystem
     {
         name = Loc.GetString("rmc-dogtags-unknown");
         job = Loc.GetString("rmc-dogtags-unknown");
-        //TODO RMC-14 actual bloodtypes
-        bloodtype = "O-";
+        // Stories-NewMed-Start
+        if (TryComp<TakeableTagsComponent>(dogtag, out var tags) && !string.IsNullOrEmpty(tags.BloodType))
+            bloodtype = tags.BloodType;
+        else if (TryComp<IdCardComponent>(dogtag, out var ownerId) &&
+                 ownerId.OriginalOwner is { } origOwner &&
+                 TryComp<BloodTypeComponent>(origOwner, out var origBlood))
+            bloodtype = _bloodType.FormatBloodType(origBlood.BloodType);
+        else if (TryComp<IdCardOwnerComponent>(dogtag, out var ownerComp) &&
+                 TryComp<BloodTypeComponent>(ownerComp.Id, out var ownerBlood))
+            bloodtype = _bloodType.FormatBloodType(ownerBlood.BloodType);
+        else if (TryComp<BloodTypeComponent>(Transform(dogtag).ParentUid, out var parentBlood))
+            bloodtype = _bloodType.FormatBloodType(parentBlood.BloodType);
+        else
+            bloodtype = "O+";
+        // Stories-NewMed-End
 
         if (!TryComp<IdCardComponent>(dogtag, out var id))
             return;

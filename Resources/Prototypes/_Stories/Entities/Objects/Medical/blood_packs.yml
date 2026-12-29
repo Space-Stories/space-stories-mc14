@@ -14,3 +14,88 @@
         reagents:
         - ReagentId: Blood
           Quantity: 300
+
+- type: entity
+  parent: CMBloodPack
+  id: STBloodPackOPlus
+  name: blood pack (O+)
+  suffix: O+
+  components:
+  - type: BloodType
+    bloodType: OPlus
+    randomizeOnInit: false
+  - type: SolutionContainerManager
+    solutions:
+      pack:
+        maxVol: 300
+        reagents:
+        - ReagentId: Blood
+          Quantity: 300
+
+- type: entity
+  parent: CMBloodPack
+  id: STBloodPackAPlus
+  name: blood pack (A+)
+  suffix: A+
+  components:
+  - type: BloodType
+    bloodType: APlus
+    randomizeOnInit: false
+  - type: SolutionContainerManager
+    solutions:
+      pack:
+        maxVol: 300
+        reagents:
+        - ReagentId: Blood
+          Quantity: 300
+
+- type: entity
+  parent: CMBloodPack
+  id: STBloodPackAMinus
+  name: blood pack (A-)
+  suffix: A-
+  components:
+  - type: BloodType
+    bloodType: AMinus
+    randomizeOnInit: false
+  - type: SolutionContainerManager
+    solutions:
+      pack:
+        maxVol: 300
+        reagents:
+        - ReagentId: Blood
+          Quantity: 300
+
+- type: entity
+  parent: CMBloodPack
+  id: STBloodPackBPlus
+  name: blood pack (B+)
+  suffix: B+
+  components:
+  - type: BloodType
+    bloodType: BPlus
+    randomizeOnInit: false
+  - type: SolutionContainerManager
+    solutions:
+      pack:
+        maxVol: 300
+        reagents:
+        - ReagentId: Blood
+          Quantity: 300
+
+- type: entity
+  parent: CMBloodPack
+  id: STBloodPackBMinus
+  name: blood pack (B-)
+  suffix: B-
+  components:
+  - type: BloodType
+    bloodType: BMinus
+    randomizeOnInit: false
+  - type: SolutionContainerManager
+    solutions:
+      pack:
+        maxVol: 300
+        reagents:
+        - ReagentId: Blood
+          Quantity: 300

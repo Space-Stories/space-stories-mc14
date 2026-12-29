@@ -16,7 +16,9 @@ public sealed partial class ApplyChemEffect : EntityEffect
 
     protected override string ReagentEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
     {
-        return $"Grants {Flag} medical effect for {Duration}s.";
+        return Loc.GetString(
+            $"st-reagent-effect-chem-{Flag.ToString().ToLowerInvariant()}",
+            ("duration", Duration));
     }
 
     public override void Effect(EntityEffectBaseArgs args)

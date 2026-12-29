@@ -40,6 +40,7 @@ public enum SurgeryStepId : byte
     GraftBurns,
     AmputateLimb,
     PrepareStump,
+    TightenProsthetic,
     CalibrateProsthetic,
     RepairProsthetic,
     RemoveLarva,

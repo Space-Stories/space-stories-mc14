@@ -13,7 +13,9 @@ public sealed partial class StopInternalBleedingEffect : EntityEffect
 
     protected override string ReagentEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
     {
-        return $"Has a {Chance:P0} chance to clot internal bleeding.";
+        return Loc.GetString(
+            "st-reagent-effect-stop-internal-bleeding",
+            ("chance", (int) MathF.Round(Chance * 100f)));
     }
 
     public override void Effect(EntityEffectBaseArgs args)

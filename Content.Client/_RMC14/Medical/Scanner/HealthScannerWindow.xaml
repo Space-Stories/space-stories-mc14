@@ -3,105 +3,178 @@
     xmlns:scanner="clr-namespace:Content.Client._RMC14.Medical.Scanner"
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
     xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
-    MinSize="520 620">
-    <ScrollContainer HorizontalExpand="True" VerticalExpand="True">
-    <BoxContainer Orientation="Vertical">
-        <BoxContainer Name="AlertsBannerContainer" Access="Public" Orientation="Vertical" Margin="0 0 0 5" />
-        <BoxContainer Orientation="Horizontal">
-            <Label Name="PatientLabel" Access="Public" />
-            <Control HorizontalExpand="True" />
-            <Label Text="{Loc cm-wounds-brackets-translators-note}" />
-        </BoxContainer>
-        <cc:HSeparator Color="#4972A1" Margin="0 0 0 5" />
-        <BoxContainer Orientation="Horizontal" Margin="0 0 0 5">
-            <Label Text="Health:" MinWidth="80" Modulate="#5B88B0" />
-            <ProgressBar Name="HealthBar" Access="Public"
-                         HorizontalExpand="True">
-                <Label Name="HealthBarText" Access="Public" Align="Right" Margin="0 0 5 0" />
-            </ProgressBar>
-        </BoxContainer>
-        <BoxContainer Orientation="Horizontal" Margin="0 0 0 20">
-            <Label Text="Damage:" MinWidth="80" Modulate="#5B88B0" />
-            <PanelContainer Margin="0 0 5 0">
-                <PanelContainer.PanelOverride>
-                    <graphics:StyleBoxFlat BorderColor="#4972A1" BorderThickness="2" />
-                </PanelContainer.PanelOverride>
-                <RichTextLabel Name="BruteLabel" Access="Public" Margin="5 2" />
-            </PanelContainer>
-            <PanelContainer Margin="0 0 5 0">
-                <PanelContainer.PanelOverride>
-                    <graphics:StyleBoxFlat BorderColor="#4972A1" BorderThickness="2" />
-                </PanelContainer.PanelOverride>
-                <RichTextLabel Name="BurnLabel" Access="Public" Margin="5 2" />
-            </PanelContainer>
-            <PanelContainer Margin="0 0 5 0">
-                <PanelContainer.PanelOverride>
-                    <graphics:StyleBoxFlat BorderColor="#4972A1" BorderThickness="2" />
-                </PanelContainer.PanelOverride>
-                <RichTextLabel Name="ToxinLabel" Access="Public" Margin="5 2" />
-            </PanelContainer>
-            <PanelContainer Margin="0 0 5 0">
-                <PanelContainer.PanelOverride>
-                    <graphics:StyleBoxFlat BorderColor="#4972A1" BorderThickness="2" />
-                </PanelContainer.PanelOverride>
-                <RichTextLabel Name="OxygenLabel" Access="Public" Margin="5 2" />
-            </PanelContainer>
-            <PanelContainer Margin="0 0 5 0" Name="CloneBox" Access="Public">
-                <PanelContainer.PanelOverride>
-                    <graphics:StyleBoxFlat BorderColor="#4972A1" BorderThickness="2" />
-                </PanelContainer.PanelOverride>
-                <RichTextLabel Name="CloneLabel" Access="Public" Margin="5 2" />
-            </PanelContainer>
-        </BoxContainer>
-        <BoxContainer Orientation="Horizontal">
-            <Label Text="Holocard:" MinWidth="80" Modulate="#5B88B0" />
-			<PanelContainer Name="HolocardPanel" Access="Public" Visible="True" Margin="2 5">
-				<PanelContainer.PanelOverride>
-					<graphics:StyleBoxFlat BackgroundColor="#984A16" />
-				</PanelContainer.PanelOverride>
-				<Label Name="HolocardDescription" Access="Public" Align="Right" MinWidth="160" Margin="2 2"/>
-			</PanelContainer>
-            <Button Name="ChangeHolocardButton" Access="Public" StyleClasses="OpenBoth" Margin="5 0 0 0" />
-        </BoxContainer>
-        <BoxContainer Orientation="Horizontal">
-            <Label Name="BloodTypeLabel" Access="Public" MinWidth="160" Modulate="#5B88B0" />
-            <RichTextLabel Name="BloodAmountLabel" Access="Public" />
-            <RichTextLabel Name="Bleeding" Access="Public" />
-        </BoxContainer>
-        <BoxContainer Orientation="Horizontal">
-            <Label Text="Body Temperature:" MinWidth="160" Modulate="#5B88B0" />
-            <RichTextLabel Name="BodyTemperatureLabel" Access="Public" />
-        </BoxContainer>
-        <BoxContainer Orientation="Horizontal">
-            <Label Text="Pulse:" MinWidth="160" Modulate="#5B88B0" />
-            <RichTextLabel Name="PulseLabel" Access="Public" />
-        </BoxContainer>
-        <BoxContainer Name="PainRow" Access="Public" Orientation="Horizontal" Visible="False">
-            <Label Text="{Loc st-scanner-pain}" MinWidth="160" Modulate="#5B88B0" />
-            <RichTextLabel Name="PainLabel" Access="Public" />
-        </BoxContainer>
-        <Label Name="ChemicalContentsLabel" Access="Public" Text="Chemical Contents" Margin="0 20 0 0" />
-        <cc:HSeparator Name="ChemicalContentsSeparator" Access="Public" Color="#4972A1" Margin="0 0 0 5" />
-        <BoxContainer Orientation="Vertical">
-            <PanelContainer Name="UnknownChemicalsPanel" Access="Public" Visible="False" Margin="0 5">
-                <PanelContainer.PanelOverride>
-                    <graphics:StyleBoxFlat BackgroundColor="#984A16" />
-                </PanelContainer.PanelOverride>
-                <RichTextLabel Name="UnknownReagentsLabel" Access="Public" Margin="5 2" />
-            </PanelContainer>
-            <BoxContainer Name="ChemicalsContainer" Access="Public" Orientation="Vertical" />
-        </BoxContainer>
-        <Label Name="LimbsDamagedLabel" Access="Public" Text="{Loc st-scanner-limbs-damaged}" Visible="False" Margin="0 15 0 0" />
-        <cc:HSeparator Name="LimbsDamagedSeparator" Access="Public" Color="#4972A1" Visible="False" Margin="0 0 0 5" />
-        <BoxContainer Name="LimbsContainer" Access="Public" Orientation="Vertical" Visible="False" />
-        <Label Name="OrgansDamagedLabel" Access="Public" Text="{Loc st-scanner-organs-damaged}" Visible="False" Margin="0 15 0 0" />
-        <cc:HSeparator Name="OrgansDamagedSeparator" Access="Public" Color="#4972A1" Visible="False" Margin="0 0 0 5" />
-        <BoxContainer Name="OrgansContainer" Access="Public" Orientation="Vertical" Visible="False" />
-        <Label Name="MedicalAdviceLabel" Access="Public" Text="Medical Advice" Margin="0 20 0 0" />
-        <cc:HSeparator Name="MedicalAdviceSeparator" Access="Public" Color="#4972A1" Margin="0 0 0 5" />
-        <BoxContainer Orientation="Vertical">
-            <BoxContainer Name="AdviceContainer" Access="Public" Orientation="Vertical" />
-        </BoxContainer>
+    MinSize="560 620"
+    SetWidth="580">
+    <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+    <BoxContainer Orientation="Vertical" Margin="6 4">
+        <BoxContainer Name="AlertsBannerContainer" Access="Public" Orientation="Vertical" Margin="0 0 0 6" />
+        <PanelContainer Margin="0 0 0 8">
+            <PanelContainer.PanelOverride>
+                <graphics:StyleBoxFlat BackgroundColor="#1E1E1E" BorderColor="#3A3A3A" BorderThickness="1"
+                                       ContentMarginLeftOverride="8" ContentMarginRightOverride="8"
+                                       ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Vertical">
+                <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
+                    <Label Name="PatientLabel" Access="Public" HorizontalExpand="True" ClipText="True" />
+                </BoxContainer>
+                <cc:HSeparator Color="#4972A1" Margin="0 0 0 6" />
+                <BoxContainer Name="FullTopBox" Access="Public" Orientation="Vertical">
+                    <BoxContainer Orientation="Horizontal" Margin="0 0 0 5">
+                        <Label Text="{Loc st-scanner-health}" MinWidth="80" Modulate="#5B88B0" />
+                        <ProgressBar Name="HealthBar" Access="Public" HorizontalExpand="True">
+                            <Label Name="HealthBarText" Access="Public" Align="Right" Margin="0 0 5 0" />
+                        </ProgressBar>
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" Margin="0 0 0 6">
+                        <Label Text="{Loc st-scanner-damage}" MinWidth="80" Modulate="#5B88B0" />
+                        <PanelContainer HorizontalExpand="True" Margin="0 0 4 0">
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat BackgroundColor="#151515" BorderColor="#4972A1" BorderThickness="1" />
+                            </PanelContainer.PanelOverride>
+                            <RichTextLabel Name="BruteLabel" Access="Public" Margin="4 2" HorizontalAlignment="Center" />
+                        </PanelContainer>
+                        <PanelContainer HorizontalExpand="True" Margin="0 0 4 0">
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat BackgroundColor="#151515" BorderColor="#4972A1" BorderThickness="1" />
+                            </PanelContainer.PanelOverride>
+                            <RichTextLabel Name="BurnLabel" Access="Public" Margin="4 2" HorizontalAlignment="Center" />
+                        </PanelContainer>
+                        <PanelContainer HorizontalExpand="True" Margin="0 0 4 0">
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat BackgroundColor="#151515" BorderColor="#4972A1" BorderThickness="1" />
+                            </PanelContainer.PanelOverride>
+                            <RichTextLabel Name="ToxinLabel" Access="Public" Margin="4 2" HorizontalAlignment="Center" />
+                        </PanelContainer>
+                        <PanelContainer HorizontalExpand="True" Margin="0 0 4 0">
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat BackgroundColor="#151515" BorderColor="#4972A1" BorderThickness="1" />
+                            </PanelContainer.PanelOverride>
+                            <RichTextLabel Name="OxygenLabel" Access="Public" Margin="4 2" HorizontalAlignment="Center" />
+                        </PanelContainer>
+                        <PanelContainer HorizontalExpand="True" Name="CloneBox" Access="Public">
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat BackgroundColor="#151515" BorderColor="#4972A1" BorderThickness="1" />
+                            </PanelContainer.PanelOverride>
+                            <RichTextLabel Name="CloneLabel" Access="Public" Margin="4 2" HorizontalAlignment="Center" />
+                        </PanelContainer>
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal">
+                        <Label Text="{Loc st-scanner-holocard}" MinWidth="80" Modulate="#5B88B0" VerticalAlignment="Center" />
+                        <PanelContainer Name="HolocardPanel" Access="Public" Visible="True" HorizontalExpand="True" Margin="0 2 6 2">
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat BackgroundColor="#5A4624" />
+                            </PanelContainer.PanelOverride>
+                            <Label Name="HolocardDescription" Access="Public" Align="Left" ClipText="True" Margin="6 2" />
+                        </PanelContainer>
+                        <Button Name="ChangeHolocardButton" Access="Public" StyleClasses="OpenBoth" Margin="0 0 4 0" />
+                        <Button Name="MinimalModeButton" Access="Public" StyleClasses="OpenBoth" />
+                    </BoxContainer>
+                </BoxContainer>
+                <BoxContainer Name="MinimalTopBox" Access="Public" Orientation="Vertical" Visible="False">
+                    <BoxContainer Name="MinimalConditionRow" Access="Public" Orientation="Horizontal" Visible="False" Margin="0 0 0 3">
+                        <Label Text="{Loc st-scanner-condition}" MinWidth="80" Modulate="#5B88B0" />
+                        <RichTextLabel Name="MinimalConditionLabel" Access="Public" HorizontalExpand="True" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" Margin="0 0 0 3">
+                        <Label Text="{Loc st-scanner-damage}" MinWidth="80" Modulate="#5B88B0" />
+                        <RichTextLabel Name="MinimalDamageLabel" Access="Public" HorizontalExpand="True" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal">
+                        <Label Text="{Loc st-scanner-holocard}" MinWidth="80" Modulate="#5B88B0" VerticalAlignment="Center" />
+                        <PanelContainer Name="MinimalHolocardSwatch" Access="Public" MinSize="16 16" MaxSize="16 16" VerticalAlignment="Center" Margin="0 0 6 0">
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat BackgroundColor="#984A16" />
+                            </PanelContainer.PanelOverride>
+                        </PanelContainer>
+                        <Label Name="MinimalHolocardNone" Access="Public" Text="✕" Modulate="#AAAAAA" VerticalAlignment="Center" Margin="0 0 6 0" Visible="False" />
+                        <Button Name="MinimalChangeHolocardButton" Access="Public" StyleClasses="OpenBoth" Margin="0 0 4 0" />
+                        <Button Name="MinimalClassicModeButton" Access="Public" StyleClasses="OpenBoth" />
+                    </BoxContainer>
+                </BoxContainer>
+            </BoxContainer>
+        </PanelContainer>
+
+        <PanelContainer Name="LimbsDamagedSection" Access="Public" Visible="False" Margin="0 0 0 8">
+            <PanelContainer.PanelOverride>
+                <graphics:StyleBoxFlat BackgroundColor="#1E1E1E" BorderColor="#3A3A3A" BorderThickness="1"
+                                       ContentMarginLeftOverride="8" ContentMarginRightOverride="8"
+                                       ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Vertical">
+                <Label Name="LimbsDamagedLabel" Access="Public" Text="{Loc st-scanner-limbs-damaged}" />
+                <cc:HSeparator Name="LimbsDamagedSeparator" Access="Public" Color="#4972A1" Margin="0 2 0 5" />
+                <BoxContainer Name="LimbsContainer" Access="Public" Orientation="Vertical" />
+            </BoxContainer>
+        </PanelContainer>
+
+        <PanelContainer Name="OrgansDamagedSection" Access="Public" Visible="False" Margin="0 0 0 8">
+            <PanelContainer.PanelOverride>
+                <graphics:StyleBoxFlat BackgroundColor="#1E1E1E" BorderColor="#3A3A3A" BorderThickness="1"
+                                       ContentMarginLeftOverride="8" ContentMarginRightOverride="8"
+                                       ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Vertical">
+                <Label Name="OrgansDamagedLabel" Access="Public" Text="{Loc st-scanner-organs-damaged}" />
+                <cc:HSeparator Name="OrgansDamagedSeparator" Access="Public" Color="#4972A1" Margin="0 2 0 5" />
+                <BoxContainer Name="OrgansContainer" Access="Public" Orientation="Vertical" />
+            </BoxContainer>
+        </PanelContainer>
+
+        <PanelContainer Margin="0 0 0 8">
+            <PanelContainer.PanelOverride>
+                <graphics:StyleBoxFlat BackgroundColor="#1E1E1E" BorderColor="#3A3A3A" BorderThickness="1"
+                                       ContentMarginLeftOverride="8" ContentMarginRightOverride="8"
+                                       ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Vertical">
+                <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
+                    <Label Name="BloodTypeLabel" Access="Public" MinWidth="160" Modulate="#5B88B0" />
+                    <RichTextLabel Name="BloodAmountLabel" Access="Public" />
+                    <RichTextLabel Name="Bleeding" Access="Public" />
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
+                    <Label Text="{Loc st-scanner-temperature}" MinWidth="160" Modulate="#5B88B0" />
+                    <RichTextLabel Name="BodyTemperatureLabel" Access="Public" />
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal">
+                    <Label Text="{Loc st-scanner-pulse}" MinWidth="160" Modulate="#5B88B0" />
+                    <RichTextLabel Name="PulseLabel" Access="Public" />
+                </BoxContainer>
+            </BoxContainer>
+        </PanelContainer>
+
+        <PanelContainer Name="ChemicalContentsSection" Access="Public" Visible="False" Margin="0 0 0 8">
+            <PanelContainer.PanelOverride>
+                <graphics:StyleBoxFlat BackgroundColor="#1E1E1E" BorderColor="#3A3A3A" BorderThickness="1"
+                                       ContentMarginLeftOverride="8" ContentMarginRightOverride="8"
+                                       ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Vertical">
+                <Label Name="ChemicalContentsLabel" Access="Public" Text="{Loc st-scanner-chemicals}" />
+                <cc:HSeparator Name="ChemicalContentsSeparator" Access="Public" Color="#4972A1" Margin="0 2 0 5" />
+                <PanelContainer Name="UnknownChemicalsPanel" Access="Public" Visible="False" Margin="0 0 0 5">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat BackgroundColor="#984A16" />
+                    </PanelContainer.PanelOverride>
+                    <RichTextLabel Name="UnknownReagentsLabel" Access="Public" Margin="5 2" />
+                </PanelContainer>
+                <BoxContainer Name="ChemicalsContainer" Access="Public" Orientation="Vertical" />
+            </BoxContainer>
+        </PanelContainer>
+
+        <PanelContainer Name="MedicalAdviceSection" Access="Public" Visible="False" Margin="0 0 0 4">
+            <PanelContainer.PanelOverride>
+                <graphics:StyleBoxFlat BackgroundColor="#1E1E1E" BorderColor="#3A3A3A" BorderThickness="1"
+                                       ContentMarginLeftOverride="8" ContentMarginRightOverride="8"
+                                       ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Vertical">
+                <Label Name="MedicalAdviceLabel" Access="Public" Text="{Loc st-scanner-advice}" />
+                <cc:HSeparator Name="MedicalAdviceSeparator" Access="Public" Color="#4972A1" Margin="0 2 0 5" />
+                <BoxContainer Name="AdviceContainer" Access="Public" Orientation="Vertical" SeparationOverride="4" />
+            </BoxContainer>
+        </PanelContainer>
     </BoxContainer>
     </ScrollContainer>
 </scanner:HealthScannerWindow>

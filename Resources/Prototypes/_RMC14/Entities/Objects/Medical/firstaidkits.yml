@@ -140,9 +140,8 @@
     contents:
     - id: CMHealthAnalyzer
     - id: CMTricordrazineAutoInjectorNoSkill
-#    - id: CMPainStopAutoInjectorNoSkill
     # Stories-NewMed
-    - id: STParacetamolAutoInjectorNoSkill
+    - id: STTramadolAutoInjectorNoSkill
     - id: CMInaprovalineAutoInjector
     - id: CMGauze10
     - id: CMOintment10
@@ -216,9 +215,8 @@
       amount: 2
     - id: CMKelotaneAutoInjector
       amount: 3
-#    - id: CMPainStopAutoInjectorNoSkill
     # Stories-NewMed
-    - id: STParacetamolAutoInjectorNoSkill
+    - id: STTramadolAutoInjectorNoSkill
 
 - type: entity
   parent: CMFirstAidKit

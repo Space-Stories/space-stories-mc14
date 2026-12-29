@@ -47,6 +47,9 @@ public sealed partial class LimbSurgeryStateComponent : Component
     [DataField, AutoNetworkedField]
     public byte StumpStage;
 
+    [DataField, AutoNetworkedField]
+    public byte ProstheticStage;
+
     public bool IsClean =>
         !IncisionOpen &&
         !BleedersClamped &&
@@ -61,5 +64,6 @@ public sealed partial class LimbSurgeryStateComponent : Component
         !HeadConnectionsMended &&
         CorneaStage == 0 &&
         AmputationStage == 0 &&
-        StumpStage == 0;
+        StumpStage == 0 &&
+        ProstheticStage == 0;
 }

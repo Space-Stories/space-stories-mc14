@@ -64,23 +64,22 @@
           Quantity: 15
 
 - type: entity
-  parent: CMPill
-  id: STPillQuickclot
-  name: quickclot pill (15u)
-  components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 60
-        reagents:
-        - ReagentId: STQuickclot
-          Quantity: 15
-
-- type: entity
   parent: RMCPillCanisterNoSkill
   id: STPillCanisterOxycodone
   name: oxycodone pill bottle
   components:
+  - type: Item
+    heldPrefix: 9
+  - type: Sprite
+    layers:
+    - state: pill_canister9
+      map: [ "bottleSurfaceLayer" ]
+    - state: open
+      map: [ "openLayer" ]
+    - state: closed
+      map: [ "closedLayer" ]
+  - type: IconLabel
+    labelTextLocId: st-oxycodone-container-label-text
   - type: StorageFill
     contents:
     - id: STPillOxycodone
@@ -91,6 +90,18 @@
   id: STPillCanisterTramadol
   name: tramadol pill bottle
   components:
+  - type: Item
+    heldPrefix: 5
+  - type: Sprite
+    layers:
+    - state: pill_canister5
+      map: [ "bottleSurfaceLayer" ]
+    - state: open
+      map: [ "openLayer" ]
+    - state: closed
+      map: [ "closedLayer" ]
+  - type: IconLabel
+    labelTextLocId: st-tramadol-container-label-text
   - type: StorageFill
     contents:
     - id: STPillTramadol
@@ -101,6 +112,18 @@
   id: STPillCanisterParacetamol
   name: paracetamol pill bottle
   components:
+  - type: Item
+    heldPrefix: 7
+  - type: Sprite
+    layers:
+    - state: pill_canister7
+      map: [ "bottleSurfaceLayer" ]
+    - state: open
+      map: [ "openLayer" ]
+    - state: closed
+      map: [ "closedLayer" ]
+  - type: IconLabel
+    labelTextLocId: st-paracetamol-container-label-text
   - type: StorageFill
     contents:
     - id: STPillParacetamol
@@ -111,6 +134,18 @@
   id: STPillCanisterPeridaxon
   name: peridaxon pill bottle
   components:
+  - type: Item
+    heldPrefix: 10
+  - type: Sprite
+    layers:
+    - state: pill_canister10
+      map: [ "bottleSurfaceLayer" ]
+    - state: open
+      map: [ "openLayer" ]
+    - state: closed
+      map: [ "closedLayer" ]
+  - type: IconLabel
+    labelTextLocId: st-peridaxon-container-label-text
   - type: StorageFill
     contents:
     - id: STPillPeridaxon
@@ -121,17 +156,19 @@
   id: STPillCanisterAlkysine
   name: alkysine pill bottle
   components:
+  - type: Item
+    heldPrefix: 7
+  - type: Sprite
+    layers:
+    - state: pill_canister7
+      map: [ "bottleSurfaceLayer" ]
+    - state: open
+      map: [ "openLayer" ]
+    - state: closed
+      map: [ "closedLayer" ]
+  - type: IconLabel
+    labelTextLocId: st-alkysine-container-label-text
   - type: StorageFill
     contents:
     - id: STPillAlkysine
-      amount: 16
-
-- type: entity
-  parent: RMCPillCanisterNoSkill
-  id: STPillCanisterQuickclot
-  name: quickclot pill bottle
-  components:
-  - type: StorageFill
-    contents:
-    - id: STPillQuickclot
       amount: 16

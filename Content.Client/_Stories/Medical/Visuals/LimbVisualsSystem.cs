@@ -12,6 +12,7 @@ namespace Content.Client._Stories.Medical.Visuals;
 public sealed partial class LimbVisualsSystem : EntitySystem
 {
     private static readonly ResPath DamRsi = new("_Stories/Mobs/Human/dam_human.rsi");
+    private static readonly ResPath RoboticPartsRsi = new("_Stories/Mobs/Human/robotic.rsi");
 
     [Dependency] private LocalizedBodySystem _localizedBody = default!;
     [Dependency] private SpriteSystem _sprite = default!;
@@ -141,6 +142,19 @@ public sealed partial class LimbVisualsSystem : EntitySystem
                 $"bone_{part}",
                 Color.FromHex("#C8D8E8"));
 
+            if (GetHumanPartRsiState(l.Zone) is { } partState)
+            {
+                var isRobo = !severed && (l.Status & LimbStatusFlags.Robot) != 0;
+                SetLayerRsi(
+                    sprite,
+                    l.Zone,
+                    $"st_robo_{part}",
+                    isRobo,
+                    RoboticPartsRsi,
+                    partState,
+                    Color.White);
+            }
+
             LimbSurgeryStateComponent? surg = null;
             var hasIncision = !severed && TryComp(limb, out surg) && surg.IncisionOpen;
             var wide = hasIncision && surg!.SkinRetracted;
@@ -162,6 +176,18 @@ public sealed partial class LimbVisualsSystem : EntitySystem
         string state,
         Color color)
     {
+        SetLayerRsi(sprite, zone, key, visible, DamRsi, state, color);
+    }
+
+    private void SetLayerRsi(
+        Entity<SpriteComponent> sprite,
+        BodyZone zone,
+        string key,
+        bool visible,
+        ResPath rsi,
+        string state,
+        Color color)
+    {
         if (!visible)
         {
             if (_sprite.LayerMapTryGet(sprite.AsNullable(), key, out var existingIdx, false))
@@ -170,9 +196,25 @@ public sealed partial class LimbVisualsSystem : EntitySystem
         }
 
         var idx = EnsureLayerUnderEquipment(sprite, key, zone);
-        _sprite.LayerSetSprite(sprite.AsNullable(), idx, new SpriteSpecifier.Rsi(DamRsi, state));
+        _sprite.LayerSetSprite(sprite.AsNullable(), idx, new SpriteSpecifier.Rsi(rsi, state));
         _sprite.LayerSetColor(sprite.AsNullable(), idx, color);
         _sprite.LayerSetVisible(sprite.AsNullable(), idx, true);
+    }
+
+    private static string? GetHumanPartRsiState(BodyZone zone)
+    {
+        return zone switch
+        {
+            BodyZone.LeftArm => "l_arm",
+            BodyZone.RightArm => "r_arm",
+            BodyZone.LeftHand => "l_hand",
+            BodyZone.RightHand => "r_hand",
+            BodyZone.LeftLeg => "l_leg",
+            BodyZone.RightLeg => "r_leg",
+            BodyZone.LeftFoot => "l_foot",
+            BodyZone.RightFoot => "r_foot",
+            _ => null,
+        };
     }
 
     private int EnsureLayerUnderEquipment(Entity<SpriteComponent> sprite, string key, BodyZone zone)

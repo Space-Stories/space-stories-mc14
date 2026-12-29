@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared._RMC14.Marines.Skills;
+using Content.Shared._Stories.Medical.Blood;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
@@ -23,6 +24,7 @@ namespace Content.Shared._RMC14.Medical.IV;
 public abstract partial class SharedIVDripSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private BloodTypeSystem _bloodType = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
@@ -277,6 +279,11 @@ public abstract partial class SharedIVDripSystem : EntitySystem
 
             if (_solutionContainer.TryGetSolution(pack.Owner, pack.Comp.Solution, out _, out var solution))
                 args.PushMarkup(Loc.GetString("cm-blood-pack-contains", ("units", solution.Volume.Int())));
+
+            // Stories-NewMed-Start
+            if (TryComp<BloodTypeComponent>(pack, out var blood))
+                args.PushMarkup(Loc.GetString("st-blood-pack-type", ("type", _bloodType.FormatBloodType(blood.BloodType))));
+            // Stories-NewMed-End
         }
     }
 

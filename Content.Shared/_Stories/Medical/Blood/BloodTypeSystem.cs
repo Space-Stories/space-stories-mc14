@@ -135,8 +135,9 @@ public sealed partial class BloodTypeSystem : EntitySystem
             var currentOxy = TryComp<DamageableComponent>(mob, out var dmg)
                 ? dmg.Damage.DamageDict.GetValueOrDefault(AsphyxiationType).Float()
                 : 0f;
-            var maxOxy = Math.Clamp((100f - bloodPct) / 2f, currentOxy, 100f);
-            var oxy = currentOxy < maxOxy
+            var targetOxy = Math.Clamp((100f - bloodPct) / 2f, 0f, 100f);
+            var maxOxy = Math.Max(currentOxy, targetOxy);
+            var oxy = currentOxy < maxOxy && currentOxy < targetOxy
                 ? MathF.Floor(Math.Max(0f, (100f - bloodPct) / 5f))
                 : 0f;
             var poison = 0f;

@@ -81,6 +81,10 @@
   priority: 2
   name: rmc-guide-entry-medical
   text: "/ServerInfo/Guidebook/_RMC14/Guides/RMCMedical.xml"
+  # Stories-NewMed-Start
+  children:
+  - STMedicalGuide
+  # Stories-NewMed-End
 
 - type: guideEntry
   parent: RMC

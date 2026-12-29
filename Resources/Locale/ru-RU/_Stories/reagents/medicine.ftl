@@ -13,12 +13,6 @@ reagent-desc-stperidaxon = Способствует восстановлению
 reagent-name-stalkysine = алкизин
 reagent-desc-stalkysine = Специализированный нейрорегенеративный препарат для лечения травм мозга.
 
-reagent-name-stquickclot = квикклот
-reagent-desc-stquickclot = Быстро ускоряет свёртывание крови и помогает остановить внутреннее кровотечение.
-
-reagent-name-stspaceacillin = спейсациллин
-reagent-desc-stspaceacillin = Антибиотик широкого спектра действия против бактериальных и вирусных инфекций.
-
 reagent-physical-desc-st-powdery = порошкообразный
 reagent-physical-desc-st-crystalline = кристаллический
 reagent-physical-desc-st-viscous = вязкий
