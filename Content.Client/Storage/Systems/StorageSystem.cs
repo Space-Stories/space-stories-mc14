@@ -11,15 +11,16 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Storage.Systems;
 
-public sealed class StorageSystem : SharedStorageSystem
+public sealed partial class StorageSystem : SharedStorageSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly EntityPickupAnimationSystem _entityPickupAnimation = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private EntityPickupAnimationSystem _entityPickupAnimation = default!;
 
     private Dictionary<EntityUid, ItemStorageLocation> _oldStoredItems = new();
 
     private List<(StorageBoundUserInterface Bui, bool Value)> _queuedBuis = new();
+    public event Action<EntityUid>? OnStorageUpdated; // Stories-GhostSpectate
 
     public override void Initialize()
     {
@@ -67,6 +68,13 @@ public sealed class StorageSystem : SharedStorageSystem
 
         var uiDirty = !component.StoredItems.SequenceEqual(_oldStoredItems);
 
+        if (uiDirty)
+        {
+            // Stories-GhostSpectate-Start
+            OnStorageUpdated?.Invoke(uid);
+            // Stories-GhostSpectate-End
+        }
+
         if (uiDirty && UI.TryGetOpenUi<StorageBoundUserInterface>(uid, StorageComponent.StorageUiKey.Key, out var storageBui))
         {
             storageBui.Refresh();
@@ -83,6 +91,10 @@ public sealed class StorageSystem : SharedStorageSystem
 
     public override void UpdateUI(Entity<StorageComponent?> entity)
     {
+        // Stories-GhostSpectate-Start
+        OnStorageUpdated?.Invoke(entity.Owner);
+        // Stories-GhostSpectate-End
+
         if (UI.TryGetOpenUi<StorageBoundUserInterface>(entity.Owner, StorageComponent.StorageUiKey.Key, out var sBui))
         {
             sBui.Refresh();

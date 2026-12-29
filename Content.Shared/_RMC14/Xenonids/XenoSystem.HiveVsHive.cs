@@ -10,7 +10,7 @@ namespace Content.Shared._RMC14.Xenonids;
 
 public sealed partial class XenoSystem : EntitySystem
 {
-    [Dependency] private readonly RMCSizeStunSystem _size = default!;
+    [Dependency] private RMCSizeStunSystem _size = default!;
 
     private static readonly ProtoId<DamageTypePrototype>[] AggressionBruteDamageTypes = ["Blunt", "Slash", "Piercing"];
     private static readonly ProtoId<DamageTypePrototype> AggressionStructuralDamageType = "Structural";

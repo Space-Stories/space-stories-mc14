@@ -6,6 +6,7 @@ using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.Dropship.Weapon;
 using Content.Shared._RMC14.Power;
 using Content.Shared._RMC14.PowerLoader;
+using Content.Shared._RMC14.UserInterface;
 using Content.Shared.Coordinates;
 using Content.Shared.DoAfter;
 using Content.Shared.Popups;
@@ -20,20 +21,21 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Dropship.Fabricator;
 
-public sealed class DropshipFabricatorSystem : EntitySystem
+public sealed partial class DropshipFabricatorSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly ARESCoreSystem _core = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedRMCPowerSystem _power = default!;
-    [Dependency] private readonly PowerLoaderSystem _powerLoader = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private ARESCoreSystem _core = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedRMCPowerSystem _power = default!;
+    [Dependency] private PowerLoaderSystem _powerLoader = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private RMCUserInterfaceSystem _rmcUI = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private int _startingPoints;
     private TimeSpan _gainEvery;
@@ -47,6 +49,7 @@ public sealed class DropshipFabricatorSystem : EntitySystem
 
         SubscribeLocalEvent<DropshipFabricatorComponent, MapInitEvent>(OnFabricatorMapInit);
         SubscribeLocalEvent<DropshipFabricatorComponent, DropshipFabricatoreRecycleDoafterEvent>(OnDropshipPartRecycled);
+        SubscribeLocalEvent<DropshipFabricatorComponent, BoundUserInterfaceMessageAttempt>(OnUIMessageAttempt);
 
         Subs.BuiEvents<DropshipFabricatorComponent>(DropshipFabricatorUi.Key,
             subs =>
@@ -59,6 +62,12 @@ public sealed class DropshipFabricatorSystem : EntitySystem
         Subs.CVar(_config, RMCCVars.RMCDropshipFabricatorGainEverySeconds, v => _gainEvery = TimeSpan.FromSeconds(v), true);
 
         ReloadPrototypes();
+    }
+
+    private void OnUIMessageAttempt(Entity<DropshipFabricatorComponent> ent, ref BoundUserInterfaceMessageAttempt args)
+    {
+        if (args.UiKey is DropshipFabricatorUi.Key && !_rmcUI.CanUseUI(args))
+            args.Cancel();
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs ev)
@@ -104,7 +113,7 @@ public sealed class DropshipFabricatorSystem : EntitySystem
         if (args.Id == default || !_prototypes.TryIndex(args.Id, out var proto))
             return;
 
-        if (!proto.TryGetComponent(out DropshipFabricatorPrintableComponent? printable, _compFactory))
+        if (!proto.TryComp(out DropshipFabricatorPrintableComponent? printable, _compFactory))
             return;
 
         var actor = args.Actor;
@@ -165,7 +174,7 @@ public sealed class DropshipFabricatorSystem : EntitySystem
             ent.Comp.Queue.RemoveAt(0);
 
             if (!_prototypes.TryIndex(entry.Id, out var proto) ||
-                !proto.TryGetComponent(out DropshipFabricatorPrintableComponent? printable, _compFactory))
+                !proto.TryComp(out DropshipFabricatorPrintableComponent? printable, _compFactory))
             {
                 RefundQueuedCost(ent, entry.Cost);
                 continue;

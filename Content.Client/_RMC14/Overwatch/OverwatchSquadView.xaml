@@ -1,10 +1,13 @@
-﻿<controls:OverwatchSquadView
+﻿<!-- Stories-ZLevels-Start -->
+<controls:OverwatchSquadView
     xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client._RMC14.Overwatch"
     xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
     xmlns:ui="clr-namespace:Content.Client._RMC14.UserInterface"
     xmlns:uiControls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:targeting="clr-namespace:Content.Client._Stories.ZLevels.Planet"
     VerticalExpand="True">
+    <!-- Stories-ZLevels-End -->
     <BoxContainer Orientation="Vertical" VerticalExpand="True">
         <PanelContainer>
             <PanelContainer.PanelOverride>
@@ -71,6 +74,31 @@
                         <Button Name="OrbitalBombardmentButton" Access="Public" Text="{Loc rmc-overwatch-console-orbital-bombardment}"
                                 StyleClasses="ActionButton" VerticalAlignment="Top"
                                 Margin="0 10 0 0" MinWidth="250" />
+                        <BoxContainer Orientation="Vertical" VerticalExpand="True" VerticalAlignment="Center">
+                            <PanelContainer Margin="0 10 0 0" MouseFilter="Pass" HorizontalAlignment="Center" MinWidth="50" MaxWidth="250">
+                                <PanelContainer.PanelOverride>
+                                    <graphics:StyleBoxFlat BackgroundColor="#4a5669" BorderColor="#464966" BorderThickness="3" />
+                                </PanelContainer.PanelOverride>
+                                <Label Align="Center" Text="{Loc 'rmc-overwatch-console-offset-calibration'}" ModulateSelfOverride="#efefef" Margin="8 0 8 0" />
+                            </PanelContainer>
+                            <BoxContainer Orientation="Horizontal" Margin="0 8 0 .8">
+                                <Control HorizontalExpand="True" />
+                                <Button Name="OffsetUpButton" Access="Public" StyleClasses="OpenBoth"
+                                    SetSize="28 28" />
+                                <Control HorizontalExpand="True" />
+                            </BoxContainer>
+                            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" HorizontalAlignment="Center">
+                                <Button Name="OffsetLeftButton" Access="Public" StyleClasses="OpenBoth" SetSize="28 28" />
+                                <Button Name="ResetOffsetButton" Access="Public" StyleClasses="OpenBoth" SetSize="30 30" />
+                                <Button Name="OffsetRightButton" Access="Public" StyleClasses="OpenBoth" SetSize="28 28" />
+                            </BoxContainer>
+                            <BoxContainer Orientation="Horizontal">
+                                <Control HorizontalExpand="True" />
+                                <Button Name="OffsetDownButton" Access="Public" StyleClasses="OpenBoth"
+                                    SetSize="28 28" Margin="0 .8 0 8"/>
+                                <Control HorizontalExpand="True" />
+                            </BoxContainer>
+                        </BoxContainer>
                     </BoxContainer>
                     <BoxContainer Name="TabContentContainer" Access="Public" Orientation="Vertical" HorizontalExpand="True">
                         <BoxContainer Name="SquadMonitor" Access="Public" Orientation="Vertical"
@@ -244,6 +272,13 @@
                                                 <BoxContainer Name="LatitudeContainer" Access="Public" Orientation="Vertical">
                                                     <Label Text="{Loc rmc-overwatch-console-latitude}" />
                                                 </BoxContainer>
+                                                <!-- Stories-ZLevels-Start -->
+                                                <BoxContainer Orientation="Vertical">
+                                                    <targeting:ZLevelSpinBox Name="ZLevel" Access="Public" MinWidth="70"
+                                                             ToolTip="{Loc stories-targeting-z-tooltip}" />
+                                                    <Label Text="{Loc stories-targeting-overwatch-height}" />
+                                                </BoxContainer>
+                                                <!-- Stories-ZLevels-End -->
                                                 <BoxContainer Orientation="Vertical">
                                                     <RichTextLabel Name="CrateStatus" Access="Public"
                                                                    Text="{Loc rmc-overwatch-console-no-crate-loaded}" />
@@ -264,6 +299,9 @@
                                             <BoxContainer Orientation="Horizontal">
                                                 <BoxContainer Name="Longitudes" Access="Public" Orientation="Vertical" />
                                                 <BoxContainer Name="Latitudes" Access="Public" Orientation="Vertical" />
+                                                <!-- Stories-ZLevels-Start -->
+                                                <BoxContainer Name="ZLevels" Access="Public" Orientation="Vertical" />
+                                                <!-- Stories-ZLevels-End -->
                                                 <BoxContainer Name="Comments" Access="Public" Orientation="Vertical" HorizontalExpand="True" />
                                                 <BoxContainer Name="Loads" Access="Public" Orientation="Vertical" />
                                             </BoxContainer>
@@ -301,6 +339,13 @@
                                                 <BoxContainer Name="OrbitalLatitudeContainer" Access="Public" Orientation="Vertical">
                                                     <Label Text="{Loc rmc-overwatch-console-latitude}" />
                                                 </BoxContainer>
+                                                <!-- Stories-ZLevels-Start -->
+                                                <BoxContainer Orientation="Vertical">
+                                                    <targeting:ZLevelSpinBox Name="OrbitalZLevel" Access="Public"
+                                                        MinWidth="70" ToolTip="{Loc stories-targeting-z-tooltip}" />
+                                                    <Label Text="{Loc stories-targeting-overwatch-height}" />
+                                                </BoxContainer>
+                                                <!-- Stories-ZLevels-End -->
                                                 <BoxContainer Orientation="Vertical">
                                                     <RichTextLabel Name="OrbitalStatus" Access="Public"
                                                                    Text="{Loc rmc-overwatch-console-no-warhead-loaded}" />
@@ -321,6 +366,10 @@
                                             <BoxContainer Orientation="Horizontal">
                                                 <BoxContainer Name="OrbitalLongitudes" Access="Public" Orientation="Vertical" />
                                                 <BoxContainer Name="OrbitalLatitudes" Access="Public" Orientation="Vertical" />
+                                                <!-- Stories-ZLevels-Start -->
+                                                <BoxContainer Name="OrbitalZLevels" Access="Public"
+                                                              Orientation="Vertical" />
+                                                <!-- Stories-ZLevels-End -->
                                                 <BoxContainer Name="OrbitalComments" Access="Public" Orientation="Vertical" HorizontalExpand="True" />
                                                 <BoxContainer Name="OrbitalLoads" Access="Public" Orientation="Vertical" />
                                             </BoxContainer>

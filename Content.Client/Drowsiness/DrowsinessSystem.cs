@@ -1,3 +1,4 @@
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Drowsiness;
 using Content.Shared.StatusEffectNew;
 using Robust.Client.Graphics;
@@ -6,11 +7,12 @@ using Robust.Shared.Player;
 
 namespace Content.Client.Drowsiness;
 
-public sealed class DrowsinessSystem : SharedDrowsinessSystem
+public sealed partial class DrowsinessSystem : SharedDrowsinessSystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
-    [Dependency] private readonly SharedStatusEffectsSystem _statusEffects = default!;
+    [Dependency] private SharedGhostSpectateSystem _ghostSpectate = default!; // Stories-GhostSpectate
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IOverlayManager _overlayMan = default!;
+    [Dependency] private SharedStatusEffectsSystem _statusEffects = default!;
 
     private DrowsinessOverlay _overlay = default!;
 
@@ -23,22 +25,44 @@ public sealed class DrowsinessSystem : SharedDrowsinessSystem
 
         SubscribeLocalEvent<DrowsinessStatusEffectComponent, StatusEffectRelayedEvent<LocalPlayerAttachedEvent>>(OnStatusEffectPlayerAttached);
         SubscribeLocalEvent<DrowsinessStatusEffectComponent, StatusEffectRelayedEvent<LocalPlayerDetachedEvent>>(OnStatusEffectPlayerDetached);
+        // Stories-GhostSpectate-Start
+        SubscribeLocalEvent<ViewedEntityChangedEvent>(OnViewedEntityChanged);
+        // Stories-GhostSpectate-End
 
         _overlay = new();
     }
 
+    // Stories-GhostSpectate-Start
+    private void OnViewedEntityChanged(ref ViewedEntityChangedEvent args)
+    {
+        if (args.NewEntity is { } newEnt && _statusEffects.HasEffectComp<DrowsinessStatusEffectComponent>(newEnt))
+        {
+            _overlayMan.AddOverlay(_overlay);
+        }
+        else
+        {
+            _overlay.CurrentPower = 0;
+            _overlayMan.RemoveOverlay(_overlay);
+        }
+    }
+    // Stories-GhostSpectate-End
+
     private void OnDrowsinessApply(Entity<DrowsinessStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
     {
-        if (_player.LocalEntity == args.Target)
+        // Stories-GhostSpectate-Start
+        if (_ghostSpectate.GetViewedEntity(_player.LocalEntity) == args.Target)
+        // Stories-GhostSpectate-End
             _overlayMan.AddOverlay(_overlay);
     }
 
     private void OnDrowsinessShutdown(Entity<DrowsinessStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
     {
-        if (_player.LocalEntity != args.Target)
+        // Stories-GhostSpectate-Start
+        if (_ghostSpectate.GetViewedEntity(_player.LocalEntity) is not { } viewed || viewed != args.Target)
             return;
 
-        if (!_statusEffects.HasEffectComp<DrowsinessStatusEffectComponent>(_player.LocalEntity.Value))
+        if (!_statusEffects.HasEffectComp<DrowsinessStatusEffectComponent>(viewed))
+        // Stories-GhostSpectate-End
         {
             _overlay.CurrentPower = 0;
             _overlayMan.RemoveOverlay(_overlay);

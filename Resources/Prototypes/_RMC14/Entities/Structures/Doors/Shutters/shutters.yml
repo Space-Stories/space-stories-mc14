@@ -54,6 +54,18 @@
     canCrush: false
     canPry: false
   - type: Appearance
+  # Stories-DoorLinking-Start
+  - type: DoorSignalControl
+  - type: DeviceLinkSink
+    ports:
+    - Open
+    - Close
+    - Toggle
+    - DoorBolt
+  - type: DeviceLinkSource
+    ports:
+    - DoorStatus
+  # Stories-DoorLinking-End
   - type: UserInterface
     interfaces:
       enum.WiresUiKey.Key:
@@ -114,7 +126,7 @@
   - type: DropshipDestination
     dockBounds: "-6,-10.5,6,8.5"
     reserved: true
-    landingClasses: [ external_hangar ]
+    landingClasses: [ ExternalHangar ]
     landingTags: [ mainship, ert, external_hangar ]
   - type: FTLSmashImmune
   - type: NoFTL
@@ -185,6 +197,24 @@
   parent: RMCShutterAlmayer
   id: RMCShutterAlmayerUniformVendors
   name: uniform vendor shutters
+  components:
+  # Stories-UniformVendorShutterLinks-Start
+  - type: DeviceLinkSink
+    ports: []
+  - type: DeviceLinkSource
+    ports: []
+  # Stories-UniformVendorShutterLinks-End
+  - type: ApcPowerReceiver # Stories-Fixes start
+    needsPower: false
+  - type: Corrodible
+    isCorrodible: false
+  - type: RemoveComponents
+    components:
+    - type: RMCWallExplosionDeletable
+    - type: DestroyedByExplosionType
+    - type: DoorSignalControl
+    - type: DeviceLinkSink
+    - type: DeviceLinkSource  # Stories-Fixes end
 
 - type: entity
   parent: RMCShutterAlmayer
@@ -242,3 +272,13 @@
     airBlocked: false
   - type: RadiationBlocker
     enabled: false
+
+- type: entity
+  parent: RMCShutterAlmayer
+  id: RMCShutterHybrisaRed
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Shutters/Hybrisa/red_shutter.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]

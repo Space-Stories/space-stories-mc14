@@ -31,22 +31,15 @@
       currentLanguage: English
       defaultLanguage: English
     - type: Skills
-      skills:
-        RMCSkillCqc: 1
-        RMCSkillFirearms: 3
-        RMCSkillPolice: 2
-        RMCSkillFireman: 2
-        RMCSkillConstruction: 2
-        RMCSkillEngineer: 1
-        RMCSkillEndurance: 5
+      preset: RMCSkillPresetWeYaPMCStandard
     - type: JobPrefix
       prefix: rmc-job-prefix-pmc-standard
     - type: TacticalMapIcon
       icon:
-        sprite: /Textures/_RMC14/Interface/map_blips.rsi
+        sprite: /Textures/_RMC14/Interface/map_blips/We-Ya/pmc.rsi
         state: pmc_gun
       background:
-        sprite: /Textures/_RMC14/Interface/map_blips.rsi
+        sprite: /Textures/_RMC14/Interface/map_blips/We-Ya/backgrounds.rsi
         state: background_pmc
   hidden: true
 
@@ -113,7 +106,7 @@
     - RMCGrenadeBlastM12
     - RMCExplosivePlastic
     - CMStunbaton
-    - CMCrowbar
+    - RMCTacticalPrybar
     - RMCMREWeYaPMC
     - CMMagazineSMGM63AP
     - CMMagazineSMGM63AP
@@ -197,7 +190,7 @@
     - RMCGrenadeBlastM12
     - RMCExplosivePlastic
     - CMStunbaton
-    - CMCrowbar
+    - RMCTacticalPrybar
     - RMCMREWeYaPMC
     - RMCMagazineRifleSSG45Extended
     - RMCMagazineRifleSSG45Extended
@@ -278,7 +271,7 @@
     - RMCGrenadeBlastM12
     - RMCExplosivePlastic
     - CMStunbaton
-    - CMCrowbar
+    - RMCTacticalPrybar
     - RMCMREWeYaPMC
     - CMMagazineRifleM54CAP
     - CMMagazineRifleM54CAP

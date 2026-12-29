@@ -57,18 +57,6 @@ rmc-goc-ob-safety-engaged = [color=green][bold]\[ АКТИВНА \][/bold][/colo
 rmc-goc-ob-safety-disengaged = [color=red][bold]\[ ОТКЛЮЧЕНА \][/bold][/color]
 rmc-goc-keycard-required = Требуется подтверждение ключ-картой
 
-rmc-goc-anti-air-subsystem = ПОДСИСТЕМА ОРУДИЯ IX-50 MGAD
-rmc-goc-anti-air-system-status = СОСТОЯНИЕ СИСТЕМЫ
-rmc-goc-anti-air-operational = [color=green][bold]\[ ПОЛНОСТЬЮ ГОТОВА К РАБОТЕ \][/bold][/color]
-rmc-goc-anti-air-disabled = [color=red][bold]\[ ОТКЛЮЧЕНА \][/bold][/color]
-rmc-goc-anti-air-unavailable = [color=red][bold]\[ НЕДОСТУПНА \][/bold][/color]
-rmc-goc-anti-air-targeting = ТЕКУЩАЯ ЦЕЛЬ
-rmc-goc-anti-air-target-selected = [color=green][bold]\[ { $zone } \][/bold][/color]
-rmc-goc-anti-air-target-none = [color=red][bold]\[ ЗОНА НЕ ВЫБРАНА \][/bold][/color]
-rmc-goc-anti-air-cannon-status = СОСТОЯНИЕ ОРУДИЯ
-rmc-goc-anti-air-engaged = [color=green][bold]\[ ВЕДЁТСЯ ОГОНЬ \][/bold][/color]
-rmc-goc-anti-air-disengaged = [color=red][bold]\[ ОГОНЬ ПРЕКРАЩЁН \][/bold][/color]
-
 rmc-goc-button-cooldown = { $action } ({ $seconds } с)
 rmc-goc-alert-unknown = ТЕКУЩИЙ УРОВЕНЬ ТРЕВОГИ: НЕИЗВЕСТЕН
 rmc-goc-alert-status-green = ТЕКУЩИЙ УРОВЕНЬ ТРЕВОГИ: ЗЕЛЁНЫЙ

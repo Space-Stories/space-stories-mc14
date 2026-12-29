@@ -1,0 +1,36 @@
+- type: entity
+  parent: BaseItem
+  id: STSnowball
+  name: snowball
+  description: A packed ball of cold snow. Knocks the wind out of anyone it hits.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Misc/snowball.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+    sprite: _Stories/Objects/Misc/snowball.rsi
+  - type: RMCStaminaDamageOnCollide
+    damage: 20
+  - type: DamageOnLand
+    damage:
+      types:
+        Blunt: 1
+  - type: DamageOnHighSpeedImpact
+    minimumSpeed: 0.1
+    damage:
+      types:
+        Blunt: 1
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/Footsteps/snowstep3.ogg
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Shared.Access.Systems;
 using Content.Shared.Doors.Components;
 using Content.Shared.Movement.Pulling.Systems;
@@ -14,13 +15,13 @@ namespace Content.Shared.Doors.Systems;
 /// </summary>
 public abstract partial class SharedTurnstileSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private EntityWhitelistSystem _entityWhitelist = default!;
+    [Dependency] private PullingSystem _pulling = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -98,6 +99,11 @@ public abstract partial class SharedTurnstileSystem : EntitySystem
         // if they passed through:
         PlayAnimation(ent, ent.Comp.SpinState);
         _audio.PlayPredicted(ent.Comp.TurnSound, ent, args.OtherEntity);
+
+        // Stories-Turnstile-Start
+        var ev = new TurnstilePassedEvent(args.OtherEntity);
+        RaiseLocalEvent(ent, ref ev);
+        // Stories-Turnstile-End
     }
 
     private void OnEndCollide(Entity<TurnstileComponent> ent, ref EndCollideEvent args)
@@ -115,21 +121,43 @@ public abstract partial class SharedTurnstileSystem : EntitySystem
         var otherXform = Transform(other);
 
         var (pos, rot) = _transform.GetWorldPositionRotation(xform);
+        // Stories-Turnstile-Start
+        if (ent.Comp.LocalCenter != Vector2.Zero)
+            pos += rot.RotateVec(ent.Comp.LocalCenter);
+        // Stories-Turnstile-End
         var otherPos = _transform.GetWorldPosition(otherXform);
 
         var approachAngle = (pos - otherPos).ToAngle();
         var rotateAngle = rot.ToWorldVec().ToAngle();
 
         var diff = Math.Abs(approachAngle - rotateAngle);
-        diff %= MathHelper.TwoPi;
+        diff %= Math.Tau;
         if (diff > Math.PI)
-            diff = MathHelper.TwoPi - diff;
+            diff = Math.Tau - diff;
 
-        return diff < Math.PI / 4;
+        // Stories-Turnstile-Start
+        return diff < ent.Comp.MaxApproachAngle;
+        // Stories-Turnstile-End
     }
 
     protected virtual void PlayAnimation(EntityUid uid, string stateId)
     {
 
     }
+
+    // Stories-Turnstile-Start
+    public void AddCollideException(Entity<TurnstileComponent> ent, EntityUid other)
+    {
+        ent.Comp.CollideExceptions.Add(other);
+        if (_pulling.GetPulling(other) is { } uid)
+            ent.Comp.CollideExceptions.Add(uid);
+
+        Dirty(ent);
+    }
+    // Stories-Turnstile-End
 }
+
+// Stories-Turnstile-Start
+[ByRefEvent]
+public readonly record struct TurnstilePassedEvent(EntityUid Other);
+// Stories-Turnstile-End

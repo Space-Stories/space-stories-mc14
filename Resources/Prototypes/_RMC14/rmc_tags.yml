@@ -65,6 +65,9 @@
   id: SurvivalPouch
 
 - type: Tag
+  id: RMCPouchMedical
+
+- type: Tag
   id: LauncherCompatibleGrenade
 
 - type: Tag
@@ -212,3 +215,9 @@
 
 - type: Tag
   id: RMCDataDisk
+
+- type: Tag
+  id: RMCUsesFunctionalHelmetSlot
+
+- type: Tag
+  id: RMCUsesCosmeticHelmetSlot

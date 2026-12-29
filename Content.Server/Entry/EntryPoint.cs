@@ -1,3 +1,4 @@
+using Content.Server._Stories.BrowserCaptcha;
 using Content.Server._Stories.DiscordAuth;
 using Content.Server._Stories.JoinQueue;
 using Content.Server._Stories.Sponsors;
@@ -114,6 +115,7 @@ namespace Content.Server.Entry
                 IoCManager.Resolve<ContentNetworkResourceManager>().Initialize();
                 IoCManager.Resolve<GhostKickManager>().Initialize();
                 IoCManager.Resolve<DiscordAuthManager>().Initialize(); // Stories-DiscordAuth
+                IoCManager.Resolve<STBrowserCaptchaManager>().Initialize(); // Stories-AntiBot
                 IoCManager.Resolve<SponsorsManager>().Initialize(); // Stories-Sponsors
                 IoCManager.Resolve<JoinQueueManager>().Initialize(); // Stories-Queue
                 IoCManager.Resolve<TTSManager>().Initialize(); // Stories-TTS

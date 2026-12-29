@@ -1,6 +1,7 @@
 ﻿using Content.Client.Clothing;
 using Content.Client.Items.Systems;
 using Content.Shared._RMC14.Webbing;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Clothing;
 using Content.Shared.Inventory.Events;
 using Robust.Client.GameObjects;
@@ -12,10 +13,11 @@ using static Robust.Shared.Utility.SpriteSpecifier;
 
 namespace Content.Client._RMC14.Webbing;
 
-public sealed class WebbingSystem : SharedWebbingSystem
+public sealed partial class WebbingSystem : SharedWebbingSystem
 {
-    [Dependency] private readonly ItemSystem _item = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private SharedGhostSpectateSystem _ghostSpectate = default!; // Stories-GhostSpectate
+    [Dependency] private ItemSystem _item = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     public event Action? PlayerWebbingUpdated;
 
@@ -74,7 +76,7 @@ public sealed class WebbingSystem : SharedWebbingSystem
 
     private void OnClothingState(Entity<WebbingClothingComponent> clothing, ref AfterAutoHandleStateEvent args)
     {
-        var layer = GetWebbingLayer(clothing.Comp);  // define which layer to use based on the clothing's webbing 
+        var layer = GetWebbingLayer(clothing.Comp);  // define which layer to use based on the clothing's webbing
 
         if (TryComp(clothing, out SpriteComponent? clothingSprite) &&
             clothingSprite.LayerMapTryGet(layer, out var clothingLayer))
@@ -98,13 +100,17 @@ public sealed class WebbingSystem : SharedWebbingSystem
 
     private void OnClothingEquipped(Entity<WebbingClothingComponent> clothing, ref GotEquippedEvent args)
     {
-        if (_player.LocalEntity == args.Equipee)
+        // Stories-GhostSpectate-Start
+        if (_ghostSpectate.GetViewedEntity(_player.LocalEntity) == args.Equipee)
+        // Stories-GhostSpectate-End
             PlayerWebbingUpdated?.Invoke();
     }
 
     private void OnClothingUnequipped(Entity<WebbingClothingComponent> clothing, ref GotUnequippedEvent args)
     {
-        if (_player.LocalEntity == args.Equipee)
+        // Stories-GhostSpectate-Start
+        if (_ghostSpectate.GetViewedEntity(_player.LocalEntity) == args.Equipee)
+        // Stories-GhostSpectate-End
             PlayerWebbingUpdated?.Invoke();
     }
 
@@ -112,7 +118,9 @@ public sealed class WebbingSystem : SharedWebbingSystem
     {
         base.OnClothingInserted(clothing, ref args);
 
-        if (_player.LocalEntity == args.Container.Owner)
+        // Stories-GhostSpectate-Start
+        if (_ghostSpectate.GetViewedEntity(_player.LocalEntity) == args.Container.Owner)
+        // Stories-GhostSpectate-End
             PlayerWebbingUpdated?.Invoke();
     }
 
@@ -120,7 +128,9 @@ public sealed class WebbingSystem : SharedWebbingSystem
     {
         base.OnClothingRemoved(clothing, ref args);
 
-        if (_player.LocalEntity == args.Container.Owner)
+        // Stories-GhostSpectate-Start
+        if (_ghostSpectate.GetViewedEntity(_player.LocalEntity) == args.Container.Owner)
+        // Stories-GhostSpectate-End
             PlayerWebbingUpdated?.Invoke();
     }
 

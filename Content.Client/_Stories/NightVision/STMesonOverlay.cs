@@ -32,7 +32,6 @@ public sealed class STMesonOverlay : Overlay
     [Dependency] private readonly IEntityManager _entity = default!;
     [Dependency] private readonly IEyeManager _eye = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly IResourceCache _resourceCache = default!;
     [Dependency] private readonly ITileDefinitionManager _tileDefinitions = default!;
 
@@ -90,7 +89,7 @@ public sealed class STMesonOverlay : Overlay
         _origin = origin;
 
         Vector2i? originTile = null;
-        if (_mapManager.TryFindGridAt(origin, out var grid, out var gridComp))
+        if (_map.TryFindGridAt(origin, out var grid, out var gridComp))
             originTile = _map.TileIndicesFor(grid, gridComp, origin);
 
         var time = _timing.RealTime;
@@ -105,7 +104,7 @@ public sealed class STMesonOverlay : Overlay
     private void DrawFloors(DrawingHandleWorld handle, MapId mapId, Box2 bounds)
     {
         _grids.Clear();
-        _mapManager.FindGridsIntersecting(mapId, bounds, ref _grids);
+        _map.FindGridsIntersecting(mapId, bounds, ref _grids);
 
         foreach (var grid in _grids)
         {

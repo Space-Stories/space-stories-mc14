@@ -71,3 +71,37 @@
   components:
   - type: Sprite
     sprite: _Stories/Objects/Clothing/Cloak/Hunter/damaged.rsi
+
+- type: entity
+  parent: Clothing
+  id: STHunterSkullAccessory
+  name: skull accessory
+  description: A unique necklace by hunters with mini skulls.
+  components:
+  - type: Item
+    size: Huge
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - neck
+  - type: Sprite
+    sprite: _Stories/Objects/Clothing/Cloak/Hunter/skull.rsi
+    layers:
+    - state: icon
+
+- type: entity
+  parent: Clothing
+  id: STHunterSkullAccessoriesAlt
+  name: skull accessory
+  description: A unique necklace by hunters.
+  components:
+  - type: Item
+    size: Huge
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - neck
+  - type: Sprite
+    sprite: _Stories/Objects/Clothing/Cloak/Hunter/skull_alt.rsi
+    layers:
+    - state: icon

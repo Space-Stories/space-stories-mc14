@@ -5,10 +5,10 @@ using Robust.Shared.Console;
 
 namespace Content.Server._RMC14.ERT;
 
-[AdminCommand(AdminFlags.Spawn)]
-public sealed class RMCERTAdminForceCallCommand : LocalizedCommands
+[AdminCommand(AdminFlags.Fun)]
+public sealed partial class RMCERTAdminForceCallCommand : LocalizedCommands
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
+    [Dependency] private IEntityManager _entities = default!;
 
     public override string Command => "rmcertcall";
 
@@ -31,7 +31,7 @@ public sealed class RMCERTAdminForceCallCommand : LocalizedCommands
         {
             EnabledOnly = true,
             AdminSelectableOnly = true,
-        }).Any(c => c.Id == args[0]);
+        }).Any(c => c.Id.Id == args[0]);
         if (!canAdminForceCall)
         {
             shell.WriteError(Loc.GetString("rmc-ert-error-call-not-force-callable", ("call", args[0])));
@@ -66,7 +66,7 @@ public sealed class RMCERTAdminForceCallCommand : LocalizedCommands
                     EnabledOnly = true,
                     AdminSelectableOnly = true,
                 })
-                .Select(c => c.Id);
+                .Select(c => c.Id.Id);
             return CompletionResult.FromHintOptions(options, Loc.GetString("rmc-ert-admin-command-force-call-hint"));
         }
 

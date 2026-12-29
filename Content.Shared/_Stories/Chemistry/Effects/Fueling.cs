@@ -11,6 +11,8 @@ namespace Content.Shared._RMC14.Chemistry.Effects;
 [DataDefinition]
 public sealed partial class Fueling : RMCChemicalEffect, IExplosionModifierEffect
 {
+    public override string Abbreviation => "FUL";
+
     protected override string ReagentEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
     {
         return $"Makes the body more flammable, increasing fire stacks by [color=orange]{PotencyPerSecond}[/color].\n" +

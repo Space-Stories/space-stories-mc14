@@ -1,0 +1,355 @@
+- type: entity
+  abstract: true
+  id: RMCBlackMarketCatalogSeizedItems
+  components:
+  - type: RequisitionsComputer
+    categories: []
+    blackMarketCategories:
+    - name: rmc-requisitions-black-market-category-seized-items
+      entries:
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 5
+        blackMarketHeat: 0
+        crate: RMCBlackMarketScanner
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 55
+        blackMarketHeat: 10
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCMotionDetectorCompact
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 70
+        blackMarketHeat: 10
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCCrateBlackmarketConfiscatedEquipment
+        icon:
+          entity: RMCCrateBlackmarketConfiscatedEquipment
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 45
+        blackMarketHeat: 15
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCCrateBlackmarketConfiscatedWeaponry
+        icon:
+          entity: RMCCrateBlackmarketConfiscatedWeaponry
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 20
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketType77
+        icon:
+          entity: RMCWeaponRifleType77
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 35
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketM16
+        icon:
+          entity: RMCWeaponRifleCR16
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 40
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketAR10
+        icon:
+          entity: WeaponRifleAR10
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 30
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketMAR30
+        icon:
+          entity: RMCWeaponRifleMAR30
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 120
+        blackMarketHeat: 8
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketMAR50
+        icon:
+          entity: RMCWeaponMar50LMG
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 5
+        blackMarketHeat: 5
+        blackMarketMinStock: 1 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketHuntingRifle
+        icon:
+          entity: RMCWeaponBoltActionRifle
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 50
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketCustomShotgun
+        icon:
+          entity: WeaponShotgunCustomBuiltDamaged
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 40
+        blackMarketHeat: 6
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: STCrateBlackMarketM357Sawn
+        icon:
+          entity: WeaponShotgunM357Sawn
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 25
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketFP9000
+        icon:
+          entity: RMCWeaponSMGFP9000
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 20
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketPDW90
+        icon:
+          entity: RMCWeaponSMGPDW90
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 20
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketMP27
+        icon:
+          entity: RMCWeaponSMGMP27
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 25
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketMP5
+        icon:
+          entity: RMCWeaponSMGPCAC5A4
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 10
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketUZI
+        icon:
+          entity: RMCWeaponSMGUZI
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 5
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketMAC15
+        icon:
+          entity: WeaponSMGMAC15
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 15
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketType19
+        icon:
+          entity: RMCWeaponSMGType19
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 50
+        blackMarketHeat: 10
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCBeltHolsterNailgunFill
+        name: rmc-black-market-nailgun-kit
+        description: rmc-black-market-nailgun-kit-description
+        icon:
+          entity: WeaponNailgun
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 200
+        blackMarketHeat: 20
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCWeaponFL3Flamer
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 160
+        blackMarketHeat: 10
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCWeaponLauncherDisposableFolded
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 120
+        blackMarketHeat: 15
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCPVECaseType88
+        icon:
+          entity: RMCType88SniperRifle
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 10
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketB92FS
+        icon:
+          entity: RMCWeaponPistolB92FS
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 45
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketPeregrineHandcannon
+        icon:
+          entity: RMCWeaponPistolHandcannon
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 65
+        blackMarketHeat: 10
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: STCrateBlackMarketL54Custom
+        icon:
+          entity: RMCWeaponPistolL54Custom
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 15
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketType73
+        icon:
+          entity: RMCWeaponPistolT73
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 15
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketKT42
+        icon:
+          entity: RMCWeaponPistolKT42
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 5
+        blackMarketHeat: 2
+        blackMarketMinStock: 1 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketHoldout
+        icon:
+          entity: RMCWeaponPistolHoldout
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 15
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketType64
+        icon:
+          entity: RMCWeaponSMGType64
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 20
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketSpearhead
+        icon:
+          entity: RMCWeaponRevolverSpearhead
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 15
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketM37
+        icon:
+          entity: RMCWeaponRevolverM37
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 15
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketZHNK72
+        icon:
+          entity: RMCWeaponRevolverZHNK72
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 75
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketR4T
+        icon:
+          entity: RMCWeaponRifleR4T
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 55
+        blackMarketHeat: 10
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCGunCaseRevolverWarwickMkVIISnub

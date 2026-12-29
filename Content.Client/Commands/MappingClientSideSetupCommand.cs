@@ -1,17 +1,15 @@
-using Content.Client.Mapping;
 using Content.Client.Markers;
 using JetBrains.Annotations;
 using Robust.Client.Graphics;
-using Robust.Client.State;
 using Robust.Shared.Console;
 
 namespace Content.Client.Commands;
 
 [UsedImplicitly]
-internal sealed class MappingClientSideSetupCommand : LocalizedCommands
+internal sealed partial class MappingClientSideSetupCommand : LocalizedCommands
 {
-    [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
-    [Dependency] private readonly ILightManager _lightManager = default!;
+    [Dependency] private IEntitySystemManager _entitySystemManager = default!;
+    [Dependency] private ILightManager _lightManager = default!;
 
     public override string Command => "mappingclientsidesetup";
 
@@ -24,7 +22,9 @@ internal sealed class MappingClientSideSetupCommand : LocalizedCommands
             _entitySystemManager.GetEntitySystem<MarkerSystem>().MarkersVisible = true;
             _lightManager.Enabled = false;
             shell.ExecuteCommand("showsubfloor");
-            IoCManager.Resolve<IStateManager>().RequestStateChange<MappingState>();
+            // Stories-DisableMappingState-Start
+            // IoCManager.Resolve<IStateManager>().RequestStateChange<MappingState>();
+            // Stories-DisableMappingState-End
         }
     }
 }

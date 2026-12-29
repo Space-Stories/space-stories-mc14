@@ -881,7 +881,10 @@ namespace Content.Shared.Preferences
 
             foreach (var (roleName, loadouts) in _loadouts)
             {
-                if (!prototypeManager.HasIndex<RoleLoadoutPrototype>(roleName))
+                // Stories-AntiBot-Start
+                if (!prototypeManager.HasIndex<RoleLoadoutPrototype>(roleName) ||
+                    loadouts.Role.Id != roleName)
+                // Stories-AntiBot-End
                 {
                     toRemove.Add(roleName);
                     continue;
@@ -909,16 +912,21 @@ namespace Content.Shared.Preferences
                 SentryName = ValidateNamedItem(NamedItems.SentryName),
             };
 
-            string ValidateXenoName(string xenoName, bool numberEndingAllowed)
+            string ValidateXenoName(string xenoName, bool numberEndingAllowed, bool onlyEndWithNumber = false)
             {
                 xenoName = xenoName.ToUpperInvariant();
                 for (var i = 0; i < xenoName.Length; i++)
                 {
                     var c = xenoName[i];
-                    if (i > 0 && numberEndingAllowed && c >= '0' && c <= '9')
+
+                    var end = i == xenoName.Length - 1;
+
+                    // Number
+                    if (end && numberEndingAllowed && c >= '0' && c <= '9' && xenoName.Length > 1)
                         continue;
 
-                    if (c < 'A' || c > 'Z')
+                    // Not a letter or end isn't a number
+                    if ((c < 'A' || c > 'Z') || (end && onlyEndWithNumber && xenoName.Length > 1))
                         return string.Empty;
                 }
 
@@ -945,7 +953,7 @@ namespace Content.Shared.Preferences
                 if (XenoPostfix.Length > postfixMax)
                     XenoPostfix = XenoPostfix[..postfixMax];
 
-                XenoPostfix = ValidateXenoName(XenoPostfix, true);
+                XenoPostfix = ValidateXenoName(XenoPostfix, true, !xenoName.AllowPostfixLetterEnding(session));
             }
         }
 

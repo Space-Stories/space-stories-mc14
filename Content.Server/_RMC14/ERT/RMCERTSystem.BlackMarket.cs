@@ -7,7 +7,7 @@ namespace Content.Server._RMC14.ERT;
 
 public sealed partial class RMCERTSystem
 {
-    private static readonly ProtoId<RMCERTCallPrototype> BlackMarketInvestigationCall = "RMCERTCallCMBBlackMarket";
+    private static readonly EntProtoId<RMCERTCallComponent> BlackMarketInvestigationCall = "RMCERTCallCMBBlackMarket";
 
     private void InitializeBlackMarketInvestigation()
     {
@@ -18,7 +18,8 @@ public sealed partial class RMCERTSystem
         Entity<RequisitionsAccountComponent> account,
         ref RMCBlackMarketInvestigationEvent args)
     {
-        if (!_prototypes.TryIndex(BlackMarketInvestigationCall, out var call) ||
+        if (!_prototypes.TryIndex(BlackMarketInvestigationCall, out var prototype) ||
+            !prototype.TryComp<RMCERTCallComponent>(out var call, _componentFactory) ||
             !call.Enabled ||
             !call.AllowedSources.Contains(RMCERTRequestSource.Ares))
         {
@@ -34,7 +35,6 @@ public sealed partial class RMCERTSystem
             Reason = Loc.GetString("rmc-ert-announcement-cmb-black-market-request"),
             AllowedCalls = [BlackMarketInvestigationCall],
             AllowRandomSelection = false,
-            AnnounceRequest = false,
         });
         if (!result.Success)
         {

@@ -190,6 +190,3 @@ ent-RMCAreaBosenmoriBashoRuinsPerimeter = Периметр руин
 ent-RMCAreaBosenmoriBashoMining = Горнодобывающий сектор
     .desc = { ent-RMCAreaBosenmoriBashoUnknownCaves.desc }
     .suffix = { ent-RMCAreaBosenmoriBashoUnknownCaves.suffix }
-ent-RMCAreaBosenmoriBashoCorporateLower = Корпоративный нижний уровень
-    .desc = { ent-RMCAreaBosenmoriBashoUnknownCaves.desc }
-    .suffix = { ent-RMCAreaBosenmoriBashoUnknownCaves.suffix }

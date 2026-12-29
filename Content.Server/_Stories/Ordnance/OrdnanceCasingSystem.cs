@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Content.Server._RMC14.Trigger;
 using Content.Server._Stories.Ordnance.Explosion;
 using Content.Server.Explosion.Components;
 using Content.Server.Explosion.EntitySystems;
@@ -77,7 +78,10 @@ public sealed class OrdnanceCasingSystem : EntitySystem
 
     private void OnCustomWarheadHit(Entity<OrdnanceCustomWarheadProjectileComponent> ent, ref ProjectileHitEvent args)
     {
-        if (TryComp<OrdnanceCasingComponent>(ent.Comp.WarheadUid, out var warheadCasing))
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        if (TryComp<OrdnanceCasingComponent>(ent.Comp.WarheadUid, out var warheadCasing) && !warheadCasing.Detonated)
         {
             if (_container.TryGetContainingContainer((ent.Comp.WarheadUid, null), out var container))
             {
@@ -93,7 +97,10 @@ public sealed class OrdnanceCasingSystem : EntitySystem
 
     private void OnCustomWarheadTrigger(Entity<OrdnanceCustomWarheadProjectileComponent> ent, ref TriggerEvent args)
     {
-        if (TryComp<OrdnanceCasingComponent>(ent.Comp.WarheadUid, out var warheadCasing))
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        if (TryComp<OrdnanceCasingComponent>(ent.Comp.WarheadUid, out var warheadCasing) && !warheadCasing.Detonated)
         {
             if (_container.TryGetContainingContainer((ent.Comp.WarheadUid, null), out var container))
             {
@@ -237,6 +244,7 @@ public sealed class OrdnanceCasingSystem : EntitySystem
                     RemComp<ExplosiveComponent>(proj);
                     RemComp<CMExplosionEffectComponent>(proj);
                     RemComp<TriggerOnCollideComponent>(proj);
+                    RemComp<TriggerOnFixedDistanceStopComponent>(proj);
                 }
                 else
                 {
@@ -252,6 +260,8 @@ public sealed class OrdnanceCasingSystem : EntitySystem
 
                         var projComp = EnsureComp<ProjectileComponent>(proj);
                         projComp.MaxFixedRange = gunCasing.WarheadMaxRange;
+
+                        EnsureComp<TriggerOnFixedDistanceStopComponent>(proj);
 
                         if (TryComp<FixturesComponent>(proj, out var fixtures))
                         {
@@ -283,6 +293,7 @@ public sealed class OrdnanceCasingSystem : EntitySystem
                         var projComp = EnsureComp<ProjectileComponent>(proj);
                         projComp.MaxFixedRange = casing.WarheadMaxRange;
 
+                        EnsureComp<TriggerOnFixedDistanceStopComponent>(proj);
                         EnsureComp<ExplodeOnTriggerComponent>(proj);
 
                         if (TryComp<FixturesComponent>(proj, out var fixtures))
@@ -302,6 +313,7 @@ public sealed class OrdnanceCasingSystem : EntitySystem
                     {
                         RemComp<OrdnanceNoFuelDetonateComponent>(proj);
                         RemComp<TriggerOnCollideComponent>(proj);
+                        RemComp<TriggerOnFixedDistanceStopComponent>(proj);
                     }
                 }
             }

@@ -40,22 +40,22 @@ using Robust.Shared.Utility;
 namespace Content.Server.Ghost.Roles;
 
 [UsedImplicitly]
-public sealed class GhostRoleSystem : EntitySystem
+public sealed partial class GhostRoleSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IChatManager _chat = default!; // Stories-GhostRoleWhitelist
-    [Dependency] private readonly EuiManager _euiManager = default!;
-    [Dependency] private readonly JobWhitelistManager _jobWhitelist = default!; // Stories-GhostRoleWhitelist
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly FollowerSystem _followerSystem = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly SharedMindSystem _mindSystem = default!;
-    [Dependency] private readonly SharedRoleSystem _roleSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IChatManager _chat = default!; // Stories-GhostRoleWhitelist
+    [Dependency] private EuiManager _euiManager = default!;
+    [Dependency] private JobWhitelistManager _jobWhitelist = default!; // Stories-GhostRoleWhitelist
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private FollowerSystem _followerSystem = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private SharedMindSystem _mindSystem = default!;
+    [Dependency] private SharedRoleSystem _roleSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private PopupSystem _popupSystem = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     private uint _nextRoleIdentifier;
     private bool _needsUpdateGhostRoleCount = true;
@@ -255,9 +255,9 @@ public sealed class GhostRoleSystem : EntitySystem
                 raffle.CurrentMembers.AsEnumerable(),
                 session =>
                 {
-                    var success = TryTakeover(session, raffle.Identifier);
+                    var success = TryTakeover(session, raffle.Identifier, out var moreAvailable); // RMC14
                     foundWinner |= success;
-                    return success;
+                    return success && !moreAvailable; // RMC14
                 }
             );
 
@@ -272,8 +272,12 @@ public sealed class GhostRoleSystem : EntitySystem
         }
     }
 
-    private bool TryTakeover(ICommonSession player, uint identifier)
+    private bool TryTakeover(ICommonSession player, uint identifier, out bool moreAvailable) // RMC14
     {
+        // <RMC14>
+        moreAvailable = false;
+        // </RMC14>
+
         // TODO: the following two checks are kind of redundant since they should already be removed
         //           from the raffle
         // can't win if you are disconnected (although you shouldn't be a candidate anyway)
@@ -284,7 +288,7 @@ public sealed class GhostRoleSystem : EntitySystem
         if (player.AttachedEntity == null || !HasComp<GhostComponent>(player.AttachedEntity))
             return false;
 
-        if (Takeover(player, identifier))
+        if (Takeover(player, identifier, out moreAvailable))
         {
             // takeover successful, we have a winner! remove the winner from other raffles they might be in
             LeaveAllRaffles(player);
@@ -420,6 +424,13 @@ public sealed class GhostRoleSystem : EntitySystem
         if (!_ghostRoles.TryGetValue(identifier, out var roleEnt))
             return;
 
+        // RMC14
+        var attemptEv = new RMCTakeGhostRoleAttemptEvent(player);
+        RaiseLocalEvent(roleEnt, ref attemptEv);
+        if (attemptEv.Cancelled)
+            return;
+        // RMC14
+
         // get raffle or create a new one if it doesn't exist
         var raffle = _ghostRoleRaffles.TryGetValue(identifier, out var raffleEnt)
             ? raffleEnt.Comp
@@ -507,7 +518,7 @@ public sealed class GhostRoleSystem : EntitySystem
         }
         else
         {
-            Takeover(player, identifier);
+            Takeover(player, identifier, out _); // RMC14
         }
     }
 
@@ -515,8 +526,12 @@ public sealed class GhostRoleSystem : EntitySystem
     /// Attempts having the player take over the ghost role with the corresponding ID. Does not start a raffle.
     /// </summary>
     /// <returns>True if takeover was successful, otherwise false.</returns>
-    public bool Takeover(ICommonSession player, uint identifier)
+    public bool Takeover(ICommonSession player, uint identifier, out bool moreAvailable) // RMC14
     {
+        // <RMC14>
+        moreAvailable = false;
+        // </RMC14>
+
         if (!_ghostRoles.TryGetValue(identifier, out var role))
             return false;
 
@@ -528,8 +543,18 @@ public sealed class GhostRoleSystem : EntitySystem
         }
         // Stories-GhostRoleWhitelist-End
 
+        // RMC14
+        var attemptEv = new RMCTakeGhostRoleAttemptEvent(player);
+        RaiseLocalEvent(role, ref attemptEv);
+        if (attemptEv.Cancelled)
+            return false;
+        // RMC14
+
         var ev = new TakeGhostRoleEvent(player);
         RaiseLocalEvent(role, ref ev);
+        // <RMC14>
+        moreAvailable = ev.MoreAvailable;
+        // </RMC14>
 
         if (!ev.TookRole)
             return false;
@@ -753,7 +778,7 @@ public sealed class GhostRoleSystem : EntitySystem
         if (string.IsNullOrEmpty(component.Prototype))
             throw new NullReferenceException("Prototype string cannot be null or empty!");
 
-        var mob = Spawn(component.Prototype, Transform(uid).Coordinates);
+        var mob = SpawnAttachedTo(component.Prototype, Transform(uid).Coordinates);
         _transform.AttachToGridOrMap(mob);
 
         var spawnedEvent = new GhostRoleSpawnerUsedEvent(uid, mob);
@@ -923,9 +948,9 @@ public sealed class GhostRoleSystem : EntitySystem
 }
 
 [AnyCommand]
-public sealed class GhostRoles : IConsoleCommand
+public sealed partial class GhostRoles : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _e = default!;
+    [Dependency] private IEntityManager _e = default!;
 
     public string Command => "ghostroles";
     public string Description => "Opens the ghost role request window.";

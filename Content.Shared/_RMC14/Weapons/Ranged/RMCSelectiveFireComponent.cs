@@ -1,11 +1,12 @@
 using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._RMC14.Weapons.Ranged;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-[Access(typeof(RMCSelectiveFireSystem))]
+[Access(typeof(RMCSelectiveFireSystem), typeof(BatteryWeaponFireModesSystem))] // Stories-PlasmaFireModes
 public sealed partial class RMCSelectiveFireComponent : Component
 {
     /// <summary>
@@ -100,7 +101,7 @@ public sealed partial class RMCSelectiveFireComponent : Component
 }
 
 [DataRecord, Serializable, NetSerializable]
-public record struct SelectiveFireModifierSet(
+public partial record struct SelectiveFireModifierSet(
     /// <summary>
     /// Additional fire delay applied to the weapon when this mode is active.
     /// A weapon's fire delay is the delay in seconds between each shot. It's inversely proportionate to the weapon's rate of fire.

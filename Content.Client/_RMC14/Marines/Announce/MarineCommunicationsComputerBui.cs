@@ -99,7 +99,6 @@ public sealed class MarineCommunicationsComputerBui(EntityUid owner, Enum uiKey)
             SendPredictedMessage(new MarineCommunicationsComputerMsg(text));
         };
         // Stories-TTS-End
-
         OnStateUpdate();
         OnTextChanged(0);
     }
@@ -138,7 +137,7 @@ public sealed class MarineCommunicationsComputerBui(EntityUid owner, Enum uiKey)
             computer.CanCreateEcho;
         _window.EchoSeparator.Visible = _window.EchoButton.Visible;
         _window.DistressButton.Visible = computer.CanTransmitDistress;
-        _window.DistressButton.Disabled = State is not MarineCommunicationsComputerBuiState { DistressBeaconEnabled: true };
+        _window.DistressButton.Disabled = !computer.DistressBeaconEnabled;
         _window.DistressSeparator.Visible = _window.DistressButton.Visible;
 
         if (EntMan.TryGetComponent(Owner, out MarineControlComputerComponent? evaccomputer))

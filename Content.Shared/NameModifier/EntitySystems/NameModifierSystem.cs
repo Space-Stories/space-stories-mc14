@@ -5,9 +5,9 @@ using Content.Shared.NameModifier.Components;
 namespace Content.Shared.NameModifier.EntitySystems;
 
 /// <inheritdoc cref="NameModifierComponent"/>
-public sealed class NameModifierSystem : EntitySystem
+public sealed partial class NameModifierSystem : EntitySystem
 {
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
 
     public override void Initialize()
     {
@@ -75,6 +75,10 @@ public sealed class NameModifierSystem : EntitySystem
             _metaData.SetEntityName(entity, entity.Comp.BaseName, meta, raiseEvents: false);
             // The component isn't doing anything anymore, so remove it
             RemComp<NameModifierComponent>(entity);
+            // Stories-GhostWarpNameFix-Start
+            var resetEv = new NameModifiersRefreshedEvent();
+            RaiseLocalEvent(entity, ref resetEv);
+            // Stories-GhostWarpNameFix-End
             return;
         }
         // We have at least one modifier, so we need to apply it to the entity.
@@ -88,8 +92,17 @@ public sealed class NameModifierSystem : EntitySystem
 
         // Set the entity's name with modifiers applied
         _metaData.SetEntityName(entity, modifiedName, meta, raiseEvents: false);
+        // Stories-GhostWarpNameFix-Start
+        var refreshedEv = new NameModifiersRefreshedEvent();
+        RaiseLocalEvent(entity, ref refreshedEv);
+        // Stories-GhostWarpNameFix-End
     }
 }
+
+// Stories-GhostWarpNameFix-Start
+[ByRefEvent]
+public readonly record struct NameModifiersRefreshedEvent;
+// Stories-GhostWarpNameFix-End
 
 /// <summary>
 /// Raised on an entity when <see cref="NameModifierSystem.RefreshNameModifiers"/> is called.

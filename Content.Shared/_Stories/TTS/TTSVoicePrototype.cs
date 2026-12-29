@@ -8,10 +8,10 @@ namespace Content.Shared._Stories.TTS;
 /// </summary>
 [Prototype("ttsVoice")]
 // ReSharper disable once InconsistentNaming
-public sealed class TTSVoicePrototype : IPrototype
+public sealed partial class TTSVoicePrototype : IPrototype
 {
     [IdDataField]
-    public string ID { get; } = default!;
+    public string ID { get; private set; } = default!;
 
     /// <summary>
     /// List of categories forbidden to use this voice (e.g., "Human", "Hunter", "Xeno").

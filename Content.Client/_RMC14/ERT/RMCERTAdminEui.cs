@@ -48,7 +48,7 @@ public sealed class RMCERTAdminEui : BaseEui
         if (_window == null)
             return;
 
-        _window.Requests.DisposeAllChildren();
+        _window.Requests.RemoveAllChildren();
 
         if (s.Requests.Count == 0)
         {
@@ -266,7 +266,7 @@ public sealed class RMCERTAdminEui : BaseEui
         if (_window == null || !s.CanForceCalls)
             return;
 
-        _window.ForceCalls.DisposeAllChildren();
+        _window.ForceCalls.RemoveAllChildren();
 
         if (s.ForceCalls.Count == 0)
         {
@@ -311,9 +311,9 @@ public sealed class RMCERTAdminEui : BaseEui
                 });
 
                 var meta = string.IsNullOrWhiteSpace(call.Organization)
-                    ? Loc.GetString("rmc-ert-admin-force-row-id", ("id", call.Id))
+                    ? Loc.GetString("rmc-ert-admin-force-row-id", ("id", call.Id.Id))
                     : Loc.GetString("rmc-ert-admin-force-row-compact-meta",
-                        ("id", call.Id),
+                        ("id", call.Id.Id),
                         ("organization", call.Organization));
                 details.AddChild(new Label
                 {

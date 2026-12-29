@@ -16,3 +16,6 @@ ent-RMCMapInsertShivaCLFRaid = КОФ
 ent-RMCMapInsertShivaSurvSpawnTogether = Совместный спавн выживших
     .desc = { ent-RMCMapInsertShivaBaseScenario.desc }
     .suffix = Вставка Шива
+ent-RMCMapInsertShivaLZ2Scenarios = Сценарии ЗП2
+    .desc = { ent-RMCMapInsertShivaBase.desc }
+    .suffix = Вставка Шива

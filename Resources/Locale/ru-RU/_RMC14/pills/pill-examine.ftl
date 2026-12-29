@@ -1,4 +1,4 @@
-cm-pill-contains = Таблетка содержит:
+cm-pill-contains = Таблетка содержит: { $reagents }
 cm-pill-contains-none = Таблетка содержит: Никаких реагентов.
 
 cm-pill-contents-unknown = Вы не знаете, что в ней находится.

@@ -1,4 +1,6 @@
+using System.Numerics;
 using Content.Shared._RMC14.Stun;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.StatusEffectNew;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -15,6 +17,7 @@ public sealed class DazedOverlay : Overlay
 
     private readonly IEntityManager _entManager;
     private readonly IPlayerManager _playerManager;
+    private readonly SharedGhostSpectateSystem _ghostSpectate; // Stories-GhostSpectate
     private readonly SharedStatusEffectsSystem _statusEffect;
 
     private readonly ShaderInstance _vignetteShader;
@@ -26,6 +29,7 @@ public sealed class DazedOverlay : Overlay
     {
         _entManager = entManager;
         _playerManager = playerManager;
+        _ghostSpectate = entManager.System<SharedGhostSpectateSystem>(); // Stories-GhostSpectate
         _statusEffect = entManager.System<SharedStatusEffectsSystem>();
 
         _vignetteShader = prototypeManager.Index(CircleMaskShader).InstanceUnique();
@@ -33,7 +37,9 @@ public sealed class DazedOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        var localEntity = _playerManager.LocalEntity;
+        // Stories-GhostSpectate-Start
+        var localEntity = _ghostSpectate.GetViewedEntity(_playerManager.LocalEntity);
+        // Stories-GhostSpectate-End
 
         if (localEntity == null)
             return;

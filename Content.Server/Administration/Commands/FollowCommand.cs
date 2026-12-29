@@ -5,10 +5,10 @@ using Robust.Shared.Enums;
 
 namespace Content.Server.Administration.Commands;
 
-[AdminCommand(AdminFlags.Admin)]
-public sealed class FollowCommand : LocalizedEntityCommands
+[AdminCommand(AdminFlags.AdminGhost)] // RMC14
+public sealed partial class FollowCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly FollowerSystem _followerSystem = default!;
+    [Dependency] private FollowerSystem _followerSystem = default!;
 
     public override string Command => "follow";
 

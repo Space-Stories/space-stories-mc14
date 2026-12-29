@@ -1,0 +1,9 @@
+ent-RMCRandomHumanoidContractorHeavy = роль призрак подрядчик тяжёлый
+    .desc = { ent-RMCRandomHumanoidContractorStandard.desc }
+    .suffix = Спавнер, Игрок, Дружественный
+ent-RMCRandomHumanoidContractorHeavyMAR50 = { ent-RMCRandomHumanoidContractorHeavy }
+    .desc = { ent-RMCRandomHumanoidContractorHeavy.desc }
+    .suffix = Спавнер, Игрок, Дружественный, MAR50
+ent-RMCRandomHumanoidContractorHeavyHAR = { ent-RMCRandomHumanoidContractorHeavy }
+    .desc = { ent-RMCRandomHumanoidContractorHeavy.desc }
+    .suffix = Спавнер, Игрок, Дружественный, HAR

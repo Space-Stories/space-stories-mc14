@@ -5,6 +5,8 @@ using Content.Shared._RMC14.Weapons.Ranged.Prediction;
 using Content.Shared._RMC14.Weapons.Ranged;
 using Content.Shared._RMC14.Xenonids.Damage;
 using Content.Shared._RMC14.Xenonids.Projectile;
+using Content.Shared._Stories.ZLevels.Core;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Camera;
 using Content.Shared.Damage;
@@ -19,6 +21,7 @@ using Content.Shared.Throwing;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Physics;
@@ -27,6 +30,7 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Serialization;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
 namespace Content.Shared.Projectiles;
@@ -35,21 +39,23 @@ public abstract partial class SharedProjectileSystem : EntitySystem
 {
     public const string ProjectileFixture = "projectile";
 
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDestructibleSystem _destructible = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDestructibleSystem _destructible = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
     // RMC14
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private IGameTiming _timing = default!;
     // RMC14
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly SharedGunSystem _guns = default!;
-    [Dependency] private readonly SharedCameraRecoilSystem _sharedCameraRecoil = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private SharedColorFlashEffectSystem _color = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private SharedGunSystem _guns = default!;
+    [Dependency] private SharedCameraRecoilSystem _sharedCameraRecoil = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!; // Stories-ZLevels
 
     public override void Initialize()
     {
@@ -64,10 +70,53 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         SubscribeLocalEvent<EmbeddableProjectileComponent, ComponentShutdown>(OnEmbeddableCompShutdown);
 
         SubscribeLocalEvent<EmbeddedContainerComponent, EntityTerminatingEvent>(OnEmbeddableTermination);
+        // Stories-Projectiles-Start
+        SubscribeLocalEvent<ProjectileComponent, ComponentGetState>(OnProjectileGetState);
+        SubscribeLocalEvent<ProjectileComponent, ComponentHandleState>(OnProjectileHandleState);
+        // Stories-Projectiles-End
     }
+
+    // Stories-Projectiles-Start
+    private void OnProjectileGetState(Entity<ProjectileComponent> ent, ref ComponentGetState args)
+    {
+        var comp = ent.Comp;
+        args.State = new ProjectileComponentState
+        {
+            Angle = comp.Angle,
+            Shooter = TryGetNetEntity(comp.Shooter, out var shooter) ? shooter : null,
+            Weapon = TryGetNetEntity(comp.Weapon, out var weapon) ? weapon : null,
+            IgnoreShooter = comp.IgnoreShooter,
+            ProjectileSpent = comp.ProjectileSpent,
+            MaxFixedRange = comp.MaxFixedRange,
+            QueueDeletion = comp.QueueDeletion,
+        };
+    }
+
+    private void OnProjectileHandleState(Entity<ProjectileComponent> ent, ref ComponentHandleState args)
+    {
+        if (args.Current is not ProjectileComponentState state)
+            return;
+
+        var comp = ent.Comp;
+        comp.Angle = state.Angle;
+        comp.Shooter = EnsureEntity<ProjectileComponent>(state.Shooter, ent.Owner);
+        comp.Weapon = EnsureEntity<ProjectileComponent>(state.Weapon, ent.Owner);
+        comp.IgnoreShooter = state.IgnoreShooter;
+        comp.ProjectileSpent = state.ProjectileSpent;
+        comp.MaxFixedRange = state.MaxFixedRange;
+        comp.QueueDeletion = state.QueueDeletion;
+    }
+    // Stories-Projectiles-End
 
     private void OnStartCollide(EntityUid uid, ProjectileComponent component, ref StartCollideEvent args)
     {
+        //RMC14
+        // Do not process replayed predicted collisions while physics is rebuilding contacts
+        // TODO RMC14: Remove this when RobustToolbox can safely handle projectile deletion during contact replay
+        if (_net.IsClient && _timing.ApplyingState && args.OurBody.Predict)
+            return;
+        //RMC14
+
         // This is so entities that shouldn't get a collision are ignored.
         if (args.OurFixtureId != ProjectileFixture || !args.OtherFixture.Hard
             || component.ProjectileSpent || component is { Weapon: null, OnlyCollideWhenShot: true })
@@ -129,7 +178,24 @@ public abstract partial class SharedProjectileSystem : EntitySystem
             RaiseLocalEvent(target, ref popupEv);
         //
 
-        var filter = Filter.Pvs(coordinates, entityMan: EntityManager);
+        // Stories-ZLevels-Start
+        var isCrossZ = false;
+        var shooterEntity = component.Shooter ?? (TryComp(projectile, out PredictedProjectileServerComponent? sp) ? sp.Shooter?.AttachedEntity : null);
+        if (shooterEntity != null && Exists(shooterEntity.Value))
+        {
+            var sMap = Transform(shooterEntity.Value).MapID;
+            var tMap = _transform.GetMapId(coordinates);
+            if (sMap != tMap && sMap != MapId.Nullspace && tMap != MapId.Nullspace && _zLevels.AreInSameNetwork(sMap, tMap))
+            {
+                isCrossZ = true;
+            }
+        }
+
+        var filter = isCrossZ
+            ? StoriesFilter.ZPvs(target, EntityManager)
+            : Filter.Pvs(coordinates, entityMan: EntityManager);
+        // Stories-ZLevels-End
+
         if (_guns.GunPrediction)
         {
             // TODO RMC14 clean this up once gun prediction is using new lag compensation
@@ -416,7 +482,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         }
 
         // Stories-ProjectileCollision-Start
-        if (component.Weapon is { } weapon)
+        if (component.Weapon is { } weapon && !TerminatingOrDeleted(weapon))
         {
             if (TryComp(weapon, out MountableWeaponComponent? mountable) &&
                 mountable.MountedTo != null &&
@@ -452,6 +518,11 @@ public abstract partial class SharedProjectileSystem : EntitySystem
 
         component.Shooter = shooterId;
         Dirty(id, component);
+        // Stories-ZLevels-Start
+
+        var ev = new ProjectileSetShooterEvent(shooterId.Value);
+        RaiseLocalEvent(id, ref ev);
+        // Stories-ZLevels-End
     }
 
     [Serializable, NetSerializable]
@@ -460,6 +531,11 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         public override DoAfterEvent Clone() => this;
     }
 }
+// Stories-ZLevels-Start
+
+[ByRefEvent]
+public record struct ProjectileSetShooterEvent(EntityUid Shooter);
+// Stories-ZLevels-End
 
 [Serializable, NetSerializable]
 public sealed class ImpactEffectEvent : EntityEventArgs

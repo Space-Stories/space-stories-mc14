@@ -21,16 +21,16 @@ using Content.Shared.Players.JobWhitelist;
 
 namespace Content.Client.Players.PlayTimeTracking;
 
-public sealed class JobRequirementsManager : ISharedPlaytimeManager
+public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
 {
-    [Dependency] private readonly IBaseClient _client = default!;
-    [Dependency] private readonly IClientNetManager _net = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly RMCPlayTimeManager _rmcPlayTime = default!;
-    [Dependency] private readonly SponsorsManager _sponsors = default!; // Stories-Sponsor
+    [Dependency] private IBaseClient _client = default!;
+    [Dependency] private IClientNetManager _net = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IEntityManager _entManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private RMCPlayTimeManager _rmcPlayTime = default!;
+    [Dependency] private SponsorsManager _sponsors = default!; // Stories-Sponsor
 
     // Stories-Start
     private JobWhitelistSystem? _jobWhitelist;
@@ -214,10 +214,9 @@ public sealed class JobRequirementsManager : ISharedPlaytimeManager
 
         foreach (var job in jobsToMap)
         {
-            if (job.PlayTimeTracker is not { } trackerProtoId)
-                continue;
-
-            validTrackers.Add(trackerProtoId);
+            // RMC14
+            validTrackers.Add(job.PlayTimeTracker);
+            // RMC14
         }
 
         foreach (var trackerProtoId in validTrackers)

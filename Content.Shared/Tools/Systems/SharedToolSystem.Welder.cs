@@ -13,7 +13,7 @@ namespace Content.Shared.Tools.Systems;
 
 public abstract partial class SharedToolSystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
 
     public void InitializeWelder()
     {
@@ -152,6 +152,11 @@ public abstract partial class SharedToolSystem
     {
         if (args.Cancelled)
             return;
+
+        // Stories-WelderCancelOnOff-Start
+        if (!ItemToggle.IsActivated(ent.Owner))
+            return;
+        // Stories-WelderCancelOnOff-End
 
         if (!SolutionContainerSystem.TryGetSolution(ent.Owner, ent.Comp.FuelSolutionName, out var solution))
             return;

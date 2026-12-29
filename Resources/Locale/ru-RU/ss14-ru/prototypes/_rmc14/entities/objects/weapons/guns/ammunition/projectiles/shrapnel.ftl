@@ -1,10 +1,10 @@
 ent-CMProjectileShrapnel = шрапнель
     .desc = { ent-RMCBaseBullet.desc }
-ent-RMCBreachingChargeShrapnel = шрапнель взрывного заряда
+ent-RMCBreachingChargeShrapnel = шрапнель пробивного заряда
     .desc = { ent-CMProjectileShrapnel.desc }
-ent-RMCMortarShellFragShrapnel = шрапнель осколочного минометного снаряда
+ent-RMCMortarShellFragShrapnel = шрапнель ОФ миномётного снаряда
     .desc = { ent-CMProjectileShrapnel.desc }
-ent-RMCBreachingChargeRubberPellet = резиновая дробь взрывного заряда
+ent-RMCBreachingChargeRubberPellet = резиновая дробина пробивного заряда
     .desc = { ent-CMProjectileShrapnel.desc }
 ent-RMCProjectileShrapnelRubber = резиновая шрапнель
     .desc = { ent-CMProjectileShrapnel.desc }

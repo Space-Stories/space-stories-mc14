@@ -134,6 +134,27 @@ public sealed partial class FunFactsSystem : EntitySystem
             return;
 
         var tracker = EnsureComp<FunFactsTrackerComponent>(ev.Entity);
+        if (tracker.Player is { } previousPlayer && previousPlayer != ev.Player.UserId)
+        {
+            if (!tracker.Transferred && _gameTicker.RunLevel != GameRunLevel.PreRoundLobby)
+            {
+                _departed.Add(new FunFactsEntry(
+                    previousPlayer,
+                    tracker.Name,
+                    tracker.Gender,
+                    tracker.Xeno,
+                    tracker.ExcludedCaste,
+                    tracker.Dead,
+                    tracker.DeathCause,
+                    tracker.Stats));
+            }
+
+            tracker.Stats = new FunFactsStats();
+            tracker.Transferred = false;
+            tracker.Dead = false;
+            tracker.DeathCause = null;
+        }
+
         tracker.Player = ev.Player.UserId;
         RefreshIdentity((ev.Entity, tracker));
 

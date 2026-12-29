@@ -9,6 +9,22 @@ namespace Content.Shared._RMC14.Requisitions;
 [Serializable, NetSerializable]
 public sealed partial class RequisitionsEntry
 {
+    public RequisitionsOrderDetails? Request;
+
+    [DataField]
+    public bool Unit;
+
+    public bool Consolidated;
+
+    public List<RequisitionsDeliveryLine> RequestLines = new();
+
+    /// <summary>
+    /// Server-assigned returns for paid deliveries. Unset rewards preserve free and random supply rewards.
+    /// </summary>
+    public int? CrateReturn;
+
+    public int? InvoiceReturn;
+
     [DataField]
     public LocId? Name;
 
@@ -29,6 +45,14 @@ public sealed partial class RequisitionsEntry
 
     [DataField]
     public int BlackMarketHeat;
+
+    // Stories-BlackMarketStock-Start
+    [DataField]
+    public int? BlackMarketMinStock;
+
+    [DataField]
+    public int? BlackMarketMaxStock;
+    // Stories-BlackMarketStock-End
 
     [DataField(required: true)]
     public EntProtoId Crate;

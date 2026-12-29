@@ -3,8 +3,9 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._Stories.Sponsors;
 
+[DataDefinition]
 [Serializable, NetSerializable]
-public sealed class SponsorInfo
+public sealed partial class SponsorInfo
 {
     [DataField("tier")]
     public int? Tier { get; set; }

@@ -67,23 +67,23 @@ namespace Content.Server.Explosion.EntitySystems
     [UsedImplicitly]
     public sealed partial class TriggerSystem : EntitySystem
     {
-        [Dependency] private readonly ExplosionSystem _explosions = default!;
-        [Dependency] private readonly FixtureSystem _fixtures = default!;
-        [Dependency] private readonly SharedFlashSystem _flashSystem = default!;
-        [Dependency] private readonly SharedBroadphaseSystem _broadphase = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly SharedContainerSystem _container = default!;
-        [Dependency] private readonly BodySystem _body = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-        [Dependency] private readonly NavMapSystem _navMap = default!;
-        [Dependency] private readonly RadioSystem _radioSystem = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
-        [Dependency] private readonly InventorySystem _inventory = default!;
-        [Dependency] private readonly ElectrocutionSystem _electrocution = default!;
-        [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+        [Dependency] private ExplosionSystem _explosions = default!;
+        [Dependency] private FixtureSystem _fixtures = default!;
+        [Dependency] private SharedFlashSystem _flashSystem = default!;
+        [Dependency] private SharedBroadphaseSystem _broadphase = default!;
+        [Dependency] private IAdminLogManager _adminLogger = default!;
+        [Dependency] private SharedContainerSystem _container = default!;
+        [Dependency] private BodySystem _body = default!;
+        [Dependency] private SharedAudioSystem _audio = default!;
+        [Dependency] private SharedTransformSystem _transformSystem = default!;
+        [Dependency] private NavMapSystem _navMap = default!;
+        [Dependency] private RadioSystem _radioSystem = default!;
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
+        [Dependency] private InventorySystem _inventory = default!;
+        [Dependency] private ElectrocutionSystem _electrocution = default!;
+        [Dependency] private EntityWhitelistSystem _whitelist = default!;
 
         public override void Initialize()
         {
@@ -183,7 +183,7 @@ namespace Content.Server.Explosion.EntitySystems
                 var coords = xform.Coordinates;
                 if (!coords.IsValid(EntityManager))
                     return;
-                Spawn(ent.Comp.Proto, coords);
+                SpawnAttachedTo(ent.Comp.Proto, coords);
 
             }
         }
@@ -406,7 +406,8 @@ namespace Content.Server.Explosion.EntitySystems
 
         private void UpdateTimer(float frameTime)
         {
-            HashSet<EntityUid> toRemove = new();
+            // Stories-TriggerFix-Start
+            List<(EntityUid Uid, EntityUid? User)> toRemove = new();
             var query = EntityQueryEnumerator<ActiveTimerTriggerComponent>();
             while (query.MoveNext(out var uid, out var timer))
             {
@@ -415,8 +416,7 @@ namespace Content.Server.Explosion.EntitySystems
 
                 if (timer.TimeRemaining <= 0)
                 {
-                    Trigger(uid, timer.User);
-                    toRemove.Add(uid);
+                    toRemove.Add((uid, timer.User));
                     continue;
                 }
 
@@ -427,14 +427,20 @@ namespace Content.Server.Explosion.EntitySystems
                 _audio.PlayPvs(timer.BeepSound, uid, timer.BeepSound.Params);
             }
 
-            foreach (var uid in toRemove)
+            foreach (var (uid, user) in toRemove)
             {
+                Trigger(uid, user);
+
+                if (TerminatingOrDeleted(uid))
+                    continue;
+
                 RemComp<ActiveTimerTriggerComponent>(uid);
 
                 // In case this is a re-usable grenade, un-prime it.
                 if (TryComp<AppearanceComponent>(uid, out var appearance))
                     _appearance.SetData(uid, TriggerVisuals.VisualState, TriggerVisualState.Unprimed, appearance);
             }
+            // Stories-TriggerFix-End
         }
 
         private void UpdateRepeat()

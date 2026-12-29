@@ -130,6 +130,11 @@
       barrel:
         Default: d_m4spr_custom_barrel
         AngelOfDeath: m4spr_custom_barrel_aod
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-scout-m4spr
+    whitelist:
+      components:
+      - Xeno
 
 - type: entity
   parent: CMMagazineRifleBase

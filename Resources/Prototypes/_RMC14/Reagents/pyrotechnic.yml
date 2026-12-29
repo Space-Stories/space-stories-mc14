@@ -227,9 +227,9 @@
       metabolismRate: 1.0
       effects:
       - !type:Corrosive
-        potency: 6
+        level: 6
       - !type:Toxic
-        potency: 6
+        level: 6
       # Stories-Ordnance-Start
       - !type:Oxidizing
         potency: 9
@@ -258,7 +258,7 @@
       metabolismRate: 0.2
       effects:
       - !type:Toxic
-        potency: 2
+        level: 2
       - !type:Flowing
         potency: 3
       - !type:Viscous

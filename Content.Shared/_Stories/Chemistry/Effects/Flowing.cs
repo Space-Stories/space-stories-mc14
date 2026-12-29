@@ -9,6 +9,8 @@ namespace Content.Shared._RMC14.Chemistry.Effects;
 [DataDefinition]
 public sealed partial class Flowing : RMCChemicalEffect, IExplosionModifierEffect
 {
+    public override string Abbreviation => "FLW";
+
     protected override string ReagentEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
     {
         return "The chemical is the opposite of viscous, and it tends to spill everywhere. This could probably be used to expand the radius of a chemical fire.";

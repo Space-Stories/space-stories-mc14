@@ -1,0 +1,12 @@
+ent-RMCK9HarnessBase = K9 carry harness
+    .desc = A form-fitted carry harness for dog or dog-shaped units.
+    .suffix = PVE
+ent-RMCK9CargoHarness = M209 portable K9 backpack
+    .desc = Form fitted for dog or dog-shaped units. Designed to lug gear into the battlefield.
+    .suffix = { ent-RMCK9HarnessBase.suffix }
+ent-RMCK9MedicalHarness = M210 portable K9 medical backpack
+    .desc = Form fitted for dog or dog-shaped rescue units. For carrying medical supplies.
+    .suffix = { ent-RMCK9HarnessBase.suffix }
+ent-RMCK9MPHarness = M553 portable K9 police backpack
+    .desc = Form fitted for dog or dog-shaped military police units. For carrying MP equipment.
+    .suffix = { ent-RMCK9HarnessBase.suffix }

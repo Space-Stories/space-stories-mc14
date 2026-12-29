@@ -227,6 +227,19 @@
     graph: RMCTable
     node: FancyWood
 
+- type: entity
+  parent: CMTableWoodenFancy
+  id: RMCTableWoodenFancyBlack
+  description: A nicely crafted dark stained mahogany wood surface resting on four legs. Useful to put stuff on. It's too heavy to flip over.
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Furniture/Tables/fancy_black_wood.rsi
+  - type: Icon
+    sprite: _RMC14/Structures/Furniture/Tables/fancy_black_wood.rsi
+  - type: Construction
+    graph: RMCTable
+    node: FancyBlackWood
+
 # Wooden Gambling
 - type: entity
   parent: CMTableWooden
@@ -337,9 +350,24 @@
     anchored: false
   - type: Physics
     bodyType: Static
+  # Stories-TableDestructible-Start
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: Metallic
+    damageModifierSet: null
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -4
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  # Stories-TableDestructible-End
   - type: PlaceableSurface
   - type: Fixtures
     fixtures:
@@ -365,8 +393,21 @@
     footstepSoundCollection:
       collection: FootstepHull
   - type: InteractionOutline
+  # Stories-TableDestructible-Start
   - type: Corrodible
-    isCorrodible: false
+    timeToApply: 4
+    structure: true
+  - type: VehicleSmashable
+  - type: DamageMultiplierFlags
+    flags: Breaching
+  - type: XenoLeapDestroyOnPass
+  - type: XenoToggleChargingDamage
+    destroy: true
+  - type: XenoCrusherChargable
+    instantDestroy: true
+    passOnDestroy: true
+  - type: RMCMesonsNonviewable
+  # Stories-TableDestructible-End
   - type: Tag
     tags:
     - ForceFixRotations

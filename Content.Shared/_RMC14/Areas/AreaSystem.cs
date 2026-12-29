@@ -6,6 +6,7 @@ using Content.Shared._RMC14.Dropship.Weapon;
 using Content.Shared._RMC14.GameStates;
 using Content.Shared._RMC14.Warps;
 using Content.Shared._RMC14.Xenonids.Construction;
+using Content.Shared._Stories.ZLevels.Roof;
 using Content.Shared.Coordinates;
 using Content.Shared.Damage;
 using Content.Shared.GameTicking;
@@ -20,24 +21,26 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._RMC14.Areas;
 
-public sealed class AreaSystem : EntitySystem
+public sealed partial class AreaSystem : EntitySystem // Stories-ZLevels
 {
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly SharedGameTicker _gameTicker = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SharedRMCPvsSystem _rmcPvs = default!;
-    [Dependency] private readonly SharedRMCWarpSystem _rmcWarp = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly ITileDefinitionManager _tile = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedDropshipWeaponSystem _weapon = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private SharedGameTicker _gameTicker = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SharedRMCPvsSystem _rmcPvs = default!;
+    [Dependency] private SharedRMCWarpSystem _rmcWarp = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private ITileDefinitionManager _tile = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedDropshipWeaponSystem _weapon = default!;
+    [Dependency] private SharedZLevelsRoofSystem _zRoof = default!; // Stories-ZLevels
 
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
+    private static readonly Color DefaultMinimapColor = Color.FromHex("#6c6767d8");
 
     private EntityQuery<AreaComponent> _areaQuery;
     private EntityQuery<AreaGridComponent> _areaGridQuery;
@@ -81,6 +84,9 @@ public sealed class AreaSystem : EntitySystem
                 continue;
             _weapon.UpdateSignalFlareVisuals(foundEnt);
         }
+
+        var ev = new RoofingEntityChangedEvent(ent);
+        RaiseLocalEvent(ref ev);
     }
 
     private void OnRoofMapInit(Entity<RoofingEntityComponent> ent, ref MapInitEvent args)
@@ -98,6 +104,10 @@ public sealed class AreaSystem : EntitySystem
     {
         _toRender.Add(ent);
 
+        // Stories-ZLevels-Start
+        ent.Comp.AreaEntities.Clear();
+
+        // Stories-ZLevels-End
         var areas = ent.Comp.Areas.Values.DistinctBy(a => a.Id);
         foreach (var area in areas)
         {
@@ -126,10 +136,50 @@ public sealed class AreaSystem : EntitySystem
         areaGrid.Areas[position] = area;
 
         EnsureAreaEntityExists(areaGrid, area);
+    // Stories-ZLevels-Start
     }
+
+    public void SetArea(AreaGridComponent areaGrid, Vector2i position, EntProtoId<AreaComponent> area)
+    {
+        areaGrid.Areas[position] = area;
+    }
+
+    public void RemoveArea(AreaGridComponent areaGrid, Vector2i position)
+    {
+        areaGrid.Areas.Remove(position);
+    }
+
+    public void ClearAreaEntities(Entity<AreaGridComponent> grid)
+    {
+        grid.Comp.AreaEntities.Clear();
+        Dirty(grid);
+    // Stories-ZLevels-End
+    }
+
+    // Stories-TacMap-Start
+    public bool TryGetAreaEntity(Entity<AreaGridComponent?> grid, EntProtoId<AreaComponent> proto, out EntityUid areaEnt)
+    {
+        areaEnt = default;
+        if (!Resolve(grid, ref grid.Comp, false))
+            return false;
+
+        return grid.Comp.AreaEntities.TryGetValue(proto, out areaEnt);
+    }
+    // Stories-TacMap-End
 
     // Stories-TacMapInsert
     public void QueueRender(EntityUid grid)
+    {
+        if (!_toRender.Contains(grid))
+            _toRender.Add(grid);
+    }
+
+    public bool TryGetAreaId(AreaGridComponent grid, Vector2i indices, out EntProtoId<AreaComponent> area)
+    {
+        return grid.Areas.TryGetValue(indices, out area);
+    }
+
+    public void RefreshMinimap(EntityUid grid)
     {
         if (!_toRender.Contains(grid))
             _toRender.Add(grid);
@@ -159,7 +209,7 @@ public sealed class AreaSystem : EntitySystem
         if (!grid.Comp2.Areas.TryGetValue(indices, out var areaProtoId))
             return false;
 
-        if (!_prototypes.TryIndex(areaProtoId, out areaPrototype))
+        if (!_prototypes.TryIndex<EntityPrototype>(areaProtoId, out areaPrototype))
             return false;
 
         if (!grid.Comp2.AreaEntities.TryGetValue(areaProtoId, out var areaEnt) ||
@@ -180,11 +230,15 @@ public sealed class AreaSystem : EntitySystem
         area = default;
         areaPrototype = default;
         if (_transform.GetGrid(coordinates) is not { } gridId ||
-            !_mapGridQuery.TryComp(gridId, out var grid) ||
-            !_areaGridQuery.TryComp(gridId, out var areaGrid))
+            !_mapGridQuery.TryComp(gridId, out var grid)) // Stories-ZLevels
         {
             return false;
         }
+
+        // Stories-ZLevels-Start
+        if (!_areaGridQuery.TryComp(gridId, out var areaGrid))
+            return TryGetUpperPlanetArea(coordinates, out area, out areaPrototype);
+        // Stories-ZLevels-End
 
         var indices = _map.CoordinatesToTile(gridId, grid, coordinates);
         return TryGetArea((gridId, grid, areaGrid), indices, out area, out areaPrototype);
@@ -352,6 +406,11 @@ public sealed class AreaSystem : EntitySystem
 
     private bool IsRoofed(EntityCoordinates coordinates, Predicate<Entity<RoofingEntityComponent>> predicate)
     {
+        // Stories-ZLevels-Start
+        if (IsZLevelRoofed(coordinates))
+            return true;
+        // Stories-ZLevels-End
+
         var roofs = EntityQueryEnumerator<RoofingEntityComponent>();
         while (roofs.MoveNext(out var uid, out var roof))
         {
@@ -370,13 +429,23 @@ public sealed class AreaSystem : EntitySystem
 
     private bool IsRoofed(MapCoordinates mapCoordinates, Predicate<Entity<RoofingEntityComponent>> predicate)
     {
+        // Stories-ZLevels-Start
+        var entCoords = _transform.ToCoordinates(mapCoordinates);
+        if (IsZLevelRoofed(entCoords))
+            return true;
+        // Stories-ZLevels-End
+
         var roofs = EntityQueryEnumerator<RoofingEntityComponent>();
         while (roofs.MoveNext(out var uid, out var roof))
         {
             if (!predicate((uid, roof)))
                 continue;
 
-            var distance = (mapCoordinates.Position - _transform.ToMapCoordinates(uid.ToCoordinates()).Position).Length();
+            var roofMap = _transform.ToMapCoordinates(uid.ToCoordinates());
+            if (roofMap.MapId != mapCoordinates.MapId) // Stories-ZLevels
+                continue;
+
+            var distance = (mapCoordinates.Position - roofMap.Position).Length();
 
             if (distance <= roof.Range)
             {
@@ -386,6 +455,20 @@ public sealed class AreaSystem : EntitySystem
 
         return false;
     }
+
+    // Stories-ZLevels-Start
+    private bool IsZLevelRoofed(EntityCoordinates coordinates)
+    {
+        if (_transform.GetGrid(coordinates) is not { } gridUid ||
+            !_mapGridQuery.TryComp(gridUid, out var grid))
+        {
+            return false;
+        }
+
+        var indices = _map.TileIndicesFor(gridUid, grid, coordinates);
+        return _zRoof.IsWeatherBlocked(gridUid, indices);
+    }
+    // Stories-ZLevels-End
 
     public bool CanResinPopup(Entity<MapGridComponent, AreaGridComponent?> grid, Vector2i indices, EntityUid? user, bool popup = true)
     {
@@ -516,6 +599,9 @@ public sealed class AreaSystem : EntitySystem
 
         roofing.Comp.CanOrbitalBombard = ob;
         Dirty(roofing);
+
+        var ev = new RoofingEntityChangedEvent(roofing);
+        RaiseLocalEvent(ref ev);
     }
 
     public string GetAreaName(EntityUid coordinates)
@@ -541,13 +627,13 @@ public sealed class AreaSystem : EntitySystem
                 areaGrid.Labels.Clear(); // Stories-TacMapInsert
                 Dirty(ent, areaGrid);
 
-                var tiles = _map.GetAllTilesEnumerator(ent, mapGrid);
+                var tiles = _map.GetAllTiles(ent, mapGrid);
                 var areasOccupied = new Dictionary<EntProtoId<AreaComponent>, (int Resin, int Buildable)>();
                 while (tiles.MoveNext(out var tileRefNullable))
                 {
                     var tileRef = tileRefNullable.Value;
                     var pos = tileRef.GridIndices;
-                    var anchoredEnumerator = _map.GetAnchoredEntitiesEnumerator(ent, mapGrid, pos);
+                    var anchoredEnumerator = _map.GetAnchoredEntities(ent, mapGrid, pos);
 
                     var found = false;
                     var invincibleWall = false;
@@ -591,21 +677,15 @@ public sealed class AreaSystem : EntitySystem
                         continue;
 
                     var tile = _turf.GetContentTileDefinition(tileRef);
-                    if (tile.MinimapColor != default)
-                    {
-                        areaGrid.Colors[pos] = tile.MinimapColor;
-                        continue;
-                    }
-
+                    var color = tile.MinimapColor != default ? tile.MinimapColor : DefaultMinimapColor;
                     if (areaGrid.Areas.TryGetValue(pos, out area) &&
                         area.TryGet(out var areaComp, _prototypes, _compFactory) &&
                         areaComp.MinimapColor != default)
                     {
-                        areaGrid.Colors[pos] = areaComp.MinimapColor.WithAlpha(0.5f);
-                        continue;
+                        color = Color.InterpolateBetween(color, areaComp.MinimapColor, 0.5f);
                     }
 
-                    areaGrid.Colors[pos] = Color.FromHex("#6c6767d8");
+                    areaGrid.Colors[pos] = color;
                 }
 
                 foreach (var (areaProto, (resin, buildable)) in areasOccupied)
@@ -622,6 +702,9 @@ public sealed class AreaSystem : EntitySystem
                 }
 
                 Dirty(ent, areaGrid);
+
+                var renderedEv = new AreaGridRenderedEvent();
+                RaiseLocalEvent(ent, ref renderedEv);
             }
         }
         finally

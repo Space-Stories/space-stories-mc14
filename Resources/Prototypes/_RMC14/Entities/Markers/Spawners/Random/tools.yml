@@ -8,12 +8,13 @@
       layers:
         - sprite: _RMC14/Markers/landmarks.rsi
           state: random_tool
-    - type: EntityTableSpawner
-      deleteSpawnerAfterSpawn: false
-      offset: 0
-      table: !type:EntSelector
-        id: RMCBlackMarketHackingDevice
-        prob: 0.0005
+    # - type: EntityTableSpawner # Stories-BlackMarketBalance
+    #   deleteSpawnerAfterSpawn: false # Stories-BlackMarketBalance
+    #   offset: 0 # Stories-BlackMarketBalance
+    #   table: !type:EntSelector # Stories-BlackMarketBalance
+    #     id: RMCBlackMarketHackingDevice # Stories-BlackMarketBalance
+    #     prob: 0.0147634 # Stories-BlackMarketBalance
+    - type: BlackMarketHackingSpawnPoint # Stories-BlackMarketBalance
     - type: RandomSpawner
       prototypes:
         - CMScrewdriver
@@ -34,12 +35,13 @@
       layers:
         - sprite: _RMC14/Markers/landmarks.rsi
           state: random_toolbox
-    - type: EntityTableSpawner
-      deleteSpawnerAfterSpawn: false
-      offset: 0
-      table: !type:EntSelector
-        id: RMCBlackMarketHackingDevice
-        prob: 0.0125
+    # - type: EntityTableSpawner # Stories-BlackMarketBalance
+    #   deleteSpawnerAfterSpawn: false # Stories-BlackMarketBalance
+    #   offset: 0 # Stories-BlackMarketBalance
+    #   table: !type:EntSelector # Stories-BlackMarketBalance
+    #     id: RMCBlackMarketHackingDevice # Stories-BlackMarketBalance
+    #     prob: 0.0325553 # Stories-BlackMarketBalance
+    - type: BlackMarketHackingSpawnPoint # Stories-BlackMarketBalance
     - type: RandomSpawner
       prototypes:
         - RMCToolboxMechanicalFilled # x3
@@ -62,12 +64,13 @@
       layers:
         - sprite: _RMC14/Markers/landmarks.rsi
           state: random_cell_battery
-    - type: EntityTableSpawner
-      deleteSpawnerAfterSpawn: false
-      offset: 0
-      table: !type:EntSelector
-        id: RMCBlackMarketHackingDevice
-        prob: 0.0035
+    # - type: EntityTableSpawner # Stories-BlackMarketBalance
+    #   deleteSpawnerAfterSpawn: false # Stories-BlackMarketBalance
+    #   offset: 0 # Stories-BlackMarketBalance
+    #   table: !type:EntSelector # Stories-BlackMarketBalance
+    #     id: RMCBlackMarketHackingDevice # Stories-BlackMarketBalance
+    #     prob: 0.0197477 # Stories-BlackMarketBalance
+    - type: BlackMarketHackingSpawnPoint # Stories-BlackMarketBalance
     - type: RandomSpawner
       prototypes:
         - RMCPowerCellCrap
@@ -114,40 +117,20 @@
       layers:
         - sprite: _RMC14/Objects/Medical/health_analyzer.rsi
           state: health
-    - type: RandomSpawner
-      prototypes:
-        - CMTRayScanner # x10
-        - CMTRayScanner
-        - CMTRayScanner
-        - CMTRayScanner
-        - CMTRayScanner
-        - CMTRayScanner
-        - CMTRayScanner
-        - CMTRayScanner
-        - CMTRayScanner
-        - CMTRayScanner
-        - CMRadioHandheld # x8
-        - CMRadioHandheld
-        - CMRadioHandheld
-        - CMRadioHandheld
-        - CMRadioHandheld
-        - CMRadioHandheld
-        - CMRadioHandheld
-        - CMRadioHandheld
-        - CMHealthAnalyzer # x10
-        - CMHealthAnalyzer
-        - CMHealthAnalyzer
-        - CMHealthAnalyzer
-        - CMHealthAnalyzer
-        - CMHealthAnalyzer
-        - CMHealthAnalyzer
-        - CMHealthAnalyzer
-        - CMHealthAnalyzer
-        - CMHealthAnalyzer
-        - RMCBlackMarketHackingDevice # x2
-        - RMCBlackMarketHackingDevice
-      chance: 0.75
+    - type: EntityTableSpawner
       offset: 0
+      table: !type:GroupSelector
+        prob: 0.75
+        children:
+        - id: CMTRayScanner
+          weight: 10
+        - id: CMRadioHandheld
+          weight: 8
+        - id: CMHealthAnalyzer
+          weight: 10
+        # - id: RMCBlackMarketHackingDevice # Stories-BlackMarketBalance
+        #   weight: 3.2858452 # Stories-BlackMarketBalance
+    - type: BlackMarketHackingSpawnPoint # Stories-BlackMarketBalance
 
 - type: entity
   parent: MarkerBase
@@ -159,12 +142,13 @@
       layers:
         - sprite: _RMC14/Objects/Power/cells.rsi
           state: cell
-    - type: EntityTableSpawner
-      deleteSpawnerAfterSpawn: false
-      offset: 0
-      table: !type:EntSelector
-        id: RMCBlackMarketHackingDevice
-        prob: 0.035
+    # - type: EntityTableSpawner # Stories-BlackMarketBalance
+    #   deleteSpawnerAfterSpawn: false # Stories-BlackMarketBalance
+    #   offset: 0 # Stories-BlackMarketBalance
+    #   table: !type:EntSelector # Stories-BlackMarketBalance
+    #     id: RMCBlackMarketHackingDevice # Stories-BlackMarketBalance
+    #     prob: 0.05548148 # Stories-BlackMarketBalance
+    - type: BlackMarketHackingSpawnPoint # Stories-BlackMarketBalance
     - type: RandomSpawner
       prototypes:
         # TODO:

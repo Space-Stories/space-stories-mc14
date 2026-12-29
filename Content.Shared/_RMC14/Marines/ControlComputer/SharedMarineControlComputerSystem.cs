@@ -1,5 +1,4 @@
 ﻿using System.Linq;
-using System.Text.RegularExpressions;
 using Content.Shared._RMC14.AlertLevel;
 using Content.Shared._RMC14.ARES;
 using Content.Shared._RMC14.ARES.Logs;
@@ -10,13 +9,20 @@ using Content.Shared._RMC14.Commendations;
 using Content.Shared._RMC14.Dialog;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Evacuation;
+using Content.Shared._RMC14.Overwatch;
 using Content.Shared._RMC14.Survivor;
+using Content.Shared._RMC14.UserInterface;
+using Content.Shared._RMC14.Xenonids;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Ghost;
+using Content.Shared.Interaction;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared.Power.EntitySystems;
 using Content.Shared.UserInterface;
 using Robust.Shared.Configuration;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -25,23 +31,24 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._RMC14.Marines.ControlComputer;
 
-public abstract class SharedMarineControlComputerSystem : EntitySystem
+public abstract partial class SharedMarineControlComputerSystem : EntitySystem
 {
-    [Dependency] private readonly RMCAlertLevelSystem _alertLevel = default!;
-    [Dependency] private readonly SharedCommendationSystem _commendation = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly ARESCoreSystem _core = default!;
-    [Dependency] private readonly DialogSystem _dialog = default!;
-    [Dependency] private readonly SharedEvacuationSystem _evacuation = default!;
-    [Dependency] private readonly SharedMarineAnnounceSystem _marineAnnounce = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly WarshipSystem _warship = default!;
-    [Dependency] private readonly SharedCMChatSystem _rmcChat = default!; // Stories-Chat
+    [Dependency] private RMCAlertLevelSystem _alertLevel = default!;
+    [Dependency] private SharedCommendationSystem _commendation = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private ARESCoreSystem _core = default!;
+    [Dependency] private DialogSystem _dialog = default!;
+    [Dependency] private SharedEvacuationSystem _evacuation = default!;
+    [Dependency] private SharedMarineAnnounceSystem _marineAnnounce = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private SharedRMCChatSystem _rmcChat = default!; // Stories-Chat
+    [Dependency] private RMCUserInterfaceSystem _rmcUi = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private WarshipSystem _warship = default!;
 
     private static readonly EntProtoId<ARESLogTypeComponent> LogCat = "ARESTabAnnouncementLogs";
     private int _characterLimit = 1000;
@@ -55,12 +62,17 @@ public abstract class SharedMarineControlComputerSystem : EntitySystem
         SubscribeLocalEvent<DropshipHijackStartEvent>(OnRefreshComputers);
         SubscribeLocalEvent<RMCAlertLevelChangedEvent>(OnRefreshComputers);
 
+        SubscribeLocalEvent<MarineControlComputerComponent, BoundUserInterfaceMessageAttempt>(OnComputerUIMessageAttempt);
         SubscribeLocalEvent<MarineControlComputerComponent, BeforeActivatableUIOpenEvent>(OnComputerBeforeUIOpen);
         SubscribeLocalEvent<MarineControlComputerComponent, MarineControlComputerMedalMarineEvent>(OnComputerMedalMarine);
         SubscribeLocalEvent<MarineControlComputerComponent, MarineControlComputerMedalNameEvent>(OnComputerMedalName);
         SubscribeLocalEvent<MarineControlComputerComponent, MarineControlComputerMedalMessageEvent>(OnComputerMedalMessage);
         SubscribeLocalEvent<MarineControlComputerComponent, MarineControlComputerAlertEvent>(OnComputerAlert);
         SubscribeLocalEvent<MarineControlComputerComponent, MarineControlComputerShipAnnouncementDialogEvent>(OnShipAnnouncementDialog);
+        SubscribeLocalEvent<MarineControlComputerComponent, MapInitEvent>(OnComputerMapInit);
+        // Stories-FixDeletedEntityRef-Start
+        SubscribeLocalEvent<MapComponent, EntityTerminatingEvent>(OnMapTerminating);
+        // Stories-FixDeletedEntityRef-End
 
         Subs.BuiEvents<MarineControlComputerComponent>(MarineControlComputerUi.Key,
             subs =>
@@ -99,6 +111,18 @@ public abstract class SharedMarineControlComputerSystem : EntitySystem
     private void OnRefreshComputers<T>(ref T ev)
     {
         RefreshComputers();
+    }
+
+    private void OnComputerUIMessageAttempt(Entity<MarineControlComputerComponent> ent, ref BoundUserInterfaceMessageAttempt args)
+    {
+        if (args.Cancelled || HasComp<OverwatchConsoleComponent>(ent))
+            return;
+
+        if (!_rmcUi.CanUseUI(args) ||
+            HasComp<XenoComponent>(args.Actor) && !HasComp<GhostComponent>(args.Actor))
+        {
+            args.Cancel();
+        }
     }
 
     private void OnComputerBeforeUIOpen(Entity<MarineControlComputerComponent> ent, ref BeforeActivatableUIOpenEvent args)
@@ -337,32 +361,61 @@ public abstract class SharedMarineControlComputerSystem : EntitySystem
         if (GetEntity(args.User) is not { Valid: true } user)
             return;
 
+        // Stories-UIValidation-Start
+        if (!_ui.IsUiOpen(ent.Owner, MarineControlComputerUi.Key, user) &&
+            !_ui.IsUiOpen(ent.Owner, GroundsideOperationsConsoleUi.Key, user))
+        {
+            return;
+        }
+        // Stories-UIValidation-End
+
         if (!CanUseShipAnnouncementPopup(ent, user))
             return;
 
-        ent.Comp.LastShipAnnouncement = _timing.CurTime;
-        var map = _warship.TryGetWarshipMap(ent, out var warshipMap) ? warshipMap : _transform.GetMapId(ent.Owner);
-
         // Stories-Chat-Start
-        var text = args.Message;
-
-        text = Regex.Replace(text, @"\[/?.*?\]", "");
-        text = _rmcChat.SanitizeMessageReplaceWords(user, text);
+        var text = _rmcChat.SanitizeAnnouncement(user, args.Message);
+        if (text.Length == 0)
+            return;
         // Stories-Chat-End
 
+        ent.Comp.LastShipAnnouncement = _timing.CurTime;
+        var map = _warship.TryGetWarshipMap(ent, out var warshipMap) ? warshipMap : _transform.GetMapId(ent.Owner);
         _marineAnnounce.AnnounceSigned(
             user,
-            text,
+            text, // Stories-Chat
             Loc.GetString("rmc-announcement-author-shipside"),
-            options: new SignedAnnouncementOptions
-            {
-                Sound = SharedMarineAnnounceSystem.AresAnnouncementSound,
-                Filter = Filter.BroadcastMap(map).RemoveWhereAttachedEntity(e => !HasComp<MarineComponent>(e) && !HasComp<GhostComponent>(e)),
-            }
+            sound: SharedMarineAnnounceSystem.AresAnnouncementSound,
+            filter: _marineAnnounce.GetShipFilter(map),
+            overlay: ent.Comp.ShipAnnouncementOverlay
         );
 
-        _core.CreateARESLog(ent, LogCat, (string)$"{Name(user)} sent a Warship Announcement: {args.Message}");
+        _core.CreateARESLog(ent, LogCat, (string)$"{Name(user)} sent a Warship Announcement: {text}"); // Stories-Chat
     }
+
+    private void OnComputerMapInit(Entity<MarineControlComputerComponent> ent, ref MapInitEvent args)
+    {
+        ent.Comp.EvacuationMap = _transform.GetMap(ent.Owner);
+        Dirty(ent);
+    }
+
+    // Stories-FixDeletedEntityRef-Start
+    private void OnMapTerminating(Entity<MapComponent> ent, ref EntityTerminatingEvent args)
+    {
+        if (!_net.IsServer)
+            return;
+
+        var computers = EntityQueryEnumerator<MarineControlComputerComponent>();
+        while (computers.MoveNext(out var uid, out var comp))
+        {
+            if (comp.EvacuationMap != ent.Owner)
+                continue;
+
+            comp.EvacuationMap = null;
+            if (!TerminatingOrDeleted(uid))
+                Dirty(uid, comp);
+        }
+    }
+    // Stories-FixDeletedEntityRef-End
 
     private void OnMedal(Entity<MarineControlComputerComponent> ent, ref MarineControlComputerMedalMsg args)
     {
@@ -573,8 +626,13 @@ public abstract class SharedMarineControlComputerSystem : EntitySystem
 
         ent.Comp.LastToggle = time;
 
+        // Stories-FixDeletedEntityRef-Start
+        var evacuationMap = ent.Comp.EvacuationMap is { } map && Exists(map)
+            ? map
+            : _transform.GetMap(ent.Owner);
+        // Stories-FixDeletedEntityRef-End
         // TODO RMC14 evacuation start sound
-        _evacuation.ToggleEvacuation(null, ent.Comp.EvacuationCancelledSound, _transform.GetMap(ent.Owner));
+        _evacuation.ToggleEvacuation(null, ent.Comp.EvacuationCancelledSound, evacuationMap);
         RefreshComputers();
     }
 
@@ -582,6 +640,9 @@ public abstract class SharedMarineControlComputerSystem : EntitySystem
         Entity<MarineCommunicationsComputerComponent> ent,
         ref MarineCommunicationsToggleEvacuationMsg args)
     {
+        if (!ent.Comp.CanInitiateEvac)
+            return;
+
         if (TryComp(ent, out MarineControlComputerComponent? control))
             TryToggleEvacuation((ent.Owner, control));
     }
@@ -596,6 +657,9 @@ public abstract class SharedMarineControlComputerSystem : EntitySystem
 
     private void OnMarineCommunicationsToggleEvacuation(Entity<MarineCommunicationsComputerComponent> ent, ref MarineControlComputerToggleEvacuationMsg args)
     {
+        if (!ent.Comp.CanInitiateEvac)
+            return;
+
         if (TryComp<MarineControlComputerComponent>(ent.Owner, out var controlComp))
         {
             OnToggleEvacuationMsg(new Entity<MarineControlComputerComponent>(ent.Owner, controlComp), ref args);
@@ -610,7 +674,7 @@ public abstract class SharedMarineControlComputerSystem : EntitySystem
         OnOpenMedalsPanel(new Entity<MarineControlComputerComponent>(ent.Owner, controlComp), ref args);
     }
 
-    private bool CanToggleEvacuation()
+    public bool CanToggleEvacuation() // Stories-Ares
     {
         if (_evacuation.IsEvacuationEnabled())
             return true;

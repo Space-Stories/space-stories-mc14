@@ -24,6 +24,7 @@
     unweedable: false
     buildSpecial: false
     weatherEnabled: false
+    excludeFromTacticalMap: true
 
 - type: entity
   parent: STAreaHunterShip

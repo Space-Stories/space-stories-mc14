@@ -1,0 +1,56 @@
+- type: weather
+  id: STWeatherSnow
+  sprite: /Textures/_Stories/Parallaxes/snow_mid.png
+  parallaxLayers:
+  - sprite: /Textures/_Stories/Parallaxes/snow_far.png
+    scrolling: -0.6, -1.1
+    scale: 0.55
+    slowness: 0.02
+    color: "#DCEBFF99"
+  - sprite: /Textures/_Stories/Parallaxes/snow_mid.png
+    scrolling: -1.0, -1.8
+    scale: 0.55
+    slowness: 0.04
+    color: "#E8F2FFBB"
+  sound:
+    path: /Audio/Effects/Weather/snowstorm_weak.ogg
+    params:
+      loop: true
+      volume: -6
+
+- type: weather
+  id: STWeatherSnowstorm
+  sprite: /Textures/_Stories/Parallaxes/snow_near.png
+  parallaxLayers:
+  - sprite: /Textures/_Stories/Parallaxes/blizzard_whiteout.png
+    scrolling: -4.8, -2.8
+    scale: 1.00
+    slowness: 0.03
+    color: "#E8F2FFDD"
+    indoorAlphaMultiplier: 0.12
+  - sprite: /Textures/_Stories/Parallaxes/blizzard_gust.png
+    scrolling: -3.4, -2.0
+    scale: 0.80
+    slowness: 0.04
+    color: "#D8E8FFCC"
+    indoorAlphaMultiplier: 0.12
+  - sprite: /Textures/_Stories/Parallaxes/snow_far.png
+    scrolling: -2.8, -3.4
+    scale: 0.55
+    slowness: 0.02
+    color: "#E2F0FFCC"
+  - sprite: /Textures/_Stories/Parallaxes/blizzard_streaks.png
+    scrolling: -6.8, -5.0
+    scale: 0.63
+    slowness: 0.07
+    color: "#F4F9FFFF"
+  - sprite: /Textures/_Stories/Parallaxes/snow_near.png
+    scrolling: -8.2, -6.2
+    scale: 0.69
+    slowness: 0.08
+    color: "#FFFFFFFF"
+  sound:
+    path: /Audio/Effects/Weather/snowstorm.ogg
+    params:
+      loop: true
+      volume: -6

@@ -1,18 +1,19 @@
 using Content.Shared._RMC14.Xenonids.Doom;
+using Content.Shared._Stories.GhostSpectate;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client._RMC14.Xenonids.Doom;
-public sealed class DoomOverlay : Overlay
+public sealed partial class DoomOverlay : Overlay
 {
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     public override bool RequestScreenTexture => true;
 
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
 
     private readonly ShaderInstance _shader;
 
@@ -25,7 +26,10 @@ public sealed class DoomOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (!_entityManager.TryGetComponent(_playerManager.LocalEntity, out MobDoomedComponent? doomed))
+        // Stories-GhostSpectate-Start
+        var viewed = _entityManager.System<SharedGhostSpectateSystem>().GetViewedEntity(_playerManager.LocalEntity);
+        if (!_entityManager.TryGetComponent(viewed, out MobDoomedComponent? doomed))
+        // Stories-GhostSpectate-End
             return;
 
         if (ScreenTexture == null || args.Viewport.Eye == null)

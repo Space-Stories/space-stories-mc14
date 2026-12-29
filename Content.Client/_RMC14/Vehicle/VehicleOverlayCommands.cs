@@ -4,11 +4,11 @@ using Robust.Shared.IoC;
 
 namespace Content.Client._RMC14.Vehicle;
 
-public sealed class VehicleOverlayCommands : EntitySystem
+public sealed partial class VehicleOverlayCommands : EntitySystem
 {
-    [Dependency] private readonly IClientAdminManager _adminManager = default!;
-    [Dependency] private readonly IConsoleHost _console = default!;
-    [Dependency] private readonly GridVehicleMoverSystem _vehicleMover = default!;
+    [Dependency] private IClientAdminManager _adminManager = default!;
+    [Dependency] private IConsoleHost _console = default!;
+    [Dependency] private GridVehicleMoverSystem _vehicleMover = default!;
 
     public override void Initialize()
     {
@@ -20,10 +20,10 @@ public sealed class VehicleOverlayCommands : EntitySystem
 
     public override void Shutdown()
     {
-        _console.UnregisterCommand("rmc_vehicle_debug");
-        _console.UnregisterCommand("rmc_vehicle_hardpoint");
-        _console.UnregisterCommand("rmc_vehicle_collision");
-        _console.UnregisterCommand("rmc_vehicle_movement");
+        try { _console.UnregisterCommand("rmc_vehicle_debug"); } catch (Exception) {}
+        try { _console.UnregisterCommand("rmc_vehicle_hardpoint"); } catch (Exception) {}
+        try { _console.UnregisterCommand("rmc_vehicle_collision"); } catch (Exception) {}
+        try { _console.UnregisterCommand("rmc_vehicle_movement"); } catch (Exception) {}
     }
 
     private void ToggleDebug(IConsoleShell shell, string argStr, string[] args)

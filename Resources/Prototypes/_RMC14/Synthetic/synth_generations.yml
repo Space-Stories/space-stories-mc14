@@ -1,3 +1,6 @@
+# Anything that should go on all synths regardless of gen/type (Joes, Whiteout, 1/2/3s)
+# should be placed in synth_add_remove_comps.yml instead.
+
 - type: entity
   id: RMCSynthGenOne
   name: Generation One
@@ -40,11 +43,7 @@
   - type: MovementSpeedModifier # Stories-Synth
     baseSprintSpeed: 4.5
     baseWalkSpeed: 2.4
-  - type: ShowHealthIcons
-  - type: ShowHealthBars
-  - type: RemoveComponents
-    components:
-    - type: HiddenAppearance
+  - type: SeeNewPlayers # Everyone but Joes and Whiteout
 
 - type: entity
   id: RMCSynthGenTwo
@@ -87,11 +86,7 @@
   - type: MovementSpeedModifier # Stories-Synth
     baseSprintSpeed: 4.5
     baseWalkSpeed: 2.4
-  - type: ShowHealthIcons
-  - type: ShowHealthBars
-  - type: RemoveComponents
-    components:
-    - type: HiddenAppearance
+  - type: SeeNewPlayers # Everyone but Joes and Whiteout
 
 - type: entity
   id: RMCSynthGenThree
@@ -133,11 +128,7 @@
     thresholds:
       0: Alive
       300: Dead
-  - type: ShowHealthIcons
-  - type: ShowHealthBars
-  - type: RemoveComponents
-    components:
-    - type: HiddenAppearance
+  - type: SeeNewPlayers # Everyone but Joes and Whiteout
 
 - type: entity
   id: RMCSynthWhiteout
@@ -189,11 +180,8 @@
     thresholds:
       0: Alive
       500: Dead
-  - type: ShowHealthIcons
-  - type: ShowHealthBars
   - type: RemoveComponents
     components:
-    - type: HiddenAppearance
     - type: AffectableByWeeds # Stories-SynthWhiteout
 
 # Stories-Synth-Start

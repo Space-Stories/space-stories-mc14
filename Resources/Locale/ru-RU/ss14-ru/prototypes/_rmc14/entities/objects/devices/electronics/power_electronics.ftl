@@ -1,3 +1,3 @@
 ent-CMAPCElectronics = модуль управления питанием
-    .desc = Микросхема, используемая в конструкции APC.
+    .desc = Микросхема, используемая при строительстве ЛКП.
     .suffix = { ent-CMBaseElectronics.suffix }

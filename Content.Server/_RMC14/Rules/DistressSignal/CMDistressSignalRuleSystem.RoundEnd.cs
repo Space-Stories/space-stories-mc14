@@ -12,6 +12,7 @@ using Content.Shared._RMC14.Synth;
 using Content.Shared._RMC14.Thunderdome;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Evolution;
+using Content.Shared._RMC14.Xenonids.LastStand;
 using Content.Shared._RMC14.Xenonids.Parasite;
 using Content.Shared._Stories.SCCVars;
 using Content.Shared._Stories.TTS;
@@ -31,20 +32,7 @@ public sealed partial class CMDistressSignalRuleSystem
 {
     private const int LastMarineEquipmentCooldownHours = 2;
 
-    private void InitializeRoundEnd()
-    {
-        SubscribeLocalEvent<RoundEndMessageEvent>(OnRoundEndMessage);
-        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
-
-        SubscribeLocalEvent<MarineComponent, MobStateChangedEvent>(OnMobStateChanged);
-        SubscribeLocalEvent<MarineComponent, ComponentRemove>(OnCompRemove);
-        SubscribeLocalEvent<VictimInfectedComponent, ComponentRemove>(OnCompRemove);
-        SubscribeLocalEvent<VictimBurstComponent, ComponentRemove>(OnCompRemove);
-        SubscribeLocalEvent<XenoComponent, MobStateChangedEvent>(OnMobStateChanged);
-        SubscribeLocalEvent<XenoComponent, ComponentRemove>(OnCompRemove);
-
-        SubscribeLocalEvent<XenoEvolutionGranterComponent, MapInitEvent>(OnMapInit);
-    }
+    private const int XenoLastStandMinNumber = 1;
 
     /// <summary>
     /// Performs all round end condition checks including hijack status, faction live counts,
@@ -87,6 +75,7 @@ public sealed partial class CMDistressSignalRuleSystem
 
         ApplyLastMarineEffects(time);
         CheckQueenDeath(distress);
+        CheckLastXenoAlive();
     }
 
     private void UpdateHijackState(CMDistressSignalRuleComponent distress)
@@ -288,7 +277,6 @@ public sealed partial class CMDistressSignalRuleSystem
         _spawnedDropships = false;
         _commandingOfficerBriefingScheduled = false;
         OperationName = null;
-        _usingCustomOperationName = false;
         ActiveNightmareScenario = null;
         _config.SetCVar(CCVars.GameDisallowLateJoins, false);
 
@@ -298,31 +286,59 @@ public sealed partial class CMDistressSignalRuleSystem
         var rules = QueryAllRules();
         while (rules.MoveNext(out var comp, out _))
         {
-            var adjust = comp.Result switch
+            // Stories-AutoBalance-Start
+            var targetWr = Math.Clamp(_autoBalanceTargetMarineWinrate, 0.1f, 0.9f);
+            var marineLossWeight = (1f - targetWr) / 0.5f;
+            var xenoWinWeight = targetWr / 0.5f;
+
+            var (adjustDir, adjustWeight) = comp.Result switch
             {
-                DistressSignalRuleResult.None => 0,
-                DistressSignalRuleResult.MajorMarineVictory => -1,
-                DistressSignalRuleResult.MinorMarineVictory => -1,
-                DistressSignalRuleResult.MajorXenoVictory => 1,
-                DistressSignalRuleResult.MinorXenoVictory => 0, // hijack but all xenos die or timeout happens
-                DistressSignalRuleResult.AllDied => 0,
-                DistressSignalRuleResult.SelfDestruct => 0,
-                null => 0,
+                DistressSignalRuleResult.None => (0, 0f),
+                DistressSignalRuleResult.MajorMarineVictory => (-1, -marineLossWeight),
+                DistressSignalRuleResult.MinorMarineVictory => (-1, -marineLossWeight),
+                DistressSignalRuleResult.MajorXenoVictory => (1, xenoWinWeight),
+                DistressSignalRuleResult.MinorXenoVictory => _autoBalanceMinorXenoWeight > 0f
+                    ? (1, xenoWinWeight * _autoBalanceMinorXenoWeight)
+                    : (0, 0f),
+                DistressSignalRuleResult.AllDied => (0, 0f),
+                DistressSignalRuleResult.SelfDestruct => (0, 0f),
+                null => (0, 0f),
                 _ => throw new ArgumentOutOfRangeException(),
             };
 
-            if (adjust == 0)
-                continue;
+            if (adjustDir != _autoBalanceLastAdjustment)
+            {
+                _config.SetCVar(RMCCVars.RMCAutoBalanceLastAdjustment, adjustDir);
+                if (_autoBalanceStreakOnly)
+                    break;
+            }
 
-            var value = _marinesPerXeno;
-            value += adjust * _autoBalanceStep;
+            if (adjustDir == 0 || adjustWeight == 0f)
+                break;
 
-            if (value > _autoBalanceMax)
-                value = _autoBalanceMax;
-            else if (value < _autoBalanceMin)
-                value = _autoBalanceMin;
+            var durationMultiplier = 1f;
+            if (comp.StartTime is { } startTime &&
+                _autoBalanceShortRoundMinutes > 0f &&
+                Timing.CurTime - startTime < TimeSpan.FromMinutes(_autoBalanceShortRoundMinutes))
+            {
+                durationMultiplier = _autoBalanceShortRoundMultiplier;
+            }
 
-            _config.SetCVar(RMCCVars.CMMarinesPerXeno, value);
+            var (targetCvar, currentValue, bracket) = _autoBalancePopBracketsEnabled
+                ? comp.RoundstartPlayerCount >= _autoBalanceHighPopThreshold
+                    ? (SCCVars.MarinesPerXenoHighPop, _marinesPerXenoHighPop, "high")
+                    : comp.RoundstartPlayerCount >= _autoBalanceMidPopThreshold
+                        ? (SCCVars.MarinesPerXenoMidPop, _marinesPerXenoMidPop, "mid")
+                        : (SCCVars.MarinesPerXenoLowPop, _marinesPerXenoLowPop, "low")
+                : (RMCCVars.CMMarinesPerXeno, _marinesPerXeno, "global");
+
+            var value = MathF.Round(
+                Math.Clamp(currentValue + adjustWeight * _autoBalanceStep * durationMultiplier, _autoBalanceMin, _autoBalanceMax),
+                2);
+
+            _config.SetCVar(targetCvar, value);
+            Log.Info($"AutoBalance ({bracket}, pop={comp.RoundstartPlayerCount}, result={comp.Result}, mult={durationMultiplier:F2}): {currentValue:F2} -> {value:F2}");
+            // Stories-AutoBalance-End
             break;
         }
     }
@@ -332,7 +348,7 @@ public sealed partial class CMDistressSignalRuleSystem
     /// </summary>
     private void EndRound(CMDistressSignalRuleComponent rule, DistressSignalRuleResult result, LocId? customMessage = null)
     {
-        if (!rule.AutoEnd)
+        if (!rule.AutoEnd || _disableAutoEnd)
             return;
 
         // TODO RMC14: Refactor round end timing
@@ -467,6 +483,27 @@ public sealed partial class CMDistressSignalRuleSystem
             _chatManager.SendAdminAnnouncement(msg);
             _chatManager.DispatchServerAnnouncement(msg);
             ev.Cancel();
+        }
+    }
+
+    private void CheckLastXenoAlive()
+    {
+        //TODO RMC14 check main hive only
+        var xenoCount = _xenoEvolution.GetLiving<XenoComponent>(x => x.Comp.CountedInSlots);
+
+        if (xenoCount > XenoLastStandMinNumber)
+            return;
+
+        var xenos = EntityQueryEnumerator<ActorComponent, XenoLastStandableComponent, MobStateComponent, TransformComponent>();
+        while (xenos.MoveNext(out var xenoId, out _, out var xeno, out var mobState, out var xform))
+        {
+            if (HasComp<ThunderdomeMapComponent>(xform.MapUid))
+                continue;
+
+            if (_mobState.IsDead(xenoId))
+                continue;
+
+            EnsureComp<XenoLastStandComponent>(xenoId);
         }
     }
 }

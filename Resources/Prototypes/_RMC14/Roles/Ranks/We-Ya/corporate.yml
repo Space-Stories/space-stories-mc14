@@ -3,66 +3,77 @@
   name: Стажер
   prefix: Стж.
   paygrade: WYC1
+  jobIcon: RMCJobIconWeYaTrainee
 
 - type: rank
   id: RMCRankWeYaJuniorExecutive
   name: Младший Руководитель
   prefix: Мл. Рук.
   paygrade: WYC2
+  jobIcon: RMCJobIconExecJunior
 
 - type: rank
   id: RMCRankWeYaExecutive
   name: Руководитель
   prefix: Рук.
   paygrade: WYC3
+  jobIcon: CMJobIconLiaison
 
 - type: rank
   id: RMCRankWeYaSeniorExecutive
   name: Старший Руководитель
   prefix: Ст. Рук.
   paygrade: WYC4
+  jobIcon: RMCJobIconExecSenior
 
 - type: rank
   id: RMCRankWeYaExecutiveSpecialist
   name: Исполнительный Специалист
   prefix: Исп. Спц.
   paygrade: WYC5
+  jobIcon: CMJobIconExecSpec
 
 - type: rank
   id: RMCRankWeYaExecutiveSupervisor
   name: Исполнительный Супервайзер
   prefix: Исп. Спвайз.
   paygrade: WYC6
+  jobIcon: CMJobIconExecSuper
 
 - type: rank
   id: RMCRankWeYaAssistantManager
   name: Ассистент Менеджера
   prefix: Ассист. Мндж.
   paygrade: WYC7
+  jobIcon: CMJobIconExecAssMan
 
 - type: rank
   id: RMCRankWeYaDivisionManager
   name: Менеджер Подразделения
   prefix: Подр. Мндж.
   paygrade: WYC8
+  jobIcon: CMJobIconExecDivMan
 
 - type: rank
   id: RMCRankWeYaChiefExecutive
   name: Главный Руководитель
   prefix: Гл. Рук.
   paygrade: WYC9
+  jobIcon: CMJobIconExecChief
 
 - type: rank
   id: RMCRankWeYaDeputyDirector
   name: Заместитель Директора
   prefix: Зам. Директор
   paygrade: WYC10
+  jobIcon: CMJobIconDepDirector
 
 - type: rank
   id: RMCRankWeYaDirector
   name: Директор
   prefix: Директор
   paygrade: WYC11
+  jobIcon: CMJobIconDirector
 
 # Lawyers
 - type: rank
@@ -103,28 +114,3 @@
   name: Административный синтетик
   prefix: Адм. син.
   paygrade: WYS3
-
-# Executive Bodyguard
-- type: rank
-  id: RMCRankWeYaBodyguardTPPO
-  name: Стажер-телохранитель
-  prefix: Стж.ТХ.
-  paygrade: WY-SEC-1
-
-- type: rank
-  id: RMCRankWeYaBodyguardPPO
-  name: Телохранитель
-  prefix: Телохр.
-  paygrade: WY-SEC-2
-
-- type: rank
-  id: RMCRankWeYaBodyguardPPS
-  name: Специалист-телохранитель
-  prefix: Спц.ТХ.
-  paygrade: WY-SEC-3
-
-- type: rank
-  id: RMCRankWeYaBodyguardPPC
-  name: Координатор телохранителей
-  prefix: Коорд.ТХ.
-  paygrade: WY-SEC-4

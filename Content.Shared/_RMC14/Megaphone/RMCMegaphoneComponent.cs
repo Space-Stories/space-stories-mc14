@@ -1,19 +1,19 @@
-using Content.Shared._Stories.TTS; // Stories-TTS
+using Content.Shared._Stories.TTS;
 using Robust.Shared.GameStates;
 
 namespace Content.Shared._RMC14.Megaphone;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // Stories-TTS
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 [Access(typeof(RMCMegaphoneSystem))]
-// Stories-TTS-Start
 public sealed partial class RMCMegaphoneComponent : Component
 {
     /// <summary>
-    /// Stories: Multiplier applied to the base voice range (normal voice range is 10).
+    /// Multiplier applied to the base voice range (normal voice range is 10).
     /// </summary>
     [DataField, AutoNetworkedField]
     public float VoiceRangeMultiplier = 1.5f;
 
+    // Stories-TTS-Start
     /// <summary>
     /// Stories: Client playback gain multiplier. Values above 1.5 saturate the audio source.
     /// </summary>
@@ -43,5 +43,5 @@ public sealed partial class RMCMegaphoneComponent : Component
     /// </summary>
     [DataField("ttsAudioEffects"), AutoNetworkedField]
     public TTSAudioEffect AudioEffects = TTSAudioEffect.Megaphone;
+    // Stories-TTS-End
 }
-// Stories-TTS-End

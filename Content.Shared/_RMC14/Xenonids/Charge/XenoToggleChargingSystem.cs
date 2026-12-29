@@ -1,5 +1,6 @@
-﻿using Content.Shared._RMC14.Actions;
-using Content.Shared._RMC14.CameraShake; // Stories-CrusherCharger
+using System.Numerics;
+using Content.Shared._RMC14.Actions;
+using Content.Shared._RMC14.CameraShake;
 using Content.Shared._RMC14.Damage;
 using Content.Shared._RMC14.Damage.ObstacleSlamming;
 using Content.Shared._RMC14.Emote;
@@ -9,7 +10,6 @@ using Content.Shared._RMC14.Pulling;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared._RMC14.Xenonids.HiveLeader;
 using Content.Shared._RMC14.Xenonids.Plasma;
-using Content.Shared._RMC14.Xenonids.Weeds;
 using Content.Shared.Actions;
 using Content.Shared.CCVar;
 using Content.Shared.Damage;
@@ -23,6 +23,7 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Systems;
+using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
@@ -38,33 +39,38 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Xenonids.Charge;
 
-public sealed class XenoToggleChargingSystem : EntitySystem
+public sealed partial class XenoToggleChargingSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
-    [Dependency] private readonly SharedMoverController _moverController = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedRMCActionsSystem _rmcActions = default!;
-    [Dependency] private readonly SharedRMCDamageableSystem _rmcDamageable = default!;
-    [Dependency] private readonly SharedRMCEmoteSystem _rmcEmote = default!;
-    [Dependency] private readonly RMCObstacleSlammingSystem _rmcObstacleSlamming = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedXenoHiveSystem _xenoHive = default!;
-    [Dependency] private readonly XenoPlasmaSystem _xenoPlasma = default!;
-    [Dependency] private readonly RMCPullingSystem _rmcPulling = default!;
-    [Dependency] private readonly RMCCameraShakeSystem _rmcCameraShake = default!; // Stories-CrusherCharger
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!; // Stories-CrusherCharger
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] private SharedMoverController _moverController = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedRMCActionsSystem _rmcActions = default!;
+    [Dependency] private RMCCameraShakeSystem _rmcCameraShake = default!;
+    [Dependency] private SharedRMCDamageableSystem _rmcDamageable = default!;
+    [Dependency] private SharedRMCEmoteSystem _rmcEmote = default!;
+    [Dependency] private RMCObstacleSlammingSystem _rmcObstacleSlamming = default!;
+    [Dependency] private RMCPullingSystem _rmcPulling = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedXenoHiveSystem _xenoHive = default!;
+    [Dependency] private XenoPlasmaSystem _xenoPlasma = default!;
 
     private readonly ProtoId<DamageTypePrototype> _blunt = "Blunt";
+    // Used when checking if the charger is moving towards or away from a hard collision.
+    // 0 means parallel collisions collide, and moving even slightly away doesn't collide.
+    // Anything more positive means the charger must be moving more towards the collision,
+    // anything negative means the charger can be moving more away from the collision.
+    private readonly double _hardCollsionLeeway = Math.Sin(MathHelper.DegreesToRadians(1));
 
     private EntityQuery<InputMoverComponent> _inputMoverQuery;
     private EntityQuery<XenoToggleChargingComponent> _xenoToggleChargingQuery;
@@ -109,12 +115,9 @@ public sealed class XenoToggleChargingSystem : EntitySystem
         SubscribeLocalEvent<XenoToggleChargingParalyzeComponent, XenoToggleChargingCollideEvent>(
             OnChargingParalyzeCollide);
 
-        SubscribeLocalEvent<XenoToggleChargingStopComponent, XenoToggleChargingCollideEvent>(OnChargingStopCollide);
-
-        SubscribeLocalEvent<HiveLeaderComponent, XenoToggleChargingCollideEvent>(OnLeaderCollide);
-        // Stories-CrusherCharger-End
-
         Subs.CVar(_config, CCVars.RelativeMovement, v => _relativeMovement = v, true);
+
+        UpdatesAfter.Add(typeof(SharedPhysicsSystem));
     }
 
     private void OnChargingDamageCollide(Entity<XenoToggleChargingDamageComponent> damage,
@@ -123,7 +126,8 @@ public sealed class XenoToggleChargingSystem : EntitySystem
         args.Handled = true;
 
         var ent = args.Charger;
-        if (args.Stage < damage.Comp.MinimumStage) // Stories-CrusherCharger
+        var stage = args.ImpactStage;
+        if (stage < damage.Comp.MinimumStage)
             return;
 
         if (_net.IsServer)
@@ -134,7 +138,7 @@ public sealed class XenoToggleChargingSystem : EntitySystem
         // TODO RMC14 this needs to keep the charge going if the entity is deleted (or queue deleted)
         // Stories-CrusherCharger-Start
         var destroyNow = damage.Comp.Destroy &&
-            (damage.Comp.DestroyMinimumStage is not { } destroyMin || args.Stage >= destroyMin);
+            (damage.Comp.DestroyMinimumStage is not { } destroyMin || stage >= destroyMin);
 
         if (destroyNow)
         {
@@ -152,7 +156,7 @@ public sealed class XenoToggleChargingSystem : EntitySystem
             if (_net.IsClient)
                 _transform.DetachEntity(damage, Transform(damage));
             else
-                QueueDel(damage);
+                QueueDel(damage.Owner);
         }
         else
         {
@@ -165,15 +169,14 @@ public sealed class XenoToggleChargingSystem : EntitySystem
                 );
             }
 
-            var stage = args.Stage; // Stories-CrusherCharger
             if (damage.Comp.StageMultipliers != null &&
                 damage.Comp.StageMultipliers.TryGetValue(stage, out var stageMult))
             {
-                stage = stageMult * stageMult;
+                stage *= stageMult;
             }
             else if (damage.Comp.DefaultMultiplier != 0)
             {
-                stage = damage.Comp.DefaultMultiplier * damage.Comp.DefaultMultiplier;
+                stage *= damage.Comp.DefaultMultiplier;
             }
             else if (stage < damage.Comp.MinimumStage)
             {
@@ -181,7 +184,7 @@ public sealed class XenoToggleChargingSystem : EntitySystem
             }
 
             if (damage.Comp.Damage != null)
-                _damageable.TryChangeDamage(damage, damage.Comp.Damage * stage, damageable: damageable, shouldIgnoreClawLogic: true);
+                _damageable.TryChangeDamage(damage, damage.Comp.Damage * stage, damageable: damageable, shouldIgnoreClawLogic: true, origin: args.Charger, tool: args.Charger);
 
             if (damage.Comp.ArmorPiercingDamage != null)
             {
@@ -190,7 +193,9 @@ public sealed class XenoToggleChargingSystem : EntitySystem
                     damage.Comp.ArmorPiercingDamage * stage,
                     damageable: damageable,
                     armorPiercing: damage.Comp.ArmorPiercing,
-                    shouldIgnoreClawLogic: true
+                    shouldIgnoreClawLogic: true,
+                    origin: args.Charger,
+                    tool: args.Charger
                 );
             }
 
@@ -199,7 +204,7 @@ public sealed class XenoToggleChargingSystem : EntitySystem
             {
                 var bluntDamage = new DamageSpecifier();
                 bluntDamage.DamageDict[_blunt] = destroyed.Value * damage.Comp.PercentageDamage * stage;
-                _damageable.TryChangeDamage(damage, bluntDamage, damageable: damageable, shouldIgnoreClawLogic: true);
+                _damageable.TryChangeDamage(damage, bluntDamage, damageable: damageable, shouldIgnoreClawLogic: true, origin: args.Charger, tool: args.Charger);
             }
         }
 
@@ -208,7 +213,7 @@ public sealed class XenoToggleChargingSystem : EntitySystem
             damage.Comp.DestroyDamage > FixedPoint2.Zero &&
             damageable.TotalDamage >= damage.Comp.DestroyDamage)
         {
-            _transform.DetachEntity(damage, Transform(damage));
+            QueueDel(damage.Owner);
         }
 
         if (damage.Comp.Unanchor &&
@@ -236,8 +241,7 @@ public sealed class XenoToggleChargingSystem : EntitySystem
             return;
         }
 
-        if (!ent.Comp.Enabled ||
-            args.Charger.Comp.Stage == 0)
+        if (!ent.Comp.Enabled || args.ImpactStage == 0)
         {
             ResetStage(args.Charger);
             return;
@@ -260,7 +264,7 @@ public sealed class XenoToggleChargingSystem : EntitySystem
 
         _throwing.TryThrow(ent, diff, compensateFriction: true);
         _rmcCameraShake.ShakeCamera(ent.Owner, 1, 3); // Stories-CrusherCharger
-        IncrementStages(args.Charger, -1);
+        IncrementStages(args.Charger, -ent.Comp.StageLoss);
 
         // Stories-CrusherCharger-Start
         if (args.Charger.Comp.Stage <= 0)
@@ -332,7 +336,7 @@ public sealed class XenoToggleChargingSystem : EntitySystem
     {
         args.Handled = true;
 
-        var stage = args.Stage; // Stories-CrusherCharger
+        var stage = args.ImpactStage;
         if (stage <= 0)
             return;
 
@@ -343,29 +347,6 @@ public sealed class XenoToggleChargingSystem : EntitySystem
             ? ent.Comp.MaxStageDuration
             : ent.Comp.Duration;
         _stun.TryParalyze(ent, duration, false);
-    }
-
-    private void OnChargingStopCollide(Entity<XenoToggleChargingStopComponent> ent,
-        ref XenoToggleChargingCollideEvent args)
-    {
-        // Stories-CrusherCharger-Start
-        if (_mobState.IsDead(ent.Owner))
-            return;
-        // Stories-CrusherCharger-End
-
-        args.Handled = true;
-        ResetStage(args.Charger);
-    }
-
-    private void OnLeaderCollide(Entity<HiveLeaderComponent> ent, ref XenoToggleChargingCollideEvent args)
-    {
-        // Stories-CrusherCharger-Start
-        if (_mobState.IsDead(ent.Owner))
-            return;
-        // Stories-CrusherCharger-End
-
-        args.Handled = true;
-        ResetStage(args.Charger);
     }
 
     private void OnXenoToggleChargingAction(Entity<XenoToggleChargingComponent> ent,
@@ -437,6 +418,7 @@ public sealed class XenoToggleChargingSystem : EntitySystem
             return;
         }
 
+        // TODO RMC14 it seems this if block doesn't do anything, and I don't know what it was meant to do
         if (ent.Comp.Direction != DirectionFlag.None)
         {
             var perpendiculars = ent.Comp.Direction.AsDir().GetPerpendiculars();
@@ -453,6 +435,7 @@ public sealed class XenoToggleChargingSystem : EntitySystem
 
         ResetCharging(ent);
         ent.Comp.Direction = direction;
+        Dirty(ent);
     }
 
     private void OnActiveToggleChargingMove(Entity<ActiveXenoToggleChargingComponent> ent, ref MoveEvent args)
@@ -534,6 +517,33 @@ public sealed class XenoToggleChargingSystem : EntitySystem
         if (Math.Abs(ent.Comp.Steps - 1) < 0.001)
             return;
 
+        // Ignore non-hard collisions if they don't involve mob collision fixtures.
+        if ((!args.OurFixture.Hard || !args.OtherFixture.Hard)
+            && ((int)args.OurFixture.CollisionMask & (int)CollisionGroup.MobCollision) == 0)
+            return;
+
+        // Value between -1 and 1, that indicates how "ahead" of the charger the collision must be to register.
+        // Negative values allow hits that are more behind. Positive values prevent hits that are more ahead.
+        // 0 allows hits against things that are perfectly parallel, and disallows hits even slightly behind.
+        var leeway = 0d;
+        Vector2 toContact;
+        if (args.PointCount > 0)
+        {
+            // hard contact is geometry-aware
+            toContact = args.WorldPoints[0] - _transform.GetWorldPosition(ent);
+            leeway = _hardCollsionLeeway;
+        }
+        else
+        {
+            // soft contact only cares about origins
+            toContact = _transform.GetWorldPosition(args.OtherEntity) - _transform.GetWorldPosition(ent);
+        }
+        // Ignore collision if moving away from the collision point,
+        // allowing some leeway in either direction.
+        if (!toContact.IsLengthZero() && ent.Comp.Direction != DirectionFlag.None
+            && Vector2.Dot(ent.Comp.Direction.AsDir().ToVec(), toContact.Normalized()) < leeway)
+            return;
+
         _hit.Add((ent, args.OtherEntity));
     }
 
@@ -554,6 +564,10 @@ public sealed class XenoToggleChargingSystem : EntitySystem
     private void ResetCharging(Entity<ActiveXenoToggleChargingComponent> xeno, bool resetInput = true)
     {
         ResetStage(xeno);
+
+        if (xeno.Comp.DeviatedDistance == 0 && (!resetInput || xeno.Comp.Direction == DirectionFlag.None))
+            return;
+
         xeno.Comp.DeviatedDistance = 0;
 
         if (resetInput)
@@ -565,6 +579,9 @@ public sealed class XenoToggleChargingSystem : EntitySystem
 
     private void ResetStage(Entity<ActiveXenoToggleChargingComponent> xeno)
     {
+        if (xeno.Comp.Steps == 0 && xeno.Comp.SoundSteps == 0 && xeno.Comp.Stage == 0)
+            return;
+
         xeno.Comp.Steps = 0;
         xeno.Comp.SoundSteps = 0;
         xeno.Comp.Stage = 0;
@@ -627,19 +644,21 @@ public sealed class XenoToggleChargingSystem : EntitySystem
             else
                 damage = defaults.StructureDamagePerStage;
 
-            _damageable.TryChangeDamage(target, damage * stage * mult, shouldIgnoreClawLogic: true);
+            var popupString = Loc.GetString("rmc-xeno-charge-smashes", ("xeno", crusher), ("target", target));
+            var popupFallbackLocation = Transform(target).Coordinates;
+
+            _damageable.TryChangeDamage(target, damage * stage * mult, shouldIgnoreClawLogic: true, origin: crusher, tool: crusher);
 
             // Target may have been deleted by the damage call
             if (!TerminatingOrDeleted(target))
             {
-                _popup.PopupEntity(
-                    Loc.GetString("rmc-xeno-charge-smashes", ("xeno", crusher), ("target", target)),
-                    target,
-                    PopupType.SmallCaution
-                );
-
-            if (defaults.Sound != null)
+                _popup.PopupEntity(popupString, target, PopupType.SmallCaution);
                 _audio.PlayPvs(defaults.Sound, target);
+            }
+            else
+            {
+                _popup.PopupCoordinates(popupString, popupFallbackLocation, PopupType.SmallCaution);
+                _audio.PlayPvs(defaults.Sound, popupFallbackLocation);
             }
         }
 
@@ -657,16 +676,18 @@ public sealed class XenoToggleChargingSystem : EntitySystem
                 if (TerminatingOrDeleted(hit.Crusher) || TerminatingOrDeleted(hit.Target))
                     continue;
 
-                if (HasComp<XenoChargeDontHitComponent>(hit.Target))
-                    continue;
-
                 if (_xenoToggleChargingRecentlyHitQuery.TryComp(hit.Target, out var recently) &&
                     time < recently.LastHitAt + recently.Cooldown)
                 {
                     continue;
                 }
 
-                var ev = new XenoToggleChargingCollideEvent(hit.Crusher, hit.Crusher.Comp.Stage); // Stories-CrusherCharger
+                var stopsCharge = (HasComp<XenoToggleChargingStopComponent>(hit.Target) || HasComp<HiveLeaderComponent>(hit.Target))
+                    && !_mobState.IsDead(hit.Target); // Stories-CrusherCharger
+                if (stopsCharge)
+                    ResetStage(hit.Crusher);
+
+                var ev = new XenoToggleChargingCollideEvent(hit.Crusher, hit.Crusher.Comp.Stage, Handled: stopsCharge);
                 RaiseLocalEvent(hit.Target, ref ev);
 
                 if (!ev.Handled)

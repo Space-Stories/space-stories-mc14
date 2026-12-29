@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Space Stories",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "snow_dir0"
+    },
+    {
+      "name": "snow_dir1"
+    },
+    {
+      "name": "snow_dir2"
+    },
+    {
+      "name": "snow_dir3"
+    },
+    {
+      "name": "snow_dir4"
+    },
+    {
+      "name": "snow_dir5"
+    },
+    {
+      "name": "snow_dir6"
+    },
+    {
+      "name": "snow_dir7"
+    },
+    {
+      "name": "snow_dir8"
+    },
+    {
+      "name": "snow_dir9"
+    },
+    {
+      "name": "snow_dir10"
+    },
+    {
+      "name": "snow_dir11"
+    },
+    {
+      "name": "snow_dir12"
+    },
+    {
+      "name": "snow_dir13"
+    },
+    {
+      "name": "snow_dir14"
+    },
+    {
+      "name": "snow_dir15"
+    },
+    {
+      "name": "snow0"
+    },
+    {
+      "name": "snow1"
+    },
+    {
+      "name": "snow2"
+    },
+    {
+      "name": "snow3"
+    },
+    {
+      "name": "snow4"
+    },
+    {
+      "name": "snow5"
+    },
+    {
+      "name": "snow6"
+    },
+    {
+      "name": "snow7"
+    }
+  ]
+}

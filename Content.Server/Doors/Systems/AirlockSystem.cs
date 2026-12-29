@@ -1,5 +1,6 @@
 using Content.Server.Power.Components;
 using Content.Server.Wires;
+using Content.Shared._RMC14.Xenonids;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
@@ -10,9 +11,9 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Doors.Systems;
 
-public sealed class AirlockSystem : SharedAirlockSystem
+public sealed partial class AirlockSystem : SharedAirlockSystem
 {
-    [Dependency] private readonly WiresSystem _wiresSystem = default!;
+    [Dependency] private WiresSystem _wiresSystem = default!;
 
     public override void Initialize()
     {
@@ -57,6 +58,11 @@ public sealed class AirlockSystem : SharedAirlockSystem
     {
         if (args.Handled || !args.Complex)
             return;
+
+        // Stories-XenoDoorWirePanel-Start
+        if (HasComp<XenoComponent>(args.User))
+            return;
+        // Stories-XenoDoorWirePanel-End
 
         if (TryComp<WiresPanelComponent>(uid, out var panel) &&
             panel.Open &&

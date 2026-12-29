@@ -1,12 +1,16 @@
 using Content.Shared._RMC14.Emplacements;
 using Content.Shared._RMC14.Tether;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.Throwing;
 using Robust.Shared.Physics.Events;
+using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Xenonids.Hook;
 
 public sealed partial class XenoHookSystem : EntitySystem
 {
+    [Dependency] private readonly IGameTiming _timing = default!; // Stories-HookZLevelFix
+
     public override void Initialize()
     {
         base.Initialize();
@@ -16,7 +20,15 @@ public sealed partial class XenoHookSystem : EntitySystem
         SubscribeLocalEvent<XenoHookedComponent, StopThrowEvent>(OnHookedStop);
         SubscribeLocalEvent<XenoHookedComponent, ComponentShutdown>(OnHookedRemoved);
         SubscribeLocalEvent<XenoHookedComponent, PreventCollideEvent>(OnHookedPreventCollide);
+        SubscribeLocalEvent<XenoHookedComponent, ZLevelMapMoveEvent>(OnHookedZLevelMove); // Stories-HookZLevelFix
     }
+
+    // Stories-HookZLevelFix-Start
+    private void OnHookedZLevelMove(Entity<XenoHookedComponent> ent, ref ZLevelMapMoveEvent args)
+    {
+        RemCompDeferred<XenoHookedComponent>(ent);
+    }
+    // Stories-HookZLevelFix-End
 
     private void OnHookSourceMove(Entity<XenoHookComponent> xeno, ref MoveEvent args)
     {
@@ -80,6 +92,7 @@ public sealed partial class XenoHookSystem : EntitySystem
 
         var tether = EnsureComp<RMCTetherComponent>(target);
         tether.TetherOrigin = xeno;
+        tether.RemoveAt = _timing.CurTime + TimeSpan.FromSeconds(5); // Stories-HookZLevelFix
         Dirty(target, tether);
 
         return true;

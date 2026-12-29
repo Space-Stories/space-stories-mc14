@@ -1,6 +1,6 @@
-﻿using System.Diagnostics.CodeAnalysis;
-using Content.Server.GameTicking; // Stories-SpawnPhase
-using Content.Server.GameTicking.Events; // Stories-SynthSurvivor
+using System.Diagnostics.CodeAnalysis;
+using Content.Server.GameTicking;
+using Content.Server.GameTicking.Events;
 using Content.Server.Power.Components;
 using Content.Server.Spawners.Components;
 using Content.Shared._RMC14.Item;
@@ -83,28 +83,6 @@ public sealed partial class CMDistressSignalRuleSystem
         return true;
     }
 
-    // TODO RMC14: Move these to a prototype
-    private string GetRandomOperationName()
-    {
-        if (_usingCustomOperationName && OperationName != null)
-        {
-            _usingCustomOperationName = false;
-            return OperationName;
-        }
-
-        var name = string.Empty;
-        if (_operationNames.Count > 0)
-            name += $"{_random.Pick(_operationNames)} ";
-
-        if (_operationPrefixes.Count > 0)
-            name += $"{_random.Pick(_operationPrefixes)}";
-
-        if (_operationSuffixes.Count > 0)
-            name += $"-{_random.Pick(_operationSuffixes)}";
-
-        return name.Trim();
-    }
-
     // TODO RMC14 this would be literally anywhere else if the code for loading maps wasn't dogshit and broken upstream
     private void SpawnAdminAreas(CMDistressSignalRuleComponent comp)
     {
@@ -184,9 +162,12 @@ public sealed partial class CMDistressSignalRuleSystem
         {
             tunnels.Add(ent);
         }
-        
+
         foreach (var tunnel in tunnels)
         {
+            if (EntityManager.IsQueuedForDeletion(tunnel))
+                continue;
+
             // Replace all pre-mapped tunnels with a new tunnel with name and associated with the hive
             if (_xenoTunnel.TryPlaceTunnel(hive, null, tunnel.ToCoordinates(), out var newTunnel))
                 RemCompDeferred<DeletedByWeedKillerComponent>(newTunnel.Value);
@@ -430,23 +411,80 @@ public sealed partial class CMDistressSignalRuleSystem
         return null;
     }
 
-    private void ReloadPrototypes()
+    // Stories-AutoBalance-Start
+    private float GetMarinesPerXenoForPop(int playerCount)
     {
-        _operationNames.Clear();
-        _operationPrefixes.Clear();
-        _operationSuffixes.Clear();
+        if (!_autoBalancePopBracketsEnabled)
+            return _marinesPerXeno;
 
-        foreach (var prototype in _prototypes.EnumeratePrototypes<EntityPrototype>())
-        {
-            if (prototype.TryGetComponent(out RMCDistressSignalNamesComponent? names, _compFactory))
-                _operationNames.UnionWith(names.Names);
+        if (playerCount >= _autoBalanceHighPopThreshold)
+            return _marinesPerXenoHighPop;
 
-            if (prototype.TryGetComponent(out RMCDistressSignalPrefixesComponent? prefixes, _compFactory))
-                _operationPrefixes.UnionWith(prefixes.Prefixes);
+        if (playerCount >= _autoBalanceMidPopThreshold)
+            return _marinesPerXenoMidPop;
 
-            if (prototype.TryGetComponent(out RMCDistressSignalSuffixesComponent? suffixes, _compFactory))
-                _operationSuffixes.UnionWith(suffixes.Suffixes);
-        }
+        return _marinesPerXenoLowPop;
+    }
+
+    private float GetActiveMarinesPerXeno()
+    {
+        return TryGetActiveRule()?.EffectiveMarinesPerXeno ?? _marinesPerXeno;
+    }
+    // Stories-AutoBalance-End
+
+    /// <summary>
+    /// Returns the maximum amount of roundstart xenos possible given the number of readied players, based on the configured MarinesPerXeno CVar.
+    /// </summary>
+    /// <param name="readyupCount"></param>
+    /// <returns>The maximum amount of xenos that can spawn at roundstart.</returns>
+    /// <remarks>This is an estimate, as the readyup count can't capture the exact number of marines and xenos that will be in the round, nor their roles.
+    /// After all players are spawned in, GetDesiredRoundstartXenoCount can be used with the actual marine count to calculate how many xenos should actually
+    /// be in the round, respecting their job weights.</remarks>
+    private int GetRoundstartXenoLimit(int readyupCount)
+    {
+        // TODO RMC14 although the CVar is MarinesPerXeno, it includes survivors in the calculation.
+        // This is parity behavior but CVar name is misleading. Consider changing the logic to match or
+        // renaming the CVar if this behavior is desirable.
+        // Stories-AutoBalance-Start
+        return (int)Math.Floor(Math.Max(1, readyupCount / (GetActiveMarinesPerXeno() + 1)));
+        // Stories-AutoBalance-End
+    }
+
+    /// <summary>
+    /// Returns how many xenos there should be at round start given the actual amount of marines that spawned in.
+    /// </summary>
+    /// <param name="marineTotalRoleWeight">The total role weight of all marines in the round.</param>
+    /// <returns>How many xenos should have been created at round start.</returns>
+    /// <remarks>At this time survivors should be included in the total weight.</remarks>
+    private int GetDesiredRoundstartXenoCount(float marineTotalRoleWeight)
+    {
+        // Stories-AutoBalance-Start
+        return (int)Math.Floor(Math.Max(1, marineTotalRoleWeight / GetActiveMarinesPerXeno()));
+        // Stories-AutoBalance-End
+    }
+
+    /// <summary>
+    /// Returns the maximum amount of roundstart survs possible given the number of readied players, based on the configured MarinesPerSurvivor CVar.
+    /// </summary>
+    /// <param name="readyupCount"></param>
+    /// <returns>The maximum amount of survivors that can spawn at roundstart.</returns>
+    private int GetRoundstartSurvLimit(int readyupCount)
+    {
+        // TODO RMC14 although the CVar is MarinesPerSurvivor, it includes xenos in the calculation.
+        // This is parity behavior but CVar name is misleading.  Consider changing the logic to match or
+        // renaming the CVar if this behavior is desirable.
+        return (int)Math.Clamp((int)Math.Floor(readyupCount / (_marinesPerSurvivor + 1)), _minimumSurvivors, _maximumSurvivors);
+    }
+
+    /// <summary>
+    /// Returns the minimum number of roundstart marines possible given the number of readied players.
+    /// </summary>
+    /// <param name="readyupCount"></param>
+    /// <returns></returns>
+    /// <remarks>Despite being called a minimum, the actual number of marines could be smaller if readied players don't receive a role.</remarks>
+    private int GetRoundstartMarineMinimum(int readyupCount)
+    {
+        return readyupCount - GetRoundstartXenoLimit(readyupCount) - GetRoundstartSurvLimit(readyupCount);
     }
 
     /// <summary>

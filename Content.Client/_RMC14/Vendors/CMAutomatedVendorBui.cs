@@ -23,12 +23,12 @@ using static Robust.Client.UserInterface.Controls.LineEdit;
 namespace Content.Client._RMC14.Vendors;
 
 [UsedImplicitly]
-public sealed class CMAutomatedVendorBui : BoundUserInterface
+public sealed partial class CMAutomatedVendorBui : BoundUserInterface
 {
-    [Dependency] private readonly ILocalizationManager _loc = default!; // Stories-VendorSectionLoc
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IResourceCache _resource = default!;
+    [Dependency] private ILocalizationManager _loc = default!; // Stories-VendorSectionLoc
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IResourceCache _resource = default!;
 
     private readonly SharedJobSystem _job;
     private readonly SharedMindSystem _mind;
@@ -84,7 +84,7 @@ public sealed class CMAutomatedVendorBui : BoundUserInterface
         if (_window == null)
             return;
 
-        _window.Sections.DisposeAllChildren();
+        _window.Sections.RemoveAllChildren();
 
         for (var sectionIndex = 0; sectionIndex < vendor.Sections.Count; sectionIndex++)
         {
@@ -103,8 +103,10 @@ public sealed class CMAutomatedVendorBui : BoundUserInterface
                     uiEntry.Texture.Textures = SpriteComponent.GetPrototypeTextures(entity, _resource)
                         .Select(o => o.Default)
                         .ToList();
+                    // Stories-AdminbusVendorFix-Start
                     if (entity.TryGetComponent<SpriteComponent>("Sprite", out var entitySprites))
-                        uiEntry.Texture.Modulate = entitySprites.AllLayers.First().Color;
+                        uiEntry.Texture.Modulate = entitySprites.AllLayers.FirstOrDefault()?.Color ?? entitySprites.Color;
+                    // Stories-AdminbusVendorFix-End
 
                     uiEntry.Panel.Button.Label.Text = entry.Name?.Replace("\\n", "\n") ?? entity.Name;
 

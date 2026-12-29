@@ -12,13 +12,13 @@ using Content.Shared.Weapons.Ranged.Systems;
 
 namespace Content.Shared._RMC14.Weapons.Ranged.Ammo.BulletBox;
 
-public sealed class BulletBoxSystem : EntitySystem
+public sealed partial class BulletBoxSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedGunSystem _gun = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     public override void Initialize()
     {
@@ -158,7 +158,7 @@ public sealed class BulletBoxSystem : EntitySystem
                 foreach (var (round, _) in taken)
                 {
                     if (round is { } roundId)
-                        PredictedDel(roundId);
+                        Del(roundId);
                 }
             }
 
@@ -212,7 +212,12 @@ public sealed class BulletBoxSystem : EntitySystem
 
     private void UpdateAppearance(Entity<BulletBoxComponent> ent)
     {
-        var visual = ((double) ent.Comp.Amount / ent.Comp.Max) switch
+        _appearance.SetData(ent, BulletBoxLayers.Fill, GetFillVisuals(ent.Comp.Amount, ent.Comp.Max));
+    }
+
+    public static BulletBoxVisuals GetFillVisuals(int amount, int max)
+    {
+        return ((double) amount / max) switch
         {
             >= 1 => BulletBoxVisuals.Full,
             >= 0.66 => BulletBoxVisuals.High,
@@ -220,8 +225,6 @@ public sealed class BulletBoxSystem : EntitySystem
             > 0 => BulletBoxVisuals.Low,
             _ => BulletBoxVisuals.Empty,
         };
-
-        _appearance.SetData(ent, BulletBoxLayers.Fill, visual);
     }
 
     public bool TryConsume(Entity<BulletBoxComponent> ent, int amount)

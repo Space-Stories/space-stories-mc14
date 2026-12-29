@@ -14,14 +14,26 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._RMC14.Synth;
 
-public sealed class SynthSystem : SharedSynthSystem
+public sealed partial class SynthSystem : SharedSynthSystem
 {
     private const string GrenadeTag = "Grenade";
+    // Stories-SynthNonLethalGrenades-Start
+    private static readonly ProtoId<TagPrototype>[] NonLethalGrenadeTags =
+    [
+        "RMCGrenadeRiot",
+        "RMCGrenadeFlashBang",
+        "RMCGrenadeM15Rubber",
+        "RMCGrenadeHEFAToy",
+        "RMCGrenadeTraining",
+        "RMCGrenadeMetalFoam",
+        "RMCGrenadeWeedkiller",
+    ];
+    // Stories-SynthNonLethalGrenades-End
 
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly BloodstreamSystem _bloodstream = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
+    [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private TagSystem _tags = default!;
 
     public override void Initialize()
     {
@@ -71,11 +83,16 @@ public sealed class SynthSystem : SharedSynthSystem
         if (args.Handled)
             return;
 
-        if (!HasComp<SynthComponent>(args.User))
+        if (!TryComp<SynthComponent>(args.User, out var synth) || synth.CanUseGuns)
             return;
 
         if (!_tags.HasTag(ent.Owner, GrenadeTag))
             return;
+
+        // Stories-SynthNonLethalGrenades-Start
+        if (_tags.HasAnyTag(ent.Owner, NonLethalGrenadeTags))
+            return;
+        // Stories-SynthNonLethalGrenades-End
 
         if (!HasComp<OnUseTimerTriggerComponent>(ent.Owner))
             return;

@@ -83,7 +83,7 @@
   paygrade: ЧВК-ЛИД
 
 - type: rank
-  id: RMCRankWeYaFieldOperaionsLeader
+  id: RMCRankWeYaFieldOperationsLeader
   name: Руководитель полевых операций
   prefix: РПО.
   paygrade: PMC-FOL

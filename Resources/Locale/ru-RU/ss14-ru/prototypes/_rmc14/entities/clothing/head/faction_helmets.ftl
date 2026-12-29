@@ -1,10 +1,10 @@
-ent-RMCArmorHelmetMARSOC = sof операторский шлем
+ent-RMCArmorHelmetMARSOC = шлем оператора ССО
     .desc = Специальная модификация шлема M10, используемая операторами спецназа США.
-ent-RMCArmorHelmetDutch = голландский шлем
+ent-RMCArmorHelmetDutch = шлем "Дюжина Датча"
     .desc = Защитный шлем, используемый некоторыми весьма опытными наемниками.
-ent-RMCArmorHelmetDutchCap = голландский каска
+ent-RMCArmorHelmetDutchCap = бейсболка "Дюжина Датча"
     .desc = Защитная каска, используемая некоторыми весьма опытными наемниками.
-ent-RMCArmorHelmetDutchBand = голландская повязка
+ent-RMCArmorHelmetDutchBand = повязка "Дюжина Датча"
     .desc = Защитная повязка, используемая некоторыми весьма опытными наемниками.
 ent-RMCArmorHelmetBear = шлем "железный медведь"
     .desc = Хорошо подходит для зимы, так как имеет отверстие для прохода водки.

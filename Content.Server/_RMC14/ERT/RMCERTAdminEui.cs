@@ -13,11 +13,11 @@ namespace Content.Server._RMC14.ERT;
 /// <summary>
 /// Server-side EUI controller for the admin ERT dispatch window.
 /// </summary>
-public sealed class RMCERTAdminEui : BaseEui
+public sealed partial class RMCERTAdminEui : BaseEui
 {
-    [Dependency] private readonly IAdminManager _admin = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IEntityManager _entities = default!;
+    [Dependency] private IAdminManager _admin = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IEntityManager _entities = default!;
 
     private readonly RMCERTAdminSystem _adminSystem;
     private readonly RMCERTSystem _ert;
@@ -50,7 +50,7 @@ public sealed class RMCERTAdminEui : BaseEui
 
     public override EuiStateBase GetNewState()
     {
-        return _ert.CreateAdminState(CanForceCalls());
+        return _ert.CreateAdminState(HasAdminAccess());
     }
 
     public override void HandleMessage(EuiMessageBase msg)
@@ -114,9 +114,6 @@ public sealed class RMCERTAdminEui : BaseEui
                 StateDirty();
                 break;
             case RMCERTAdminForceCallMsg force:
-                if (!CanForceCalls())
-                    return;
-
                 var canAdminForceCall = _ert.GetCallOptions(new RMCERTCallQueryArgs
                 {
                     EnabledOnly = true,
@@ -124,7 +121,7 @@ public sealed class RMCERTAdminEui : BaseEui
                 }).Any(c => c.Id == force.Call);
                 if (!canAdminForceCall)
                 {
-                    _chat.DispatchServerMessage(Player, Loc.GetString("rmc-ert-error-call-not-force-callable", ("call", force.Call)));
+                    _chat.DispatchServerMessage(Player, Loc.GetString("rmc-ert-error-call-not-force-callable", ("call", force.Call.Id)));
                     return;
                 }
 
@@ -158,11 +155,6 @@ public sealed class RMCERTAdminEui : BaseEui
 
     private bool HasAdminAccess()
     {
-        return _admin.IsAdmin(Player);
-    }
-
-    private bool CanForceCalls()
-    {
-        return _admin.HasAdminFlag(Player, AdminFlags.Spawn);
+        return _admin.HasAdminFlag(Player, AdminFlags.Fun);
     }
 }

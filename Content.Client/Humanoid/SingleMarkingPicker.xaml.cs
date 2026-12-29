@@ -12,9 +12,9 @@ namespace Content.Client.Humanoid;
 [GenerateTypedNameReferences]
 public sealed partial class SingleMarkingPicker : BoxContainer
 {
-    [Dependency] private readonly MarkingManager _markingManager = default!;
-    [Dependency] private readonly SponsorsManager _sponsorsManager = default!; // Stories-Sponsors
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] private MarkingManager _markingManager = default!;
+    [Dependency] private SponsorsManager _sponsorsManager = default!; // Stories-Sponsors
+    [Dependency] private IEntityManager _entityManager = default!;
 
     private readonly SpriteSystem _sprite;
 
@@ -228,7 +228,6 @@ public sealed partial class SingleMarkingPicker : BoxContainer
 
         var marking = _markings[Slot];
 
-        ColorSelectorContainer.DisposeAllChildren();
         ColorSelectorContainer.RemoveAllChildren();
 
         if (marking.MarkingColors.Count != proto.Sprites.Count)

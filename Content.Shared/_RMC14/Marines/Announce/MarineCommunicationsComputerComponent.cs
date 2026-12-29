@@ -1,4 +1,6 @@
-﻿using Content.Shared._RMC14.Marines.Skills;
+﻿using Content.Shared._RMC14.Announce;
+using Content.Shared._RMC14.Marines.Skills;
+using Content.Shared.NPC.Prototypes;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
@@ -37,16 +39,28 @@ public sealed partial class MarineCommunicationsComputerComponent : Component
     public bool CanInitiateEvac;
 
     [DataField]
-    public bool SendAnnouncementOverlay = true;
+    public EntProtoId<RMCAnnouncementPresetComponent>? AnnouncementOverlay = "RMCAnnouncementMarineCommand";
 
     [DataField, AutoNetworkedField]
     public bool CanTransmitDistress = true;
+
+    [AutoNetworkedField]
+    public bool DistressBeaconEnabled;
 
     [DataField, AutoNetworkedField]
     public int DistressReasonLimit = 200;
 
     [DataField, AutoNetworkedField]
     public string? AnnounceName;
+
+    [DataField, AutoNetworkedField]
+    public LocId? AnnounceAuthor;
+
+    [DataField, AutoNetworkedField]
+    public List<ProtoId<NpcFactionPrototype>>? AnnounceFactions;
+
+    [DataField, AutoNetworkedField]
+    public bool CanDesignateLZ = true;
 
     [DataField, AutoNetworkedField]
     public string Planet = string.Empty;

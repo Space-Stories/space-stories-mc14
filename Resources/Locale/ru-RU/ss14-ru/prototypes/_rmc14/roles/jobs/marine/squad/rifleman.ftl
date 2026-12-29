@@ -15,5 +15,7 @@ ent-CMSpawnPointRiflemanDelta = { ent-CMSpawnPointRifleman }
     .suffix = Дельта
 ent-CMGuidebookRoleYou = Ты?
     .desc = { ent-CMGuidebookRole.desc }
+ent-RMCNewGhostRifleman = { "" }
+    .desc = { "" }
 ent-RMCGuidebookCorpseMarine = Раненый морпех
     .desc = { ent-MobHuman.desc }

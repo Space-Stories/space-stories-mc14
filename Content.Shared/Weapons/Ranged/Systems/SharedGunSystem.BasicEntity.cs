@@ -1,4 +1,5 @@
-﻿using Content.Shared.Weapons.Ranged.Components;
+﻿using Content.Shared._Stories.Hunter.CannonPack.Components;
+using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.GameStates;
 
@@ -26,6 +27,11 @@ public abstract partial class SharedGunSystem
 
     private void OnBasicEntityTakeAmmo(EntityUid uid, BasicEntityAmmoProviderComponent component, TakeAmmoEvent args)
     {
+        // Stories-DualPlasmaCannons-Start
+        if (HasComp<DualPlasmaCannonComponent>(uid))
+            return;
+        // Stories-DualPlasmaCannons-End
+
         for (var i = 0; i < args.Shots; i++)
         {
             if (component.Count <= 0)
@@ -36,7 +42,7 @@ public abstract partial class SharedGunSystem
                 component.Count--;
             }
 
-            var ent = Spawn(component.Proto, args.Coordinates);
+            var ent = SpawnAttachedTo(component.Proto, args.Coordinates);
             args.Ammo.Add((ent, EnsureShootable(ent)));
         }
 
@@ -47,6 +53,11 @@ public abstract partial class SharedGunSystem
 
     private void OnBasicEntityAmmoCount(EntityUid uid, BasicEntityAmmoProviderComponent component, ref GetAmmoCountEvent args)
     {
+        // Stories-DualPlasmaCannons-Start
+        if (HasComp<DualPlasmaCannonComponent>(uid))
+            return;
+        // Stories-DualPlasmaCannons-End
+
         args.Capacity = component.Capacity ?? int.MaxValue;
         args.Count = component.Count ?? int.MaxValue;
     }

@@ -126,6 +126,7 @@
       - id: CMHeadCapPeakedFormal
       - id: RMCSunglassesBig
     - name: Squad Colors
+      takeAll: RMCDresser # Stories-Fixes
       jobs:
       - CMCommandingOfficer
       - CMExecutiveOfficer
@@ -135,27 +136,27 @@
       - id: RMCHeadBeretSquadAlpha
       - id: RMCAlphaArmband
       - id: CMHeadBandAlpha
-      - id: RMCMaskScarfAlpha
+      - id: RMCMaskScarfAlphaDown
       - id: RMCHeadBeretSquadBravo
       - id: RMCBravoArmband
       - id: CMHeadBandBravo
-      - id: RMCMaskScarfBravo
+      - id: RMCMaskScarfBravoDown
       - id: RMCHeadBeretSquadCharlie
       - id: RMCCharlieArmband
       - id: CMHeadBandCharlie
-      - id: RMCMaskScarfCharlie
+      - id: RMCMaskScarfCharlieDown
       - id: RMCHeadBeretSquadDelta
       - id: RMCDeltaArmband
       - id: CMHeadBandDelta
-      - id: RMCMaskScarfDelta
+      - id: RMCMaskScarfDeltaDown
       - id: RMCHeadBeretSquadEcho
       - id: RMCEchoArmband
       - id: CMHeadBandEcho
-      - id: RMCMaskScarfEcho
+      - id: RMCMaskScarfEchoDown
       - id: RMCHeadBeretSquadFoxtrot
       - id: RMCFoxtrotArmband
       - id: CMHeadBandFoxtrot
-      - id: RMCMaskScarfFoxtrot
+      - id: RMCMaskScarfFoxtrotDown
       - id: RMCHeadBeretSquadIntel
       # - id: No RMCIntelArmband
       - id: CMHeadBandIntel
@@ -322,6 +323,7 @@
       - id: ClothingHeadHatChef
     # Gloves
     - name: Standard Gloves
+      takeAll: RMCDresser # Stories-Fixes
       entries:
       - id: CMHandsLatex
       - id: RMCHandsLatexMarine
@@ -332,6 +334,7 @@
       - id: CMHandsBlackInsulated
     # Glasses
     - name: Standard Glasses
+      takeAll: RMCDresser # Stories-Fixes
       entries:
       - id: RMCEyepatch
       - id: RMCSunglasses
@@ -355,6 +358,7 @@
       - id: RMCGlassesTriMaxBlackFake
     # Goggles
     - name: Standard Goggles
+      takeAll: RMCDresser # Stories-Fixes
       entries:
       - id: RMCGogglesBallistic
       - id: RMCGogglesPrescriptionBallistic
@@ -372,17 +376,18 @@
       - id: STGogglesM1A1BallisticBlack # Stories-GogglesM1A1Black
     # Masks and scarfs
     - name: Standard Masks and Scarfs
+      takeAll: RMCDresser # Stories-Fixes
       entries:
       - id: RMCMaskBalaclava
       - id: RMCMaskBalaclavaGreen
       - id: CMMaskCoif
       - id: CMMaskGas
       - id: RMCMaskScarfSquad
-      - id: RMCMaskScarfRed
-      - id: RMCMaskScarfBlack
-      - id: RMCMaskScarfGray
-      - id: RMCMaskScarfGreen
-      - id: RMCMaskScarfTan
+      - id: RMCMaskScarfRedDown
+      - id: RMCMaskScarfBlackDown
+      - id: RMCMaskScarfGrayDown
+      - id: RMCMaskScarfGreenDown
+      - id: RMCMaskScarfTanDown
       - id: RMCMaskNeckerchiefSquad
       - id: RMCMaskNeckerchiefTan
       - id: RMCMaskNeckerchiefBlack
@@ -410,6 +415,7 @@
       - id: RMCMaskBalaclavaSkullBlack
     # Squad
     - name: Squad Themed Apparel
+      takeAll: RMCDresser # Stories-Fixes
       jobs:
       - CMIntelOfficer
       - CMSquadLeader

@@ -1,7 +1,9 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.Access.Systems;
 using Content.Server.Forensics;
+using Content.Server._RMC14.FaxResponder;
 using Content.Shared._RMC14.Marines.Squads;
+using Content.Shared._Stories.Callsign;
 using Content.Shared.Access.Components;
 using Content.Shared.Forensics.Components;
 using Content.Shared.GameTicking;
@@ -35,13 +37,14 @@ namespace Content.Server.StationRecords.Systems;
 ///     depend on this general record being created. This is subject
 ///     to change.
 /// </summary>
-public sealed class StationRecordsSystem : SharedStationRecordsSystem
+public sealed partial class StationRecordsSystem : SharedStationRecordsSystem
 {
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly StationRecordKeyStorageSystem _keyStorage = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IdCardSystem _idCard = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private StationRecordKeyStorageSystem _keyStorage = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IdCardSystem _idCard = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private FaxResponderSystem _faxResponder = default!; // Stories-FaxResponderManifest
 
     public override void Initialize()
     {
@@ -53,6 +56,11 @@ public sealed class StationRecordsSystem : SharedStationRecordsSystem
 
     private void OnPlayerSpawn(PlayerSpawnCompleteEvent args)
     {
+        // Stories-FaxResponderManifest-Start
+        if (args.JobId is { } jobId && _faxResponder.IsFaxResponderJob(jobId))
+            return;
+        // Stories-FaxResponderManifest-End
+
         if (!TryComp<StationRecordsComponent>(args.Station, out var stationRecords))
             return;
 
@@ -98,7 +106,10 @@ public sealed class StationRecordsSystem : SharedStationRecordsSystem
         TryComp<FingerprintComponent>(player, out var fingerprintComponent);
         TryComp<DnaComponent>(player, out var dnaComponent);
 
-        CreateGeneralRecord(station, idUid.Value, profile.Name, profile.Age, profile.Species, profile.Gender, jobId, fingerprintComponent?.Fingerprint, dnaComponent?.DNA, profile, records);
+        // Stories-Callsign-Start
+        var cleanName = CallsignHelper.SplitNameAndCallsign(Name(player)).CleanName;
+        CreateGeneralRecord(station, idUid.Value, cleanName, profile.Age, profile.Species, profile.Gender, jobId, fingerprintComponent?.Fingerprint, dnaComponent?.DNA, profile, records);
+        // Stories-Callsign-End
     }
 
 

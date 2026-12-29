@@ -1,0 +1,14 @@
+ent-RMCPlantedFlagBase = устанавливаемый флаг JIMA
+    .desc = Устанавливаемый флагшток, на котором развевается культовый флаг КМП США; от одного его вида вы чувствуете прилив энергии.
+ent-RMCPlantedFlag = { ent-RMCPlantedFlagBase }
+    .desc = { ent-RMCPlantedFlagBase.desc }
+ent-RMCPlantedFlagExtendedRange = устанавливаемый флаг JIMA повышенной дальности
+    .desc = { ent-RMCPlantedFlag.desc }
+ent-RMCPlantedFlagWarbanner = устанавливаемое боевое знамя JIMA
+    .desc = { ent-RMCPlantedFlag.desc }
+ent-RMCPlantedFlagWeYa = устанавливаемый флаг Ве-Я
+    .desc = Устанавливаемый флагшток, на котором развевается культовый флаг Ве-Я; от одного его вида вы чувствуете прилив энергии.
+ent-RMCPlantedFlagSPP = устанавливаемый флаг СПН
+    .desc = Устанавливаемый флагшток, на котором развевается культовый флаг СПН; от одного его вида вы чувствуете прилив энергии.
+ent-RMCPlantedFlagCLF = устанавливаемый флаг КОФ
+    .desc = Устанавливаемый флагшток, на котором развевается культовый флаг КОФ; от одного его вида вы чувствуете прилив энергии.

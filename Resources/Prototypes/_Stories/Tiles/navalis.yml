@@ -1,0 +1,124 @@
+- type: tile
+  parent: RMCFloorPlatingNoBuild
+  id: STFloorNavalisOcean
+  name: st-tiles-navalis-ocean
+  sprite: /Textures/_Stories/Tiles/Navalis/ocean.png
+  isSubfloor: false
+  weather: true
+
+- type: tile
+  parent: CMShuttleTileInvisible
+  id: STTileZLevelTransparent
+  name: st-tiles-zlevel-transparent
+  transparent: true
+  isSubfloor: false
+
+- type: tile
+  parent: RMCFloorPlatingNoBuild
+  id: STFloorCatwalkHybrisa
+  name: st-tiles-catwalk-hybrisa
+  sprite: /Textures/_Stories/Tiles/Navalis/catwalk_grate.png
+  transparent: true
+  blocksZDrop: true
+  isSubfloor: false
+  weather: true
+
+- type: tile
+  parent: RMCFloorPlatingNoBuild
+  id: STFloorCatwalkHybrisaAlt
+  name: st-tiles-catwalk-hybrisa
+  sprite: /Textures/_Stories/Tiles/Navalis/catwalk_grate_alt.png
+  transparent: true
+  blocksZDrop: true
+  isSubfloor: false
+  weather: true
+
+- type: tile
+  parent: RMCFloorPlatingNoBuild
+  id: STFloorCatwalkPrisonDark
+  name: st-tiles-catwalk-prison-dark
+  sprite: /Textures/_Stories/Tiles/Navalis/prison_catwalk_dark.png
+  transparent: true
+  blocksZDrop: true
+  isSubfloor: false
+  weather: true
+
+- type: tile
+  parent: RMCFloorPlatingNoBuild
+  id: STFloorHalfPlateDarkYellow
+  name: st-tiles-half-plate-dark-yellow
+  sprite: /Textures/_Stories/Tiles/Navalis/darkyellow_plate_south.png
+  isSubfloor: false
+  weather: true
+
+- type: tile
+  parent: STFloorHalfPlateDarkYellow
+  id: STFloorHalfPlateDarkYellowNorth
+  sprite: /Textures/_Stories/Tiles/Navalis/darkyellow_plate_north.png
+
+- type: tile
+  parent: STFloorHalfPlateDarkYellow
+  id: STFloorHalfPlateDarkYellowEast
+  sprite: /Textures/_Stories/Tiles/Navalis/darkyellow_plate_east.png
+
+- type: tile
+  parent: STFloorHalfPlateDarkYellow
+  id: STFloorHalfPlateDarkYellowWest
+  sprite: /Textures/_Stories/Tiles/Navalis/darkyellow_plate_west.png
+
+- type: tile
+  parent: RMCFloorPlatingNoBuild
+  id: STFloorHalfPlateGreen
+  name: st-tiles-half-plate-green
+  sprite: /Textures/_Stories/Tiles/Navalis/green_plate_south.png
+  isSubfloor: false
+  weather: true
+
+- type: tile
+  parent: STFloorHalfPlateGreen
+  id: STFloorHalfPlateGreenNorth
+  sprite: /Textures/_Stories/Tiles/Navalis/green_plate_north.png
+
+- type: tile
+  parent: STFloorHalfPlateGreen
+  id: STFloorHalfPlateGreenEast
+  sprite: /Textures/_Stories/Tiles/Navalis/green_plate_east.png
+
+- type: tile
+  parent: STFloorHalfPlateGreen
+  id: STFloorHalfPlateGreenWest
+  sprite: /Textures/_Stories/Tiles/Navalis/green_plate_west.png
+
+- type: tile
+  parent: RMCFloorPlatingNoBuild
+  id: STFloorPrisonRampTop
+  name: st-tiles-prison-ramptop
+  sprite: /Textures/_Stories/Tiles/Navalis/ramptop_south.png
+  isSubfloor: false
+  weather: true
+
+- type: tile
+  parent: STFloorPrisonRampTop
+  id: STFloorPrisonRampTopNorth
+  sprite: /Textures/_Stories/Tiles/Navalis/ramptop_north.png
+
+- type: tile
+  parent: STFloorPrisonRampTop
+  id: STFloorPrisonRampTopEast
+  sprite: /Textures/_Stories/Tiles/Navalis/ramptop_east.png
+
+- type: tile
+  parent: RMCFloorPlatingNoBuild
+  id: STFloorAlmayerGreenFull2
+  name: st-tiles-almayer-greenfull2
+  sprite: /Textures/_Stories/Tiles/Navalis/almayer_greenfull2.png
+  isSubfloor: false
+  weather: true
+
+- type: tile
+  parent: RMCFloorPlatingNoBuild
+  id: STFloorPrisonDarkYellowFull2
+  name: st-tiles-prison-darkyellowfull2
+  sprite: /Textures/_Stories/Tiles/Navalis/prison_darkyellowfull2.png
+  isSubfloor: false
+  weather: true

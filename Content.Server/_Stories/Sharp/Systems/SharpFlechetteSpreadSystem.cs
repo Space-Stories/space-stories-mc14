@@ -59,6 +59,13 @@ public sealed class SharpFlechetteSpreadSystem : EntitySystem
         var applyDamageMultiplier = comp.SourceProjectileProto != null &&
                                     MetaData(uid).EntityPrototype?.ID == comp.SourceProjectileProto;
 
+        var weapon = sourceProjectile.Weapon is { } validWeapon && !TerminatingOrDeleted(validWeapon)
+            ? validWeapon
+            : (EntityUid?) null;
+        var shooter = sourceProjectile.Shooter is { } validShooter && !TerminatingOrDeleted(validShooter)
+            ? validShooter
+            : (EntityUid?) null;
+
         for (var i = 0; i < count; i++)
         {
             float offset;
@@ -85,8 +92,8 @@ public sealed class SharpFlechetteSpreadSystem : EntitySystem
             _gun.ShootProjectile(payload,
                 firedDirection,
                 extraVelocity,
-                sourceProjectile.Weapon,
-                sourceProjectile.Shooter,
+                weapon,
+                shooter,
                 comp.ProjectileSpeed);
         }
 

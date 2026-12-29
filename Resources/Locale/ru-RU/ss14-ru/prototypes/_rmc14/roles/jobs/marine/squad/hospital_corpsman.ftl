@@ -13,5 +13,7 @@ ent-CMSpawnPointHospitalCorpsmanCharlie = { ent-CMSpawnPointHospitalCorpsman }
 ent-CMSpawnPointHospitalCorpsmanDelta = { ent-CMSpawnPointHospitalCorpsman }
     .desc = { ent-CMSpawnPointHospitalCorpsman.desc }
     .suffix = Дельта
+ent-RMCNewGhostHospitalCorpsman = { "" }
+    .desc = { "" }
 ent-RMCGuidebookRoleHM = Санитар Госпиталя
     .desc = Санитар Госпиталя

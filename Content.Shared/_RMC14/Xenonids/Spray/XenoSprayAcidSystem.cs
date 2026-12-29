@@ -22,25 +22,25 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Xenonids.Spray;
 
-public sealed class XenoSprayAcidSystem : EntitySystem
+public sealed partial class XenoSprayAcidSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedXenoHiveSystem _hive = default!;
-    [Dependency] private readonly LineSystem _line = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedOnCollideSystem _onCollide = default!;
-    [Dependency] private readonly SharedRMCActionsSystem _rmcActions = default!;
-    [Dependency] private readonly RMCMapSystem _rmcMap = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly VehicleWheelSystem _vehicleWheels = default!;
-    [Dependency] private readonly XenoPlasmaSystem _xenoPlasma = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedXenoHiveSystem _hive = default!;
+    [Dependency] private LineSystem _line = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedOnCollideSystem _onCollide = default!;
+    [Dependency] private SharedRMCActionsSystem _rmcActions = default!;
+    [Dependency] private RMCMapSystem _rmcMap = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private VehicleWheelSystem _vehicleWheels = default!;
+    [Dependency] private XenoPlasmaSystem _xenoPlasma = default!;
 
     private static readonly ProtoId<ReagentPrototype> AcidRemovedBy = "Water";
 
@@ -67,20 +67,22 @@ public sealed class XenoSprayAcidSystem : EntitySystem
         if (!_xenoPlasma.HasPlasmaPopup(xeno.Owner, xeno.Comp.PlasmaCost))
             return;
 
-        var target = GetNetCoordinates(args.Target);
+        // Stories-ZLevels-Start
+        var targetMapCoords = _transform.ToMapCoordinates(args.Target);
+        var xenoMapCoords = _transform.GetMapCoordinates(xeno);
+        var diff = targetMapCoords.Position - xenoMapCoords.Position;
+        var length = diff.Length();
 
-        var xenoCoords = _transform.GetMoverCoordinates(xeno);
-
-        var length = (target.Position - xenoCoords.Position).Length();
-
-        if (length > xeno.Comp.Range)
+        var targetCoords = args.Target;
+        if (length > xeno.Comp.Range && length > 0.001f)
         {
-            var direction = (target.Position - xenoCoords.Position).Normalized();
-            var newTile = direction * xeno.Comp.Range;
-            target = new NetCoordinates(GetNetEntity(args.Target.EntityId), xenoCoords.Position + newTile);
+            var direction = diff / length;
+            var newWorldPos = xenoMapCoords.Position + direction * xeno.Comp.Range;
+            targetCoords = _transform.ToCoordinates(args.Target.EntityId, new MapCoordinates(newWorldPos, targetMapCoords.MapId));
         }
 
-        var ev = new XenoSprayAcidDoAfter(target);
+        var ev = new XenoSprayAcidDoAfter(GetNetCoordinates(targetCoords));
+        // Stories-ZLevels-End
         var doAfter = new DoAfterArgs(EntityManager, xeno, xeno.Comp.DoAfter, ev, xeno) { BreakOnMove = true };
         _doAfter.TryStartDoAfter(doAfter);
     }
@@ -159,7 +161,9 @@ public sealed class XenoSprayAcidSystem : EntitySystem
         if (!_barricadeQuery.HasComp(target))
             return;
 
-        var comp = EnsureComp<SprayAcidedComponent>(target);
+        if (!EnsureComp<SprayAcidedComponent>(target, out var comp))
+            _damageable.TryChangeDamage(target, acid.Comp.ApplyBarricadeDamage, origin: acid);
+
         comp.Damage = acid.Comp.BarricadeDamage;
         comp.ExpireAt = time + acid.Comp.BarricadeDuration;
         Dirty(target, comp);
@@ -186,7 +190,7 @@ public sealed class XenoSprayAcidSystem : EntitySystem
 
     public void CreateLine(EntityUid user, EntityCoordinates start, EntityCoordinates end, TimeSpan delay, float range, EntProtoId acid, bool ignoreBlocker = true)
     {
-        var tiles = _line.DrawLine(start, end, delay, range, out var blocker);
+        var tiles = _line.DrawLine(start, end, delay, range, out var blocker, user: user); // Stories-ZLevels
         if (!ignoreBlocker && blocker != null)
             return;
 

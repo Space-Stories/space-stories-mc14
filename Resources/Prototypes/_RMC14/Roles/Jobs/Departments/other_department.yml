@@ -14,5 +14,11 @@
   - CMCorrespondent
   - CMCombatCorrespondent
   - CMMessTech
+  # Stories-FaxResponderManifest-Start
+  # - CMWeYaresponder
+  # - CMFreePressResponder
+  # - CMProvostResponder
+  # - CMCMBResponder
+  # Stories-FaxResponderManifest-End
   departmentRadio: null
   headOfDepartment: null

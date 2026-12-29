@@ -295,7 +295,7 @@ namespace Content.Server.Database
                 }
 
                 Color ParseColor(string? hex, Color fallback) =>
-                    hex != null && Color.TryFromHex(hex) is { } color ? color : fallback;
+                    hex != null && Color.TryFromHex(hex, out var color) ? color : fallback;
 
                 synthAppearance = new HumanoidCharacterAppearance
                 (

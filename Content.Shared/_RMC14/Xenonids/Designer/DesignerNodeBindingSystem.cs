@@ -11,12 +11,12 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._RMC14.Xenonids.Designer;
 
 // Binds design nodes to weed for weedbound walls/doors.
-public sealed class DesignerNodeBindingSystem : EntitySystem
+public sealed partial class DesignerNodeBindingSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly RMCMapSystem _rmcMap = default!;
-    [Dependency] private readonly DesignerNodeOverlaySystem _overlay = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private RMCMapSystem _rmcMap = default!;
+    [Dependency] private DesignerNodeOverlaySystem _overlay = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     private readonly Dictionary<EntityUid, HashSet<EntityUid>> _nodesByWeed = new();
 
@@ -43,6 +43,30 @@ public sealed class DesignerNodeBindingSystem : EntitySystem
     {
         CleanupNode(node.Owner, node.Comp);
     }
+
+    // Stories-FixDeletedEntityRef-Start
+    public void CleanupDesigner(Entity<DesignerStrainComponent> designer)
+    // Stories-FixDeletedEntityRef-End
+    {
+        if (!_net.IsServer)
+            return;
+
+        foreach (var nodeUid in designer.Comp.DesignNodes)
+        {
+            if (TerminatingOrDeleted(nodeUid) ||
+                !TryComp(nodeUid, out DesignNodeComponent? nodeComp) ||
+                nodeComp.BoundXeno != designer.Owner)
+            {
+                continue;
+            }
+
+            nodeComp.BoundXeno = null;
+            Dirty(nodeUid, nodeComp);
+        }
+
+        designer.Comp.DesignNodes.Clear();
+    }
+    // Stories-FixDeletedEntityRef-End
 
     public void CleanupNode(EntityUid uid, DesignNodeComponent nodeComp)
     {
@@ -82,6 +106,15 @@ public sealed class DesignerNodeBindingSystem : EntitySystem
 
         foreach (var node in nodes.ToArray())
         {
+            // Stories-FixDeletedEntityRef-Start
+            if (TryComp(node, out DesignNodeComponent? nodeComp) && nodeComp.BoundWeed == uid)
+            {
+                nodeComp.BoundWeed = null;
+                if (!TerminatingOrDeleted(node))
+                    Dirty(node, nodeComp);
+            }
+            // Stories-FixDeletedEntityRef-End
+
             if (Exists(node))
                 QueueDel(node);
         }

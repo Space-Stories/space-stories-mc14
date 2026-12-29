@@ -6,6 +6,8 @@ using Content.Server.Mind.Commands;
 using Content.Server.PDA;
 using Content.Server.Station.Components;
 using Content.Shared._RMC14.Admin;
+using Content.Shared._RMC14.Survivor;
+using Content.Shared._Stories.Callsign;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.CCVar;
@@ -32,17 +34,18 @@ namespace Content.Server.Station.Systems;
 /// Also provides helpers for spawning in the player's mob.
 /// </summary>
 [PublicAPI]
-public sealed class StationSpawningSystem : SharedStationSpawningSystem
+public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
 {
-    [Dependency] private readonly SharedAccessSystem _accessSystem = default!;
-    [Dependency] private readonly ActorSystem _actors = default!;
-    [Dependency] private readonly IdCardSystem _cardSystem = default!;
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoidSystem = default!;
-    [Dependency] private readonly IdentitySystem _identity = default!;
-    [Dependency] private readonly MetaDataSystem _metaSystem = default!;
-    [Dependency] private readonly PdaSystem _pdaSystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private SharedAccessSystem _accessSystem = default!;
+    [Dependency] private ActorSystem _actors = default!;
+    [Dependency] private CallsignSystem _callsign = default!; // Stories-Callsign
+    [Dependency] private IdCardSystem _cardSystem = default!;
+    [Dependency] private IConfigurationManager _configurationManager = default!;
+    [Dependency] private HumanoidAppearanceSystem _humanoidSystem = default!;
+    [Dependency] private IdentitySystem _identity = default!;
+    [Dependency] private MetaDataSystem _metaSystem = default!;
+    [Dependency] private PdaSystem _pdaSystem = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     /// <summary>
     /// Attempts to spawn a player character onto the given station.
@@ -93,7 +96,7 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
         //RMC14
         bool adminSpawn = false)
     {
-        _prototypeManager.TryIndex(job ?? string.Empty, out var prototype, false);
+        _prototypeManager.Resolve(job, out var prototype);
         RoleLoadout? loadout = null;
 
         // Need to get the loadout up-front to handle names if we use an entity spawn override.
@@ -112,7 +115,7 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
         }
 
         // RMC14 UseLoadoutOfJob
-        if (prototype?.UseLoadoutOfJob != null && _prototypeManager.TryIndex(prototype.UseLoadoutOfJob, out var usedPrototype, false))
+        if (prototype?.UseLoadoutOfJob != null && _prototypeManager.TryIndex(prototype.UseLoadoutOfJob, out var usedPrototype))
         {
             var newJobLoadout = LoadoutSystem.GetJobPrototype(usedPrototype.ID);
 
@@ -130,7 +133,7 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
         if (prototype?.JobEntity != null)
         {
             DebugTools.Assert(entity is null);
-            var jobEntity = Spawn(prototype.JobEntity, coordinates);
+            var jobEntity = SpawnAttachedTo(prototype.JobEntity, coordinates);
             MakeSentientCommand.MakeSentient(jobEntity, EntityManager);
 
             // Make sure custom names get handled, what is gameticker control flow whoopy.
@@ -155,7 +158,7 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
         if (!_prototypeManager.TryIndex<SpeciesPrototype>(speciesId, out var species))
             throw new ArgumentException($"Invalid species prototype was used: {speciesId}");
 
-        entity ??= Spawn(species.Prototype, coordinates);
+        entity ??= SpawnAttachedTo(species.Prototype, coordinates);
 
         // RMC14
         if (adminSpawn)
@@ -167,10 +170,15 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
             profile = GetJobProfile(profile, prototype);
         // Stories-SynthAppearance-End
 
+        string? parsedCallsign = null; // Stories-Callsign
         if (profile != null)
         {
             _humanoidSystem.LoadProfile(entity.Value, profile);
-            _metaSystem.SetEntityName(entity.Value, profile.Name);
+            // Stories-Callsign-Start
+            var (cleanName, callsign) = CallsignHelper.SplitNameAndCallsign(profile.Name);
+            parsedCallsign = callsign;
+            _metaSystem.SetEntityName(entity.Value, cleanName);
+            // Stories-Callsign-End
 
             if (profile.FlavorText != "" && _configurationManager.GetCVar(CCVars.FlavorText))
             {
@@ -198,13 +206,38 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
         }
 
         DoJobSpecials(job, entity.Value);
+        // Stories-Callsign-Start
+        if (!string.IsNullOrEmpty(parsedCallsign))
+        {
+            var isColonist = HasComp<RMCSurvivorComponent>(entity.Value);
+            var colonyId = isColonist && Transform(entity.Value).MapUid is { } mapUid
+                ? MetaData(mapUid).EntityName
+                : string.Empty;
+            _callsign.SetCallsign(entity.Value, parsedCallsign, isColonist, colonyId);
+
+            if (!isColonist && InventorySystem.TryGetSlotEntity(entity.Value, "id", out var idUid))
+            {
+                var idName = CallsignHelper.FormatIdCardName(Name(entity.Value), parsedCallsign);
+                var cardId = idUid.Value;
+                if (TryComp<PdaComponent>(idUid, out var pdaComponent))
+                {
+                    _pdaSystem.SetOwner(idUid.Value, pdaComponent, entity.Value, idName);
+                    if (pdaComponent.ContainedId != null)
+                        cardId = pdaComponent.ContainedId.Value;
+                }
+
+                if (TryComp<IdCardComponent>(cardId, out var idCard))
+                    _cardSystem.TryChangeFullName(cardId, idName, idCard);
+            }
+        }
+        // Stories-Callsign-End
         _identity.QueueIdentityUpdate(entity.Value);
         return entity.Value;
     }
 
     private void DoJobSpecials(ProtoId<JobPrototype>? job, EntityUid entity)
     {
-        if (!_prototypeManager.TryIndex(job ?? string.Empty, out JobPrototype? prototype, false))
+        if (!_prototypeManager.Resolve(job, out JobPrototype? prototype))
             return;
 
         foreach (var jobSpecial in prototype.Special)

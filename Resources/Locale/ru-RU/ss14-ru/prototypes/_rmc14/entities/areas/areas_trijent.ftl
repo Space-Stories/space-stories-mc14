@@ -718,5 +718,3 @@ ent-RMCAreaShuttleTriTrans2Away = { ent-RMCAreaShuttleTriTrans2 }
 ent-RMCAreaShuttleTriTrans2Omega = { ent-RMCAreaShuttleTriTrans2 }
     .desc = { ent-RMCAreaShuttleTriTrans2.desc }
     .suffix = { ent-RMCAreaShuttleTriTrans2.suffix }
-ent-RMCAreaDesertDamBuildingTelecommunication = Связь
-    .desc = { ent-RMCAreaDesertDamBuilding.desc }

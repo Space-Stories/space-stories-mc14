@@ -16,6 +16,7 @@ using Content.Shared.Roles.Jobs;
 using Content.Shared.UserInterface;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._RMC14.Cryostorage;
@@ -24,20 +25,20 @@ namespace Content.Server._RMC14.Cryostorage;
 /// RMC requisitions equipment recovery built on top of vanilla cryostorage.
 /// Stored bodies remain owned by <see cref="CryostorageSystem"/>; this system only lists and moves existing items.
 /// </summary>
-public sealed class RMCCryoRecoverySystem : EntitySystem
+public sealed partial class RMCCryoRecoverySystem : EntitySystem
 {
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly CryostorageSystem _cryostorage = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly ServerInventorySystem _inventory = default!;
-    [Dependency] private readonly SharedJobSystem _jobs = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedWebbingSystem _webbing = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private ContainerSystem _container = default!;
+    [Dependency] private CryostorageSystem _cryostorage = default!;
+    [Dependency] private HandsSystem _hands = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private ServerInventorySystem _inventory = default!;
+    [Dependency] private SharedJobSystem _jobs = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private SharedWebbingSystem _webbing = default!;
 
     // Reused during UI builds and bulk recovery to avoid allocating a fresh list for every stored body.
     private readonly List<RecoverableItem> _recoverableItems = new();
@@ -140,10 +141,24 @@ public sealed class RMCCryoRecoverySystem : EntitySystem
     {
         var players = new List<RMCCryoRecoveryPlayerData>();
 
+        // Stories-CryoRecoveryMap-Start
+        var consoleMapId = Transform(console.Owner).MapID;
+        if (consoleMapId == MapId.Nullspace)
+        {
+            _ui.SetUiState(console.Owner, RMCCryoRecoveryUiKey.Key, new RMCCryoRecoveryBuiState(players));
+            return;
+        }
+        // Stories-CryoRecoveryMap-End
+
         // This is the only full scan. It happens when a console opens or stored items change, not every tick.
         var query = EntityQueryEnumerator<CryostorageComponent>();
         while (query.MoveNext(out var uid, out var cryostorage))
         {
+            // Stories-CryoRecoveryMap-Start
+            if (Transform(uid).MapID != consoleMapId)
+                continue;
+            // Stories-CryoRecoveryMap-End
+
             foreach (var stored in cryostorage.StoredPlayers.ToArray())
             {
                 if (!TryFindStoredPlayer(console, stored, out var storedCryostorage) || storedCryostorage != uid)
@@ -193,6 +208,12 @@ public sealed class RMCCryoRecoverySystem : EntitySystem
         {
             return false;
         }
+
+        // Stories-CryoRecoveryMap-Start
+        var consoleMapId = Transform(console.Owner).MapID;
+        if (consoleMapId == MapId.Nullspace || Transform(storedIn).MapID != consoleMapId)
+            return false;
+        // Stories-CryoRecoveryMap-End
 
         cryostorage = storedIn;
         return true;

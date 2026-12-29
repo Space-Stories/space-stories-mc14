@@ -176,6 +176,11 @@ namespace Content.Server.GameTicking
                 return;
             }
 
+            // Stories-AntiBot-Start
+            if (ready && _rulesManager.TryKickUnacceptedRules(player))
+                return;
+            // Stories-AntiBot-End
+
             var status = ready ? PlayerGameStatus.ReadyToPlay : PlayerGameStatus.NotReadyToPlay;
             _playerGameStatuses[player.UserId] = ready ? PlayerGameStatus.ReadyToPlay : PlayerGameStatus.NotReadyToPlay;
             RaiseNetworkEvent(GetStatusMsg(player), player.Channel);

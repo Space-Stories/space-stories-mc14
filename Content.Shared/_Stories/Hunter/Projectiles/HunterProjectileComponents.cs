@@ -1,3 +1,4 @@
+using Content.Shared.Damage;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -56,3 +57,13 @@ public readonly record struct HunterProjectileMaxRangeEvent;
 
 [RegisterComponent, NetworkedComponent]
 public sealed partial class HunterTriggerOnHitComponent : Component;
+
+[RegisterComponent, NetworkedComponent]
+public sealed partial class RifleBoltComponent : Component
+{
+    [DataField]
+    public TimeSpan StunTime = TimeSpan.FromSeconds(4);
+
+    [DataField]
+    public DamageSpecifier BonusXenoDamage = new();
+}

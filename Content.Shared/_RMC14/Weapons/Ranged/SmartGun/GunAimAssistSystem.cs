@@ -219,7 +219,7 @@ public sealed class GunAimAssistSystem : EntitySystem
             }
 
             if (!_examine.InRangeUnOccluded(origin, position, 0, (user, target.Owner),
-                    static (uid, ignored) => uid == ignored.Item1 || uid == ignored.Item2, ignoreInsideBlocker: false))
+                    static (uid, ignored) => uid == ignored.Item1 || uid == ignored.Item2))
             {
                 continue;
             }

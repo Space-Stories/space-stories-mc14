@@ -24,7 +24,7 @@ rmc-overwatch-console-state = Состояние
 rmc-overwatch-console-location = Местоположение
 rmc-overwatch-console-sl-dist = Дистанция до КО.
 rmc-overwatch-console-longitude = ДОЛГОТА
-rmc-overwatch-console-latitude = ШИРИНА
+rmc-overwatch-console-latitude = ШИРОТА
 rmc-overwatch-console-status = Статус платформы
 rmc-overwatch-console-launch-supply-drop = Отправить ящик со снабжением
 rmc-overwatch-console-confirm-supply-drop = Вы уверены?
@@ -114,8 +114,11 @@ rmc-overwatch-console-choose-marine-transfer = Выберите морпеха �
 # Console messages
 rmc-overwatch-console-pain-kicked-out = Боль вытолкнула тебя из консоли!
 
+# Camera offset
+rmc-overwatch-console-offset-calibration = Сдвиг камеры
+
 # Squad message announcements
-rmc-overwatch-console-announce-message = [color=#3C70FF][bold]Наблюдение:[/bold] { $operatorName } передает: [font size=16][bold]{ $message }[/bold][/font][/color]
+rmc-overwatch-console-announce-message = [color={ $color }][bold]Наблюдение:[/bold] { $operatorName } передает: [font size=16][bold]{ $message }[/bold][/font][/color]
 rmc-overwatch-console-announce-leader-message = [color=#3C70FF][bold]Наблюдение — командир отряда:[/bold] { $operatorName } передаёт: [font size=16][bold]{ $message }[/bold][/font][/color]
 rmc-overwatch-console-squad-message-sent = [bold][color=#6685F5]'{ $squadName }' получил сообщение от наблюдателя: '{ $message }'.[/color][/bold]
 rmc-overwatch-console-no-squad-leader = В выбранном отряде нет живого командира.
@@ -151,4 +154,4 @@ rmc-overwatch-role-combat-technicians = Боевые техники
 rmc-overwatch-console-scoped = Вы слишком заняты наблюдением через оптику.
 
 ent-RMCOverwatchCameraTripod = Полевая камера на треноге
-    .desc = Развёртываемая полевая камера Motoca-430-T на треноге, подключающаяся к сети наблюдения. Её можно переименовать и установить.
+    .desc = Развёртываемая полевая камера Мотока-430-T на треноге, подключающаяся к сети наблюдения. Её можно переименовать и установить.

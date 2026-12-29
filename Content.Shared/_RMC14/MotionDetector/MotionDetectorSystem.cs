@@ -1,4 +1,5 @@
-﻿using Content.Shared._RMC14.Inventory;
+﻿using Content.Shared._RMC14.Armor.Magnetic;
+using Content.Shared._RMC14.Inventory;
 using Content.Shared._RMC14.Weapons.Ranged.Battery;
 using Content.Shared._RMC14.Xenonids.Devour;
 using Content.Shared._RMC14.Xenonids.Parasite;
@@ -24,23 +25,23 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.MotionDetector;
 
-public sealed class MotionDetectorSystem : EntitySystem
+public sealed partial class MotionDetectorSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly GunIFFSystem _gunIFF = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly MotionDetectorSystem _motionDetector = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly RMCGunBatterySystem _rmcGunBattery = default!;
-    [Dependency] private readonly SharedCMInventorySystem _rmcInventory = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private EntityLookupSystem _entityLookup = default!;
+    [Dependency] private GunIFFSystem _gunIFF = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private MotionDetectorSystem _motionDetector = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private RMCGunBatterySystem _rmcGunBattery = default!;
+    [Dependency] private SharedCMInventorySystem _rmcInventory = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private EntityQuery<MotionDetectorComponent> _detectorQuery = default!;
     private EntityQuery<StorageComponent> _storageQuery = default!;
@@ -161,6 +162,9 @@ public sealed class MotionDetectorSystem : EntitySystem
     private void OnMotionDetectorDropped<T>(Entity<MotionDetectorComponent> ent, ref T args)
     {
         if (!ent.Comp.DeactivateOnDrop)
+            return;
+
+        if (HasComp<RMCSlingPouchItemComponent>(ent))
             return;
 
         ent.Comp.Enabled = false;
@@ -373,6 +377,15 @@ public sealed class MotionDetectorSystem : EntitySystem
 
             if (detector.LastUser is not { } lastUser)
                 continue;
+
+            // Stories-MotionDetector-Start
+            if (TerminatingOrDeleted(lastUser))
+            {
+                detector.LastUser = null;
+                Disable((uid, detector));
+                continue;
+            }
+            // Stories-MotionDetector-End
 
             detector.LastScan = time;
             detector.NextScanAt = time + GetRefreshRate((uid, detector));

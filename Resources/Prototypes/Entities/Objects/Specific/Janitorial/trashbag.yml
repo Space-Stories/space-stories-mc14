@@ -18,7 +18,10 @@
       collection: trashBagRustle
     storageInsertSound:
       collection: trashBagRustle
-    # Stories-TrashBag
+    whitelist:
+      tags:
+        - Cartridge
+        - Trash
   - type: UseDelay
     delay: 0.5
   - type: Tag

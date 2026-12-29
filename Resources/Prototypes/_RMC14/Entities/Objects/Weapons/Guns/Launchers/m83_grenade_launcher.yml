@@ -45,4 +45,9 @@
     defaultSkin: Default
     skins:
       Default: /Textures/_Stories/Objects/Weapons/Guns/GrenadeLaunchers/m83/desert.rsi
-      Pacifist: /Textures/_Stories/Objects/Weapons/GrenadeLaunchers/m83.rsi
+      Pacifist: /Textures/_Stories/Objects/Weapons/Guns/GrenadeLaunchers/m83.rsi
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-m83
+    whitelist:
+      components:
+      - Xeno

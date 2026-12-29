@@ -1,4 +1,4 @@
-using Content.Shared._Stories.TTS; // Stories-TTS
+using Content.Shared._Stories.TTS;
 using Content.Shared.Speech;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
@@ -56,13 +56,13 @@ public sealed partial class RMCMegaphoneUserComponent : Component
         { "chat-speech-verb-suffix-mumble", "Megaphone" },
     };
 
-    // Stories-TTS-Start
     /// <summary>
-    /// Stories: Multiplier applied to the base voice range when using a megaphone.
+    /// Multiplier applied to the base voice range when using a megaphone.
     /// </summary>
     [DataField, AutoNetworkedField]
     public float VoiceRangeMultiplier = 1.5f;
 
+    // Stories-TTS-Start
     /// <summary>
     /// Stories: Client playback gain multiplier. Values above 1.5 saturate the audio source.
     /// </summary>

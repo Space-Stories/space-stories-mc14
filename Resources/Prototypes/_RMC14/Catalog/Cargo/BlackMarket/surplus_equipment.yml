@@ -1,0 +1,117 @@
+- type: entity
+  abstract: true
+  id: RMCBlackMarketCatalogSurplusEquipment
+  components:
+  - type: RequisitionsComputer
+    categories: []
+    blackMarketCategories:
+    - name: rmc-requisitions-black-market-category-surplus-equipment
+      entries:
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 15
+        blackMarketHeat: -2
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketSurplusPoncho
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 40
+        blackMarketHeat: -2
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketSurplusHEAP
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 55
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketSurplusRiotControl
+        icon:
+          entity: RMCPepperSpray
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 50
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCCrateBlackMarketSurplusNonLethalAmmo
+        icon:
+          entity: RMCMagazineSMGM63Rubber
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 60
+        blackMarketHeat: 8
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCDefibrillatorCompact
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 40
+        blackMarketHeat: 6
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCPortableCrewMonitor
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 35
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCMK45AutomagCase
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 45
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: RMCSSG45Case
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 80
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
+        crate: RMCM3717Case
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 10
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCM1911Case
+
+      - cost: 0
+        unit: true
+        blackMarket: true
+        blackMarketCost: 25
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 3 # Stories-BlackMarketStock
+        crate: RMCM1911SOCOMCase
+
+      - cost: 0
+        blackMarket: true
+        blackMarketCost: 35
+        blackMarketHeat: 5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
+        crate: STCrateBlackMarketM82F
+        icon:
+          entity: RMCWeaponPistolM82F

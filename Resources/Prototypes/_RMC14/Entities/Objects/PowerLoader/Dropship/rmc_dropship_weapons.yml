@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   abstract: true
   parent: RMCDropshipAttachmentBase
   id: RMCDropshipAttachmentWeapon
@@ -64,6 +64,7 @@
     abbreviation: РКУ
     fireDelay: 5
     sTLaunchCameraShakeStrength: 1 # Stories-DropshipLaunchEffects
+    useAmmoSpriteState: true
     weaponAttachedSprite:
       sprite: _RMC14/Objects/dropship_attachments.rsi
       state: rocket_pod_installed
@@ -73,6 +74,13 @@
     ammoAttachedSprite:
       sprite: _RMC14/Objects/dropship_attachments.rsi
       state: rocket_pod_loaded
+    ammoSpriteStates:
+      widowmaker: rocket_pod_loaded
+      keeper: rocket_pod_loadedk
+      banshee: rocket_pod_loadedb
+      thermobaric: rocket_pod_loadedf
+      napalm: rocket_pod_loadedn
+      harpoon: rocket_pod_loadeds
 
 - type: entity
   parent: RMCDropshipAttachmentWeapon

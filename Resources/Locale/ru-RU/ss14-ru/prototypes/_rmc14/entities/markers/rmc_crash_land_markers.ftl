@@ -4,3 +4,6 @@ ent-RMCCrashLandBarrier = приземление на сенсорный бар�
     .desc = { ent-RMCBarrierBase.desc }
 ent-RMCDeleteCrashLandBarrier = удалить возможность аварийного приземления на сенсорный барьер
     .desc = { ent-RMCBarrierBase.desc }
+ent-RMCCrashLandBlocker = crash land blocker
+    .desc = { ent-MarkerBase.desc }
+    .suffix = RMC, Blocker

@@ -52,6 +52,11 @@ public sealed class XenoDodgeOverlay : Overlay
 
         while (query.MoveNext(out var uid, out var dodge, out var sprite))
         {
+            // Stories-ZLevels-Start
+            if (!xformQuery.TryGetComponent(uid, out var xform) || xform.MapID != args.MapId)
+                continue;
+            // Stories-ZLevels-End
+
             if (time < dodge.NextOffsetChange)
             {
                 RenderAfterImage((uid, dodge), sprite, time, args.WorldHandle, eyeRot);
@@ -64,9 +69,6 @@ public sealed class XenoDodgeOverlay : Overlay
             {
                 _sprite.SetOffset((uid, sprite), new Vector2(_random.Next(-4, 5), _random.Next(-4, 5)) * 0.01f);
             }
-
-            if (!xformQuery.TryGetComponent(uid, out var xform))
-                continue;
 
             if (dodge.LastPosition != null)
             {

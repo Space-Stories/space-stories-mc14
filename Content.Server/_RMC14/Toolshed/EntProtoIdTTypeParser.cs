@@ -24,6 +24,6 @@ public sealed class EntProtoIdTTypeParser<T> : TypeParser<EntProtoId<T>> where T
     {
         var entities = IoCManager.Resolve<IEntityManager>();
         var planet = entities.System<RMCPlanetSystem>();
-        return CompletionResult.FromHintOptions(planet.PlanetPaths.Values.Select(e => e.Id), "id");
+        return CompletionResult.FromHintOptions(planet.AllPlanets.Select(e => e.Id), "id"); // Stories-PlanetPoolFix
     }
 }

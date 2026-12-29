@@ -63,7 +63,7 @@ public sealed partial class MotionDetectorComponent : Component, IDetectorCompon
     [DataField, AutoNetworkedField]
     public bool DeactivateOnDrop = true;
 
-    [DataField, AutoNetworkedField]
+    [DataField] // Stories-MotionDetector
     public EntityUid? LastUser;
 }
 

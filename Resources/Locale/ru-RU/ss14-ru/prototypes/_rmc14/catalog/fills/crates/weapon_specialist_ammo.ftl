@@ -32,5 +32,3 @@ ent-RMCCratePyroTankTypeB = Ящик баллонов M240-T тип-Б (x1)
     .desc = { ent-RMCCrateAmmo.desc }
 ent-RMCCratePyroTankTypeX = Ящик баллонов M240-T тип-X (x1)
     .desc = { ent-RMCCrateAmmo.desc }
-ent-CMCrateMagazineXM43E1 = ящик антиматериальных магазинов XM43E1 (x5)
-    .desc = { ent-RMCCrateAmmo.desc }

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Content.Server.DeviceLinking.Systems;
+using Content.Shared._RMC14.Components;
 using Content.Shared.DeviceLinking;
 using Content.Shared.Prototypes;
 using Robust.Shared.GameObjects;
@@ -34,7 +35,6 @@ public sealed class DeviceLinkingTest
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
         var compFact = server.ResolveDependency<IComponentFactory>();
-        var mapMan = server.ResolveDependency<IMapManager>();
         var mapSys = server.System<SharedMapSystem>();
         var deviceLinkSys = server.System<DeviceLinkSystem>();
 
@@ -52,22 +52,41 @@ public sealed class DeviceLinkingTest
                     if (!proto.TryGetComponent<DeviceLinkSinkComponent>(out var protoSinkComp, compFact))
                         continue;
 
+                    // Stories-DeviceLinkTestFix-Start
+                    if (proto.TryGetComponent<RemoveComponentsComponent>(out var removeComp, compFact))
+                    {
+                        var sinkCompName = compFact.GetComponentName<DeviceLinkSinkComponent>();
+                        var removed = false;
+                        foreach (var compToRemove in removeComp.Components)
+                        {
+                            if (compToRemove.Key == sinkCompName)
+                            {
+                                removed = true;
+                                break;
+                            }
+                        }
+
+                        if (removed)
+                            continue;
+                    }
+                    // Stories-DeviceLinkTestFix-End
+
                     foreach (var port in protoSinkComp.Ports)
                     {
                         // Create a map for each entity/port combo so they can't interfere
                         mapSys.CreateMap(out var mapId);
-                        var grid = mapMan.CreateGridEntity(mapId);
+                        var grid = mapSys.CreateGridEntity(mapId);
                         mapSys.SetTile(grid.Owner, grid.Comp, Vector2i.Zero, new Tile(1));
                         var coord = new EntityCoordinates(grid.Owner, 0, 0);
 
                         // Spawn the sink entity
-                        var sinkEnt = server.EntMan.SpawnEntity(proto.ID, coord);
+                        var sinkEnt = server.EntMan.SpawnAttachedTo(proto.ID, coord);
                         // Get the actual sink component, since the one we got from the prototype doesn't have its owner set up
                         Assert.That(server.EntMan.TryGetComponent<DeviceLinkSinkComponent>(sinkEnt, out var sinkComp),
                             $"{proto.ID} does not have a DeviceLinkSinkComponent!");
 
                         // Spawn the tester
-                        var sourceEnt = server.EntMan.SpawnEntity(PortTesterProtoId, coord);
+                        var sourceEnt = server.EntMan.SpawnAttachedTo(PortTesterProtoId, coord);
                         Assert.That(server.EntMan.TryGetComponent<DeviceLinkSourceComponent>(sourceEnt, out var sourceComp),
                             $"Tester prototype does not have a DeviceLinkSourceComponent!");
 

@@ -1,14 +1,17 @@
-using System.Numerics;
 using Content.Shared._RMC14.Deafness;
 using Content.Shared._RMC14.Explosion;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Pulling;
 using Content.Shared._RMC14.Slow;
 using Content.Shared._RMC14.Stamina;
+using Content.Shared._RMC14.Xenonids.Rest;
+using Content.Shared._Stories.Explosion;
 using Content.Shared.Coordinates;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Flash;
 using Content.Shared.Interaction;
+using Content.Shared.Physics;
+using Content.Shared.Pointing;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.Speech.Muting;
@@ -19,40 +22,42 @@ using Content.Shared.Throwing;
 using Content.Shared.Whitelist;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
-using Content.Shared.Pointing;
+using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using System.Numerics;
 
 namespace Content.Shared._RMC14.Stun;
 
-public sealed class RMCSizeStunSystem : EntitySystem
+public sealed partial class RMCSizeStunSystem : EntitySystem
 {
     private const double DazedMultiplierSmallXeno = 0.7;
     private const double DazedMultiplierBigXeno = 1.2;
     private static readonly ProtoId<StatusEffectPrototype> KnockedOut = "Unconscious";
 
-    [Dependency] private readonly RMCDazedSystem _dazed = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
-    [Dependency] private readonly SharedFlashSystem _flash = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly RMCPullingSystem _rmcPulling = default!;
-    [Dependency] private readonly RMCSlowSystem _slow = default!;
-    [Dependency] private readonly RMCStaminaSystem _stamina = default!;
-    [Dependency] private readonly StandingStateSystem _stand = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private RMCDazedSystem _dazed = default!;
+    [Dependency] private ExplosionBoundsPushbackSystem _boundsPushback = default!; // Stories-ExplosionKnockbackFix
+    [Dependency] private EntityLookupSystem _entityLookup = default!;
+    [Dependency] private EntityWhitelistSystem _entityWhitelist = default!;
+    [Dependency] private SharedFlashSystem _flash = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private RMCPullingSystem _rmcPulling = default!;
+    [Dependency] private RMCSlowSystem _slow = default!;
+    [Dependency] private RMCStaminaSystem _stamina = default!;
+    [Dependency] private StandingStateSystem _stand = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly HashSet<Entity<MarineComponent>> _marines = new();
 
@@ -67,9 +72,10 @@ public sealed class RMCSizeStunSystem : EntitySystem
         SubscribeLocalEvent<RMCStunOnTriggerComponent, RMCTriggerEvent>(OnStunOnTrigger);
 
         SubscribeLocalEvent<RMCUnconsciousComponent, ComponentStartup>(OnUnconsciousStart);
-        SubscribeLocalEvent<RMCUnconsciousComponent, ComponentShutdown>(OnUnconsciousEnd);
+        SubscribeLocalEvent<RMCUnconsciousComponent, ComponentRemove>(OnUnconsciousEnd);
         SubscribeLocalEvent<RMCUnconsciousComponent, StatusEffectEndedEvent>(OnUnconsciousUpdate);
         SubscribeLocalEvent<RMCUnconsciousComponent, PointAttemptEvent>(OnUnconsciousPointAttempt);
+        SubscribeLocalEvent<RMCUnconsciousComponent, StandAttemptEvent>(OnUnconsciousStandAttempt);
 
         SubscribeLocalEvent<RMCKnockOutOnCollideComponent, ProjectileHitEvent>(OnKnockOutCollideProjectileHit);
         SubscribeLocalEvent<RMCKnockOutOnCollideComponent, ThrowDoHitEvent>(OnKnockOutCollideThrowHit);
@@ -124,7 +130,7 @@ public sealed class RMCSizeStunSystem : EntitySystem
                 continue;
 
             var distance = (_transform.GetMoverCoordinates(args.Target).Position - bullet.Comp.ShotFrom.Value.Position).Length();
-            if (distance > stun.MaxRange || _stand.IsDown(args.Target))
+            if (distance > stun.MaxRange || _stand.IsDown(args.Target) || HasComp<XenoRestingComponent>(args.Target))
                 return;
 
             if (!TryComp<RMCSizeComponent>(args.Target, out var size))
@@ -199,7 +205,28 @@ public sealed class RMCSizeStunSystem : EntitySystem
         if (vec.Length() != 0)
         {
             var knockBackPower = _random.NextFloat(knockBackPowerMin, knockBackPowerMax);
-            var direction = vec.Normalized() * knockBackPower;
+            // Stories-ExplosionKnockbackFix-Start
+            knockBackSpeed = MathF.Min(knockBackSpeed, 15f);
+            var targetXform = Transform(target);
+            var originMap = _transform.GetMapCoordinates(target, targetXform);
+            var sign = knockBackPower < 0f ? -1f : 1f;
+            var absPower = MathF.Abs(knockBackPower);
+            var rayDir = vec.Normalized() * sign;
+
+            var ray = new CollisionRay(originMap.Position, rayDir, (int) (CollisionGroup.Impassable | CollisionGroup.HighImpassable));
+            foreach (var hit in _physics.IntersectRay(originMap.MapId, ray, absPower, target, returnOnFirstHit: true))
+            {
+                absPower = MathF.Max(0f, hit.Distance - 0.5f);
+                break;
+            }
+
+            if (absPower <= 0.05f)
+                return;
+
+            if (knockBackPower > 0f)
+                _boundsPushback.TrackExplosionThrow(target, targetXform, originMap.Position);
+            var direction = rayDir * absPower;
+            // Stories-ExplosionKnockbackFix-End
 
             // TODO RMC14: add camera shake when the effect is implemented.
             if (TryComp(target, out PhysicsComponent? physics))
@@ -332,7 +359,7 @@ public sealed class RMCSizeStunSystem : EntitySystem
         EnsureComp<DeafComponent>(ent);
     }
 
-    private void OnUnconsciousEnd(Entity<RMCUnconsciousComponent> ent, ref ComponentShutdown args)
+    private void OnUnconsciousEnd(Entity<RMCUnconsciousComponent> ent, ref ComponentRemove args)
     {
         var time = _timing.CurTime;
         if (!_status.TryGetTime(ent, "Stun", out var statusTime) || statusTime.Value.Item2 < time)
@@ -366,6 +393,12 @@ public sealed class RMCSizeStunSystem : EntitySystem
             return;
 
         args.Cancel();
+    }
+
+    private void OnUnconsciousStandAttempt(Entity<RMCUnconsciousComponent> ent, ref StandAttemptEvent args)
+    {
+        if (ent.Comp.Running)
+            args.Cancel();
     }
 
     private void OnKnockOutCollideProjectileHit(Entity<RMCKnockOutOnCollideComponent> ent, ref ProjectileHitEvent args)

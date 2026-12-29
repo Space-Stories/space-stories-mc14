@@ -10,6 +10,8 @@ namespace Content.Shared._RMC14.Chemistry.Effects;
 [DataDefinition]
 public sealed partial class Viscous : RMCChemicalEffect, IExplosionModifierEffect
 {
+    public override string Abbreviation => "VSC";
+
     protected override string ReagentEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
     {
         return $"Thickens the blood, severely slowing movement for [color=yellow]{PotencyPerSecond}[/color] seconds.\n" +

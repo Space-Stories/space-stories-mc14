@@ -35,27 +35,28 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Synth;
 
-public abstract class SharedSynthSystem : EntitySystem
+public abstract partial class SharedSynthSystem : EntitySystem
 {
     private static readonly TimeSpan UnableUsePopupCooldown = TimeSpan.FromSeconds(1);
     private static readonly ProtoId<TagPrototype> SynthAllowedArmorTag = "RMCSynthAllowedArmor";
+    private static readonly ProtoId<TagPrototype> TaserTag = "Taser"; // Stories-SynthTaser
 
-    [Dependency] private readonly RMCRepairableSystem _repairable = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedToolSystem _tool = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedStackSystem _stack = default!;
-    [Dependency] private readonly RMCStatusEffectSystem _rmcStatusEffects = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
-    [Dependency] private readonly SharedSynthGenerationSystem _synthGeneration = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
     [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private readonly RMCRepairableSystem _repairable = default!;
+    [Dependency] private readonly RMCStatusEffectSystem _rmcStatusEffects = default!;
+    [Dependency] private readonly SharedStackSystem _stack = default!;
+    [Dependency] private readonly SharedSynthGenerationSystem _synthGeneration = default!;
+    [Dependency] private readonly TagSystem _tags = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly SharedToolSystem _tool = default!;
+    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
 
     public override void Initialize()
     {
@@ -96,7 +97,10 @@ public abstract class SharedSynthSystem : EntitySystem
             Dirty(ent.Owner, fixedIdentity);
         }
 
-        if (TryComp<MobThresholdsComponent>(ent.Owner, out var thresholds))
+        var hasGeneration = TryComp<SynthGenerationComponent>(ent.Owner, out var generation) &&
+                            generation.Generation != null;
+
+        if (!hasGeneration && TryComp<MobThresholdsComponent>(ent.Owner, out var thresholds))
             _mobThreshold.SetMobStateThreshold(ent.Owner, ent.Comp.CritThreshold, MobState.Critical, thresholds);
 
         if (TryComp<RMCHealthIconsComponent>(ent.Owner, out var healthIcons))
@@ -128,7 +132,7 @@ public abstract class SharedSynthSystem : EntitySystem
 
     private void OnShotAttempted(Entity<SynthComponent> ent, ref ShotAttemptedEvent args)
     {
-        if (ent.Comp.CanUseGuns)
+        if (ent.Comp.CanUseGuns || _tags.HasTag(args.Used, TaserTag)) // Stories-SynthTaser
             return;
 
         args.Cancel();
@@ -155,7 +159,7 @@ public abstract class SharedSynthSystem : EntitySystem
 
         var ev = new RMCSynthRepairEvent();
         var repairTime = selfRepair ? synth.Comp.SelfRepairTime : synth.Comp.RepairTime;
-        var doAfter = new DoAfterArgs(EntityManager, user, repairTime, ev, synth, used: args.Used)
+        var doAfter = new DoAfterArgs(EntityManager, user, repairTime, ev, synth, synth, args.Used) // Stories-SynthRepairRange
         {
             NeedHand = true,
             BreakOnMove = true,

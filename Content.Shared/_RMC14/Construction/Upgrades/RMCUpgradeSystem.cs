@@ -1,7 +1,9 @@
-﻿using Content.Shared._RMC14.Marines.Skills;
+using System.Linq;
+using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._RMC14.Tools;
 using Content.Shared._RMC14.Xenonids.Acid;
 using Content.Shared.Damage;
+using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
@@ -12,20 +14,21 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._RMC14.Construction.Upgrades;
 
-public sealed class RMCUpgradeSystem : EntitySystem
+public sealed partial class RMCUpgradeSystem : EntitySystem
 {
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly SkillsSystem _skills = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedStackSystem _stack = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedXenoAcidSystem _xenoAcid = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
+    [Dependency] private SkillsSystem _skills = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedStackSystem _stack = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private SharedXenoAcidSystem _xenoAcid = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
 
     private readonly Dictionary<EntProtoId, RMCConstructionUpgradeComponent> _upgradePrototypes = new();
     private EntityQuery<RMCConstructionUpgradeItemComponent> _upgradeItemQuery;
@@ -37,6 +40,7 @@ public sealed class RMCUpgradeSystem : EntitySystem
         _downgradeItemQuery = GetEntityQuery<MultitoolComponent>();
 
         SubscribeLocalEvent<RMCConstructionUpgradeTargetComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<RMCConstructionUpgradeTargetComponent, DowngradeDoAfterEvent>(OnDowngradeDoAfter);
 
         Subs.BuiEvents<RMCConstructionUpgradeTargetComponent>(RMCConstructionUpgradeUiKey.Key,
             subs =>
@@ -66,29 +70,8 @@ public sealed class RMCUpgradeSystem : EntitySystem
         if (upgradeItem != null && !_whitelist.IsValid(upgradeItem.Whitelist, ent))
             return;
 
-        if (!_skills.HasSkill(user, ent.Comp.Skill, ent.Comp.SkillAmountRequired))
+        if (!CanUpgrade(ent, user))
         {
-            var failPopup = Loc.GetString("rmc-construction-failure", ("ent", ent));
-            _popup.PopupClient(failPopup, ent, user, PopupType.SmallCaution);
-
-            args.Handled = true;
-            return;
-        }
-
-        if (_xenoAcid.IsMelted(ent))
-        {
-            var failPopup = Loc.GetString("rmc-construction-melted");
-            _popup.PopupClient(failPopup, ent, user, PopupType.SmallCaution);
-
-            args.Handled = true;
-            return;
-        }
-
-        if (!Transform(ent).Anchored)
-        {
-            var failPopup = Loc.GetString("rmc-construction-require-anchored", ("ent", ent));
-            _popup.PopupClient(failPopup, ent, user, PopupType.SmallCaution);
-
             args.Handled = true;
             return;
         }
@@ -107,8 +90,66 @@ public sealed class RMCUpgradeSystem : EntitySystem
         }
     }
 
+    private bool CanUpgrade(Entity<RMCConstructionUpgradeTargetComponent> ent, EntityUid user)
+    {
+        if (!_skills.HasSkill(user, ent.Comp.Skill, ent.Comp.SkillAmountRequired))
+        {
+            var failPopup = Loc.GetString("rmc-construction-failure", ("ent", ent));
+            _popup.PopupClient(failPopup, ent, user, PopupType.SmallCaution);
+
+            return false;
+        }
+
+        if (_xenoAcid.IsMelted(ent))
+        {
+            var failPopup = Loc.GetString("rmc-construction-melted");
+            _popup.PopupClient(failPopup, ent, user, PopupType.SmallCaution);
+
+            return false;
+        }
+
+        if (!Transform(ent).Anchored)
+        {
+            var failPopup = Loc.GetString("rmc-construction-require-anchored", ("ent", ent));
+            _popup.PopupClient(failPopup, ent, user, PopupType.SmallCaution);
+
+            return false;
+        }
+
+        return true;
+    }
+
     private void RemoveUpgrade(Entity<RMCConstructionUpgradeTargetComponent> ent, EntityUid user)
     {
+        if (ent.Comp.Downgrade == null)
+            return;
+
+        if (!_upgradePrototypes.TryGetValue(ent.Comp.Downgrade.Value, out var upgradeComp))
+            return;
+
+        var downgradeDoAfter = new DoAfterArgs(EntityManager,
+            user,
+            ent.Comp.DowngradeTime,
+            new DowngradeDoAfterEvent(),
+            ent)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            NeedHand = true,
+            RootEntity = true,
+            DuplicateCondition = DuplicateConditions.SameEvent
+        };
+
+        _doAfter.TryStartDoAfter(downgradeDoAfter);
+    }
+
+    private void OnDowngradeDoAfter(Entity<RMCConstructionUpgradeTargetComponent> ent, ref DowngradeDoAfterEvent args)
+    {
+        if (args.Cancelled || args.Handled)
+            return;
+
+        args.Handled = true;
+
         if (_net.IsClient)
             return;
 
@@ -124,16 +165,21 @@ public sealed class RMCUpgradeSystem : EntitySystem
             var materialStack = Spawn(stackProto.Spawn, coordinates);
             if (TryComp<StackComponent>(materialStack, out var stack))
             {
-                _stack.SetCount(materialStack, upgradeComp.Amount, stack);
+                _stack.SetCount(materialStack, upgradeComp.Amount / 2, stack);
             }
         }
 
         var downgradePopup = Loc.GetString("rmc-construction-downgrade", ("ent", ent));
-        ApplyEntityUpgrade(ent, upgradeComp.BaseEntity, user, downgradePopup);
+        ApplyEntityUpgrade(ent, upgradeComp.BaseEntity, args.User, downgradePopup);
+
     }
 
     private void OnUpgradeBuiMsg(Entity<RMCConstructionUpgradeTargetComponent> ent, ref RMCConstructionUpgradeBuiMsg args)
     {
+        if (_net.IsClient || ent.Comp.Upgrades == null || !ent.Comp.Upgrades.Contains(args.Upgrade) ||
+            !CanUpgrade(ent, args.Actor))
+            return;
+
         _ui.CloseUi(ent.Owner, RMCConstructionUpgradeUiKey.Key);
 
         var user = args.Actor;
@@ -142,29 +188,43 @@ public sealed class RMCUpgradeSystem : EntitySystem
             return;
 
         EntityUid? upgradeItem = null;
+        var insufficientMaterial = false;
 
         foreach (var hand in _hands.EnumerateHeld(user))
         {
-            if (!_upgradeItemQuery.HasComp(hand))
+            if (!_upgradeItemQuery.TryComp(hand, out var item) || !_whitelist.IsValid(item.Whitelist, ent))
                 continue;
+
+            if (upgradeComp.Material is { } material &&
+                (!TryComp<StackComponent>(hand, out var heldStack) || heldStack.StackTypeId != material ||
+                 heldStack.Count < upgradeComp.Amount))
+            {
+                insufficientMaterial = true;
+                continue;
+            }
 
             upgradeItem = hand;
             break;
         }
 
         if (upgradeItem == null)
+        {
+            if (insufficientMaterial)
+            {
+                var failPopup = Loc.GetString(upgradeComp.FailurePopup, ("ent", ent));
+                _popup.PopupClient(failPopup, ent, user, PopupType.SmallCaution);
+            }
             return;
+        }
 
         if (upgradeComp.Material != null)
         {
-            if (TryComp<StackComponent>(upgradeItem, out var stack) && stack.StackTypeId == upgradeComp.Material)
+            if (!TryComp<StackComponent>(upgradeItem, out var stack) ||
+                stack.StackTypeId != upgradeComp.Material || !_stack.Use(upgradeItem.Value, upgradeComp.Amount, stack))
             {
-                if (!_stack.Use(upgradeItem.Value, upgradeComp.Amount, stack))
-                {
-                    var failPopup = Loc.GetString(upgradeComp.FailurePopup, ("ent", ent));
-                    _popup.PopupClient(failPopup, ent, user, PopupType.SmallCaution);
-                    return;
-                }
+                var failPopup = Loc.GetString(upgradeComp.FailurePopup, ("ent", ent));
+                _popup.PopupClient(failPopup, ent, user, PopupType.SmallCaution);
+                return;
             }
         }
         else
@@ -218,7 +278,7 @@ public sealed class RMCUpgradeSystem : EntitySystem
 
         foreach (var prototype in _prototypes.EnumeratePrototypes<EntityPrototype>())
         {
-            if (prototype.TryGetComponent(out RMCConstructionUpgradeComponent? upgrade, _compFactory))
+            if (prototype.TryComp(out RMCConstructionUpgradeComponent? upgrade, _compFactory))
                 _upgradePrototypes[prototype.ID] = upgrade;
         }
     }

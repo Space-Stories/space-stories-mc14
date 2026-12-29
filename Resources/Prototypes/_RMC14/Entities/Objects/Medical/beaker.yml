@@ -30,6 +30,9 @@
     minimumSpeed: 2
     damage: {}
   - type: RMCSmartFridgeInsertable
+  - type: SolutionTransfer
+    minTransferAmount: 1
+    maxTransferAmount: 60
 
 - type: entity
   parent: BaseBeakerMetallic
@@ -211,6 +214,7 @@
     maxFillLevels: 5
     fillBaseName: beakerbluespace
   - type: SolutionTransfer
+    minTransferAmount: 1
     transferAmount: 100
     maxTransferAmount: 500 # Stories-Ordnance
     canChangeTransferAmount: true
@@ -369,7 +373,7 @@
       beaker:
         maxVol: 180
   - type: SolutionContainerVisuals
-    maxFillLevels: 5
+    maxFillLevels: 6
     fillBaseName: minitank
   - type: StaticPrice
     price: 20
@@ -382,6 +386,7 @@
     solution: beaker
   - type: SolutionTransfer
     transferAmount: 180
+    minTransferAmount: 1
     maxTransferAmount: 180
     canChangeTransferAmount: true
     transferAmounts:

@@ -7,11 +7,11 @@ using Content.Shared.DoAfter;
 
 namespace Content.Shared._RMC14.Xenonids.AcidShroud;
 
-public sealed class XenoAcidShroudSystem : EntitySystem
+public sealed partial class XenoAcidShroudSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedRMCActionsSystem _rmcActions = default!;
-    [Dependency] private readonly SharedXenoHiveSystem _hive = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedRMCActionsSystem _rmcActions = default!;
+    [Dependency] private SharedXenoHiveSystem _hive = default!;
 
     public override void Initialize()
     {
@@ -25,7 +25,11 @@ public sealed class XenoAcidShroudSystem : EntitySystem
     {
         args.Handled = true;
         var ev = new XenoAcidShroudDoAfterEvent();
-        var doAfter = new DoAfterArgs(EntityManager, ent, ent.Comp.DoAfter, ev, ent, args.Action); // Stories-BoilerUpdate
+        var doAfter = new DoAfterArgs(EntityManager, ent, ent.Comp.DoAfter, ev, ent, args.Action) // Stories-BoilerUpdate
+        {
+            BreakOnMove = true,
+            RootEntity = true,
+        };
         _doAfter.TryStartDoAfter(doAfter);
 
         _rmcActions.DisableSharedCooldownEvents(args.Action.Owner, ent);

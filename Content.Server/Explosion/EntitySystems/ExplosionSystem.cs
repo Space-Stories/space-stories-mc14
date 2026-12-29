@@ -23,35 +23,37 @@ using Robust.Server.Player;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components; // Stories-ZLevels
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 
 namespace Content.Server.Explosion.EntitySystems;
 
 public sealed partial class ExplosionSystem : SharedExplosionSystem
 {
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] private IRobustRandom _robustRandom = default!;
+    [Dependency] private ITileDefinitionManager _tileDefinitionManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
 
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly NodeGroupSystem _nodeGroupSystem = default!;
-    [Dependency] private readonly PathfindingSystem _pathfindingSystem = default!;
-    [Dependency] private readonly SharedCameraRecoilSystem _recoilSystem = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly ThrowingSystem _throwingSystem = default!;
-    [Dependency] private readonly PvsOverrideSystem _pvsSys = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] private MapSystem _mapSystem = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private NodeGroupSystem _nodeGroupSystem = default!;
+    [Dependency] private PathfindingSystem _pathfindingSystem = default!;
+    [Dependency] private SharedCameraRecoilSystem _recoilSystem = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private ThrowingSystem _throwingSystem = default!;
+    [Dependency] private PvsOverrideSystem _pvsSys = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedTransformSystem _transformSystem = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!; // Stories-ZLevels
 
     private EntityQuery<FlammableComponent> _flammableQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -172,16 +174,51 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             totalIntensity ??= RadiusToIntensity((float)radius, explosive.IntensitySlope, explosive.MaxIntensity);
         totalIntensity ??= explosive.TotalIntensity;
 
-        QueueExplosion(uid,
-            explosive.ExplosionType,
-            (float)totalIntensity,
-            explosive.IntensitySlope,
-            explosive.MaxIntensity,
-            explosive.TileBreakScale,
-            explosive.MaxTileBreak,
-            explosive.CanCreateVacuum,
-            user,
-            throwDirection: throwDirection); // RMC14
+        // Stories-RocketExplosion-Start
+        var queued = false;
+        if (HasComp<ProjectileComponent>(uid) &&
+            TryComp<PhysicsComponent>(uid, out var physics) &&
+            physics.LinearVelocity.LengthSquared() > 0.01f)
+        {
+            var xform = Transform(uid);
+            if (xform.GridUid is { } gridUid &&
+                TryComp<MapGridComponent>(gridUid, out var grid) &&
+                _airtightMap.TryGetValue(gridUid, out var airtightTiles) &&
+                airtightTiles.TryGetValue(_mapSystem.CoordinatesToTile(gridUid, grid, xform.Coordinates), out var tileData) &&
+                tileData.BlockedDirections != 0)
+            {
+                var mapCoords = _transformSystem.GetMapCoordinates(xform);
+                var offsetCoords = mapCoords.Offset(-0.5f * Vector2.Normalize(physics.LinearVelocity));
+                QueueExplosion(
+                    offsetCoords,
+                    explosive.ExplosionType,
+                    (float)totalIntensity,
+                    explosive.IntensitySlope,
+                    explosive.MaxIntensity,
+                    uid,
+                    explosive.TileBreakScale,
+                    explosive.MaxTileBreak,
+                    explosive.CanCreateVacuum,
+                    throwDirection: throwDirection,
+                    user: user);
+                queued = true;
+            }
+        }
+
+        if (!queued)
+        {
+            QueueExplosion(uid,
+                explosive.ExplosionType,
+                (float)totalIntensity,
+                explosive.IntensitySlope,
+                explosive.MaxIntensity,
+                explosive.TileBreakScale,
+                explosive.MaxTileBreak,
+                explosive.CanCreateVacuum,
+                user,
+                throwDirection: throwDirection); // RMC14
+        }
+        // Stories-RocketExplosion-End
 
         var ev = new CMExplosiveTriggeredEvent();
         RaiseLocalEvent(uid, ref ev);
@@ -413,6 +450,33 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
         // So actually maybe don't use Filter.Pvs at all and only use AddInRange?
         var audioRange = Math.Min(iterationIntensity.Count * 2, MaxExplosionAudioRange);
         var filter = Filter.Pvs(pos).AddInRange(pos, audioRange);
+        var farAudioRange = iterationIntensity.Count * 5;
+        var farFilter = Filter.Empty().AddInRange(pos, farAudioRange).RemoveInRange(pos, audioRange);
+
+        // Stories: Propagate explosion audio to adjacent Z-levels
+        if (_map.TryGetMap(pos.MapId, out var mapUid))
+        {
+            for (var i = 1; i <= SharedZLevelsSystem.MaxZLevelsAboveRendering; i++)
+            {
+                if (_zLevels.TryMapOffset(mapUid.Value, i, out var mapAbove) && TryComp<MapComponent>(mapAbove, out var compAbove))
+                {
+                    var coordsAbove = new MapCoordinates(pos.Position, compAbove.MapId);
+                    filter.AddPlayersByPvs(coordsAbove).AddInRange(coordsAbove, audioRange);
+                    farFilter.AddInRange(coordsAbove, farAudioRange).RemoveInRange(coordsAbove, audioRange);
+                }
+            }
+
+            for (var i = 1; i <= SharedZLevelsSystem.MaxZLevelsBelowRendering; i++)
+            {
+                if (_zLevels.TryMapOffset(mapUid.Value, -i, out var mapBelow) && TryComp<MapComponent>(mapBelow, out var compBelow))
+                {
+                    var coordsBelow = new MapCoordinates(pos.Position, compBelow.MapId);
+                    filter.AddPlayersByPvs(coordsBelow).AddInRange(coordsBelow, audioRange);
+                    farFilter.AddInRange(coordsBelow, farAudioRange).RemoveInRange(coordsBelow, audioRange);
+                }
+            }
+        }
+
         var sound = iterationIntensity.Count < queued.Proto.SmallSoundIterationThreshold
             ? queued.Proto.SmallSound
             : queued.Proto.Sound;
@@ -421,8 +485,6 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
 
         // play far sound
         // far sound should play for anyone who wasn't in range of any of the effects of the bomb
-        var farAudioRange = iterationIntensity.Count * 5;
-        var farFilter = Filter.Empty().AddInRange(pos, farAudioRange).RemoveInRange(pos, audioRange);
         var farSound = iterationIntensity.Count < queued.Proto.SmallSoundIterationThreshold
             ? queued.Proto.SmallSoundFar
             : queued.Proto.SoundFar;
@@ -442,7 +504,6 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             queued.MaxTileBreak,
             queued.CanCreateVacuum,
             EntityManager,
-            _mapManager,
             visualEnt,
             queued.Cause,
             queued.ThrowDirection,

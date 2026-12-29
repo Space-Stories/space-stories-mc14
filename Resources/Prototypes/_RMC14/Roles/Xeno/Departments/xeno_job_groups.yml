@@ -11,6 +11,7 @@
     - CMXenoCarrier
     - CMXenoCrusher
     - CMXenoDefender
+    - RMCXenoDespoiler
     - CMXenoDrone
     - CMXenoHivelord
     - CMXenoParasite
@@ -24,7 +25,7 @@
     - CMXenoSentinel
     - CMXenoSpitter
     - CMXenoWarrior
-    - STXenoDespoiler
+    - RMCXenoDespoiler
 
 - type: entity
   id: CMJobsXenoDrones
@@ -51,6 +52,7 @@
     jobs:
     - CMXenoBoiler
     - CMXenoCrusher
+    - RMCXenoDespoiler
     - CMXenoPraetorian
     - CMXenoRavager
-    - STXenoDespoiler
+    - RMCXenoDespoiler

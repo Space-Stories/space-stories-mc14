@@ -31,7 +31,6 @@ public sealed class SharpMineSystem : EntitySystem
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly GunIFFSystem _gunIFF = default!;
-    [Dependency] private readonly IMapManager _map = default!;
     [Dependency] private readonly SharedRMCFlammableSystem _flammable = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
@@ -246,7 +245,7 @@ public sealed class SharpMineSystem : EntitySystem
         var coords = _transform.GetMoverCoordinates(uid);
         _audio.PlayPvs(levels.TileFireSound, coords);
 
-        var tile = coords.SnapToGrid(EntityManager, _map);
+        var tile = coords.SnapToGrid(EntityManager);
         _flammable.SpawnFireDiamond(spawn, tile, range, entry.TileFireIntensity, entry.TileFireDuration);
     }
 

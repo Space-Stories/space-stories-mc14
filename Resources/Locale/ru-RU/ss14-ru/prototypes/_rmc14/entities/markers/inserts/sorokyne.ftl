@@ -1,10 +1,10 @@
 ent-RMCMapInsertSorokyneBase = { ent-RMCMapInsertBase }
     .desc = { ent-RMCMapInsertBase.desc }
     .suffix = Вставка Сорокин
-ent-RMCMapInsertSorokyneSPPSOF = Десантный корабль ССО СПН
+ent-RMCMapInsertSorokyneSPPSpetsnaz = Десантный корабль спецназа СПН
     .desc = { ent-RMCMapInsertSorokyneBase.desc }
     .suffix = { ent-RMCMapInsertSorokyneBase.suffix }
-ent-RMCMapInsertSorokyneSPPSOFAlt = Корабль снабжения ССО СПН
+ent-RMCMapInsertSorokyneSPPSpetsnazAlt = Десантный корабль спецназа СПН
     .desc = { ent-RMCMapInsertSorokyneBase.desc }
     .suffix = { ent-RMCMapInsertSorokyneBase.suffix }
 ent-RMCMapInsertSorokyneMedbay = Лагерь КОФ

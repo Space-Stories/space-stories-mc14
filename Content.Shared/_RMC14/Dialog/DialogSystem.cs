@@ -4,10 +4,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._RMC14.Dialog;
 
-public sealed class DialogSystem : EntitySystem
+public sealed partial class DialogSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {
@@ -27,9 +27,8 @@ public sealed class DialogSystem : EntitySystem
 
         var target = ent.Comp.EventTarget;
         var index = args.Index;
-        if (index < 0 || !ent.Comp.Options.TryGetValue(index, out var option))
+        if (ent.Comp.DialogType != DialogType.Options || index < 0 || !ent.Comp.Options.TryGetValue(index, out var option))
             return;
-
         _ui.CloseUi(ent.Owner, DialogUiKey.Key);
 
         var ev = new DialogChosenEvent(args.Actor, index);
@@ -41,6 +40,9 @@ public sealed class DialogSystem : EntitySystem
 
     private void OnDialogInput(Entity<DialogComponent> ent, ref DialogInputBuiMsg args)
     {
+        if (ent.Comp.DialogType != DialogType.Input)
+            return;
+
         if (!CanSubmitDialog(ent, args.Actor, args) ||
             ent.Comp.InputEvent == null)
         {
@@ -50,20 +52,21 @@ public sealed class DialogSystem : EntitySystem
         var msg = TrimToLimit(args.Input, ent.Comp.CharacterLimit, ent.Comp.SmartCheck);
         var inputEvent = ent.Comp.InputEvent with { Message = msg };
         var target = ent.Comp.EventTarget;
-
         _ui.CloseUi(ent.Owner, DialogUiKey.Key);
         RaiseLocalEvent(target, (object) inputEvent);
     }
 
     private void OnDialogConfirm(Entity<DialogComponent> ent, ref DialogConfirmBuiMsg args)
     {
+        if (ent.Comp.DialogType != DialogType.Confirm)
+            return;
+
+        var confirmEvent = ent.Comp.ConfirmEvent;
         if (!CanSubmitDialog(ent, args.Actor, args) ||
-            ent.Comp.ConfirmEvent == null)
+            confirmEvent == null)
         {
             return;
         }
-
-        var confirmEvent = ent.Comp.ConfirmEvent;
         var target = ent.Comp.EventTarget;
 
         _ui.CloseUi(ent.Owner, DialogUiKey.Key);
@@ -103,7 +106,7 @@ public sealed class DialogSystem : EntitySystem
     {
         var dialog = PrepareDialog(target, actor);
         dialog.DialogType = DialogType.Input;
-        dialog.Message = new DialogOption(message);
+        dialog.Message = new DialogOption(message, ev);
         dialog.Event = null;
         dialog.Options.Clear();
         dialog.InputEvent = ev;
@@ -129,10 +132,10 @@ public sealed class DialogSystem : EntitySystem
         var dialog = PrepareDialog(target, actor);
         dialog.DialogType = DialogType.Confirm;
         dialog.Title = title;
-        dialog.Message = new DialogOption(message);
+        dialog.Message = new DialogOption(message, ev);
         dialog.Event = null;
-        dialog.Options.Clear();
         dialog.InputEvent = null;
+        dialog.Options.Clear();
         dialog.ConfirmEvent = ev;
         Dirty(actor, dialog);
 
@@ -159,16 +162,19 @@ public sealed class DialogSystem : EntitySystem
         if (actor != dialog.Owner || !Exists(dialog.Comp.EventTarget))
             return false;
 
+        if (dialog.Comp.EventTarget == actor)
+            return true;
+
         var attempt = new BoundUserInterfaceMessageAttempt(
             actor,
             dialog.Comp.EventTarget,
             DialogUiKey.Key,
             message);
-        RaiseLocalEvent(attempt);
+        RaiseLocalEvent(ref attempt);
         if (attempt.Cancelled)
             return false;
 
-        RaiseLocalEvent(dialog.Comp.EventTarget, attempt);
+        RaiseLocalEvent(dialog.Comp.EventTarget, ref attempt);
         return !attempt.Cancelled;
     }
 

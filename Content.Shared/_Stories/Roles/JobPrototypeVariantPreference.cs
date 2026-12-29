@@ -11,7 +11,7 @@ public sealed partial class JobPrototype
     public bool SetVariantPreference { get; private set; } = false;
 
     [DataField]
-    public readonly Dictionary<string, LocId>? Variants;
+    public Dictionary<string, LocId>? Variants;
 
     [DataField]
     public bool HideVariantPreferenceInJobList { get; private set; } = false;

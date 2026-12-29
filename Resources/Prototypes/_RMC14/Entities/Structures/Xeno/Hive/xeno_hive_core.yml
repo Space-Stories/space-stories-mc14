@@ -72,11 +72,11 @@
   - type: EvolutionBonus
   - type: WarpPoint
     location: hive core
-  - type: XenoStructureMapTracked
   - type: TacticalMapTracked
+    factions: [RMCXeno]
   - type: TacticalMapIcon
     icon:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_RMC14/Interface/map_blips/Xeno/structures.rsi
       state: core
   - type: XenoConstructionAnnounce # Stories-XenoStructureAnnounce
     message: stories-xeno-construction-destroyed
@@ -113,6 +113,11 @@
     spawn: HiveCoreXeno
   - type: HiveConstructionLimited
     id: HiveCoreXeno
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/_RMC14/Interface/map_blips/Xeno/structures.rsi
+      state: core
+    opacity: 0.4
   - type: WarpPoint
     location: hive core
   - type: RMCMesonsNonviewable
@@ -171,9 +176,12 @@
     id: HivePylonXeno
   - type: WarpPoint
     location: hive pylon
-  - type: XenoStructureMapTracked
+  - type: RMCAlternateSprite
+    normalSprite: _RMC14/Structures/Xenos/hive_structures.rsi
+    alternateSprite: _RMC14/Structures/Xenos/hive_structures_old.rsi
   - type: TacticalMapTracked
+    factions: [RMCXeno]
   - type: TacticalMapIcon
     icon:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_RMC14/Interface/map_blips/Xeno/structures.rsi
       state: pylon

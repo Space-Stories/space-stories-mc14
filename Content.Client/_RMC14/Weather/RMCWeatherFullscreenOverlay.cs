@@ -1,7 +1,9 @@
 using System.Numerics;
+using Content.Client.Viewport;
 using Content.Client.Weather;
 using Content.Shared._RMC14.Admin.AdminGhost;
 using Content.Shared._RMC14.Weather;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Ghost;
 using Content.Shared.Light.Components;
 using Content.Shared.Mobs.Components;
@@ -23,6 +25,8 @@ public sealed class RMCWeatherFullscreenOverlay : Overlay
     private const float MaxOpacity = 1f;
     private const float FadeInPerSecond = 1.8f;
     private const float FadeOutPerSecond = 2.4f;
+
+    private static readonly ProtoId<ShaderPrototype> WeatherShader = "RMCWeatherPersonalOverlay";
 
     private readonly IEntityManager _entity;
     private readonly IPlayerManager _player;
@@ -59,13 +63,25 @@ public sealed class RMCWeatherFullscreenOverlay : Overlay
         _transform = transform;
         _lookup = lookup;
         _timing = timing;
-        _shader = prototypes.Index<ShaderPrototype>("RMCWeatherPersonalOverlay").InstanceUnique();
+        _shader = prototypes.Index(WeatherShader).InstanceUnique();
         // Draw above night vision and xeno world-info overlays so weather limits their visibility.
         ZIndex = 3;
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
+        // Stories-ZLevels-Start
+        if (_player.LocalEntity is { } localPlayer &&
+            _entity.TryGetComponent(localPlayer, out EyeComponent? eye) &&
+            args.Viewport.Eye != eye.Eye &&
+            (args.Viewport.Eye is not ScalingViewport.ZEye zEye ||
+             zEye.SourceEye != eye.Eye ||
+             zEye.Depth != zEye.HighestDepth))
+        {
+            return false;
+        }
+        // Stories-ZLevels-End
+
         // Smooth the local personal overlay in and out as Robust weather alpha changes.
         var targetAlpha = 0f;
         _targetOverlay = RMCWeatherScreenOverlay.None;
@@ -116,16 +132,20 @@ public sealed class RMCWeatherFullscreenOverlay : Overlay
         clearHalfSize = default;
         fullHalfSize = default;
 
-        if (_player.LocalEntity is not { } player ||
+        // Stories-GhostSpectate-Start
+        if (_player.LocalEntity is not { } localPlayer ||
+            !_entity.TryGetComponent(localPlayer, out EyeComponent? eye) ||
+            _entity.System<SharedGhostSpectateSystem>().GetViewedEntity(localPlayer) is not { } player ||
             _entity.HasComponent<GhostComponent>(player) ||
             _entity.HasComponent<RMCAdminGhostComponent>(player) ||
             !_entity.HasComponent<MobStateComponent>(player) ||
             !_entity.TryGetComponent(player, out TransformComponent? playerXform) ||
-            !_entity.TryGetComponent(player, out EyeComponent? eye) ||
-            args.Viewport.Eye != eye.Eye ||
-            playerXform.MapUid is not { } mapUid ||
-            playerXform.GridUid is not { } gridUid ||
-            playerXform.MapID != args.MapId)
+            // Stories-ZLevels-Start
+            !((args.Viewport.Eye == eye.Eye && playerXform.MapID == args.MapId) ||
+              (args.Viewport.Eye is ScalingViewport.ZEye zEye && zEye.SourceEye == eye.Eye && zEye.Depth == zEye.HighestDepth)) ||
+            // Stories-ZLevels-End
+            playerXform.MapUid is not { } mapUid)
+        // Stories-GhostSpectate-End
         {
             return false;
         }
@@ -133,7 +153,7 @@ public sealed class RMCWeatherFullscreenOverlay : Overlay
         if (!RMCWeatherOverlayHelpers.TryGetCurrentMapOverlay(_entity, playerXform.MapID, out var overlayContext))
             return false;
 
-        if (!IsExposedToWeather(player, playerXform, gridUid))
+        if (!IsExposedToWeather(player, playerXform)) // Stories-ZLevels
             return false;
 
         overlay = overlayContext.Overlay;
@@ -146,23 +166,22 @@ public sealed class RMCWeatherFullscreenOverlay : Overlay
             fullHalfSize.Y > clearHalfSize.Y;
     }
 
-    private bool IsExposedToWeather(EntityUid player, TransformComponent playerXform, EntityUid gridUid)
+    private bool IsExposedToWeather(EntityUid player, TransformComponent playerXform) // Stories-ZLevels
     {
-        // Match server exposure checks: Robust weather tile first, then RMC partial blockers.
         var moverCoords = _transform.GetMoverCoordinates(player, playerXform);
 
-        if (_transform.GetGrid(moverCoords) is not { } moverGridUid ||
-            moverGridUid != gridUid ||
-            !_entity.TryGetComponent(gridUid, out MapGridComponent? grid) ||
-            !_map.TryGetTileRef(gridUid, grid, moverCoords, out var tile))
+        // Stories-ZLevels-Start
+        if (_transform.GetGrid(moverCoords) is { } moverGridUid &&
+            _entity.TryGetComponent(moverGridUid, out MapGridComponent? grid) &&
+            _map.TryGetTileRef(moverGridUid, grid, moverCoords, out var tile))
+        // Stories-ZLevels-End
         {
-            return false;
+            // Stories-ZLevels-Start
+            _entity.TryGetComponent(moverGridUid, out RoofComponent? roof);
+            if (!_weather.CanWeatherAffect(moverGridUid, grid, tile, roof))
+                return false;
+            // Stories-ZLevels-End
         }
-
-        _entity.TryGetComponent(gridUid, out RoofComponent? roof);
-        if (!_weather.CanWeatherAffect(gridUid, grid, tile, roof))
-            return false;
-
         var playerMapPos = _transform.ToMapCoordinates(moverCoords).Position;
         return !IsRMCWeatherBlocked(playerXform.MapID, playerMapPos);
     }

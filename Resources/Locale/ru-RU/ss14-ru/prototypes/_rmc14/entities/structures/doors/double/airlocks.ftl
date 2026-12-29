@@ -75,5 +75,3 @@ ent-CMDoubleDoorSecurityGlass = { ent-CMDoubleDoorBase }
 ent-CMDoubleDoorSecuritySolid = { ent-CMDoubleDoorBase }
     .desc = { ent-CMDoubleDoorBase.desc }
     .suffix = Безопасность, Твердый
-ent-CMDoubleDoorInvincible = { ent-RMCBaseDoorInvincible }
-    .desc = { ent-RMCBaseDoorInvincible.desc }
