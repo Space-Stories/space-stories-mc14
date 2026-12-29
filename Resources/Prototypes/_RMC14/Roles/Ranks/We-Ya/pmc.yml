@@ -118,3 +118,41 @@
   prefix: WO.
   paygrade: ???
 
+# Goons
+
+- type: rank
+  id: RMCRankWeYaGoonRecruit
+  name: Рекрут Корпоративной Безопасности
+  prefix: Рекрут
+  paygrade: WYSO1
+
+- type: rank
+  id: RMCRankWeYaGoonOfficer
+  name: Офицер Корпоративной Безопасности
+  prefix: Офиц. СБ.
+  paygrade: WYSO2
+
+- type: rank
+  id: RMCRankWeYaGoonSeniorOfficer
+  name: Старший Офицер Корпоративной Безопасности
+  prefix: Ст. Офиц. СБ.
+  paygrade: WYSO3
+
+- type: rank
+  id: RMCRankWeYaGoonSpecialist
+  name: Специалист Корпоративной Безопасности
+  prefix: Спец. СБ.
+  paygrade: WYSO4
+
+- type: rank
+  id: RMCRankWeYaGoonCommander
+  name: Командир Отряда
+  prefix: Командир СБ.
+  paygrade: WYSO5
+  jobIcon: RMCJobIconPMCGoonLead
+
+- type: rank
+  id: RMCRankWeYaGoonSynthetic
+  name: Синтетик Корпоративной Безопасности
+  prefix: Синт. СБ.
+  paygrade: WYSO-SYNTH

@@ -6,15 +6,15 @@
   ranks:
     RMCRankWeYaGoonCommander:
     - !type:RoleTimeRequirement
-      role: CMSurvivorSecurity
+      role: CMJobSurvivorSecurity
       time: 630000 # 175 hours
     RMCRankWeYaGoonSpecialist:
     - !type:RoleTimeRequirement
-      role: CMSurvivorSecurity
+      role: CMJobSurvivorSecurity
       time: 252000 # 70 hours
     RMCRankWeYaGoonSeniorOfficer:
     - !type:RoleTimeRequirement
-      role: CMSurvivorSecurity
+      role: CMJobSurvivorSecurity
       time: 90000 # 25 hours
     RMCRankWeYaGoonOfficer: []
   special:

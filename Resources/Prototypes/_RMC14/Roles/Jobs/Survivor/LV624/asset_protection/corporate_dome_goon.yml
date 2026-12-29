@@ -9,7 +9,7 @@
   ranks:
     RMCRankWeYaGoonSeniorOfficer:
     - !type:RoleTimeRequirement
-      role: CMSurvivorSecurity
+      role: CMJobSurvivorSecurity
       time: 252000 # 70 hours
     RMCRankWeYaGoonOfficer: []
   greeting: rmc-job-greeting-corporate-dome-security
