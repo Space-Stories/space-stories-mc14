@@ -11,7 +11,12 @@ hive-boon-aggression-major-name = Major Boon of Aggression
 hive-boon-aggression-major-desc = Melee attacks are empowered ([color=red]Damage +10[/color]).
 
 hive-boon-fortification-name = Boon of Fortification
-hive-boon-fortification-desc = Resin structures of the hive are repaired and empowered.
+hive-boon-fortification-desc = The Queen empowers hive structures for [color=#ffd700]5 minutes[/color]:
+    [color=#8bc34a]Resin walls[/color] regenerate ([color=#ff8c42]75/100 HP[/color] every [color=#ffd700]10 sec[/color]).
+    [color=#8bc34a]Hive cluster[/color] is fully repaired and restarts weed spreading.
+    [color=#8bc34a]Recovery nodes[/color] heal for [color=#ff8c42]100[/color] instead of [color=#ff8c42]25[/color].
+    [color=#8bc34a]Plasma trees[/color] restore [color=#ff8c42]200[/color] plasma instead of [color=#ff8c42]75[/color].
+    [color=#8bc34a]Egg morphers[/color] grow parasites in [color=#ffd700]30 sec[/color] instead of [color=#ff8c42]120[/color].
 
 hive-boon-adaptability-name = Boon of Adaptability
 hive-boon-adaptability-desc = Hive members can evolve into another base caste of the same tier.
