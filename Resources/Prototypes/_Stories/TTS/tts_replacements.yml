@@ -104,9 +104,6 @@
     - pattern: '\bМл\. Мат\b'
       replacedWith: 'младший матрос'
       isRegex: true
-    - pattern: '\bМат\b'
-      replacedWith: 'матрос'
-      isRegex: true
     - pattern: '\bПОIII\b'
       replacedWith: 'петти офицер третьего класса'
       isRegex: true
@@ -214,9 +211,6 @@
       isRegex: true
     - pattern: '\bМл\. Рук\b'
       replacedWith: 'младший руководитель'
-      isRegex: true
-    - pattern: '\bРук\b'
-      replacedWith: 'руководитель'
       isRegex: true
     - pattern: '\bСт\. Рук\b'
       replacedWith: 'старший руководитель'
@@ -352,6 +346,9 @@
       isRegex: true
     - pattern: '\bитс\b'
       replacedWith: 'и тэ эс'
+      isRegex: true
+    - pattern: '\bспн\b'
+      replacedWith: 'эс пэ эн'
       isRegex: true
     - pattern: '\bитспд\b'
       replacedWith: 'и тэ эс пэ дэ'
@@ -493,3 +490,6 @@
     - pattern: '\bкпп\b'
       replacedWith: 'кэ пэ пэ'
       isRegex: true
+    - pattern: '\bкпп\b'
+      replacedWith: 'кэ пэ пэ'
+      isRegex: tru
