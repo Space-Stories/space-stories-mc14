@@ -5,6 +5,8 @@
   description: A liquids storage tank.
   abstract: true
   components:
+  - type: XenoGorillaWeight
+    weight: 500
   - type: Animateable
   - type: Sprite
     noRot: true

@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from cmss13 at https://github.com/cmss13-devs/cmss13/blob/cfa259bbd2d627ed94a359fa8c0dec63006f49fa/icons/mob/hud/actions_xeno.dmi, https://github.com/cmss13-devs/cmss13/blob/cfa259bbd2d627ed94a359fa8c0dec63006f49fa/icons/mob/hud/actions_xeno.dmi, new sprites by Aleksh",
+    "copyright": "Taken from cmss13 at https://github.com/cmss13-devs/cmss13/blob/cfa259bbd2d627ed94a359fa8c0dec63006f49fa/icons/mob/hud/actions_xeno.dmi, https://github.com/cmss13-devs/cmss13/blob/cfa259bbd2d627ed94a359fa8c0dec63006f49fa/icons/mob/hud/actions_xeno.dmi, new sprites by Aleksh. Original Gorilla action glyphs for Space Stories MC14; frame adapted from Space-Stories/space-stories-mc14 @ 9e092ce, _Stories/Actions/xeno_actions.rsi/blank.png (CC BY-SA 3.0).",
     "size": {
         "x": 32,
         "y": 32
@@ -588,6 +588,24 @@
         },
         {
             "name": "store_acid_5"
+        },
+        {
+            "name": "gorilla_stomp"
+        },
+        {
+            "name": "gorilla_rav_enrage"
+        },
+        {
+            "name": "gorilla_lunge"
+        },
+        {
+            "name": "gorilla_tail_sweep"
+        },
+        {
+            "name": "gorilla_tail_seize"
+        },
+        {
+            "name": "gorilla_tremor"
         }
     ]
 }

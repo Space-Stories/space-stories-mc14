@@ -1,4 +1,5 @@
 using Content.Shared.Actions.Components;
+using Content.Shared._RMC14.Xenonids.Gorilla;
 
 namespace Content.Client.UserInterface.Systems.Actions;
 
@@ -15,6 +16,13 @@ public sealed partial class ActionUIController
             !action.Comp.Enabled)
         {
             return false;
+        }
+
+        if (EntityManager.HasComponent<XenoGorillaDashingComponent>(user) &&
+            _actionsSystem.GetEvent(actionId) is XenoGorillaGrabEvent)
+        {
+            _actionsSystem.TriggerEntityTargetAction(action, user);
+            return true;
         }
 
         if (EntityManager.TryGetComponent<TargetActionComponent>(actionId, out var target))

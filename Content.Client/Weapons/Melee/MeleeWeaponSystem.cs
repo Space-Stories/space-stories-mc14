@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Client._RMC14.Movement;
+using Content.Shared._RMC14.Xenonids.Gorilla;
 using Content.Client._RMC14.Weapons.Melee;
 using Content.Client.Actions;
 using Content.Client.Gameplay;
@@ -241,20 +242,22 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
             return;
 
         EntityUid? target = null;
+        var gorillaHolding = HasComp<XenoGorillaHeldComponent>(attacker);
 
         // RMC14 start
         //if (_stateManager.CurrentState is GameplayStateBase screen)
         //    target = screen.GetClickedEntity(mousePos);
-        target = _rmcMeleeWeapon.GetAttackTarget(attacker, mousePos, false, meleeComponent);
+        if (!gorillaHolding)
+            target = _rmcMeleeWeapon.GetAttackTarget(attacker, mousePos, false, meleeComponent);
         // RMC14 end
 
         // RMC14
-        if ((attackerPos.Position - mousePos.Position).Length() > _rmcMeleeWeapon.GetUserLightAttackRange(attacker, target, meleeComponent))
+        if (!gorillaHolding && (attackerPos.Position - mousePos.Position).Length() > _rmcMeleeWeapon.GetUserLightAttackRange(attacker, target, meleeComponent))
             return;
         // RMC14
 
         // Don't light-attack if interaction will be handling this instead
-        if (Interaction.CombatModeCanHandInteract(attacker, target))
+        if (!gorillaHolding && Interaction.CombatModeCanHandInteract(attacker, target))
             return;
 
         _rmcLagCompensation.SendLastRealTick(); // RMC14

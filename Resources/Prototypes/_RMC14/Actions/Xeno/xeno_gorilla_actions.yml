@@ -1,0 +1,112 @@
+- type: entity
+  parent: ActionXenoBase
+  id: ActionXenoGorillaGroundSlam
+  name: Ground Slam (25)
+  description: Slams the ground, knocking down Marines in a 5x5 area and dealing 75 damage at close range.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon: { sprite: _Stories/Actions/xeno_actions.rsi, state: gorilla_stomp }
+    useDelay: 15
+  - type: InstantAction
+    event: !type:XenoGorillaGroundSlamEvent
+  - type: XenoActionPlasma
+    cost: 25
+  - type: XenoOffensiveAction
+  - type: RMCDazeableAction
+  - type: ActionBlockIfResting
+
+- type: entity
+  parent: ActionXenoBase
+  id: ActionXenoGorillaRage
+  name: Rage (80)
+  description: Beats its chest, increasing damage by 1.2 times and speed by 1.3 times, while gaining a 250 point shield for 8 seconds. When the effect ends, gain a brief speed boost.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon: { sprite: _Stories/Actions/xeno_actions.rsi, state: gorilla_rav_enrage }
+    useDelay: 60
+  - type: InstantAction
+    event: !type:XenoGorillaRageEvent
+  - type: XenoActionPlasma
+    cost: 80
+  - type: ActionBlockIfResting
+
+- type: entity
+  parent: ActionXenoBase
+  id: ActionXenoGorillaGrab
+  name: Grab (20)
+  description: Select a loose object to grab it. During Dash, press to arm a grab so the charge seizes a Marine instead of knocking them back.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+    useDelay: 1.5
+    icon: { sprite: _Stories/Actions/xeno_actions.rsi, state: gorilla_tail_seize }
+  - type: TargetAction
+    range: 9
+    deselectOnMiss: false
+    checkCanAccess: false
+  - type: EntityTargetAction
+    targetCheckCanInteract: false
+    canTargetSelf: true
+    event: !type:XenoGorillaGrabEvent
+  - type: XenoActionPlasma
+    cost: 20
+  - type: ActionBlockIfResting
+
+- type: entity
+  parent: ActionXenoBase
+  id: ActionXenoGorillaRockPull
+  name: Rock Pull (30)
+  description: Tears a boulder from the ground and holds it for throwing.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon: { sprite: _Stories/Actions/xeno_actions.rsi, state: gorilla_tremor }
+    useDelay: 18
+  - type: InstantAction
+    event: !type:XenoGorillaRockPullEvent
+  - type: XenoActionPlasma
+    cost: 30
+  - type: XenoOffensiveAction
+  - type: ActionBlockIfResting
+
+- type: entity
+  parent: ActionXenoBase
+  id: ActionXenoGorillaDash
+  name: Dash (25)
+  description: Instantly charges at the selected Marine, accelerating over a distance of up to 5.7 tiles. Knocks them down and deals 50 damage on impact.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon: { sprite: _Stories/Actions/xeno_actions.rsi, state: gorilla_lunge }
+    useDelay: 14
+  - type: TargetAction
+    range: 5.7
+    deselectOnMiss: false
+  - type: EntityTargetAction
+    event: !type:XenoGorillaDashEvent
+    whitelist:
+      components: [Marine]
+  - type: XenoActionPlasma
+    cost: 25
+  - type: XenoOffensiveAction
+  - type: RMCDazeableAction
+  - type: ActionBlockIfResting
+
+- type: entity
+  parent: ActionXenoBase
+  id: ActionXenoGorillaSweep
+  name: Flat Swing (10)
+  description: Toggles a wide swing that hits Marines around the Gorilla instead of a normal attack.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon: { sprite: _Stories/Actions/xeno_actions.rsi, state: gorilla_tail_sweep }
+    useDelay: 0.5
+  - type: InstantAction
+    event: !type:XenoGorillaSweepEvent
+  - type: XenoActionPlasma
+    cost: 10
+  - type: ActionBlockIfResting

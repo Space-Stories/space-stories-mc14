@@ -5,6 +5,8 @@
   name: crate
   description: A rectangular metal crate.
   components:
+  - type: XenoGorillaWeight
+    weight: 200
   - type: Transform
     noRot: true
   - type: Sprite
