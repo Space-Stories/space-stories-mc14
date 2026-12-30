@@ -17,6 +17,9 @@ public sealed partial class HiveBoonAlertSystem : EntitySystem
     private readonly Dictionary<(EntityUid Hive, ProtoId<AlertPrototype> AlertId), TimeSpan>
         _activeHiveBoons = new();
 
+    // =====================================================================
+    // КАК ДОБАВИТЬ НОВЫЙ ДАР: см. Content.Shared\_Stories\Xenonids\ManageHive\Boons\README.md
+    // =====================================================================
     private static readonly Dictionary<string, ProtoId<AlertPrototype>> BoonToAlert = new()
     {
         { "RMCHiveBoonFireResistance",   "HiveBoonFireResistance" },
@@ -26,6 +29,7 @@ public sealed partial class HiveBoonAlertSystem : EntitySystem
         { "RMCHiveBoonAggressionMajor",  "HiveBoonAggressionMajor" },
         { "RMCHiveBoonFortification",    "HiveBoonFortification" },
         { "RMCHiveBoonAdaptability",     "HiveBoonAdaptability" },
+     // { "RMCHiveBoonSpeed",            "HiveBoonSpeed" },  // пример
     };
 
     public override void Initialize()
@@ -54,7 +58,7 @@ public sealed partial class HiveBoonAlertSystem : EntitySystem
 
     private void OnAfterXenoEvolved(EntityUid uid, XenoComponent xeno, AfterNewXenoEvolvedEvent args)
     {
-        ApplyActiveBoonAlerts(uid);
+        Timer.Spawn(TimeSpan.FromSeconds(3), () => ApplyActiveBoonAlerts(uid)); // Отложить 3 секунды, чтобы не вызвать баг
     }
     /// <summary>
     /// Общий обработчик активации даров.
