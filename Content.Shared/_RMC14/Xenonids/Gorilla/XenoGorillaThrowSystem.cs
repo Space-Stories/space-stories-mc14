@@ -47,12 +47,18 @@ public sealed partial class XenoGorillaSystem
 
     private void ProcessGorillaThrowHit(EntityUid thrown, EntityUid target, EntityUid owner, bool isMarine, bool isSmallDrone)
     {
-        if (IsGorillaEntityGone(thrown) || IsGorillaEntityGone(target) || IsGorillaEntityGone(owner) ||
-            !TryComp(owner, out XenoGorillaComponent? gorilla))
+        if (IsGorillaEntityGone(thrown))
             return;
 
+        if (IsGorillaEntityGone(owner) || !TryComp(owner, out XenoGorillaComponent? gorilla))
+        {
+            if (Exists(thrown) && !TerminatingOrDeleted(thrown))
+                RemCompDeferred<XenoGorillaThrownComponent>(thrown);
+            return;
+        }
+
         var hasThrowable = TryComp(thrown, out XenoGorillaThrowableComponent? throwable);
-        var targetIsXeno = HasComp<XenoComponent>(target);
+        var targetIsXeno = IsGorillaEntityGone(target) || HasComp<XenoComponent>(target);
 
         if (!targetIsXeno)
         {
@@ -90,12 +96,19 @@ public sealed partial class XenoGorillaSystem
             {
                 _audio.PlayPvs(gorilla.ThrowHitStructureSound, target);
                 var rage = RageActive(gorilla);
-                var isWall = _tag.HasTag(target, new ProtoId<TagPrototype>("Wall")) ||
-                             (TryComp(target, out DamageableComponent? damageable) && damageable.Damage.DamageDict.ContainsKey("Structural"));
+                var isWall = _tag.HasTag(target, WallTag);
                 DamageSpecifier damage;
+                var rageAlreadyApplied = false;
+
                 if (isMarine)
                 {
-                    damage = rage ? gorilla.RageMarineProjectileStructureDamage : gorilla.MarineProjectileStructureDamage;
+                    if (rage && gorilla.RageMarineProjectileStructureDamage.DamageDict.Count > 0)
+                    {
+                        damage = gorilla.RageMarineProjectileStructureDamage;
+                        rageAlreadyApplied = true;
+                    }
+                    else
+                        damage = gorilla.MarineProjectileStructureDamage;
                 }
                 else if (isSmallDrone)
                 {
@@ -103,16 +116,30 @@ public sealed partial class XenoGorillaSystem
                 }
                 else if (hasThrowable)
                 {
-                    damage = isWall && throwable!.WallDamage.DamageDict.Count > 0
-                        ? throwable.WallDamage
-                        : rage ? throwable!.RageStructureDamage : throwable!.StructureDamage;
+                    if (isWall && throwable!.WallDamage.DamageDict.Count > 0)
+                        damage = throwable.WallDamage;
+                    else if (rage && throwable!.RageStructureDamage.DamageDict.Count > 0)
+                    {
+                        damage = throwable.RageStructureDamage;
+                        rageAlreadyApplied = true;
+                    }
+                    else
+                        damage = throwable!.StructureDamage;
                 }
                 else
                 {
-                    damage = rage ? gorilla.DefaultThrowable.RageStructureDamage : gorilla.DefaultThrowable.StructureDamage;
+                    if (rage && gorilla.DefaultThrowable.RageStructureDamage.DamageDict.Count > 0)
+                    {
+                        damage = gorilla.DefaultThrowable.RageStructureDamage;
+                        rageAlreadyApplied = true;
+                    }
+                    else
+                        damage = gorilla.DefaultThrowable.StructureDamage;
                 }
 
-                damage = ModifyDamage(target, owner, damage);
+                if (!rageAlreadyApplied)
+                    damage = ModifyDamage(target, owner, damage);
+
                 _damage.TryChangeDamage(target, damage, origin: owner, tool: thrown);
             }
         }
@@ -148,6 +175,9 @@ public sealed partial class XenoGorillaSystem
                 RaiseLocalEvent(thrown, ref impactEvent);
             }
         }
+
+        // Keep XenoGorillaThrownComponent until landing/StopThrow so a surviving
+        // non-destroyed throwable still receives land processing; Hit blocks further hits.
     }
 
     private void OnGorillaThrowLand(Entity<XenoGorillaThrownComponent> ent, ref LandEvent args)
@@ -172,9 +202,15 @@ public sealed partial class XenoGorillaSystem
 
     private void ProcessGorillaThrowLand(EntityUid thrown, EntityUid owner, bool isMarine, bool hit)
     {
-        if (IsGorillaEntityGone(thrown) || IsGorillaEntityGone(owner) ||
-            !TryComp(owner, out XenoGorillaComponent? gorilla))
+        if (IsGorillaEntityGone(thrown))
             return;
+
+        if (IsGorillaEntityGone(owner) ||
+            !TryComp(owner, out XenoGorillaComponent? gorilla))
+        {
+            RemCompDeferred<XenoGorillaThrownComponent>(thrown);
+            return;
+        }
 
         if (isMarine)
         {
@@ -208,6 +244,9 @@ public sealed partial class XenoGorillaSystem
                 QueueDel(thrown);
             }
         }
+
+        if (!IsGorillaEntityGone(thrown))
+            RemCompDeferred<XenoGorillaThrownComponent>(thrown);
     }
 
     private void OnGorillaThrowStopped(Entity<XenoGorillaThrownComponent> ent, ref StopThrowEvent args)
@@ -216,10 +255,7 @@ public sealed partial class XenoGorillaSystem
             return;
 
         if (_net.IsServer)
-        {
             ScheduleGorillaThrowLand(ent);
-            RemCompDeferred<XenoGorillaThrownComponent>(ent.Owner);
-        }
     }
 
     private DamageSpecifier GetMarineDamage(EntityUid thrown, XenoGorillaComponent gorilla)

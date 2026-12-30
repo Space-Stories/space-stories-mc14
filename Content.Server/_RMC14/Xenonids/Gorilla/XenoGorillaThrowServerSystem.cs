@@ -22,7 +22,9 @@ public sealed class XenoGorillaThrowServerSystem : EntitySystem
 
     private void OnThrowImpact(Entity<XenoGorillaThrownComponent> ent, ref XenoGorillaThrowImpactEvent args)
     {
-        if (!_net.IsServer || !TryComp(args.Owner, out XenoGorillaComponent? gorilla))
+        if (!_net.IsServer || TerminatingOrDeleted(args.Thrown) ||
+            EntityManager.IsQueuedForDeletion(args.Thrown) ||
+            !TryComp(args.Owner, out XenoGorillaComponent? gorilla))
             return;
 
         // Storage crates and lockers should survive being thrown into something.
@@ -30,8 +32,13 @@ public sealed class XenoGorillaThrowServerSystem : EntitySystem
             HasComp<EntityStorageComponent>(args.Thrown))
             return;
 
-        if (HasComp<DamageableComponent>(args.Thrown))
-            _damage.TryChangeDamage(args.Thrown, gorilla.DefaultThrowable.ImpactSelfDamage,
+        var impactDamage = TryComp(args.Thrown, out XenoGorillaThrowableComponent? throwable) &&
+                           throwable.ImpactSelfDamage.DamageDict.Count > 0
+            ? throwable.ImpactSelfDamage
+            : gorilla.DefaultThrowable.ImpactSelfDamage;
+
+        if (impactDamage.DamageDict.Count > 0 && HasComp<DamageableComponent>(args.Thrown))
+            _damage.TryChangeDamage(args.Thrown, impactDamage,
                 ignoreResistances: true, origin: args.Owner, tool: args.Thrown);
 
         if (TerminatingOrDeleted(args.Thrown) || EntityManager.IsQueuedForDeletion(args.Thrown))

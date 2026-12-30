@@ -53,7 +53,5 @@
     playImpactSound: true
     heldSpeedMultiplier: 0.75
     rageHeldSpeedMultiplier: 0.6
-    marineSlowDuration: 4
-    marineSlowMultiplier: 0.6
     throwCooldown: 1.5
     knockbackDistance: 0.9

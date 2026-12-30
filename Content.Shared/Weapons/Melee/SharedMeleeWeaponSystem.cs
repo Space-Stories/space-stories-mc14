@@ -446,12 +446,6 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (requireCombatMode && !CombatMode.IsInCombatMode(user)) // RMC14
             return false;
 
-        // Gorilla: light attacks with a held object start a throw windup.
-        var beforeAttack = new BeforeMeleeAttackEvent(user, weaponUid, weapon, attack);
-        RaiseLocalEvent(user, ref beforeAttack);
-        if (beforeAttack.Handled)
-            return true;
-
         EntityUid? target = null;
         switch (attack)
         {
@@ -532,6 +526,12 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
             return false;
         }
+
+        // Gorilla: light attacks with a held object start a throw windup after standard attack checks.
+        var beforeAttack = new BeforeMeleeAttackEvent(user, weaponUid, weapon, attack);
+        RaiseLocalEvent(user, ref beforeAttack);
+        if (beforeAttack.Handled)
+            return true;
 
         // Attack confirmed
         for (var i = 0; i < swings; i++)

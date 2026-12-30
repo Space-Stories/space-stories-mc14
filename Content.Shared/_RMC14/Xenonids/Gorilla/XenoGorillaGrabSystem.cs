@@ -70,11 +70,15 @@ public sealed partial class XenoGorillaSystem
             return;
         }
 
-        if (!_rmcActions.TryUseAction(args))
-            return;
-
         args.Handled = true;
-        Grab(ent, args.Target, isSmallDrone: HasComp<XenoComponent>(args.Target));
+        if (!Grab(ent, args.Target, isSmallDrone: HasComp<XenoComponent>(args.Target)))
+        {
+            args.Handled = false;
+            return;
+        }
+
+        if (!_rmcActions.TryUseAction(args))
+            DropHeld(ent.Owner);
     }
 
     private bool CanGrab(Entity<XenoGorillaComponent> gorilla, EntityUid target)
@@ -95,7 +99,7 @@ public sealed partial class XenoGorillaSystem
 
         if (HasComp<XenoComponent>(target))
         {
-            if (!gorilla.Comp.AllowGrabSmallDrone || MetaData(target).EntityPrototype?.ID != "CMXenoLesserDrone")
+            if (!gorilla.Comp.AllowGrabSmallDrone || MetaData(target).EntityPrototype?.ID != LesserDroneId)
                 return false;
 
             if (!_mobState.IsAlive(target))
@@ -113,22 +117,26 @@ public sealed partial class XenoGorillaSystem
 
         var mass = TryComp<XenoGorillaThrowableComponent>(target, out var throwable) && throwable.MassOverride is { } overrideMass
             ? overrideMass
-            : TryComp(target, out PhysicsComponent? physics) ? physics.Mass : 0f;
+            : GetEntityWeight(target);
         return mass <= gorilla.Comp.GrabMaxMass;
     }
+
+    private int _nextGrabId;
 
     private bool Grab(Entity<XenoGorillaComponent> gorilla, EntityUid target, bool marine = false, bool boulder = false, bool isSmallDrone = false)
     {
         if (!_net.IsServer)
             return false;
 
-        _pulling.TryStopAllPullsFromAndOn(target);
-        _pulling.TryStopAllPullsFromAndOn(gorilla.Owner);
+        // A target already held by another Gorilla (or by this one) must not be stolen/re-parented.
+        if (HasComp<XenoGorillaHeldItemComponent>(target))
+            return false;
 
         var originalBodyType = BodyType.Dynamic;
         var originalCanCollide = true;
         var useHand = !marine;
         var temporaryItem = false;
+        var physicsModified = false;
         if (useHand && !HasComp<ItemComponent>(target))
         {
             EnsureComp<ItemComponent>(target);
@@ -166,17 +174,21 @@ public sealed partial class XenoGorillaSystem
             originalCanCollide = physics.CanCollide;
             _physics.ResetDynamics(target, physics);
             _physics.SetCanCollide(target, false, body: physics);
-            if (!HasComp<MobStateComponent>(target))
             _physics.TrySetBodyType(target, BodyType.KinematicController, body: physics);
+            physicsModified = true;
         }
+
+        _pulling.TryStopAllPullsFromAndOn(target);
+        _pulling.TryStopAllPullsFromAndOn(gorilla.Owner);
 
         var heldItem = EnsureComp<XenoGorillaHeldItemComponent>(target);
         heldItem.Holder = gorilla;
         heldItem.OriginalBodyType = originalBodyType;
         heldItem.OriginalCanCollide = originalCanCollide;
-        heldItem.PhysicsModified = useHand && HasComp<PhysicsComponent>(target);
+        heldItem.PhysicsModified = physicsModified;
         heldItem.InHand = useHand;
         heldItem.TempItem = temporaryItem;
+        heldItem.GrabId = ++_nextGrabId;
         Dirty(target, heldItem);
 
         if (marine)
@@ -189,33 +201,12 @@ public sealed partial class XenoGorillaSystem
             RemComp<XenoGorillaGrabImmuneComponent>(target);
         }
 
-        float multiplier;
-        if (marine)
-        {
-            multiplier = RageActive(gorilla.Comp)
-                ? gorilla.Comp.RageMarineHeldSpeedMultiplier
-                : gorilla.Comp.MarineHeldSpeedMultiplier;
-        }
-        else
-        {
-            multiplier = RageActive(gorilla.Comp)
-                ? gorilla.Comp.DefaultThrowable.RageHeldSpeedMultiplier
-                : gorilla.Comp.DefaultThrowable.HeldSpeedMultiplier;
-            if (boulder)
-                multiplier = RageActive(gorilla.Comp)
-                    ? gorilla.Comp.RockRageHeldSpeedMultiplier
-                    : gorilla.Comp.RockHeldSpeedMultiplier;
-            else if (TryComp(target, out XenoGorillaThrowableComponent? throwable))
-                multiplier = RageActive(gorilla.Comp) ? throwable.RageHeldSpeedMultiplier : throwable.HeldSpeedMultiplier;
-        }
-
         var held = EnsureComp<XenoGorillaHeldComponent>(gorilla.Owner);
         held.Held = target;
         held.IsMarine = marine;
         held.IsSmallDrone = isSmallDrone;
         held.IsBoulder = boulder;
         held.InHand = useHand;
-        held.HeldMultiplier = multiplier;
         held.EscapeAt = marine ? _timing.CurTime + gorilla.Comp.MarineGrabMaxDuration : default;
         Dirty(gorilla.Owner, held);
         _movement.RefreshMovementSpeedModifiers(gorilla.Owner);
@@ -264,7 +255,7 @@ public sealed partial class XenoGorillaSystem
             return;
 
         var doAfter = new DoAfterArgs(EntityManager, ent.Owner, gorilla.MarineGrabBreakFreeTime,
-            new XenoGorillaBreakFreeDoAfter(), ent.Owner)
+            new XenoGorillaBreakFreeDoAfter { GrabId = ent.Comp.GrabId }, ent.Owner)
         {
             BreakOnMove = false,
             RequireCanInteract = false,
@@ -273,7 +264,8 @@ public sealed partial class XenoGorillaSystem
             CancelDuplicate = false,
         };
 
-        _doAfter.TryStartDoAfter(doAfter);
+        if (_doAfter.TryStartDoAfter(doAfter, out var doAfterId))
+            ent.Comp.BreakFreeDoAfter = doAfterId;
     }
 
     private void OnBreakFreeDoAfter(Entity<XenoGorillaHeldItemComponent> ent, ref XenoGorillaBreakFreeDoAfter args)
@@ -282,24 +274,33 @@ public sealed partial class XenoGorillaSystem
             return;
 
         args.Handled = true;
-        if (TryComp(ent.Comp.Holder, out XenoGorillaHeldComponent? held) && held.Held == ent.Owner)
+        ent.Comp.BreakFreeDoAfter = null;
+        if (args.GrabId == ent.Comp.GrabId &&
+            TryComp(ent.Comp.Holder, out XenoGorillaHeldComponent? held) && held.Held == ent.Owner)
             DropHeld(ent.Comp.Holder);
     }
 
     private bool DropHeld(EntityUid gorilla, bool removeHeldItem = true, bool standMarine = true, bool breakBoulder = true)
     {
-        if (!_net.IsServer || TerminatingOrDeleted(gorilla) ||
-            !TryComp(gorilla, out XenoGorillaHeldComponent? held) ||
-            !TryComp(gorilla, out XenoGorillaComponent? gorillaComp))
+        if (!_net.IsServer || !TryComp(gorilla, out XenoGorillaHeldComponent? held))
             return false;
 
+        TryComp(gorilla, out XenoGorillaComponent? gorillaComp);
+        var gorillaTerminating = TerminatingOrDeleted(gorilla);
         var target = held.Held;
-        _virtualItem.DeleteInHandsMatching(gorilla, target);
+        var targetExists = Exists(target) && !TerminatingOrDeleted(target);
 
-        if (Exists(target) && !TerminatingOrDeleted(target))
+        if (targetExists)
         {
             XenoGorillaHeldItemComponent? heldItem = null;
             TryComp(target, out heldItem);
+
+            // Tie the break-free DoAfter to this specific grab; cancel it on release/re-grab.
+            if (heldItem?.BreakFreeDoAfter is { } breakFree)
+            {
+                heldItem.BreakFreeDoAfter = null;
+                _doAfter.Cancel(breakFree);
+            }
 
             if (held.InHand &&
                 TryComp(gorilla, out HandsComponent? hands) &&
@@ -308,48 +309,92 @@ public sealed partial class XenoGorillaSystem
                 if (!_hands.TryDrop(gorilla, target,
                     targetDropLocation: Transform(gorilla).Coordinates, checkActionBlocker: false,
                     doDropInteraction: false))
-                    return false;
+                {
+                    if (!gorillaTerminating)
+                        return false;
+
+                    _transform.AttachToGridOrMap(target);
+                }
             }
+
+            _virtualItem.DeleteInHandsMatching(gorilla, target);
 
             if (held.IsBoulder && breakBoulder)
             {
-                _audio.PlayPvs(gorillaComp.ThrowDestroySound, target);
+                if (gorillaComp != null)
+                    _audio.PlayPvs(gorillaComp.ThrowDestroySound, target);
                 QueueDel(target);
-                RemComp<XenoGorillaHeldComponent>(gorilla);
-                _movement.RefreshMovementSpeedModifiers(gorilla);
+                if (!gorillaTerminating)
+                {
+                    RemComp<XenoGorillaHeldComponent>(gorilla);
+                    if (gorillaComp != null)
+                    {
+                        gorillaComp.Throwing = false;
+                        gorillaComp.ThrowTarget = null;
+                    }
+                    _movement.RefreshMovementSpeedModifiers(gorilla);
+                }
                 return true;
             }
 
             if (held.IsMarine)
             {
-                _transform.AttachToGridOrMap(target);
-                _rmcSprite.SetRenderOrder(gorilla, 0);
-                var immune = EnsureComp<XenoGorillaGrabImmuneComponent>(target);
-                immune.ExpiresAt = _timing.CurTime + gorillaComp.MarineGrabImmunity;
+                var targetXform = Transform(target);
+                var wasParented = targetXform.ParentUid == gorilla;
+                if (wasParented)
+                {
+                    _transform.AttachToGridOrMap(target);
+                    if (standMarine)
+                    {
+                        _standing.Stand(target);
+                        _actionBlocker.UpdateCanMove(target);
+                    }
+                }
+
+                if (wasParented)
+                {
+                    var immune = EnsureComp<XenoGorillaGrabImmuneComponent>(target);
+                    immune.ExpiresAt = _timing.CurTime +
+                        (gorillaComp?.MarineGrabImmunity ?? TimeSpan.FromSeconds(2));
+                }
+
+                if (!gorillaTerminating)
+                    _rmcSprite.SetRenderOrder(gorilla, 0);
             }
 
-            if (heldItem != null && heldItem.PhysicsModified && TryComp(target, out PhysicsComponent? physics))
+            if (heldItem != null && heldItem.Holder == gorilla)
             {
-                _physics.SetCanCollide(target, heldItem.OriginalCanCollide, body: physics);
-                if (!HasComp<MobStateComponent>(target))
-                    _physics.TrySetBodyType(target, heldItem.OriginalBodyType, body: physics);
-            }
+                if (heldItem.PhysicsModified && TryComp(target, out PhysicsComponent? physics))
+                {
+                    _physics.SetCanCollide(target, heldItem.OriginalCanCollide, body: physics);
+                    if (!HasComp<MobStateComponent>(target))
+                        _physics.TrySetBodyType(target, heldItem.OriginalBodyType, body: physics);
+                }
 
-            if (removeHeldItem)
-                RemComp<XenoGorillaHeldItemComponent>(target);
+                if (removeHeldItem)
+                    RemComp<XenoGorillaHeldItemComponent>(target);
 
-            if (heldItem != null && heldItem.TempItem)
-                RemComp<ItemComponent>(target);
-
-            if (held.IsMarine && standMarine)
-            {
-                _standing.Stand(target);
-                _actionBlocker.UpdateCanMove(target);
+                if (heldItem.TempItem)
+                    RemComp<ItemComponent>(target);
             }
         }
+        else
+        {
+            _virtualItem.DeleteInHandsMatching(gorilla, target);
+            if (held.IsMarine && !gorillaTerminating)
+                _rmcSprite.SetRenderOrder(gorilla, 0);
+        }
 
-        RemComp<XenoGorillaHeldComponent>(gorilla);
-        _movement.RefreshMovementSpeedModifiers(gorilla);
+        if (!gorillaTerminating)
+        {
+            RemComp<XenoGorillaHeldComponent>(gorilla);
+            if (gorillaComp != null)
+            {
+                gorillaComp.Throwing = false;
+                gorillaComp.ThrowTarget = null;
+            }
+            _movement.RefreshMovementSpeedModifiers(gorilla);
+        }
         return true;
     }
 }

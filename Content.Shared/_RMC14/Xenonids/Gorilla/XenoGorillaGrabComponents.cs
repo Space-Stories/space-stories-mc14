@@ -28,17 +28,15 @@ public sealed partial class XenoGorillaThrowableComponent : Component
     [DataField] public DamageSpecifier WallDamage = new();
     [DataField] public DamageSpecifier SelfDamage = new();
     [DataField] public DamageSpecifier LandSelfDamage = new();
+    [DataField] public DamageSpecifier ImpactSelfDamage = new();
     [DataField] public bool DestroyOnHit;
     [DataField] public bool DestroyOnLand;
     [DataField] public bool PlayImpactSound;
     [DataField] public float HeldSpeedMultiplier = 0.8f;
     [DataField] public float RageHeldSpeedMultiplier = 0.8f;
-    [DataField] public TimeSpan MarineSlowDuration = TimeSpan.FromSeconds(3);
-    [DataField] public float MarineSlowMultiplier = 0.7f;
     [DataField] public TimeSpan? ThrowCooldown;
     [DataField] public float KnockbackDistance = 0.75f;
     [DataField] public float? MassOverride;
-    [DataField] public EntProtoId? DestroyEffect;
 }
 
 [DataRecord]
@@ -54,8 +52,6 @@ public sealed partial class XenoGorillaThrowableData
     [DataField] public bool PlayImpactSound;
     [DataField] public float HeldSpeedMultiplier = 0.8f;
     [DataField] public float RageHeldSpeedMultiplier = 0.8f;
-    [DataField] public TimeSpan MarineSlowDuration = TimeSpan.FromSeconds(3);
-    [DataField] public float MarineSlowMultiplier = 0.7f;
     [DataField] public float KnockbackDistance = 0.75f;
     [DataField] public TimeSpan ThrowCooldown = TimeSpan.FromSeconds(1);
 }
@@ -67,7 +63,10 @@ public sealed partial class XenoGorillaThrowDoAfter : SimpleDoAfterEvent;
 public sealed partial class XenoGorillaRockPullDoAfter : SimpleDoAfterEvent;
 
 [Serializable, NetSerializable]
-public sealed partial class XenoGorillaBreakFreeDoAfter : SimpleDoAfterEvent;
+public sealed partial class XenoGorillaBreakFreeDoAfter : SimpleDoAfterEvent
+{
+    public int GrabId;
+}
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(raiseAfterAutoHandleState: true)]
 public sealed partial class XenoGorillaHeldComponent : Component
@@ -77,7 +76,6 @@ public sealed partial class XenoGorillaHeldComponent : Component
     [DataField, AutoNetworkedField] public bool IsSmallDrone;
     [DataField, AutoNetworkedField] public bool IsBoulder;
     [DataField, AutoNetworkedField] public bool InHand;
-    [DataField, AutoNetworkedField] public float HeldMultiplier = 0.8f;
     [DataField] public TimeSpan EscapeAt;
 }
 
@@ -96,6 +94,8 @@ public sealed partial class XenoGorillaHeldItemComponent : Component
     [DataField, AutoNetworkedField] public bool PhysicsModified;
     [DataField, AutoNetworkedField] public bool InHand;
     [DataField, AutoNetworkedField] public bool TempItem;
+    public int GrabId;
+    public DoAfterId? BreakFreeDoAfter;
 }
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]

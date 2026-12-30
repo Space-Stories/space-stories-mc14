@@ -867,7 +867,8 @@ public sealed class XenoAbilityPreviewOverlay : Overlay
             return;
 
         DrawSectorBorder(args.WorldHandle, center, delta.ToAngle(), gorilla.SweepAngle,
-            gorilla.SweepRadius, GorillaSweepOutlineColor.WithAlpha(OutlineAlpha));
+            gorilla.SweepRadius + MathF.Max(gorilla.SweepReachPadding, 0f),
+            GorillaSweepOutlineColor.WithAlpha(OutlineAlpha));
     }
 
     private void DrawSectorBorder(

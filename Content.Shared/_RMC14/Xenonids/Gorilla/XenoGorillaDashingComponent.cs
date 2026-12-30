@@ -10,9 +10,6 @@ namespace Content.Shared._RMC14.Xenonids.Gorilla;
 public sealed partial class XenoGorillaDashingComponent : Component
 {
     [DataField, AutoNetworkedField]
-    public EntityUid Target;
-
-    [DataField, AutoNetworkedField]
     public MapCoordinates Origin;
 
     [DataField, AutoNetworkedField]
@@ -35,4 +32,8 @@ public sealed partial class XenoGorillaDashingComponent : Component
 
     // Client-only guard: stop predicted dash movement without removing the networked component locally.
     public bool ClientStopped;
+
+    // Server-only: remember an obstacle-slam immunity that existed before the dash started.
+    public bool HadSlamImmunity;
+    public TimeSpan? PreviousSlamImmuneExpireAt;
 }

@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: CMJobsXeno
   categories: [ HideSpawnMenu ]
   components:
@@ -11,6 +11,8 @@
     - CMXenoCarrier
     - CMXenoCrusher
     - CMXenoDefender
+    - RMCXenoDespoiler
+    - RMCXenoGorilla # Stories-Gorilla
     - CMXenoDrone
     - CMXenoHivelord
     - CMXenoParasite
@@ -24,7 +26,7 @@
     - CMXenoSentinel
     - CMXenoSpitter
     - CMXenoWarrior
-    - RMCXenoGorilla
+    - RMCXenoDespoiler
 
 - type: entity
   id: CMJobsXenoDrones
@@ -51,6 +53,8 @@
     jobs:
     - CMXenoBoiler
     - CMXenoCrusher
+    - RMCXenoDespoiler
+    - RMCXenoGorilla # Stories-Gorilla
     - CMXenoPraetorian
     - CMXenoRavager
-    - RMCXenoGorilla
+    - RMCXenoDespoiler

@@ -2,6 +2,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Content.Shared._RMC14.Aura;
 using Content.Shared._RMC14.Damage.ObstacleSlamming;
+using Content.Shared._RMC14.Deferred;
 using Content.Shared._RMC14.Movement;
 using Content.Shared._RMC14.Xenonids.Rest;
 using Content.Shared._RMC14.Xenonids.Plasma;
@@ -55,7 +56,6 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Shared.Tag;
 
@@ -69,6 +69,7 @@ public sealed partial class XenoGorillaSweepEvent : InstantActionEvent;
 [RegisterComponent]
 public sealed partial class XenoGorillaDashComboComponent : Component
 {
+    public EntityUid Gorilla;
     public TimeSpan ExpiresAt;
 }
 
@@ -77,7 +78,6 @@ public sealed partial class XenoGorillaComponent : Component
 {
     [DataField] public float GrabRange = 1.75f;
     [DataField] public float GrabMaxMass = 400f;
-    [DataField] public float HeldSpeedMultiplier = 0.8f;
     [DataField] public float MarineHeldSpeedMultiplier = 0.45f;
     [DataField] public float RageMarineHeldSpeedMultiplier = 0.35f;
     [DataField] public TimeSpan MarineGrabMaxDuration = TimeSpan.FromSeconds(8);
@@ -172,6 +172,7 @@ public sealed partial class XenoGorillaComponent : Component
     [DataField] public SoundSpecifier ThrowImpactSound = new SoundPathSpecifier("/Audio/_RMC14/Effects/meteorimpact.ogg");
 
     public MapCoordinates ThrowAim;
+    public EntityUid? ThrowTarget;
     public bool Throwing;
 
     [AutoNetworkedField] public bool Enraged;
@@ -183,6 +184,9 @@ public sealed partial class XenoGorillaComponent : Component
 
 public sealed partial class XenoGorillaSystem : EntitySystem
 {
+    private static readonly ProtoId<TagPrototype> WallTag = "Wall";
+    private const string LesserDroneId = "CMXenoLesserDrone";
+
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedRMCActionsSystem _rmcActions = default!;
@@ -192,6 +196,8 @@ public sealed partial class XenoGorillaSystem : EntitySystem
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly SharedMapSystem _maps = default!;
     [Dependency] private readonly SharedStunSystem _stun = default!;
+    [Dependency] private readonly RMCSizeStunSystem _sizeStun = default!;
+    [Dependency] private readonly RMCDeferredPhysicsSystem _deferredPhysics = default!;
     [Dependency] private readonly DamageableSystem _damage = default!;
     [Dependency] private readonly XenoSystem _xeno = default!;
     [Dependency] private readonly SharedAuraSystem _aura = default!;
@@ -216,7 +222,6 @@ public sealed partial class XenoGorillaSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly SharedRMCLagCompensationSystem _lagCompensation = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
 
     public override void Initialize()
     {
@@ -253,7 +258,7 @@ public sealed partial class XenoGorillaSystem : EntitySystem
         SubscribeLocalEvent<XenoGorillaThrownComponent, PreventCollideEvent>(OnGorillaThrownPreventCollide);
         SubscribeLocalEvent<XenoGorillaThrownComponent, LandEvent>(OnGorillaThrowLand);
         SubscribeLocalEvent<XenoGorillaThrownComponent, StopThrowEvent>(OnGorillaThrowStopped);
-        SubscribeLocalEvent<XenoGorillaDashingComponent, StartCollideEvent>(OnDashCollide);
+        SubscribeLocalEvent<XenoGorillaDashingComponent, ThrowDoHitEvent>(OnDashThrowHit);
         SubscribeLocalEvent<XenoGorillaDashingComponent, PreventCollideEvent>(OnDashPreventCollide);
         SubscribeLocalEvent<XenoGorillaDashingComponent, PhysicsSleepEvent>(OnDashSleep);
         SubscribeLocalEvent<XenoGorillaDashingComponent, ComponentRemove>(OnDashRemove);
@@ -345,7 +350,7 @@ public sealed partial class XenoGorillaSystem : EntitySystem
             {
                 var slamDamage = ent.Comp.SlamDamage;
                 if (TryComp<XenoGorillaDashComboComponent>(target, out var combo) &&
-                    _timing.CurTime < combo.ExpiresAt)
+                    combo.Gorilla == uid && _timing.CurTime < combo.ExpiresAt)
                 {
                     // Gorilla: a Ground Slam against a recently Dash-knocked target is the combo finisher.
                     slamDamage *= 1.25f;
@@ -461,20 +466,31 @@ public sealed partial class XenoGorillaSystem : EntitySystem
 
     private void OnGorillaBeforeDamageChanged(Entity<XenoGorillaComponent> ent, ref BeforeDamageChangedEvent args)
     {
-        if (!_net.IsServer || args.Cancelled || args.Damage.Empty)
+        // Only positive damage is transferred; heals stay on the Gorilla.
+        if (!_net.IsServer || args.Cancelled || args.Damage.Empty || !args.Damage.AnyPositive())
             return;
 
         if (!TryComp(ent.Owner, out XenoGorillaHeldComponent? held) ||
             IsGorillaEntityGone(held.Held))
             return;
 
+        // Do not bounce damage caused by the held entity itself back onto it.
+        if (args.Origin == held.Held || args.Source == held.Held)
+            return;
+
         if (!TryComp(held.Held, out DamageableComponent? heldDamageable))
             return;
 
         var transferred = new DamageSpecifier(args.Damage);
-        args.Damage = new DamageSpecifier();
-        _damage.TryChangeDamage(held.Held, transferred, damageable: heldDamageable,
+        var result = _damage.TryChangeDamage(held.Held, transferred, damageable: heldDamageable,
             origin: args.Origin, tool: args.Source);
+
+        // Cancel the original damage only when the cargo actually accepted the transfer.
+        if (result == null)
+            return;
+
+        args.Damage = new DamageSpecifier();
+        args.Cancelled = true;
 
         if (IsGorillaEntityGone(held.Held) ||
             (TryComp(held.Held, out MobStateComponent? mob) && _mobState.IsDead(held.Held)))
@@ -528,7 +544,6 @@ public sealed partial class XenoGorillaSystem : EntitySystem
         var distance = MathF.Min(ent.Comp.DashRange, direction.Length());
         direction = Vector2.Normalize(direction);
         var dashing = EnsureComp<XenoGorillaDashingComponent>(ent.Owner);
-        dashing.Target = args.Target;
         dashing.Origin = origin;
         dashing.Direction = direction;
         dashing.Distance = distance;
@@ -536,12 +551,14 @@ public sealed partial class XenoGorillaSystem : EntitySystem
         dashing.EndAt = _timing.CurTime + TimeSpan.FromSeconds(distance / MathF.Max(ent.Comp.DashStartSpeed, 1f) + 0.5f);
         Dirty(ent.Owner, dashing);
 
-        if (_net.IsServer)
+        if (TryComp<RMCObstacleSlamImmuneComponent>(ent.Owner, out var existingSlamImmune))
         {
-            _pulling.TryStopAllPullsFromAndOn(ent.Owner);
-            _obstacles.MakeImmune(ent.Owner, (float) (dashing.EndAt - _timing.CurTime).TotalSeconds + 0.5f);
+            dashing.HadSlamImmunity = true;
+            dashing.PreviousSlamImmuneExpireAt = existingSlamImmune.ExpireAt;
         }
 
+        _pulling.TryStopAllPullsFromAndOn(ent.Owner);
+        _obstacles.MakeImmune(ent.Owner, (float) (dashing.EndAt - _timing.CurTime).TotalSeconds + 0.5f);
         _audio.PlayPredicted(ent.Comp.DashLaunchSound, ent.Owner, ent.Owner);
 
         if (!TryComp(ent.Owner, out PhysicsComponent? physics))
@@ -551,6 +568,18 @@ public sealed partial class XenoGorillaSystem : EntitySystem
         }
 
         _physics.ResetDynamics(ent.Owner, physics);
+
+        // Shared throwing path, as for Defender Headbutt / Bulwark Plate Bash.
+        _throwing.TryThrow(ent.Owner, direction * distance, baseThrowSpeed: 1f,
+            pushbackRatio: 0f, recoil: false, animated: false, playSound: false, doSpin: false, rotate: false);
+
+        // The dash drives its own acceleration and stop; prevent ThrownItemSystem from auto-landing mid-dash.
+        if (TryComp(ent.Owner, out ThrownItemComponent? thrown))
+        {
+            thrown.LandTime = _timing.CurTime + TimeSpan.FromMinutes(1);
+            Dirty(ent.Owner, thrown);
+        }
+
         _physics.SetLinearVelocity(ent.Owner, direction * ent.Comp.DashStartSpeed, body: physics);
         _physics.SetBodyStatus(ent.Owner, physics, BodyStatus.InAir);
     }
@@ -569,17 +598,17 @@ public sealed partial class XenoGorillaSystem : EntitySystem
                _interaction.InRangeUnobstructed(uid, target, range: ent.Comp.DashRange);
     }
 
-    private void OnDashCollide(Entity<XenoGorillaDashingComponent> ent, ref StartCollideEvent args)
+    private void OnDashThrowHit(Entity<XenoGorillaDashingComponent> ent, ref ThrowDoHitEvent args)
     {
-        if (args.PointCount > 0)
-        {
-            var toContact = args.WorldPoints[0] - _transform.GetWorldPosition(ent.Owner);
-            if (Vector2.Dot(ent.Comp.Direction, toContact) < 0)
-                return;
-        }
-
-        if (!CanHit(ent.Owner, args.OtherEntity))
+        var target = args.Target;
+        if (ent.Comp.Hit || target == ent.Owner)
             return;
+
+        if (!CanHit(ent.Owner, target))
+        {
+            StopDash(ent, true);
+            return;
+        }
 
         if (!_net.IsServer)
         {
@@ -587,7 +616,7 @@ public sealed partial class XenoGorillaSystem : EntitySystem
             return;
         }
 
-        HandleDashHit(ent, args.OtherEntity);
+        HandleDashHit(ent, target);
     }
 
     private void HandleDashHit(Entity<XenoGorillaDashingComponent> ent, EntityUid target)
@@ -599,7 +628,7 @@ public sealed partial class XenoGorillaSystem : EntitySystem
         ent.Comp.Hit = true;
         Dirty(ent.Owner, ent.Comp);
         var grabArmed = ent.Comp.GrabArmed;
-        var direction = ent.Comp.Direction;
+        var origin = _transform.GetMapCoordinates(ent.Owner);
 
         if (TryComp(ent.Owner, out PhysicsComponent? physics))
         {
@@ -607,34 +636,87 @@ public sealed partial class XenoGorillaSystem : EntitySystem
             _physics.SetBodyStatus(ent.Owner, physics, BodyStatus.OnGround);
         }
 
-        RemComp<XenoGorillaDashingComponent>(ent.Owner);
-
         var gorilla = Comp<XenoGorillaComponent>(ent.Owner);
         if (grabArmed && !TryComp(ent.Owner, out XenoGorillaHeldComponent? _) &&
             HasComp<MarineComponent>(target) && !HasComp<XenoGorillaGrabImmuneComponent>(target))
         {
             if (Grab((ent.Owner, gorilla), target, marine: true))
+            {
+                FinishDashHit(ent);
                 return;
+            }
         }
 
         KnockDown((ent.Owner, gorilla), target);
+        _audio.PlayPvs(gorilla.HitSound, target);
+        _audio.PlayPvs(gorilla.DashImpactSound, ent.Owner);
+        SpawnAttachedTo(gorilla.HitEffect, target.ToCoordinates());
+        SpawnAttachedTo(gorilla.DashImpactEffect, ent.Owner.ToCoordinates());
         DealDamage(ent.Owner, target, gorilla.DashDamage);
-        _pulling.TryStopPullsOn(target);
 
-        var knockbackDistance = _random.NextFloat(0.3f, 0.6f);
-        _throwing.TryThrow(target, direction * knockbackDistance, 15f,
-            user: ent.Owner, pushbackRatio: 0f, recoil: false, animated: false,
-            playSound: false, doSpin: false, compensateFriction: true);
-
-        EnsureComp<XenoGorillaDashComboComponent>(target).ExpiresAt =
-            _timing.CurTime + TimeSpan.FromSeconds(2);
-        if (_net.IsServer)
+        if (IsGorillaEntityGone(target))
         {
-            _audio.PlayPvs(gorilla.HitSound, target);
-            _audio.PlayPvs(gorilla.DashImpactSound, ent.Owner);
-            SpawnAttachedTo(gorilla.HitEffect, target.ToCoordinates());
-            SpawnAttachedTo(gorilla.DashImpactEffect, ent.Owner.ToCoordinates());
+            FinishDashHit(ent);
+            return;
         }
+
+        _pulling.TryStopPullsOn(target);
+        _sizeStun.KnockBack(target, origin, 0.3f, 0.6f, 15f, true);
+
+        var combo = EnsureComp<XenoGorillaDashComboComponent>(target);
+        combo.Gorilla = ent.Owner;
+        combo.ExpiresAt = _timing.CurTime + TimeSpan.FromSeconds(2);
+
+        FinishDashHit(ent);
+    }
+
+    private void FinishDashHit(Entity<XenoGorillaDashingComponent> ent)
+    {
+        _deferredPhysics.TryQueueLandAndStopThrow(ent.Owner);
+        RemCompDeferred<XenoGorillaDashingComponent>(ent.Owner);
+    }
+
+    private bool TryFindDashTarget(EntityUid uid, MapCoordinates origin, Vector2 direction, float distance, out EntityUid target)
+    {
+        target = default;
+        if (distance <= 0f)
+            return false;
+
+        const float contactRadius = 0.85f;
+        var midpoint = origin.Position + direction * (distance * 0.5f);
+        var searchRadius = distance * 0.5f + contactRadius;
+        var found = false;
+        var bestAlong = float.MaxValue;
+
+        foreach (var mob in _lookup.GetEntitiesInRange<MobStateComponent>(
+                     new MapCoordinates(midpoint, origin.MapId), searchRadius))
+        {
+            var candidate = mob.Owner;
+            if (candidate == uid || !CanHit(uid, candidate))
+                continue;
+
+            var candidatePos = _transform.GetMapCoordinates(candidate);
+            if (candidatePos.MapId != origin.MapId)
+                continue;
+
+            var toCandidate = candidatePos.Position - origin.Position;
+            var along = Vector2.Dot(toCandidate, direction);
+            if (along < -contactRadius || along > distance + contactRadius)
+                continue;
+
+            var closest = origin.Position + direction * Math.Clamp(along, 0f, distance);
+            if ((candidatePos.Position - closest).LengthSquared() > contactRadius * contactRadius)
+                continue;
+
+            if (along >= bestAlong)
+                continue;
+
+            bestAlong = along;
+            target = candidate;
+            found = true;
+        }
+
+        return found;
     }
 
     private void OnDashPreventCollide(Entity<XenoGorillaDashingComponent> ent, ref PreventCollideEvent args)
@@ -650,8 +732,22 @@ public sealed partial class XenoGorillaSystem : EntitySystem
 
     private void OnDashRemove(Entity<XenoGorillaDashingComponent> ent, ref ComponentRemove args)
     {
-        if (_net.IsServer)
+        if (!_net.IsServer)
+            return;
+
+        if (ent.Comp.HadSlamImmunity &&
+            ent.Comp.PreviousSlamImmuneExpireAt is { } previous)
+        {
+            var remaining = previous - _timing.CurTime;
+            if (remaining > TimeSpan.Zero)
+                _obstacles.MakeImmune(ent.Owner, (float) remaining.TotalSeconds);
+            else
+                RemComp<RMCObstacleSlamImmuneComponent>(ent.Owner);
+        }
+        else
+        {
             RemComp<RMCObstacleSlamImmuneComponent>(ent.Owner);
+        }
     }
 
     private void OnMobStateChanged(Entity<XenoGorillaComponent> ent, ref MobStateChangedEvent args)
@@ -660,8 +756,8 @@ public sealed partial class XenoGorillaSystem : EntitySystem
             return;
 
         DropHeld(ent.Owner);
-        if (_net.IsServer)
-            RemCompDeferred<XenoGorillaDashingComponent>(ent.Owner);
+        if (_net.IsServer && TryComp(ent.Owner, out XenoGorillaDashingComponent? dashing))
+            StopDash((ent.Owner, dashing), true);
     }
 
     private void StopDash(Entity<XenoGorillaDashingComponent> ent, bool failed)
@@ -678,10 +774,16 @@ public sealed partial class XenoGorillaSystem : EntitySystem
             SpawnAttachedTo(gorilla.DashFailEffect, ent.Owner.ToCoordinates());
         }
 
+        ent.Comp.ClientStopped = true;
         if (_net.IsServer)
+        {
+            _deferredPhysics.TryQueueStopThrow(ent.Owner);
             RemCompDeferred<XenoGorillaDashingComponent>(ent.Owner);
+        }
         else
-            ent.Comp.ClientStopped = true;
+        {
+            _deferredPhysics.TryQueueStopThrow(ent.Owner);
+        }
     }
 
     private void OnSweep(Entity<XenoGorillaComponent> ent, ref XenoGorillaSweepEvent args)
@@ -742,6 +844,9 @@ public sealed partial class XenoGorillaSystem : EntitySystem
                 continue;
 
             DealDamage(uid, target, damage);
+            if (IsGorillaEntityGone(target))
+                continue;
+
             _audio.PlayPvs(comp.SweepHitSound, target);
             SpawnAttachedTo(comp.SweepHitEffect, target.ToCoordinates());
         }
@@ -768,10 +873,47 @@ public sealed partial class XenoGorillaSystem : EntitySystem
         var query = EntityQueryEnumerator<XenoGorillaDashingComponent>();
         while (query.MoveNext(out var uid, out var dashing))
         {
-            if (dashing.ClientStopped || now < dashing.EndAt)
+            if (dashing.ClientStopped || dashing.Hit || now < dashing.EndAt)
                 continue;
 
             StopDash((uid, dashing), !dashing.Hit);
+        }
+
+        var dashQuery = EntityQueryEnumerator<XenoGorillaDashingComponent, XenoGorillaComponent>();
+        while (dashQuery.MoveNext(out var uid, out var dashing, out var gorilla))
+        {
+            // EndAt is handled by the shared loop above; this query continues movement for active dashes only.
+            if (dashing.ClientStopped || dashing.Hit || now >= dashing.EndAt)
+                continue;
+
+            if (_net.IsServer && !_mobState.IsAlive(uid))
+            {
+                StopDash((uid, dashing), true);
+                continue;
+            }
+
+            var position = _transform.GetMapCoordinates(uid);
+            var travelled = Vector2.Dot(position.Position - dashing.Origin.Position, dashing.Direction);
+            if (position.MapId != dashing.Origin.MapId || travelled >= dashing.Distance)
+            {
+                StopDash((uid, dashing), !dashing.Hit);
+                continue;
+            }
+
+            dashing.CurrentSpeed = MathF.Min(gorilla.DashMaxSpeed,
+                dashing.CurrentSpeed + gorilla.DashAcceleration * frameTime);
+
+            // Sweep the step segment so fast dashes do not tunnel past moving Marines.
+            // The client only predicts movement and waits for the server's authoritative hit/removal.
+            if (_net.IsServer &&
+                TryFindDashTarget(uid, position, dashing.Direction, dashing.CurrentSpeed * frameTime, out var target))
+            {
+                HandleDashHit((uid, dashing), target);
+                continue;
+            }
+
+            if (TryComp(uid, out PhysicsComponent? physics))
+                _physics.SetLinearVelocity(uid, dashing.Direction * dashing.CurrentSpeed, body: physics);
         }
 
         if (!_net.IsServer)
@@ -805,7 +947,13 @@ public sealed partial class XenoGorillaSystem : EntitySystem
             if (held.IsMarine)
             {
                 var heldXform = Transform(held.Held);
-                if (heldXform.ParentUid == heldUid && heldXform.LocalPosition.LengthSquared() > 0.0001f)
+                if (heldXform.ParentUid != heldUid)
+                {
+                    lostHeld.Add(heldUid);
+                    continue;
+                }
+
+                if (heldXform.LocalPosition.LengthSquared() > 0.0001f)
                     _transform.SetLocalPosition(held.Held, Vector2.Zero);
 
                 if (held.EscapeAt != default && now >= held.EscapeAt)
@@ -853,27 +1001,6 @@ public sealed partial class XenoGorillaSystem : EntitySystem
             }
 
         }
-
-        var dashQuery = EntityQueryEnumerator<XenoGorillaDashingComponent, XenoGorillaComponent>();
-        while (dashQuery.MoveNext(out var uid, out var dashing, out var gorilla))
-        {
-            // EndAt is handled by the shared loop above; this query continues movement for active dashes only.
-            if (dashing.ClientStopped || now >= dashing.EndAt)
-                continue;
-
-            var position = _transform.GetMapCoordinates(uid);
-            var travelled = Vector2.Dot(position.Position - dashing.Origin.Position, dashing.Direction);
-            if (position.MapId != dashing.Origin.MapId || travelled >= dashing.Distance)
-            {
-                StopDash((uid, dashing), !dashing.Hit);
-                continue;
-            }
-
-            dashing.CurrentSpeed = MathF.Min(gorilla.DashMaxSpeed,
-                dashing.CurrentSpeed + gorilla.DashAcceleration * frameTime);
-            if (TryComp(uid, out PhysicsComponent? physics))
-                _physics.SetLinearVelocity(uid, dashing.Direction * dashing.CurrentSpeed, body: physics);
-        }
     }
 
     private void OnGetHeldMeleeWeapon(EntityUid uid, XenoGorillaHeldComponent held, GetMeleeWeaponEvent args)
@@ -904,9 +1031,7 @@ public sealed partial class XenoGorillaSystem : EntitySystem
 
         if (_net.IsClient)
         {
-            if (args.Attack is LightAttackEvent &&
-                TryComp(args.WeaponUid, out MeleeWeaponComponent? clientWeapon) &&
-                clientWeapon.NextAttack <= _timing.CurTime)
+            if (args.Attack is LightAttackEvent)
                 args.Handled = true;
             return;
         }
@@ -918,11 +1043,11 @@ public sealed partial class XenoGorillaSystem : EntitySystem
         }
 
         if (args.Attack is not LightAttackEvent light ||
-            !TryComp(args.WeaponUid, out MeleeWeaponComponent? weapon) ||
-            weapon.NextAttack > _timing.CurTime)
+            !TryComp(args.WeaponUid, out MeleeWeaponComponent? weapon))
             return;
 
         ent.Comp.ThrowAim = _transform.ToMapCoordinates(GetCoordinates(light.Coordinates));
+        ent.Comp.ThrowTarget = held.Held;
         ent.Comp.Throwing = true;
         var windupPenalty = held.IsMarine ? ent.Comp.MarineWeightWindupPenalty : ent.Comp.WeightWindupPenalty;
         var windup = ent.Comp.ThrowWindup *
@@ -940,7 +1065,10 @@ public sealed partial class XenoGorillaSystem : EntitySystem
         if (_doAfter.TryStartDoAfter(doAfter))
             args.Handled = true;
         else
+        {
             ent.Comp.Throwing = false;
+            ent.Comp.ThrowTarget = null;
+        }
     }
 
     private void OnThrowDoAfter(Entity<XenoGorillaComponent> ent, ref XenoGorillaThrowDoAfter args)
@@ -953,11 +1081,16 @@ public sealed partial class XenoGorillaSystem : EntitySystem
             return;
 
         ent.Comp.Throwing = false;
+        var pendingTarget = ent.Comp.ThrowTarget;
+        ent.Comp.ThrowTarget = null;
         if (args.Cancelled)
             return;
 
         var uid = ent.Owner;
-        if (!TryComp(uid, out XenoGorillaHeldComponent? held))
+        if (pendingTarget == null || !TryComp(uid, out XenoGorillaHeldComponent? held))
+            return;
+
+        if (held.Held != pendingTarget)
             return;
 
         if (!_mobState.IsAlive(uid) || HasComp<StunnedComponent>(uid) || HasComp<XenoRestingComponent>(uid) ||
@@ -981,6 +1114,13 @@ public sealed partial class XenoGorillaSystem : EntitySystem
         var target = held.Held;
         var isMarine = held.IsMarine;
         var isSmallDrone = held.IsSmallDrone;
+        var isBoulder = held.IsBoulder;
+        if (!CanThrowTarget(target))
+        {
+            DropHeld(uid);
+            return;
+        }
+
         var maxRange = isMarine
             ? rage ? ent.Comp.RageMarineThrowRange : ent.Comp.MarineThrowRange
             : ent.Comp.ThrowRange * multiplier;
@@ -995,7 +1135,23 @@ public sealed partial class XenoGorillaSystem : EntitySystem
         }
 
         if (!DropHeld(uid, standMarine: false, breakBoulder: false))
+        {
+            _plasma.RegenPlasma((uid, plasma), ent.Comp.ThrowPlasmaCost);
             return;
+        }
+
+        _throwing.TryThrow(target, direction, ent.Comp.ThrowSpeed * multiplier,
+            user: uid, pushbackRatio: 0f, recoil: false, compensateFriction: true,
+            playSound: false, doSpin: !isMarine);
+
+        // TryThrow returns void; roll back the grab/plasma and skip the marker/cooldown if it did not start.
+        if (!TryComp<ThrownItemComponent>(target, out var thrownItem))
+        {
+            if (!IsGorillaEntityGone(target) && _mobState.IsAlive(uid) &&
+                Grab(ent, target, marine: isMarine, boulder: isBoulder, isSmallDrone: isSmallDrone))
+                _plasma.RegenPlasma((uid, plasma), ent.Comp.ThrowPlasmaCost);
+            return;
+        }
 
         if (isMarine)
         {
@@ -1011,14 +1167,9 @@ public sealed partial class XenoGorillaSystem : EntitySystem
         thrown.Hit = false;
         thrown.LandProcessed = false;
         Dirty(target, thrown);
-        _throwing.TryThrow(target, direction, ent.Comp.ThrowSpeed * multiplier,
-            user: uid, pushbackRatio: 0f, recoil: false, compensateFriction: true,
-            playSound: false, doSpin: !isMarine);
         _audio.PlayPvs(ent.Comp.ThrowSound, uid);
 
-        if (isSmallDrone &&
-            TryComp<ThrownItemComponent>(target, out var thrownItem) &&
-            thrownItem.LandTime is { } landTime)
+        if (isSmallDrone && thrownItem.LandTime is { } landTime)
         {
             var stunTime = landTime - _timing.CurTime;
             if (stunTime > TimeSpan.Zero)
@@ -1040,26 +1191,44 @@ public sealed partial class XenoGorillaSystem : EntitySystem
         }
     }
 
+    private bool CanThrowTarget(EntityUid target)
+    {
+        if (IsGorillaEntityGone(target) || !TryComp(target, out PhysicsComponent? physics))
+            return false;
+
+        if ((physics.BodyType & (BodyType.Dynamic | BodyType.KinematicController)) == 0)
+            return false;
+
+        return !TryComp(target, out Content.Shared.Projectiles.ProjectileComponent? projectile) ||
+               projectile.OnlyCollideWhenShot;
+    }
+
+    private bool CanRockPull(EntityUid uid)
+    {
+        if (IsGorillaEntityGone(uid) || !_mobState.IsAlive(uid) ||
+            !_actionBlocker.CanConsciouslyPerformAction(uid) ||
+            HasComp<XenoGorillaHeldComponent>(uid) ||
+            HasComp<XenoGorillaDashingComponent>(uid) ||
+            HasComp<XenoRestingComponent>(uid))
+            return false;
+
+        var gridUid = _transform.GetGrid(uid);
+        if (gridUid is not { } grid || !TryComp(grid, out MapGridComponent? mapGrid))
+            return false;
+
+        var tile = _maps.GetTileRef(grid, mapGrid, Transform(uid).Coordinates);
+        return !_turf.IsSpace(tile) && !_turf.IsTileBlocked(tile, CollisionGroup.Impassable);
+    }
+
     private void OnRockPull(Entity<XenoGorillaComponent> ent, ref XenoGorillaRockPullEvent args)
     {
-        if (args.Handled || TryComp(ent.Owner, out XenoGorillaHeldComponent? _))
-            return;
-
-        var gridUid = _transform.GetGrid(ent.Owner);
-        if (gridUid is not { } grid || !TryComp(grid, out MapGridComponent? mapGrid))
-            return;
-
-        var tile = _maps.GetTileRef(grid, mapGrid, Transform(ent.Owner).Coordinates);
-        if (_turf.IsSpace(tile) || _turf.IsTileBlocked(tile, CollisionGroup.Impassable))
+        if (args.Handled || !CanRockPull(ent.Owner))
             return;
 
         if (!_rmcActions.TryUseAction(args))
             return;
 
         args.Handled = true;
-        _actions.SetUseDelay(args.Action.AsNullable(), RageActive(ent.Comp)
-            ? ent.Comp.RockPullRageCooldown
-            : ent.Comp.RockPullCooldown);
 
         var delay = RageActive(ent.Comp) ? ent.Comp.RockPullRageDelay : ent.Comp.RockPullDelay;
         var doAfter = new DoAfterArgs(EntityManager, ent.Owner, delay, new XenoGorillaRockPullDoAfter(), ent.Owner)
@@ -1072,8 +1241,13 @@ public sealed partial class XenoGorillaSystem : EntitySystem
             ForceVisible = true,
         };
 
-        if (_doAfter.TryStartDoAfter(doAfter))
-            _audio.PlayPredicted(ent.Comp.RockPullStartSound, ent.Owner, ent.Owner);
+        if (!_doAfter.TryStartDoAfter(doAfter))
+            return;
+
+        _actions.SetUseDelay(args.Action.AsNullable(), RageActive(ent.Comp)
+            ? ent.Comp.RockPullRageCooldown
+            : ent.Comp.RockPullCooldown);
+        _audio.PlayPredicted(ent.Comp.RockPullStartSound, ent.Owner, ent.Owner);
     }
 
     private void OnRockPullDoAfter(Entity<XenoGorillaComponent> ent, ref XenoGorillaRockPullDoAfter args)
@@ -1082,8 +1256,7 @@ public sealed partial class XenoGorillaSystem : EntitySystem
             return;
 
         args.Handled = true;
-        if (!_net.IsServer || !_mobState.IsAlive(ent) || HasComp<XenoGorillaHeldComponent>(ent) ||
-            HasComp<XenoRestingComponent>(ent))
+        if (!_net.IsServer || !CanRockPull(ent.Owner))
             return;
 
         _audio.PlayPvs(ent.Comp.RockPullFinishSound, ent.Owner);

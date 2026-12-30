@@ -103,8 +103,6 @@
     destroyOnHit: false
     heldSpeedMultiplier: 0.7
     rageHeldSpeedMultiplier: 0.8
-    marineSlowDuration: 3
-    marineSlowMultiplier: 0.7
     knockbackDistance: 0.75
   - type: Flammable
     fireSpread: false
