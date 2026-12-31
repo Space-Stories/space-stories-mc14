@@ -89,15 +89,11 @@ public abstract partial class SharedMortarSystem : EntitySystem
         SubscribeLocalEvent<MortarComponent, BeforeDamageChangedEvent>(OnMortarBeforeDamageChanged);
         SubscribeLocalEvent<MortarComponent, CheckMeleeAttackerEvent>(OnMortarReceivingMeleeAttackAttempt);
         SubscribeLocalEvent<MortarComponent, LinkMortarLaserDesignatorDoAfterEvent>(OnMortarLinkLaserDesignatorDoAfter);
-        SubscribeLocalEvent<MortarComponent, GetVerbsEvent<AlternativeVerb>>(OnGetMortarVerbs);
-        SubscribeLocalEvent<MortarComponent, MortarLaserTargetUpdateDoAfterEvent>(OnMortarLaserTargetUpdateDoAfter);
-        SubscribeLocalEvent<MortarComponent, DoAfterAttemptEvent<MortarLaserTargetUpdateDoAfterEvent>>(OnMortarLaserTargetUpdateAttempt);
-
         SubscribeLocalEvent<ActivateMortarShellOnSpawnComponent, MapInitEvent>(OnMortarExplosionOnSpawn);
 
         SubscribeLocalEvent<MortarCameraShellComponent, MortarShellLandEvent>(OnMortarCameraShellLand);
-        SubscribeLocalEvent<ActiveLaserDesignatorComponent, ComponentShutdown>(OnActiveLaserDesignatorShutdown);
         SubscribeLocalEvent<RangefinderComponent, ComponentShutdown>(OnRangefinderShutdown);
+
 
         Subs.BuiEvents<MortarComponent>(MortarUiKey.Key,
             subs =>
@@ -202,18 +198,13 @@ public abstract partial class SharedMortarSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        var target = args.Vector;
-        var position = _transform.GetMapCoordinates(mortar).Position;
-        var offset = target;
-        if (_rmcPlanet.TryGetOffset(_transform.GetMapCoordinates(mortar.Owner), out var planetOffset))
-            offset -= planetOffset;
+        mortar.Comp.Target = new Vector2i(
+            ((args.Vector.X % 360) + 360) % 360, // Stories-MortarFix-Azimuth
+            Math.Clamp(args.Vector.Y, mortar.Comp.MinTarget, mortar.Comp.MaxTarget)
+        );
 
-        mortar.Comp.Target = target;
 
-        var tilesPer = mortar.Comp.TilesPerOffset;
-        var xOffset = (int) Math.Floor(Math.Abs(offset.X - position.X) / tilesPer);
-        var yOffset = (int) Math.Floor(Math.Abs(offset.Y - position.Y) / tilesPer);
-        mortar.Comp.Offset = (_random.Next(-xOffset, xOffset + 1), _random.Next(-yOffset, yOffset + 1));
+        mortar.Comp.Offset = Vector2i.Zero;
 
         Dirty(mortar);
     }
@@ -234,7 +225,12 @@ public abstract partial class SharedMortarSystem : EntitySystem
 
         args.Handled = true;
 
-        mortar.Comp.Dial = args.Vector;
+        // Stories-MortarFix-Azimuth-Start
+        mortar.Comp.Dial = new Vector2i(
+            Math.Clamp(args.Vector.X, -mortar.Comp.MaxDial, mortar.Comp.MaxDial),
+            Math.Clamp(args.Vector.Y, -mortar.Comp.MaxDial, mortar.Comp.MaxDial)
+        );
+        // Stories-MortarFix-Azimuth-End
         Dirty(mortar);
 
         var user = args.User;
@@ -258,17 +254,14 @@ public abstract partial class SharedMortarSystem : EntitySystem
         var user = args.User;
 
         // Check if the used item is a laser designator
+        // Stories-Mortar-Azimuth-Fix-Start
         if (TryComp(used, out RangefinderComponent? rangefinder) && rangefinder.CanDesignate)
         {
-            // Check if mortar is in laser targeting mode
-            if (mortar.Comp.LaserTargetingMode)
-            {
-                args.Handled = true;
-                // If in laser mode, try to link the designator
-                TryStartLinkLaserDesignator(mortar, used, user);
-                return;
-            }
+            args.Handled = true;
+            TryStartLinkLaserDesignator(mortar, used, user);
+            return;
         }
+        // Stories-Mortar-Azimuth-Fix-End
 
         // Check if the used item is a mortar shell
         if (TryComp(used, out MortarShellComponent? shell))
@@ -490,12 +483,6 @@ public abstract partial class SharedMortarSystem : EntitySystem
         using (args.PushGroup(nameof(MortarComponent)))
         {
             args.PushMarkup(Loc.GetString("rmc-mortar-less-accurate-with-range"));
-            args.PushMarkup(Loc.GetString(ent.Comp.LaserTargetingMode ? "rmc-mortar-in-laser-mode" : "rmc-mortar-in-coordinates-mode", ("mortar", ent)));
-
-            if (ent.Comp.Deployed && ent.Comp.LaserTargetingMode && ent.Comp.LinkedLaserDesignator != null && ent.Comp.LaserTargetCoordinates != null)
-                args.PushMarkup(Loc.GetString("rmc-mortar-laser-aimed", ("mortar", ent)));
-
-            args.PushMarkup(Loc.GetString("rmc-mortar-toggle-mode-hint"));
         }
     }
 
@@ -532,14 +519,14 @@ public abstract partial class SharedMortarSystem : EntitySystem
 
     private void OnMortarTargetBui(Entity<MortarComponent> mortar, ref MortarTargetBuiMsg args)
     {
-        if (mortar.Comp.LaserTargetingMode)
-        {
-            _popup.PopupPredictedCursor(Loc.GetString("rmc-mortar-dial-coordinates", ("mortar", mortar)), args.Actor, PopupType.SmallCaution);
-            return;
-        }
+        // Stories-MortarFix-Azimuth-Start
 
-        args.Target.X.Cap(mortar.Comp.MaxTarget);
-        args.Target.Y.Cap(mortar.Comp.MaxTarget);
+
+        args.Target = new Vector2i(
+            ((args.Target.X % 360) + 360) % 360,
+            Math.Clamp(args.Target.Y, mortar.Comp.MinTarget, mortar.Comp.MaxTarget)
+        );
+        // Stories-MortarFix-Azimuth-End
 
         var user = args.Actor;
         var ev = new TargetMortarDoAfterEvent(args.Target);
@@ -558,14 +545,13 @@ public abstract partial class SharedMortarSystem : EntitySystem
 
     private void OnMortarDialBui(Entity<MortarComponent> mortar, ref MortarDialBuiMsg args)
     {
-        if (mortar.Comp.LaserTargetingMode)
-        {
-            _popup.PopupPredictedCursor(Loc.GetString("rmc-mortar-dial-coordinates", ("mortar", mortar)), args.Actor, PopupType.SmallCaution);
-            return;
-        }
+        // Stories-MortarFix-Azimuth-Start
 
-        args.Target.X.Cap(mortar.Comp.MaxDial);
-        args.Target.Y.Cap(mortar.Comp.MaxDial);
+        args.Target = new Vector2i(
+            Math.Clamp(args.Target.X, -mortar.Comp.MaxDial, mortar.Comp.MaxDial),
+            Math.Clamp(args.Target.Y, -mortar.Comp.MaxDial, mortar.Comp.MaxDial)
+        );
+        // Stories-MortarFix-Azumith-End
 
         var user = args.Actor;
         var ev = new DialMortarDoAfterEvent(args.Target);
@@ -820,36 +806,21 @@ public abstract partial class SharedMortarSystem : EntitySystem
         mortar.Comp.LinkedLaserDesignator = laserDesignator;
         Dirty(mortar);
 
+        // Stories-Mortar-Azimuth-Start
+        if (TryComp<RangefinderComponent>(laserDesignator, out var rangefinder))
+        {
+            rangefinder.LinkedMortar = mortar.Owner;
+            rangefinder.MortarAzimuth = null;
+            rangefinder.MortarRange = null;
+            Dirty(laserDesignator, rangefinder);
+        }
+        // Stories-Mortar-Azimuth-End
+
         var selfMsg = Loc.GetString("rmc-mortar-laser-linked-self", ("mortar", mortar), ("laserDesignator", laserDesignator));
         var othersMsg = Loc.GetString("rmc-mortar-laser-linked-others", ("user", user), ("mortar", mortar), ("laserDesignator", laserDesignator));
         _popup.PopupPredicted(selfMsg, othersMsg, user, user);
     }
 
-    public bool TryToggleLaserTargetingMode(Entity<MortarComponent> mortar, EntityUid user, bool laserMode, bool playSound = true)
-    {
-        // Xenos cannot toggle mortar targeting mode
-        if (HasComp<XenoComponent>(user))
-            return false;
-
-        // Mortar must be deployed to toggle targeting mode
-        if (!mortar.Comp.Deployed)
-        {
-            _popup.PopupClient(Loc.GetString("rmc-mortar-not-deployed", ("mortar", mortar)), user, user, PopupType.SmallCaution);
-            return false;
-        }
-
-        mortar.Comp.LaserTargetingMode = laserMode;
-
-        Dirty(mortar);
-
-        var selfMsg = Loc.GetString(laserMode ? "rmc-mortar-laser-mode-switched-self" : "rmc-mortar-coordinates-mode-switched-self", ("mortar", mortar));
-        var othersMsg = Loc.GetString(laserMode ? "rmc-mortar-laser-mode-switched-others" : "rmc-mortar-coordinates-mode-switched-others", ("user", user), ("mortar", mortar));
-        _popup.PopupPredicted(selfMsg, othersMsg, user, user);
-
-        if (playSound)
-            _audio.PlayPredicted(mortar.Comp.ToggleSound, mortar, user);
-        return true;
-    }
 
     public bool TryStartLinkLaserDesignator(Entity<MortarComponent> mortar, EntityUid laserDesignator, EntityUid user)
     {
@@ -884,162 +855,37 @@ public abstract partial class SharedMortarSystem : EntitySystem
         }
     }
 
-    public bool TryUpdateLaserTarget(Entity<MortarComponent> mortar, EntityCoordinates coordinates, bool playSound = true, bool laserTargetDelay = true)
-    {
-        // Only update if coordinates have actually changed
-        if (mortar.Comp.LaserTargetCoordinates == coordinates || coordinates == EntityCoordinates.Invalid)
-            return false;
 
-        if (!mortar.Comp.LaserTargetingMode || mortar.Comp.LinkedLaserDesignator == null)
-            return false;
-
-        if (laserTargetDelay)
-        {
-            if (mortar.Comp.IsTargeting)
-                return false;
-
-            // Create DoAfter for deferred update. This will also show players a clear progress bar.
-            // The mortar literally does something before it's ready to fire,
-            // so it'll be clear to the player that this isn't a bug but a delay due to some action.
-            // Additionally, this makes it easier to check during this delay.
-            EnsureComp<DoAfterComponent>(mortar);
-
-            var ev = new MortarLaserTargetUpdateDoAfterEvent(GetNetCoordinates(coordinates));
-            var doAfter = new DoAfterArgs(EntityManager, mortar, mortar.Comp.LaserTargetDelay, ev, mortar)
-            {
-                NeedHand = false,
-                BreakOnMove = true, // The mortar must not move.
-                BreakOnHandChange = false,
-                BreakOnDamage = false,
-                RequireCanInteract = false, // Mortar is not a player
-                AttemptFrequency = AttemptFrequency.EveryTick,
-            };
-
-            if (_doAfter.TryStartDoAfter(doAfter))
-            {
-                mortar.Comp.IsTargeting = true;
-                Dirty(mortar);
-                return true;
-            }
-        }
-        else
-        {
-            // Update immediately
-            mortar.Comp.LaserTargetCoordinates = coordinates;
-            mortar.Comp.NeedAnnouncement = true;
-            Dirty(mortar);
-
-            if (playSound)
-            {
-                var sound = mortar.Comp.LaserTargetSound;
-                if (mortar.Comp.LaserTargetCoordinates != null)
-                {
-                    bool validCoordinates = ValidateTargetCoordinates(mortar, null, _transform.ToMapCoordinates(mortar.Comp.LaserTargetCoordinates.Value), _transform.GetMapCoordinates(mortar), null, out _);
-                    sound = validCoordinates ? mortar.Comp.LaserTargetSound : mortar.Comp.LaserTargetWarningSound;
-                }
-                _audio.PlayPvs(sound, mortar);
-           }
-        }
-        return true;
-    }
-
-    private void OnMortarLaserTargetUpdateAttempt(Entity<MortarComponent> mortar, ref DoAfterAttemptEvent<MortarLaserTargetUpdateDoAfterEvent> args)
-    {
-        // Cancel if linked designator lost ActiveLaserDesignatorComponent
-        var linked = mortar.Comp.LinkedLaserDesignator;
-        if (linked == null || !HasComp<ActiveLaserDesignatorComponent>(linked.Value) || mortar.Comp.Deployed == false)
-            args.Cancel();
-    }
-
-    private void OnGetMortarVerbs(Entity<MortarComponent> mortar, ref GetVerbsEvent<AlternativeVerb> args)
-    {
-        if (!args.CanAccess || !args.CanInteract)
-            return;
-
-        var user = args.User;
-
-        // Xenos cannot toggle mortar targeting mode
-        if (HasComp<XenoComponent>(user))
-            return;
-
-        // Toggle targeting mode verb
-        var toggleModeVerb = new AlternativeVerb
-        {
-            Act = () =>
-            {
-                var laserMode = !mortar.Comp.LaserTargetingMode;
-                TryToggleLaserTargetingMode(mortar, user, laserMode);
-            },
-            Text = Loc.GetString("rmc-mortar-toggle-mode"),
-            Message = Loc.GetString("rmc-mortar-toggle-mode-message"),
-            Icon = new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/VerbIcons/settings.svg.192dpi.png")),
-        };
-
-        args.Verbs.Add(toggleModeVerb);
-    }
-
-    private void OnMortarLaserTargetUpdateDoAfter(Entity<MortarComponent> mortar, ref MortarLaserTargetUpdateDoAfterEvent args)
-    {
-        if (args.Cancelled)
-        {
-            mortar.Comp.IsTargeting = false;
-            mortar.Comp.NeedAnnouncement = true;
-            Dirty(mortar);
-
-            _audio.PlayPvs(mortar.Comp.LaserTargetWarningSound, mortar);
-            return;
-        }
-
-        if (args.Handled)
-            return;
-
-        args.Handled = true;
-
-        bool validCoordinates = ValidateTargetCoordinates(mortar, null, _transform.ToMapCoordinates(args.TargetCoordinates), _transform.GetMapCoordinates(mortar), null, out _);
-        var sound = validCoordinates ? mortar.Comp.LaserTargetSound : mortar.Comp.LaserTargetWarningSound;
-
-        mortar.Comp.LaserTargetCoordinates = GetCoordinates(args.TargetCoordinates);
-        mortar.Comp.IsTargeting = false;
-        mortar.Comp.NeedAnnouncement = true;
-        Dirty(mortar);
-
-        _audio.PlayPvs(sound, mortar);
-
-
-    }
-
-    private void OnActiveLaserDesignatorShutdown(Entity<ActiveLaserDesignatorComponent> laserDesignator, ref ComponentShutdown args)
-    {
-        // Clear targets for all mortars linked to this laser designator
-        var mortarQuery = EntityQueryEnumerator<MortarComponent>();
-        while (mortarQuery.MoveNext(out var mortarUid, out var mortar))
-        {
-            if (mortar.LinkedLaserDesignator == laserDesignator.Owner)
-            {
-                mortar.LaserTargetCoordinates = null;
-                mortar.NeedAnnouncement = true; // We notify players that the target has been lost.
-                Dirty(mortarUid, mortar);
-
-                _audio.PlayPredicted(mortar.LaserTargetWarningSound, mortarUid, null);
-            }
-        }
-    }
 
     private void OnRangefinderShutdown(Entity<RangefinderComponent> rangefinder, ref ComponentShutdown args)
     {
-        // Clear targets for all mortars linked to this laser designator
+        // Stories-Mortar-Azimuth-Fix-Start
+
+        if (rangefinder.Comp.LinkedMortar is { } linkedMortar &&
+            TryComp<MortarComponent>(linkedMortar, out var linkedMortarComponent))
+        {
+            if (linkedMortarComponent.LinkedLaserDesignator == rangefinder.Owner)
+            {
+                linkedMortarComponent.LinkedLaserDesignator = null;
+                Dirty(linkedMortar, linkedMortarComponent);
+            }
+        }
+
+        rangefinder.Comp.LinkedMortar = null;
+        rangefinder.Comp.MortarAzimuth = null;
+        rangefinder.Comp.MortarRange = null;
+        Dirty(rangefinder);
+
         var mortarQuery = EntityQueryEnumerator<MortarComponent>();
         while (mortarQuery.MoveNext(out var mortarUid, out var mortar))
         {
-            if (mortar.LinkedLaserDesignator == rangefinder.Owner)
-            {
-                mortar.LinkedLaserDesignator = null;
-                mortar.LaserTargetCoordinates = null;
-                mortar.NeedAnnouncement = true; // We notify players that the binding has been forcibly reset.
-                Dirty(mortarUid, mortar);
+            if (mortar.LinkedLaserDesignator != rangefinder.Owner)
+                continue;
 
-                _audio.PlayPredicted(mortar.LaserTargetWarningSound, mortarUid, null);
-            }
+            mortar.LinkedLaserDesignator = null;
+            Dirty(mortarUid, mortar);
         }
+
+        // Stories-Mortar-Azimuth-Fix-End
     }
 }

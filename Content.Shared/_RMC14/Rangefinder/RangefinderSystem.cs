@@ -187,14 +187,43 @@ public sealed partial class RangefinderSystem : EntitySystem
                 position += offset;
 
             rangefinder.Comp.LastTarget = position;
-            rangefinder.Comp.LastTargetZ = _rmcPlanet.GetPlanetZLevel(mapCoords); // Stories-ZLevels
+            rangefinder.Comp.LastTargetZ = _rmcPlanet.GetPlanetZLevel(mapCoords);
             rangefinder.Comp.LastCoords = mapCoords;
 
-            Dirty(rangefinder);
+            // Stories-MortarRangefinder-Start
+            if (rangefinder.Comp.LinkedMortar is { } mortar &&
+                Exists(mortar))
+            {
+                var mortarCoords = _transform.GetMapCoordinates(mortar);
 
+                if (mortarCoords.MapId == mapCoords.MapId)
+                {
+                    var delta = mapCoords.Position - mortarCoords.Position;
+
+                    var azimuth = MathF.Atan2(delta.X, delta.Y) * (180f / MathF.PI);
+                    azimuth = (azimuth + 360f) % 360f;
+
+                    rangefinder.Comp.MortarAzimuth = (int)MathF.Round(azimuth) % 360;
+                    rangefinder.Comp.MortarRange = MathF.Round(delta.Length(), 1);
+                }
+                else
+                {
+                    rangefinder.Comp.MortarAzimuth = null;
+                    rangefinder.Comp.MortarRange = null;
+                }
+            }
+            else
+            {
+                rangefinder.Comp.MortarAzimuth = null;
+                rangefinder.Comp.MortarRange = null;
+            }
+            // Stories-MortarRangefinder-End
+
+            Dirty(rangefinder);
             _ui.OpenUi(rangefinder.Owner, RangefinderUiKey.Key, args.User);
             return;
         }
+        // Stories-MortarRangefinder-End
 
         var targetEnt = active.Target.Value;
         var target = EnsureComp<LaserDesignatorTargetComponent>(targetEnt);

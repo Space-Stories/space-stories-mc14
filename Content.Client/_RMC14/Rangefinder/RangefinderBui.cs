@@ -62,6 +62,26 @@ public sealed partial class RangefinderBui : BoundUserInterface
             _window.TargetHeight.SetMarkupPermissive(msg);
             // Stories-ZLevels-End
         }
+        // Stories-MortarRangefinder-Start
+        if (rangefinder.MortarAzimuth is { } azimuth &&
+            rangefinder.MortarRange is { } distance)
+        {
+            _window.MortarAzimuth.Visible = true;
+            _window.MortarAzimuth.SetMarkupPermissive(
+                Loc.GetString("stories-mortar-rangefinder-azimuth",
+                    ("azimuth", azimuth.ToString("000"))));
+
+            _window.MortarRange.Visible = true;
+            _window.MortarRange.SetMarkupPermissive(
+                Loc.GetString("stories-mortar-rangefinder-distance",
+                    ("distance", distance.ToString("0.0"))));
+        }
+        else
+        {
+            _window.MortarAzimuth.Visible = false;
+            _window.MortarRange.Visible = false;
+        }
+        // Stories-MortarRangefinder-End
 
         _window.BottomContainer.RemoveAllChildren();
 

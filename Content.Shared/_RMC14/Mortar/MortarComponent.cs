@@ -44,11 +44,19 @@ public sealed partial class MortarComponent : Component
     [DataField, AutoNetworkedField]
     public int TilesPerOffset = 20;
 
+    // Stories-MortarFix-Azimuth-Start
     [DataField, AutoNetworkedField]
-    public int MaxTarget = 1000;
+    public int MinTarget = 7;
+
+    [DataField, AutoNetworkedField]
+    public int MaxTarget = 83;
 
     [DataField, AutoNetworkedField]
     public int MaxDial = 10;
+
+    [DataField, AutoNetworkedField]
+    public float BallisticGravity = 9.81f;
+    // Stories-MortarFix-Azimuth-End
 
     [DataField, AutoNetworkedField]
     public int MinimumRange = 15;
@@ -90,41 +98,20 @@ public sealed partial class MortarComponent : Component
     public EntProtoId Drop = "RMCMortarKit";
 
     [DataField, AutoNetworkedField]
-    public int[] FireRandomOffset = new[] { -1, 0, 0, 1 };
-
-    [DataField, AutoNetworkedField]
     public TimeSpan LaserLinkDelay = TimeSpan.FromSeconds(3);
-
-    [DataField, AutoNetworkedField]
-    public bool LaserTargetingMode = false;
 
     [DataField, AutoNetworkedField]
     public EntityUid? LinkedLaserDesignator = null;
 
     [DataField, AutoNetworkedField]
-    public EntityCoordinates? LaserTargetCoordinates = null;
-
-    [DataField, AutoNetworkedField]
     public bool IsLinking = false;
 
-    [DataField, AutoNetworkedField]
-    public SoundSpecifier? LaserTargetSound = new SoundPathSpecifier("/Audio/_RMC14/Binoculars/binoctarget.ogg");
 
     [DataField, AutoNetworkedField]
     public SoundSpecifier? ToggleSound = new SoundPathSpecifier("/Audio/_RMC14/Machines/click.ogg");
 
     [DataField, AutoNetworkedField]
-    public SoundSpecifier? LaserTargetWarningSound = new SoundPathSpecifier("/Audio/Misc/cryo_warning.ogg");
-
-    [DataField, AutoNetworkedField]
-    public TimeSpan LaserTargetDelay = TimeSpan.FromSeconds(1);
-
-    [DataField, AutoNetworkedField]
-    public bool IsTargeting = false;
-
-    [DataField, AutoNetworkedField]
-    public bool NeedAnnouncement = false;
-
-    [DataField, AutoNetworkedField]
     public EntityUid? LoadingShell; // Stories-MortarFix
+
+
 }

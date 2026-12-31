@@ -62,11 +62,6 @@ public sealed partial class MortarSystem : SharedMortarSystem
             return false;
         }
 
-        if (mortar.Comp.IsTargeting)
-        {
-            _popup.PopupEntity(Loc.GetString("rmc-mortar-targeting", ("mortar", mortar)), user, user, SmallCaution);
-            return false;
-        }
 
         // Stories-MortarFix-Start
         if (mortar.Comp.LoadingShell != null && mortar.Comp.LoadingShell != shell.Owner)
@@ -97,8 +92,10 @@ public sealed partial class MortarSystem : SharedMortarSystem
             return false;
         }
 
-        // Apply random offset
-        ApplyRandomOffset(mortar, ref coordinates);
+        // Stories-Mortar-Azimuth-Fix-Start
+        // // Apply random offset
+        // ApplyRandomOffset(mortar, ref coordinates);
+        // Stories-Mortar-Azimuth-Fix-End
 
         // Check container capacity
         if (!CheckContainerCapacity(mortar, shell, user))
@@ -111,61 +108,82 @@ public sealed partial class MortarSystem : SharedMortarSystem
 
     private bool TryGetTargetCoordinates(Entity<MortarComponent> mortar, MapCoordinates mortarCoordinates, EntityUid user, out MapCoordinates coordinates)
     {
+
         coordinates = default;
 
-        if (mortar.Comp.LaserTargetingMode)
+        if (mortar.Comp.Target.Y < mortar.Comp.MinTarget)
         {
-            if (mortar.Comp.LaserTargetCoordinates == null || mortar.Comp.LaserTargetCoordinates == EntityCoordinates.Invalid)
-            {
-                _popup.PopupEntity(Loc.GetString("rmc-mortar-no-laser-target", ("mortar", mortar)), user, user, SmallCaution);
-                return false;
-            }
-            else if (mortar.Comp.LinkedLaserDesignator == null)
-            {
-                _popup.PopupEntity(Loc.GetString("rmc-mortar-no-laser-designator", ("mortar", mortar)), user, user, SmallCaution);
-                return false;
-            }
-
-            coordinates = _transform.ToMapCoordinates(mortar.Comp.LaserTargetCoordinates.Value);
-            return true;
-        }
-
-        // Regular coordinate targeting mode
-        var target = mortar.Comp.Target + mortar.Comp.Offset + mortar.Comp.Dial;
-        if (target == Vector2i.Zero)
-        {
-            _popup.PopupEntity(Loc.GetString("rmc-mortar-not-aimed", ("mortar", mortar)), user, user, SmallCaution);
+            _popup.PopupEntity(
+                Loc.GetString("rmc-mortar-not-aimed", ("mortar", mortar)),
+                user, user, SmallCaution);
             return false;
         }
 
-        coordinates = new MapCoordinates(Vector2.Zero, mortarCoordinates.MapId);
-        _rmcPlanet.TryGetOffset(coordinates, out var offset);
+        var azimuth = (
+            (mortar.Comp.Target.X + mortar.Comp.Dial.X) % 360 + 360
+        ) % 360;
 
-        target -= offset;
-        coordinates = coordinates.Offset(target);
+        var elevation = Math.Clamp(
+            mortar.Comp.Target.Y + mortar.Comp.Dial.Y,
+            mortar.Comp.MinTarget,
+            mortar.Comp.MaxTarget);
+
+        var elevationRadians = elevation * (MathF.PI / 180f);
+
+        var range = mortar.Comp.MaximumRange *
+                    MathF.Sin(2f * elevationRadians);
+
+        var directionRadians = (90f - azimuth) * (MathF.PI / 180f);
+
+        var direction = new Vector2(
+            MathF.Cos(directionRadians),
+            MathF.Sin(directionRadians));
+
+        coordinates = mortarCoordinates.Offset(direction * range);
+
         return true;
+        // Stories-Mortar-Azimuth-Fix-End
     }
 
     protected override bool ValidateTargetCoordinates(Entity<MortarComponent> mortar, Entity<MortarShellComponent>? shell, MapCoordinates coordinates, MapCoordinates mortarCoordinates, EntityUid? user, out TimeSpan travelTime)
     {
         travelTime = default;
 
-        // Check if target is on planet or in space
+        // Stories-Mortar-Azimuth-Fix-Start
         if (_rmcPlanet.IsOnPlanet(coordinates))
         {
-            travelTime = shell?.Comp.TravelDelay ?? default;
+            if (shell != null)
+            {
+                var elevation = Math.Clamp(
+                    mortar.Comp.Target.Y + mortar.Comp.Dial.Y,
+                    mortar.Comp.MinTarget,
+                    mortar.Comp.MaxTarget);
+
+                var normalizedElevation =
+                    (float)(elevation - mortar.Comp.MinTarget) /
+                    (mortar.Comp.MaxTarget - mortar.Comp.MinTarget);
+
+                var flightTime = 3f + normalizedElevation * 7f;
+
+                travelTime = TimeSpan.FromSeconds(flightTime);
+            }
         }
         else
         {
             if (!_dropship.AnyHijacked())
             {
                 if (user != null)
-                    _popup.PopupEntity(Loc.GetString("rmc-mortar-bad-idea"), user.Value, user.Value, SmallCaution);
+                    _popup.PopupEntity(
+                        Loc.GetString("rmc-mortar-bad-idea"),
+                        user.Value, user.Value, SmallCaution);
+
                 return false;
             }
 
             travelTime = shell?.Comp.WarshipTravelDelay ?? default;
         }
+
+        // Stories-Mortar-Azimuth-Fix-End
 
         // Check range
         var distance = (mortarCoordinates.Position - coordinates.Position).Length();
@@ -217,19 +235,6 @@ public sealed partial class MortarSystem : SharedMortarSystem
         return true;
     }
 
-    private void ApplyRandomOffset(Entity<MortarComponent> mortar, ref MapCoordinates coordinates)
-    {
-        // Don't apply random offset for laser targeting mode - it should be precise
-        if (mortar.Comp.LaserTargetingMode)
-            return;
-
-        if (mortar.Comp.FireRandomOffset is { Length: > 0 } fireRandomOffset)
-        {
-            var xDeviation = _random.Pick(fireRandomOffset);
-            var yDeviation = _random.Pick(fireRandomOffset);
-            coordinates = coordinates.Offset(new Vector2(xDeviation, yDeviation));
-        }
-    }
 
     private bool CheckContainerCapacity(Entity<MortarComponent> mortar, Entity<MortarShellComponent> shell, EntityUid user)
     {
@@ -256,49 +261,4 @@ public sealed partial class MortarSystem : SharedMortarSystem
         return true;
     }
 
-    public override void Update(float frameTime)
-    {
-        base.Update(frameTime);
-
-        var laserQuery = EntityQueryEnumerator<ActiveLaserDesignatorComponent>();
-
-        // Update mortar targets based on active laser designators
-        while (laserQuery.MoveNext(out var laserUid, out var laserDesignator))
-        {
-            if (laserDesignator.Target == null)
-                continue;
-
-            var mortarQueryPerLaser = EntityQueryEnumerator<MortarComponent>();
-            while (mortarQueryPerLaser.MoveNext(out var mortarUid, out var mortar))
-            {
-                if (!mortar.IsTargeting && mortar.LinkedLaserDesignator == laserUid &&
-                    mortar.LaserTargetCoordinates == null &&
-                    mortar.LaserTargetingMode &&
-                    HasComp<LaserDesignatorTargetComponent>(laserDesignator.Target.Value))
-                {
-                    // Get the coordinates of the laser target entity
-                    var targetCoordinates = _transform.GetMoverCoordinates(laserDesignator.Target.Value);
-                    TryUpdateLaserTarget((mortarUid, mortar), targetCoordinates, true, (mortar.LaserTargetDelay != TimeSpan.Zero));
-                }
-            }
-        }
-
-        var mortarQueryForAnnounce = EntityQueryEnumerator<MortarComponent>();
-        while (mortarQueryForAnnounce.MoveNext(out var mortarUid, out var mortar))
-        {
-            if (mortar.NeedAnnouncement)
-            {
-                bool validCoordinates = false;
-
-                if (mortar.LaserTargetCoordinates != null)
-                    validCoordinates = ValidateTargetCoordinates((mortarUid, mortar), null, _transform.ToMapCoordinates(mortar.LaserTargetCoordinates.Value), _transform.GetMapCoordinates(mortarUid), null, out _);
-
-                LocId message = validCoordinates ? "rmc-mortar-beeping" : "rmc-mortar-beeping-warning";
-
-                _chat.TrySendInGameICMessage(mortarUid, Loc.GetString(message), InGameICChatType.Emote, false, ignoreActionBlocker: true);
-                mortar.NeedAnnouncement = false;
-                Dirty(mortarUid, mortar);
-            }
-        }
-    }
 }

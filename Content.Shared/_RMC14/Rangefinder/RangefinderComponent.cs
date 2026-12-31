@@ -1,4 +1,5 @@
 ﻿using Content.Shared._RMC14.Marines.Skills;
+using Content.Shared._RMC14.Mortar;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
@@ -8,7 +9,9 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._RMC14.Rangefinder;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
-[Access(typeof(RangefinderSystem))]
+// Stories-Mortar-Azimuth-Fix-Start
+[Access(typeof(RangefinderSystem), typeof(SharedMortarSystem))]
+// Stories-Mortar-Azimuth-Fix-End
 public sealed partial class RangefinderComponent : Component
 {
     [DataField, AutoNetworkedField]
@@ -73,6 +76,19 @@ public sealed partial class RangefinderComponent : Component
 
     [DataField, AutoNetworkedField]
     public float BreakRange = 0.5f;
+
+    // Stories-Mortar-Azimuth-Fix-Start
+    [DataField, AutoNetworkedField]
+    public EntityUid? LinkedMortar;
+
+    [DataField, AutoNetworkedField]
+    public int? MortarAzimuth;
+
+    [DataField, AutoNetworkedField]
+    public float? MortarRange;
+
+    // Stories-Mortar-Azimuth-Fix-End
+
 }
 
 [Serializable, NetSerializable]
@@ -88,3 +104,5 @@ public enum RangefinderMode
     Designator,
     Spotter,
 }
+
+

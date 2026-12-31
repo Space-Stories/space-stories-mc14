@@ -23,3 +23,6 @@ rmc-laser-designator-switch-mode = Переключение в режим { $mod
 rmc-laser-designator-in-rangefinder-mode = Для { CAPITALIZE($item) } в данный момент установлен режим дальномера.
 rmc-laser-designator-in-designator-mode = Для { CAPITALIZE($item) } в данный момент установлен режим подсветки CAS.
 rmc-laser-designator-to-switch = [color=cyan]Alt + Щелчок по обозначению для переключения режимов.[/color]
+
+stories-mortar-rangefinder-azimuth = [font size=28]АЗИМУТ: { $azimuth }°[/font]
+stories-mortar-rangefinder-distance = [font size=28]ДАЛЬНОСТЬ: { $distance } клеток[/font]
