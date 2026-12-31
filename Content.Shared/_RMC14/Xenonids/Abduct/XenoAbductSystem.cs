@@ -115,7 +115,13 @@ public sealed partial class XenoAbductSystem : EntitySystem
             _popup.PopupClient(Loc.GetString("rmc-xeno-abduct-cancel"), xeno, xeno, PopupType.Medium);
             CleanUpTiles(xeno);
 
-            DoCooldown(xeno);
+            // Stories-AbductCancelFix-Start
+            if (!HasComp<StunnedComponent>(xeno) && !_standing.IsDown(xeno) && !_mob.IsIncapacitated(xeno))
+            {
+                DoCooldown(xeno);
+            }
+            // Stories-AbductCancelFix-End
+
             _status.TryRemoveStatusEffect(xeno, "SlowedDown");
             return;
         }
