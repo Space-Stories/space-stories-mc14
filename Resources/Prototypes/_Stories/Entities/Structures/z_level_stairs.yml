@@ -7,8 +7,9 @@
   - type: ZLevelHighGround
     stick: true
     heightCurve:
-    - 0.0
     - 1.05
+    - 1.05
+    - 0.1
 
 - type: entity
   id: STZLevelStairsUp
@@ -20,8 +21,9 @@
   - type: ZLevelHighGround
     stick: true
     heightCurve:
-    - 0.0
     - 1.05
+    - 1.05
+    - 0.1
 
 - type: entity
   id: STZLevelStairsKutjevoUp

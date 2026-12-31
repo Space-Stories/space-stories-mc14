@@ -18,5 +18,3 @@ ent-RMCSkillPresetSurvivorUNMCVehicleCrewman = Выживший член эки�
     .desc = { ent-RMCSkillPresetSurvivor.desc }
 ent-RMCSkillPresetSurvivorUNMCFighterPilot = Выживший пилот истребителя КМП США
     .desc = { ent-RMCSkillPresetSurvivor.desc }
-ent-RMCSkillPresetReconSynth = Выживший синтетик ФОРКОН
-    .desc = { "" }

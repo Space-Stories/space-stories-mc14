@@ -23,7 +23,7 @@
       - RMCCrateBoxShellsShotgunSlugs
       - RMCCrateBoxShellsShotgunBuckshot
       - RMCCrateBoxShellsShotgunFlechette
-      - RMCCrateBoxShellsShotgunBreaching
+      # - RMCCrateBoxShellsShotgunBreaching # Stories-RemovedBreachingAmmo
       - RMCCrateMagazineSmartGun
       - RMCCrateMagazineNapthalUT
       - RMCCrateMagazineBGel

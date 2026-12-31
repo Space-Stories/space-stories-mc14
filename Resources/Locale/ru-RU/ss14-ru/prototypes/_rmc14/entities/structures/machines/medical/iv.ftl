@@ -7,6 +7,3 @@ ent-CMBloodPack = пакет крови
 ent-CMBloodPackFull = пакет крови
     .desc = { ent-CMBloodPack.desc }
     .suffix = CM, Заполненный
-ent-CMIV = Капельница
-    .desc = Позволяет вводить кровь пациенту или забирать у него кровь для переливания.
-    .suffix = Капельница, Пустой

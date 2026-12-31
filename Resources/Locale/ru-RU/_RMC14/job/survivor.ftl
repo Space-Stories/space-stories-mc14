@@ -144,7 +144,7 @@ rmc-job-greeting-varadero = В соленом вечернем бризе раз
 
   Вы [bold][color=#51A16C][font size=16]НЕ ВРАЖДЕБНЫ к КМП США![/font][/color][/bold]
 
-rmc-job-name-surivor-beach-bum = Пляжный бродяга
+rmc-job-name-survivor-beach-bum = Пляжный бродяга
 
 rmc-job-name-survivor-new-varadero-contractor = Гражданский подрядчик ООН
 

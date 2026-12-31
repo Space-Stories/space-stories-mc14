@@ -20,6 +20,7 @@ using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.UserInterface;
 using Content.Shared._RMC14.Vehicle;
 using Content.Shared._RMC14.Xenonids;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
@@ -73,6 +74,7 @@ public sealed partial class OrbitalCannonSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private VehicleSystem _vehicle = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!; // Stories-ZLevels
 
     private static readonly EntProtoId OrbitalTargetMarker = "RMCLaserDropshipTarget";
 
@@ -553,19 +555,35 @@ public sealed partial class OrbitalCannonSystem : EntitySystem
         }
 
         var last = float.MaxValue;
+        // Stories-ZLevels-Start
+        var originMap = _transform.GetMap(coordinates);
+        var originPos = _transform.ToMapCoordinates(coordinates).Position;
         var query = EntityQueryEnumerator<OrbitalCannonComponent, TransformComponent>();
         while (query.MoveNext(out var cannonId, out var cannonComp, out var cannonTransform))
         {
-            if (transform.Coordinates.TryDistance(EntityManager,
+            float distance;
+            if (!coordinates.TryDistance(EntityManager,
                     _transform,
                     cannonTransform.Coordinates,
-                    out var distance) &&
-                distance < last)
+                    out distance))
+            {
+                if (originMap == null ||
+                    cannonTransform.MapUid == null ||
+                    !_zLevels.TryGetZLevelOffset(originMap.Value, cannonTransform.MapUid.Value, out var zOffset))
+                {
+                    continue;
+                }
+
+                distance = Vector2.Distance(originPos, _transform.GetWorldPosition(cannonTransform)) + MathF.Abs(zOffset) * 1000f;
+            }
+
+            if (distance < last)
             {
                 last = distance;
                 cannon = (cannonId, cannonComp);
             }
         }
+        // Stories-ZLevels-End
 
         return cannon != default;
     }

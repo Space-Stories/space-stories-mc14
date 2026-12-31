@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Administration;
 using Content.Shared.Administration.Managers;
 using Content.Shared.Camera;
@@ -88,6 +89,11 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
 
     private void OnContentZoomRequest(RequestTargetZoomEvent msg, EntitySessionEventArgs args)
     {
+        // Stories-GhostSpectate-Start
+        if (args.SenderSession.AttachedEntity is { } player && HasComp<GhostSpectateComponent>(player))
+            return;
+        // Stories-GhostSpectate-End
+
         var ignoreLimit = msg.IgnoreLimit && _admin.HasAdminFlag(args.SenderSession, EyeFlag);
 
         if (TryComp<ContentEyeComponent>(args.SenderSession.AttachedEntity, out var content))
@@ -104,6 +110,11 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
     {
         if (args.SenderSession.AttachedEntity is not { } player)
             return;
+
+        // Stories-GhostSpectate-Start
+        if (HasComp<GhostSpectateComponent>(player))
+            return;
+        // Stories-GhostSpectate-End
 
         if (!HasComp<GhostComponent>(player) && !_admin.IsAdmin(player))
             return;

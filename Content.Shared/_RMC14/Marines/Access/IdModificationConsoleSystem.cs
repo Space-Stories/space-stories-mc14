@@ -137,20 +137,22 @@ public sealed partial class IdModificationConsoleSystem : EntitySystem
         idCard._jobTitle = "Civilian";
         Dirty(uid.Value, idCard);
         Dirty(uid.Value, access);
-        if (idCard.OriginalOwner != null)
+        // Stories-FixDeletedEntityRef-Start
+        if (idCard.OriginalOwner is { } originalOwner && Exists(originalOwner))
         {
-            _rank.SetRank(idCard.OriginalOwner.Value, "RMCRankCivilian");
-            _squad.RemoveSquad(idCard.OriginalOwner.Value, null);
+            _rank.SetRank(originalOwner, "RMCRankCivilian");
+            _squad.RemoveSquad(originalOwner, null);
             _metaData.SetEntityName(uid.Value,
-                $"{MetaData(idCard.OriginalOwner.Value).EntityName} ({idCard._jobTitle})");
+                $"{MetaData(originalOwner).EntityName} ({idCard._jobTitle})");
         }
 
         _adminLogger.Add(LogType.RMCIdModify,
             LogImpact.High,
             $"{ToPrettyString(args.Actor):player} has terminated {ToPrettyString(uid):entity} & {ToPrettyString(idCard.OriginalOwner):player}");
 
-        if(idCard.OriginalOwner != null)
-            _core.CreateARESLog(ent, LogCat, (string)$"{Name(args.Actor)} has terminated {Name(idCard.OriginalOwner.Value)}");
+        if (idCard.OriginalOwner is { } logOwner && Exists(logOwner))
+            _core.CreateARESLog(ent, LogCat, (string)$"{Name(args.Actor)} has terminated {Name(logOwner)}");
+        // Stories-FixDeletedEntityRef-End
     }
 
     private void OnIFFChangeMsg(Entity<IdModificationConsoleComponent> ent,
@@ -534,6 +536,8 @@ public sealed partial class IdModificationConsoleSystem : EntitySystem
         if (!TryContainerEntity(ent, ent.Comp.TargetIdSlot, out var uid) ||
             !TryComp(uid, out IdCardComponent? idCard) ||
             idCard.OriginalOwner is not { } marineId ||
+            // Stories-FixDeletedEntityRef
+            !Exists(marineId) ||
             !_originalRoleQuery.TryComp(marineId, out var role) ||
             role.Job is not { } job)
             return;

@@ -12,6 +12,8 @@
         blackMarket: true
         blackMarketCost: 5
         blackMarketHeat: -2
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCHelmetGarbSpaceJamTickets
 
       - cost: 0
@@ -19,6 +21,8 @@
         blackMarket: true
         blackMarketCost: 30
         blackMarketHeat: -2
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCSmartpackA1
 
       - cost: 0
@@ -26,6 +30,8 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCHelmetGarbNightVision
 
       - cost: 0
@@ -33,6 +39,8 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCHelmetGarbBulletPipe
 
       - cost: 0
@@ -40,12 +48,16 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCHelmetGarbWire
 
       - cost: 0
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCrateBlackMarketDeepStorageLuckyFeather
         icon:
           entity: RMCHelmetGarbFeatherRed
@@ -55,6 +67,8 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCHelmetGarbRosary
 
       - cost: 0
@@ -62,12 +76,16 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCHelmetGarbRabbitFoot
 
       - cost: 0
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCrateBlackMarketDeepStorageTacticalMask
         icon:
           entity: RMCMaskScarfGray
@@ -76,6 +94,8 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCrateBlackMarketDeepStorageSkullBalaclava
         icon:
           entity: RMCMaskBalaclavaSkullBlack
@@ -87,12 +107,16 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCGlassesAviators
 
       - cost: 0
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCrateBlackMarketDeepStorageBallisticGoggles
         icon:
           entity: RMCGogglesBallistic
@@ -102,12 +126,16 @@
         blackMarket: true
         blackMarketCost: 15
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCGlassesTriMaxPersonal
 
       - cost: 0
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCrateBlackMarketDeepStorageUNMCBandana
         icon:
           entity: RMCHeadBandana
@@ -117,12 +145,16 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCHeadUNMCHeadset
 
       - cost: 0
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCrateBlackMarketDeepStorageUNMCHeadband
         icon:
           entity: CMHeadBandGreen
@@ -131,6 +163,8 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCrateBlackMarketDeepStorageUNMCBoonieHat
         icon:
           entity: RMCBoonie
@@ -140,6 +174,8 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: CMSparePDTLBattleBuddyKit
 
       - cost: 0
@@ -147,6 +183,8 @@
         blackMarket: true
         blackMarketCost: 5
         blackMarketHeat: -2
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCFoodLime
 
       # TODO RMC14: Port CMSS Uno Reverse Card behavior/assets before enabling this Deep Storage entry.
@@ -156,6 +194,8 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: CMBootsJungle
 
       - cost: 0
@@ -163,6 +203,8 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: CMBootsUrban
 
       - cost: 0
@@ -170,6 +212,8 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: -5
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCType80BayonetReplica
 
       # TODO RMC14: Port CMSS M8 Cartridge Bayonet Kit behavior before enabling this Deep Storage entry.
@@ -179,6 +223,8 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: 2
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCCLFD18Box
 
       - cost: 0
@@ -186,6 +232,8 @@
         blackMarket: true
         blackMarketCost: 35
         blackMarketHeat: 4
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: CMWeaponPistolM1984Custom
 
       - cost: 0
@@ -193,6 +241,8 @@
         blackMarket: true
         blackMarketCost: 70
         blackMarketHeat: 4
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 1 # Stories-BlackMarketStock
         crate: RMCWeaponRevolverM44Custom
 
       - cost: 0
@@ -200,4 +250,6 @@
         blackMarket: true
         blackMarketCost: 10
         blackMarketHeat: 2
+        blackMarketMinStock: 0 # Stories-BlackMarketStock
+        blackMarketMaxStock: 2 # Stories-BlackMarketStock
         crate: RMCBeltGunslinger

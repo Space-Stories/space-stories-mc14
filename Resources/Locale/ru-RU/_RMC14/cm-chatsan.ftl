@@ -781,7 +781,7 @@ cm-chatsan-replacement-generators = ядра света
 cm-chatsan-word-gens = gens
 cm-chatsan-word-replacement-gens = light cores
 
-cm-chatsan-replacement-wall-apc = light box
+cm-chatsan-replacement-wall-apc = коробка света
 
 cm-chatsan-word-disk = диск
 cm-chatsan-word-disc = диск

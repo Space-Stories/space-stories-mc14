@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared._RMC14.TacticalMap;
+using Content.Shared._Stories.ZLevels.Core.Components;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map.Components;
 
@@ -264,7 +265,10 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
                 continue;
 
             var name = string.IsNullOrWhiteSpace(mapComp.DisplayName) ? Name(map) : mapComp.DisplayName;
-            maps.Add(new TacticalMapMapOption(map, name));
+            // Stories-TacticalMapZLevels-Start
+            TryComp<ZMapComponent>(map, out var zMap);
+            maps.Add(new TacticalMapMapOption(map, name, zMap?.NetworkUid, zMap?.Depth ?? 0));
+            // Stories-TacticalMapZLevels-End
         }
 
         maps.Sort(static (a, b) => string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));

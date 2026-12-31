@@ -1,6 +1,7 @@
 using Content.Client._RMC14.NightVision;
 using Content.Client.Movement.Systems;
 using Content.Shared._RMC14.Mentor.ImaginaryFriend;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Actions;
 using Content.Shared.Ghost;
 using Robust.Client.Console;
@@ -87,6 +88,14 @@ namespace Content.Client.Ghost
             if (args.Handled)
                 return;
 
+            // Stories-GhostSpectate-Start
+            if (HasComp<GhostSpectateComponent>(uid))
+            {
+                args.Handled = true;
+                return;
+            }
+            // Stories-GhostSpectate-End
+
             TryComp<PointLightComponent>(uid, out var light);
 
             if (!component.DrawLight)
@@ -131,6 +140,14 @@ namespace Content.Client.Ghost
         {
             if (args.Handled)
                 return;
+
+            // Stories-GhostSpectate-Start
+            if (HasComp<GhostSpectateComponent>(uid))
+            {
+                args.Handled = true;
+                return;
+            }
+            // Stories-GhostSpectate-End
 
             Popup.PopupEntity(Loc.GetString("ghost-gui-toggle-fov-popup"), args.Performer);
             _contentEye.RequestToggleFov(uid, component);

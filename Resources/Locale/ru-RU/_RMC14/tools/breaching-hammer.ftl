@@ -1,1 +1,1 @@
-rmc-breaching-hammer-start = Вы начинаете крушить { THE($target) }.
+rmc-breaching-hammer-start = Вы начинаете крушить { $target }.

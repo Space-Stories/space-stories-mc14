@@ -22,7 +22,3 @@ ent-RMCCrateML66D = ящик станкового пулемета M56D (x1)
     .desc = { ent-RMCCrateWeapons.desc }
 ent-RMCCrateM2C = ящик станкового пулемета M2C (x1)
     .desc = { ent-RMCCrateWeapons.desc }
-ent-RMCCrateM54C = ящик винтовки M41A MK2 (x2 MK2, x2 магазина)
-    .desc = { ent-RMCCrateWeapons.desc }
-ent-RMCCrateM79 = ящик гранатомета M79 (x2)
-    .desc = { ent-RMCCrateWeapons.desc }

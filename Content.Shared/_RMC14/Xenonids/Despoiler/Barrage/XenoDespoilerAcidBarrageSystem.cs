@@ -49,6 +49,9 @@ public sealed partial class XenoDespoilerAcidBarrageSystem : EntitySystem
 
         SubscribeAllEvent<XenoDespoilerBarrageStartChargeRequest>(OnStartChargeRequest);
         SubscribeAllEvent<XenoDespoilerBarrageFireRequest>(OnFireRequest);
+        // Stories-DespoilerCancel-Start
+        SubscribeAllEvent<XenoDespoilerBarrageCancelRequest>(OnCancelRequest);
+        // Stories-DespoilerCancel-End
     }
 
     private void OnAction(Entity<XenoDespoilerBarrageComponent> ent, ref XenoDespoilerAcidBarrageActionEvent args)
@@ -129,6 +132,19 @@ public sealed partial class XenoDespoilerAcidBarrageSystem : EntitySystem
 
         ResetBarrage(uid);
     }
+
+    // Stories-DespoilerCancel-Start
+    private void OnCancelRequest(XenoDespoilerBarrageCancelRequest msg, EntitySessionEventArgs args)
+    {
+        if (args.SenderSession.AttachedEntity is not { } uid)
+            return;
+
+        if (!_armedQuery.HasComp(uid) && !_chargingQuery.HasComp(uid))
+            return;
+
+        ResetBarrage(uid);
+    }
+    // Stories-DespoilerCancel-End
 
     private void ResetBarrage(EntityUid uid, EntityUid? actionEnt = null)
     {

@@ -9,6 +9,7 @@
   - type: Vehicle
     movementKind: Grid
   - type: CrashLandable # Stories-VehicleCrashLand
+  - type: ZPhysics # Stories-ZLevels
   - type: LagCompensation
   - type: Clickable
   - type: WarpPoint

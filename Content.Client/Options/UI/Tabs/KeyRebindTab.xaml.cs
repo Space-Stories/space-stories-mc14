@@ -295,37 +295,22 @@ namespace Content.Client.Options.UI.Tabs
                 // Stories-KeybindSearch-End
             }
 
-            AddHeader("ui-options-header-rmc");
-            AddButton(CMKeyFunctions.RMCActivateAttachableBarrel);
-            AddButton(CMKeyFunctions.RMCActivateAttachableRail);
-            AddButton(CMKeyFunctions.RMCActivateAttachableStock);
-            AddButton(CMKeyFunctions.RMCActivateAttachableUnderbarrel);
-            AddButton(CMKeyFunctions.RMCFieldStripHeldItem);
-            AddButton(CMKeyFunctions.RMCCycleFireMode);
-            AddButton(CMKeyFunctions.RMCToggleShotgunTube);
-            AddButton(CMKeyFunctions.CMUniqueAction);
-            AddButton(CMKeyFunctions.CMHolsterPrimary);
-            AddButton(CMKeyFunctions.CMHolsterSecondary);
-            AddButton(CMKeyFunctions.CMHolsterTertiary);
-            AddButton(CMKeyFunctions.CMHolsterQuaternary);
-            AddButton(CMKeyFunctions.RMCPickUpDroppedItems);
-            AddButton(CMKeyFunctions.RMCInteractWithOtherHand);
-            // RMC14 start
-            AddButton(CMKeyFunctions.RMCPushup);
-            AddButton(CMKeyFunctions.RMCPushupRoutine);
-            AddButton(CMKeyFunctions.RMCWeakPushup);
-            // RMC14 end
-            AddButton(CMKeyFunctions.RMCRest);
-            AddButton(CMKeyFunctions.RMCResist);
-            AddButton(CMKeyFunctions.RMCOpenLanguageMenu);
-            AddButton(CMKeyFunctions.RMCCycleLanguage);
+            // Stories-KeyRebind-Start
+            foreach (var category in RMCKeybindCatalog.Categories)
+            {
+                AddHeader(category.Header);
+                foreach (var function in category.Functions)
+                {
+                    AddButton(function, RMCKeybindCatalog.GetDescription(function));
+                }
 
-            AddHeader("ui-options-header-rmc-xeno");
-            AddButton(CMKeyFunctions.CMXenoWideSwing);
-            AddButton(CMKeyFunctions.RMCXenoRest);
-            AddButton(CMKeyFunctions.RMCXenoPheromonesRecovery);
-            AddButton(CMKeyFunctions.RMCXenoPheromonesWarding);
-            AddButton(CMKeyFunctions.RMCXenoPheromonesFrenzy);
+                if (category.Header == "ui-options-header-rmc-human")
+                {
+                    AddButton(CMKeyFunctions.RMCOpenLanguageMenu);
+                    AddButton(CMKeyFunctions.RMCCycleLanguage);
+                }
+            }
+            // Stories-KeyRebind-End
 
             AddHeader("ui-options-header-rmc-vehicle");
             AddButton(CMKeyFunctions.RMCVehicleHorn);

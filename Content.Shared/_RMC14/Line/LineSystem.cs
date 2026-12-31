@@ -69,15 +69,15 @@ public sealed partial class LineSystem : EntitySystem
         if (startMapCoords.MapId != endMapCoords.MapId && !_zLevels.AreInSameNetwork(startMapCoords.MapId, endMapCoords.MapId))
             return tiles;
 
+        // Stories-SpitTargeting-Start
         var diff = endMapCoords.Position - startMapCoords.Position;
-        var distance = diff.Length();
-        if (distance < 0.001f)
+        var rawDistance = diff.Length();
+        if (rawDistance < 0.001f)
             return tiles;
 
-        if (range != null)
-            distance = Math.Min(range.Value, distance);
-
-        var dir = diff / distance;
+        var dir = diff / rawDistance;
+        var distance = range != null ? Math.Min(range.Value, rawDistance) : rawDistance;
+        // Stories-SpitTargeting-End
         var time = _timing.CurTime;
         var startGridId = _transform.GetGrid(start.EntityId);
         var endGridId = _transform.GetGrid(end.EntityId);

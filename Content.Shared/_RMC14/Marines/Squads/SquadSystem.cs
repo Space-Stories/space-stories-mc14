@@ -23,6 +23,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Prototypes;
@@ -113,6 +114,10 @@ public sealed partial class SquadSystem : EntitySystem
         SubscribeLocalEvent<SquadMemberAddedEvent>(OnSquadMemberAdded);
 
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
+
+        // Stories-FixDeletedEntityRef-Start
+        SubscribeLocalEvent<MobStateComponent, EntityTerminatingEvent>(OnMobTerminating);
+        // Stories-FixDeletedEntityRef-End
 
         RefreshSquadPrototypes();
     }
@@ -1155,4 +1160,34 @@ public sealed partial class SquadSystem : EntitySystem
 
         _membersToUpdate.Clear();
     }
+
+    // Stories-FixDeletedEntityRef-Start
+    private void OnMobTerminating(Entity<MobStateComponent> ent, ref EntityTerminatingEvent args)
+    {
+        if (!_net.IsServer)
+            return;
+
+        var query = EntityQueryEnumerator<IdCardOwnerComponent>();
+        while (query.MoveNext(out var cardUid, out var owner))
+        {
+            if (owner.Id != ent.Owner)
+                continue;
+
+            owner.Id = EntityUid.Invalid;
+            if (!TerminatingOrDeleted(cardUid))
+                Dirty(cardUid, owner);
+        }
+
+        var idQuery = EntityQueryEnumerator<IdCardComponent>();
+        while (idQuery.MoveNext(out var cardUid, out var card))
+        {
+            if (card.OriginalOwner != ent.Owner)
+                continue;
+
+            card.OriginalOwner = EntityUid.Invalid;
+            if (!TerminatingOrDeleted(cardUid))
+                Dirty(cardUid, card);
+        }
+    }
+    // Stories-FixDeletedEntityRef-End
 }

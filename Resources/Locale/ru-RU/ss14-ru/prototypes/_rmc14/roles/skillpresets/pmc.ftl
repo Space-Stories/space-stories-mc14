@@ -1,3 +1,15 @@
+ent-RMCSkillPresetWeYaPMCStandard = Рядовой ЧВК
+    .desc = { "" }
+ent-RMCSkillPresetWeYaPMCSpecialist = Специалист ЧВК
+    .desc = { ent-RMCSkillPresetWeYaPMCStandard.desc }
+ent-RMCSkillPresetWeYaPMCLeader = Лидер ЧВК
+    .desc = { ent-RMCSkillPresetWeYaPMCStandard.desc }
+ent-RMCSkillPresetWeYaPMCSmartgunner = Смартганнер ЧВК
+    .desc = { ent-RMCSkillPresetWeYaPMCStandard.desc }
+ent-RMCSkillPresetWeYaPMCMedic = Медик ЧВК
+    .desc = { ent-RMCSkillPresetWeYaPMCStandard.desc }
+ent-RMCSkillPresetWeYaPMCEngineer = Инженер ЧВК
+    .desc = { ent-RMCSkillPresetWeYaPMCStandard.desc }
 ent-RMCSkillPresetWeYaCommando = Коммандо Стандарт
     .desc = { "" }
 ent-RMCSkillPresetWeYaCommandoGunner = Коммандо Пулемётчик

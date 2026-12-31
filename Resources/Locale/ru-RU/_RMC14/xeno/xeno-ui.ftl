@@ -15,7 +15,7 @@ xeno-ui-rename-tunnel-verb = Переименовть туннель
 xeno-ui-enter-tunnel-verb = Войти в туннель
 
 xeno-ui-select-destination-tunnel-title = Выберите туннель назначения
-xeno-ui-select-destination-tunnel-submit-text = Выберите туннель
+xeno-ui-select-destination-tunnel-submit-text = Выбрать туннель
 xeno-ui-tunnel-section-tunnels = Туннели
 xeno-ui-tunnel-section-route = Маршрут
 xeno-ui-tunnel-none = В улье нет других туннелей.

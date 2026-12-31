@@ -544,9 +544,12 @@ public abstract partial class SharedXenoHiveSystem : EntitySystem
 
         _invincibility.GiveInvincibility(larva.Value, invincibilityTime);
 
-        var newMind = _mind.CreateMind(session.UserId,
-            Comp<MetaDataComponent>(larva.Value).EntityName);
-        _mind.TransferTo(newMind, larva, ghostCheckOverride: true);
+        // Stories-LesserDroneGhostRole-Start
+        var mindId = _mind.TryGetMind(session.UserId, out var existingMindId, out _)
+            ? existingMindId!.Value
+            : (EntityUid) _mind.CreateMind(session.UserId, Comp<MetaDataComponent>(larva.Value).EntityName);
+        _mind.TransferTo(mindId, larva, ghostCheckOverride: true);
+        // Stories-LesserDroneGhostRole-End
         _adminLog.Add(LogType.RMCBurrowedLarva,
             $"{session.Name:player} took a burrowed larva from hive {ToPrettyString(hive):hive}.");
 

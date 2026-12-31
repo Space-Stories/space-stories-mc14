@@ -1,0 +1,48 @@
+- type: entity
+  parent: [STHunterBaseItem, ClothingHeadBase, RMCFoldableHelmetBase]
+  id: STHelmetHunterEnforcer
+  name: Nracha-Dte enclosed helmet
+  description: A fully-enclosed combat helmet that is fitted around the entire head, rather than acting as a facemask. It nonetheless features the same heads-up display as most clan masks.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Clothing/Head/enforcer.rsi
+    layers:
+    - state: 1-icon
+  - type: Clothing
+    sprite: _Stories/Objects/Clothing/Head/enforcer.rsi
+    equipDelay: 10
+    unequipDelay: 10
+    unequipSound:
+      path: /Audio/_RMC14/Medical/air_release.ogg
+    clothingVisuals:
+      head:
+      - state: 1-equipped-HELMET
+  - type: HunterVisionMask
+    energyUsage: 3.0
+    isActive: true
+    toggleVisionActionId: STActionToggleHunterVision
+  - type: Item
+    size: Small
+  - type: Scope
+    useInHand: false
+    scopingToggleAction: STActionToggleScope
+    zoomLevels:
+    - zoom: 1.6
+      offset: 14
+      allowMovement: true
+      doAfter: 0
+  - type: FlashImmunity
+  - type: EyeProtection
+  - type: ParasiteResistance
+    maxCount: 100
+  - type: Foldable
+  - type: FoldableClothing
+    unfoldedHideLayers:
+    - Hair
+    - HeadTop
+    - HeadSide
+  - type: CMArmor
+    melee: 30
+    bullet: 30
+    bio: 15
+    explosionArmor: 40

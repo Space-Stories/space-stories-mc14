@@ -16,7 +16,9 @@
     buckleOffset: "0,0.48"
   - type: WeaponMount
     placementRestrictions:
-    - radius: 0
+    # Stories-SentryExclusion-Start
+    - radius: 5
+    # Stories-SentryExclusion-End
       blacklist:
         components:
         - RMCDeployableEquipment
@@ -283,13 +285,14 @@
     isWeaponLocked: true
     canRotateWithoutTool: true
     mountOnDeploy: true
-    mountExclusionAreaSize: 0
+    # Stories-SentryExclusion-Start
     placementRestrictions:
-    - radius: 0
+    - radius: 5
       blacklist:
         components:
         - RMCDeployableEquipment
         - WeaponMount
+    # Stories-SentryExclusion-End
     barricadeExclusionAreaSize: 2
     assembleDelay: 0.5
     undeploySound: null

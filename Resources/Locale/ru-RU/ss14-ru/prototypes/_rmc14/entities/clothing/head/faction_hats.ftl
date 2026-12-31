@@ -31,5 +31,3 @@ ent-RMCHeadBeretQuartermaster = берет квартирмейстера КМП
     .desc = Берет с эмблемой сержанта. Он символизирует тяжелый труд и теневой бизнес.
 ent-RMCHeadUNMCHeadset = гарнитура КМП
     .desc = Гарнитура, которую обычно используют радисты и офицеры. Эта, похоже, неисправна.
-ent-RMCHeadBeretProvostSenior = берет старшего провоста КМП США
-    .desc = { ent-RMCHeadBeretProvost.desc }

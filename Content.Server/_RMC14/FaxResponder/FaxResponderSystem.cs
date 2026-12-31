@@ -135,6 +135,13 @@ public sealed partial class FaxResponderSystem : EntitySystem
         _gameTicker.MakeJoinGame(session, EntityUid.Invalid, msg.Job);
     }
 
+    // Stories-FaxResponderManifest-Start
+    public bool IsFaxResponderJob(ProtoId<JobPrototype> job)
+    {
+        return Array.IndexOf(VisibleJobs, job) >= 0;
+    }
+    // Stories-FaxResponderManifest-End
+
     private bool HasSpawnPoint(ProtoId<JobPrototype> job)
     {
         var query = EntityQueryEnumerator<FaxResponderSpawnPointComponent>();

@@ -590,7 +590,7 @@ namespace Content.Server.Atmos.EntitySystems
                     DamageSpecifier? damage;
                     if (HasComp<XenoComponent>(uid))
                     {
-                        damage = flammable.Intensity * (flammable.FireStacks / flammable.Duration * 0.2 + 0.8) * ev.Multiplier * flammable.Damage / 2;
+                        damage = flammable.Intensity * (flammable.FireStacks / Math.Max(1, flammable.Duration) * 0.2 + 0.8) * ev.Multiplier * flammable.Damage / 2; // Stories-Ordnance
                     }
                     else
                     {

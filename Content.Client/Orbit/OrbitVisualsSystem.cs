@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Follower.Components;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
@@ -67,6 +68,10 @@ public sealed partial class OrbitVisualsSystem : EntitySystem
         var query = EntityQueryEnumerator<OrbitVisualsComponent, SpriteComponent>();
         while (query.MoveNext(out var uid, out var orbit, out var sprite))
         {
+            // Stories-GhostSpectate-Start
+            if (HasComp<GhostSpectateComponent>(uid))
+                continue;
+            // Stories-GhostSpectate-End
             var progress = (float)(_timing.CurTime.TotalSeconds / orbit.OrbitLength) % 1;
             var angle = new Angle(Math.PI * 2 * progress);
             var vec = angle.RotateVec(new Vector2(orbit.OrbitDistance, 0));

@@ -33,4 +33,9 @@ public sealed partial class RMCC4DisarmableComponent : Component
 
     [DataField, AutoNetworkedField]
     public LocId MultitoolFinishPopup = "rmc-c4-disarm-finish";
+
+    // Stories-C4AcidSide-Start
+    [DataField, AutoNetworkedField]
+    public Direction? PlantedSide;
+    // Stories-C4AcidSide-End
 }

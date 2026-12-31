@@ -16,6 +16,7 @@ public sealed partial class SaveZNetworkCommand : LocalizedEntityCommands
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private MapSystem _map = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
 
     public override string Command => "znetwork-save";
     public override string Description => "Save all zNetwork maps to default server folder";
@@ -91,13 +92,28 @@ public sealed partial class SaveZNetworkCommand : LocalizedEntityCommands
 
             var savePath = new ResPath($"/ZNetworkSaves/{args[1]}/{args[1]}{depth}.yml");
             shell.WriteLine(Loc.GetString("cmd-savemap-attempt", ("mapId", mapId), ("path", savePath)));
-            if (_mapLoader.TrySaveMap(mapId, savePath))
+
+            const string mappingPrefix = "Mapping ";
+            var originalName = _entities.GetComponent<MetaDataComponent>(mapUid.Value).EntityName;
+            var stripped = originalName.StartsWith(mappingPrefix, StringComparison.Ordinal);
+            if (stripped)
+                _meta.SetEntityName(mapUid.Value, originalName[mappingPrefix.Length..]);
+
+            try
             {
-                shell.WriteLine(Loc.GetString("cmd-savemap-success"));
+                if (_mapLoader.TrySaveMap(mapId, savePath))
+                {
+                    shell.WriteLine(Loc.GetString("cmd-savemap-success"));
+                }
+                else
+                {
+                    shell.WriteError(Loc.GetString("cmd-savemap-error"));
+                }
             }
-            else
+            finally
             {
-                shell.WriteError(Loc.GetString("cmd-savemap-error"));
+                if (stripped)
+                    _meta.SetEntityName(mapUid.Value, originalName);
             }
         }
     }

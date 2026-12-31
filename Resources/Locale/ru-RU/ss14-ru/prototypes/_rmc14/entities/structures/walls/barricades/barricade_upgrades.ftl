@@ -1,10 +1,10 @@
 ent-RMCBarricadeUpgradeBase = { "" }
     .desc = { "" }
-ent-RMCExplosiveUpgrade = композитный апгрейд (++Взрывчатка, ++Пули, ++Огонь)
+ent-RMCExplosiveUpgrade = композитное улучшение (++Взрывы, ++Снаряды, ++Огонь)
     .desc = { ent-RMCBarricadeUpgradeBase.desc }
-ent-RMCBiohazardUpgrade = биоапгрейд (+Ожог)
+ent-RMCBiohazardUpgrade = биозащитное улучшение (+Ожог)
     .desc = { ent-RMCBarricadeUpgradeBase.desc }
-ent-RMCBruteUpgrade = усиленный апгрейд (+Удары)
+ent-RMCBruteUpgrade = усиленное улучшение (+Удары)
     .desc = { ent-RMCBarricadeUpgradeBase.desc }
 ent-RMCExplosiveUpgradePlasteel = { ent-RMCExplosiveUpgrade }
     .desc = { ent-RMCExplosiveUpgrade.desc }

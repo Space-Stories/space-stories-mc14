@@ -48,11 +48,29 @@ public abstract partial class SharedStationSpawningSystem : EntitySystem
     /// </summary>
     public void EquipRoleLoadout(EntityUid entity, RoleLoadout loadout, RoleLoadoutPrototype roleProto)
     {
+        // Stories-AntiBot-Start
+        if (loadout.Role != roleProto.ID)
+            return;
+        // Stories-AntiBot-End
+
         // Order loadout selections by the order they appear on the prototype.
         foreach (var group in loadout.SelectedLoadouts.OrderBy(x => roleProto.Groups.FindIndex(e => e == x.Key)))
         {
+            // Stories-AntiBot-Start
+            if (!roleProto.Groups.Contains(group.Key) ||
+                !PrototypeManager.TryIndex(group.Key, out var groupProto))
+            {
+                continue;
+            }
+            // Stories-AntiBot-End
+
             foreach (var items in group.Value)
             {
+                // Stories-AntiBot-Start
+                if (!groupProto.Loadouts.Contains(items.Prototype))
+                    continue;
+                // Stories-AntiBot-End
+
                 if (!PrototypeManager.TryIndex(items.Prototype, out var loadoutProto))
                 {
                     Log.Error($"Unable to find loadout prototype for {items.Prototype}");

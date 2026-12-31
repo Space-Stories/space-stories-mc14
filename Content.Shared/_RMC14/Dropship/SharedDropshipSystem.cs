@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Content.Shared._RMC14.Announce;
 using Content.Shared._RMC14.AntiAir;
+using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.ARES;
 using Content.Shared._RMC14.ARES.Logs;
 using Content.Shared._RMC14.CCVar;
@@ -9,11 +10,14 @@ using Content.Shared._RMC14.Dropship.AttachmentPoint;
 using Content.Shared._RMC14.Dropship.Utility.Components;
 using Content.Shared._RMC14.Dropship.Weapon;
 using Content.Shared._RMC14.Evacuation;
+using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Marines.Announce;
 using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._RMC14.Rules;
+using Content.Shared._RMC14.Stealth;
 using Content.Shared._RMC14.Tracker;
 using Content.Shared._RMC14.Xenonids;
+using Content.Shared._RMC14.Xenonids.Construction.Nest;
 using Content.Shared._RMC14.Xenonids.Maturing;
 using Content.Shared.Access.Systems;
 using Content.Shared.Administration.Logs;
@@ -24,9 +28,12 @@ using Content.Shared.GameTicking;
 using Content.Shared.Ghost;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
+using Content.Shared.Stealth.Components;
 using Content.Shared.UserInterface;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
@@ -35,6 +42,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
 using Robust.Shared.Network;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -47,6 +55,7 @@ public abstract partial class SharedDropshipSystem : EntitySystem
     [Dependency] private AccessReaderSystem _access = default!;
     [Dependency] private ISharedAdminLogManager _adminLog = default!;
     [Dependency] private RMCShipAntiAirSystem _antiAir = default!;
+    [Dependency] private AreaSystem _area = default!; // Stories-HijackBlockWithMarines
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private ARESCoreSystem _core = default!;
@@ -55,6 +64,8 @@ public abstract partial class SharedDropshipSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedMarineAnnounceSystem _marineAnnounce = default!;
     [Dependency] private INetManager _net = default!;
+    [Dependency] private RMCPlanetSystem _planet = default!; // Stories-HijackBlockWithMarines
+    [Dependency] private ISharedPlayerManager _player = default!; // Stories-HijackBlockWithMarines
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SkillsSystem _skills = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -858,7 +869,7 @@ public abstract partial class SharedDropshipSystem : EntitySystem
         return remaining > TimeSpan.Zero;
     }
 
-    protected bool TryDropshipHijackPopup(EntityUid computer, Entity<DropshipHijackerComponent?> user, bool predicted)
+    protected bool TryDropshipHijackPopup(EntityUid computer, Entity<DropshipHijackerComponent?> user, bool predicted, bool checkPlanetMarines = true)
     {
         var roundDuration = _gameTicker.RoundDuration();
         if (HasComp<DropshipHijackerComponent>(user) && roundDuration < _hijackInitialDelay)
@@ -893,8 +904,67 @@ public abstract partial class SharedDropshipSystem : EntitySystem
             return false;
         }
 
+        // Stories-HijackBlockWithMarines-Start
+        if (checkPlanetMarines && HasActiveOperationMarinesExceedingLimit())
+        {
+            var msg = Loc.GetString("rmc-dropship-invalid-hijack");
+            if (predicted)
+                _popup.PopupClient(msg, computer, user, PopupType.MediumCaution);
+            else
+                _popup.PopupEntity(msg, computer, user, PopupType.MediumCaution);
+
+            return false;
+        }
+        // Stories-HijackBlockWithMarines-End
+
         return true;
     }
+
+    // Stories-HijackBlockWithMarines-Start
+    public bool HasActiveOperationMarinesExceedingLimit()
+    {
+        var maxAllowed = GetMaxAllowedPlanetMarinesForHijack(_player.PlayerCount);
+        var activePlanetMarines = 0;
+        var marines = EntityQueryEnumerator<MarineComponent, MobStateComponent, TransformComponent>();
+        while (marines.MoveNext(out var marineUid, out _, out var mobState, out var marineXform))
+        {
+            if (mobState.CurrentState != MobState.Alive)
+                continue;
+
+            if (HasComp<XenoNestedComponent>(marineUid))
+                continue;
+
+            if (_container.IsEntityInContainer(marineUid))
+                continue;
+
+            if (HasComp<EntityActiveInvisibleComponent>(marineUid))
+                continue;
+
+            if (TryComp<StealthComponent>(marineUid, out var stealth) && stealth.Enabled)
+                continue;
+
+            if (!_planet.IsOnPlanet(marineXform))
+                continue;
+
+            if (_area.TryGetArea(marineUid, out var area, out _) &&
+                (area.Value.Comp.AvoidBioscan || area.Value.Comp.ExcludeFromTacticalMap))
+            {
+                continue;
+            }
+
+            activePlanetMarines++;
+            if (activePlanetMarines > maxAllowed)
+                return true;
+        }
+
+        return false;
+    }
+
+    public static int GetMaxAllowedPlanetMarinesForHijack(int playerCount)
+    {
+        return Math.Clamp((int) MathF.Ceiling(playerCount * 0.04f), 1, 8);
+    }
+    // Stories-HijackBlockWithMarines-End
 
     public bool TryDesignatePrimaryLZ(
         EntityUid actor,

@@ -28,6 +28,7 @@ using Content.Server.Temperature.Systems;
 using Content.Server.Voting;
 using Content.Server.Voting.Managers;
 using Content.Shared._RMC14.AlertLevel;
+using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.ARES;
 using Content.Shared._RMC14.Armor.Ghillie;
 using Content.Shared._RMC14.Armor.ThermalCloak;
@@ -166,6 +167,7 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
     [Dependency] private SnowfallSystem _snowfall = default!; // Stories-Snowfall
     [Dependency] private PvsOverrideSystem _pvs = default!;
     [Dependency] private BlackMarketBalanceSystem _blackMarketBalance = default!; // Stories-BlackMarketBalance
+    [Dependency] private AreaSystem _area = default!; // Stories-ZLevels
 
     private readonly HashSet<string> _operationNames = new();
     private readonly HashSet<string> _operationPrefixes = new();
@@ -178,6 +180,18 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
     private float _autoBalanceMin;
     private int _autoBalanceLastAdjustment;
     private bool _autoBalanceStreakOnly;
+    // Stories-AutoBalance-Start
+    private bool _autoBalancePopBracketsEnabled;
+    private int _autoBalanceMidPopThreshold;
+    private int _autoBalanceHighPopThreshold;
+    private float _marinesPerXenoLowPop;
+    private float _marinesPerXenoMidPop;
+    private float _marinesPerXenoHighPop;
+    private float _autoBalanceTargetMarineWinrate;
+    private float _autoBalanceShortRoundMinutes;
+    private float _autoBalanceShortRoundMultiplier;
+    private float _autoBalanceMinorXenoWeight;
+    // Stories-AutoBalance-End
     private float _marinesPerSurvivor;
     private float _maximumSurvivors;
     private float _minimumSurvivors;
@@ -306,6 +320,18 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
         Subs.CVar(_config, RMCCVars.RMCAutoBalanceMin, v => _autoBalanceMin = v, true);
         Subs.CVar(_config, RMCCVars.RMCAutoBalanceLastAdjustment, v => _autoBalanceLastAdjustment = v, true);
         Subs.CVar(_config, RMCCVars.RMCAutoBalanceStreakOnly, v => _autoBalanceStreakOnly = v, true);
+        // Stories-AutoBalance-Start
+        Subs.CVar(_config, SCCVars.AutoBalancePopBracketsEnabled, v => _autoBalancePopBracketsEnabled = v, true);
+        Subs.CVar(_config, SCCVars.AutoBalanceMidPopThreshold, v => _autoBalanceMidPopThreshold = v, true);
+        Subs.CVar(_config, SCCVars.AutoBalanceHighPopThreshold, v => _autoBalanceHighPopThreshold = v, true);
+        Subs.CVar(_config, SCCVars.MarinesPerXenoLowPop, v => _marinesPerXenoLowPop = v, true);
+        Subs.CVar(_config, SCCVars.MarinesPerXenoMidPop, v => _marinesPerXenoMidPop = v, true);
+        Subs.CVar(_config, SCCVars.MarinesPerXenoHighPop, v => _marinesPerXenoHighPop = v, true);
+        Subs.CVar(_config, SCCVars.AutoBalanceTargetMarineWinrate, v => _autoBalanceTargetMarineWinrate = v, true);
+        Subs.CVar(_config, SCCVars.AutoBalanceShortRoundMinutes, v => _autoBalanceShortRoundMinutes = v, true);
+        Subs.CVar(_config, SCCVars.AutoBalanceShortRoundMultiplier, v => _autoBalanceShortRoundMultiplier = v, true);
+        Subs.CVar(_config, SCCVars.AutoBalanceMinorXenoWeight, v => _autoBalanceMinorXenoWeight = v, true);
+        // Stories-AutoBalance-End
         Subs.CVar(_config, RMCCVars.RMCMarinesPerSurvivor, v => _marinesPerSurvivor = v, true);
         Subs.CVar(_config, RMCCVars.RMCSurvivorsMaximum, v => _maximumSurvivors = v, true);
         Subs.CVar(_config, RMCCVars.RMCSurvivorsMinimum, v => _minimumSurvivors = v, true);

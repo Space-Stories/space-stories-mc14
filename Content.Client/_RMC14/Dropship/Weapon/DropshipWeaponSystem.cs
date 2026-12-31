@@ -9,12 +9,49 @@ public sealed class DropshipWeaponSystem : SharedDropshipWeaponSystem
     {
         base.Initialize();
         SubscribeLocalEvent<DropshipTerminalWeaponsComponent, AfterAutoHandleStateEvent>(OnWeaponsState);
+        // Stories-DropshipCameraRefresh-Start
+        SubscribeLocalEvent<DropshipTargetComponent, AfterAutoHandleStateEvent>(OnTargetState);
+        SubscribeLocalEvent<DropshipTargetEyeComponent, AfterAutoHandleStateEvent>(OnTargetEyeState);
+        SubscribeLocalEvent<DropshipTargetEyeComponent, ComponentStartup>(OnTargetEyeStartup);
+        // Stories-DropshipCameraRefresh-End
     }
 
     private void OnWeaponsState(Entity<DropshipTerminalWeaponsComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         RefreshWeaponsUI(ent);
     }
+
+    // Stories-DropshipCameraRefresh-Start
+    private void OnTargetState(Entity<DropshipTargetComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        RefreshTargetTerminals(ent.Comp);
+    }
+
+    private void OnTargetEyeState(Entity<DropshipTargetEyeComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        if (ent.Comp.Target is not { } target || !TryComp<DropshipTargetComponent>(target, out var targetComp))
+            return;
+
+        RefreshTargetTerminals(targetComp);
+    }
+
+    private void OnTargetEyeStartup(Entity<DropshipTargetEyeComponent> ent, ref ComponentStartup args)
+    {
+        if (ent.Comp.Target is not { } target || !TryComp<DropshipTargetComponent>(target, out var targetComp))
+            return;
+
+        RefreshTargetTerminals(targetComp);
+    }
+
+    private void RefreshTargetTerminals(DropshipTargetComponent target)
+    {
+        foreach (var terminalUid in target.Eyes.Keys)
+        {
+            if (TryComp<DropshipTerminalWeaponsComponent>(terminalUid, out var terminal))
+                RefreshWeaponsUI((terminalUid, terminal));
+        }
+    }
+    // Stories-DropshipCameraRefresh-End
 
     protected override void RefreshWeaponsUI(Entity<DropshipTerminalWeaponsComponent> terminal)
     {

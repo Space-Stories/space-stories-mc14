@@ -1,4 +1,5 @@
 using Content.Shared._RMC14.Xenonids.Doom;
+using Content.Shared._Stories.GhostSpectate;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Enums;
@@ -25,7 +26,10 @@ public sealed partial class DoomOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (!_entityManager.TryGetComponent(_playerManager.LocalEntity, out MobDoomedComponent? doomed))
+        // Stories-GhostSpectate-Start
+        var viewed = _entityManager.System<SharedGhostSpectateSystem>().GetViewedEntity(_playerManager.LocalEntity);
+        if (!_entityManager.TryGetComponent(viewed, out MobDoomedComponent? doomed))
+        // Stories-GhostSpectate-End
             return;
 
         if (ScreenTexture == null || args.Viewport.Eye == null)

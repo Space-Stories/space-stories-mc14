@@ -48,7 +48,9 @@
   suffix: Spawner, Player, Friendly, MAR40
   components:
   - type: RandomHumanoidSpawner
-    settings: RMCContractorStandard
+    # Stories-ERTWeapons-Start
+    settings: RMCContractorStandardMAR40
+    # Stories-ERTWeapons-End
 
 - type: entity
   parent: RMCRandomHumanoidContractorStandard

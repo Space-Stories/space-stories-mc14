@@ -24,6 +24,7 @@ public sealed partial class XenoSpitSystem : EntitySystem
     {
         // Stories-AcidFix-Start
         SubscribeLocalEvent<UserAcidedComponent, ComponentStartup>(OnUserAcidedStartup);
+        SubscribeLocalEvent<UserAcidedComponent, ComponentShutdown>(OnUserAcidedShutdown);
         // Stories-AcidFix-End
         SubscribeLocalEvent<UserAcidedComponent, ComponentRemove>(OnUserAcidedRemove);
         SubscribeLocalEvent<UserAcidedComponent, ShowFireAlertEvent>(OnUserAcidedShowFireAlert);
@@ -36,6 +37,11 @@ public sealed partial class XenoSpitSystem : EntitySystem
     }
     private void UpdateAppearance(Entity<UserAcidedComponent> acided)
     {
+        // Stories-AcidFix-Start
+        if (_net.IsClient)
+            return;
+        // Stories-AcidFix-End
+
         var effect = acided.Comp.Appearance;
         _appearance.SetData(acided, UserAcidedVisuals.Acided, effect);
     }
@@ -78,9 +84,24 @@ public sealed partial class XenoSpitSystem : EntitySystem
     }
     // Stories-AcidFix-End
 
+    // Stories-AcidFix-Start
+    private void OnUserAcidedShutdown(Entity<UserAcidedComponent> ent, ref ComponentShutdown args)
+    {
+        ClearAcidedVisuals(ent);
+    }
+    // Stories-AcidFix-End
+
     private void OnUserAcidedRemove(Entity<UserAcidedComponent> ent, ref ComponentRemove args)
     {
-        _appearance.SetData(ent, UserAcidedVisuals.Acided, UserAcidedEffects.None);
+        // Stories-AcidFix-Start
+        ClearAcidedVisuals(ent);
+    }
+
+    private void ClearAcidedVisuals(Entity<UserAcidedComponent> ent)
+    {
+        if (!_net.IsClient)
+            _appearance.SetData(ent, UserAcidedVisuals.Acided, UserAcidedEffects.None);
+        // Stories-AcidFix-End
 
         if (TryComp(ent, out FlammableComponent? flammable) &&
     flammable.FireStacks > 0)

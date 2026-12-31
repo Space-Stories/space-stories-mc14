@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Server.Administration;
 using Content.Server.EUI;
+using Content.Server._RMC14.FaxResponder;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Server.StationRecords;
@@ -26,6 +27,7 @@ public sealed partial class CrewManifestSystem : EntitySystem
     [Dependency] private EuiManager _euiManager = default!;
     [Dependency] private IConfigurationManager _configManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private FaxResponderSystem _faxResponder = default!; // Stories-FaxResponderManifest
 
     /// <summary>
     ///     Cached crew manifest entries. The alternative is to outright
@@ -267,6 +269,11 @@ public sealed partial class CrewManifestSystem : EntitySystem
         foreach (var recordObject in iter)
         {
             var record = recordObject.Item2;
+            // Stories-FaxResponderManifest-Start
+            if (record.JobPrototype is { } jobProto && _faxResponder.IsFaxResponderJob(jobProto))
+                continue;
+            // Stories-FaxResponderManifest-End
+
             var entry = new CrewManifestEntry(record.Name, record.JobTitle, record.JobIcon, record.JobPrototype, record.Squad, record.SquadColor);
 
             _prototypeManager.TryIndex(record.JobPrototype, out JobPrototype? job);

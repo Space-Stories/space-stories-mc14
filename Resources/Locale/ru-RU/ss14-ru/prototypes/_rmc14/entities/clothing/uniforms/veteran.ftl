@@ -66,5 +66,3 @@ ent-RMCJumpsuitVeteranPMCHybrisaLead = { ent-RMCJumpsuitVeteranPMCCorporateLead 
     .suffix = Гибриса
 ent-RMCJumpsuitVeteranPMCDirector = костюм директора
     .desc = Это костюм, источающий авторитет. Принадлежит кому-то очень важному.
-ent-RMCJumpsuitVeteran = { ent-JumpsuitMarine }
-    .desc = { ent-JumpsuitMarine.desc }

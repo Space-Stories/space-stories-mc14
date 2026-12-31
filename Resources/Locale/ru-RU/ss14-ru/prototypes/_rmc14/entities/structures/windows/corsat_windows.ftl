@@ -12,5 +12,3 @@ ent-RMCWindowCorsatHullResearch = { ent-RMCWindowCorsatHull }
     .desc = { ent-RMCWindowCorsatHull.desc }
 ent-RMCWindowCorsatHullSec = { ent-RMCWindowCorsatHull }
     .desc = { ent-RMCWindowCorsatHull.desc }
-ent-RMCWindowCorsatResearchHull = окно в корпусе
-    .desc = Стеклянное окно. Что-то подсказывает, что оно каким-то образом неразрушимо.

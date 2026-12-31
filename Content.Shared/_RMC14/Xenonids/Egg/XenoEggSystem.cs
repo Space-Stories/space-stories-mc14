@@ -42,6 +42,7 @@ using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -89,6 +90,7 @@ public sealed partial class XenoEggSystem : EntitySystem
     [Dependency] private readonly TurfSystem _turf = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
     [Dependency] private readonly SharedXenoWeedsSystem _weeds = default!;
+    [Dependency] private readonly SharedZLevelsSystem _zLevels = default!; // Stories-LadderNoBuild
 
     private static readonly ProtoId<TagPrototype> AirlockTag = "Airlock";
     private static readonly ProtoId<TagPrototype> StructureTag = "Structure";
@@ -794,6 +796,15 @@ public sealed partial class XenoEggSystem : EntitySystem
             _popup.PopupClient(msg, coordinates, user, PopupType.SmallCaution);
             return false;
         }
+
+        // Stories-LadderNoBuild-Start
+        if (_zLevels.IsNearLadderOrStairs(_transform.ToMapCoordinates(coordinates), 2f))
+        {
+            var msg = Loc.GetString("cm-xeno-egg-blocked");
+            _popup.PopupClient(msg, coordinates, user, PopupType.SmallCaution);
+            return false;
+        }
+        // Stories-LadderNoBuild-End
 
         if (!hasHiveWeeds)
         {

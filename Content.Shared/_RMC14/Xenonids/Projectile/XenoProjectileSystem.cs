@@ -478,10 +478,15 @@ public sealed partial class XenoProjectileSystem : EntitySystem
 
         var origin = _transform.GetMapCoordinates(xeno);
         var targetMap = _transform.ToMapCoordinates(targetCoords);
-        if (target != null && Exists(target.Value))
+        // Stories-SpitTargeting-Start
+        if (target != null &&
+            Exists(target.Value) &&
+            HasComp<MobStateComponent>(target.Value) &&
+            _xeno.CanAbilityAttackTarget(xeno, target.Value))
         {
             targetMap = _transform.GetMapCoordinates(target.Value);
         }
+        // Stories-SpitTargeting-End
 
         if ((origin.MapId != targetMap.MapId && !_zLevels.AreInSameNetwork(origin.MapId, targetMap.MapId)) ||
             origin.Position == targetMap.Position)
@@ -547,7 +552,7 @@ public sealed partial class XenoProjectileSystem : EntitySystem
                 }
                 else if (!lookUp && _zLevels.TryMapDown(originMapUid, out var mapBelow))
                 {
-                    if (_zLevels.IsTileTransparentOrEmpty(originMapUid, targetMap.Position))
+                    if (_zLevels.IsTileOpenDrop(originMapUid, targetMap.Position))
                     {
                         zOffset = -1;
                         targetMapUid = mapBelow.Owner;
@@ -558,7 +563,7 @@ public sealed partial class XenoProjectileSystem : EntitySystem
                         for (var step = 1; step <= 3; step++)
                         {
                             var checkPos = origin.Position + flightDir * step;
-                            if (_zLevels.IsTileTransparentOrEmpty(originMapUid, checkPos))
+                            if (_zLevels.IsTileOpenDrop(originMapUid, checkPos))
                             {
                                 zOffset = -1;
                                 targetMapUid = mapBelow.Owner;

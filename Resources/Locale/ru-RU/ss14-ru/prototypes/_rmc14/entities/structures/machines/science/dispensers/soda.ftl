@@ -3,6 +3,3 @@ ent-CMDispenserSoda = раздатчик безалкогольного
 ent-RMCChemStorageDrinks = { ent-RMCChemStorageBase }
     .desc = { ent-RMCChemStorageBase.desc }
     .suffix = Напитки
-ent-CMDispenserSodaEmpty = { ent-CMDispenserSoda }
-    .suffix = Пустой
-    .desc = { ent-CMDispenserSoda.desc }

@@ -2,6 +2,8 @@ using Content.Server._Stories.ZLevels.Core.Components;
 using Content.Server.Station.Events;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
+using Content.Shared._RMC14.Areas;
+using Content.Shared._RMC14.TacticalMap;
 using Content.Shared._Stories.ZLevels.Core.Components;
 using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using JetBrains.Annotations;
@@ -61,8 +63,8 @@ public sealed partial class ZLevelsSystem : SharedZLevelsSystem
             { mainMapEnt, 0 }
         };
 
-        // Loading maps below first
-        var depth = ent.Comp.MapsBelow.Count * -1;
+        // Loading maps below first (-1, -2, ...)
+        var depth = -1;
         foreach (var mapBelow in ent.Comp.MapsBelow)
         {
             if (!_mapLoader.TryLoadMap(mapBelow, out var mapEnt, out _))
@@ -77,7 +79,7 @@ public sealed partial class ZLevelsSystem : SharedZLevelsSystem
             if (_mapGridQuery.HasComp(mapEnt.Value)) //Adding zlevel map to station, if it is planetmap
                 _station.AddGridToStation(ent, mapEnt.Value);
             dict.Add(mapEnt.Value, depth);
-            depth++;
+            depth--;
         }
 
         // Loading maps above next
@@ -100,6 +102,12 @@ public sealed partial class ZLevelsSystem : SharedZLevelsSystem
         }
 
         TryAddMapsIntoNetwork(stationNetwork, dict);
+
+        foreach (var mapUid in dict.Keys)
+        {
+            if (_mapGridQuery.HasComp(mapUid) && HasComp<AreaGridComponent>(mapUid))
+                EnsureComp<TacticalMapComponent>(mapUid);
+        }
     }
 
     /// <summary>

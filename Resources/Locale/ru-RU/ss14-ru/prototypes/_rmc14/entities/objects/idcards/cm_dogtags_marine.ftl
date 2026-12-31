@@ -48,5 +48,3 @@ ent-RMCDogtagPVESectionSergeant = жетон сержанта секции
     .desc = { ent-CMIDCardStandardDogtag.desc }
 ent-RMCDogtagPVESSectionSergeantHidden = { ent-RMCIDCardStandardDogtagHidden }
     .desc = { ent-RMCIDCardStandardDogtagHidden.desc }
-ent-CMDogtagCadet = жетон кадета
-    .desc = { ent-CMIDCardStandardDogtag.desc }

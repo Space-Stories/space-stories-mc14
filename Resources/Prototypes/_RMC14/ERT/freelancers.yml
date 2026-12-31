@@ -25,10 +25,10 @@
       name: rmc-ert-role-freelancer-leader
       job: CMFreelancerLeader
       ghostRoleEntityPool:
+      # Stories-ERTFreelancers-Start
       - entity: RMCRandomHumanoidFreelancerLeaderFriendly
-        weight: 50
-      - entity: RMCRandomHumanoidFreelancerMedicShotgunnerFriendly
-        weight: 50
+        weight: 100
+      # Stories-ERTFreelancers-End
       min: 1
       max: 1
       leader: true
@@ -53,8 +53,12 @@
       name: rmc-ert-role-freelancer-medic
       job: CMFreelancerMedic
       ghostRoleEntityPool:
+      # Stories-ERTFreelancers-Start
       - entity: RMCRandomHumanoidFreelancerMedicFriendly
-        weight: 100
+        weight: 50
+      - entity: RMCRandomHumanoidFreelancerMedicShotgunnerFriendly
+        weight: 50
+      # Stories-ERTFreelancers-End
       min: 0
       max: 1
       required: false
@@ -109,12 +113,14 @@
       name: rmc-ert-role-freelancer-standard
       job: CMFreelancerRifleman
       ghostRoleEntityPool: # 66 rifleman 18 shotgun 16 machinegunner
-      - entity: RMCRandomHumanoidFreelancerRiflemanFriendly
+      # Stories-ERTFreelancers-Start
+      - entity: RMCRandomHumanoidFreelancerRiflemanHostile
         weight: 66
-      - entity: RMCRandomHumanoidFreelancerShotgunnerFriendly
+      - entity: RMCRandomHumanoidFreelancerShotgunnerHostile
         weight: 18
-      - entity: RMCRandomHumanoidFreelancerMachinegunnerFriendly
+      - entity: RMCRandomHumanoidFreelancerMachinegunnerHostile
         weight: 16
+      # Stories-ERTFreelancers-End
       min: 2
       max: 6
       roleTags: [ rifleman ]

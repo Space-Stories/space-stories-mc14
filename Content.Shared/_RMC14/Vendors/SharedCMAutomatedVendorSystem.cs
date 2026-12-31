@@ -488,6 +488,9 @@ public abstract partial class SharedCMAutomatedVendorSystem : EntitySystem
     private void OnRecentlyGotEquipped<T>(Entity<RMCRecentlyVendedComponent> ent, ref T args)
     {
         RemCompDeferred<WallMountComponent>(ent);
+        // Stories-FixDeletedEntityRef-Start
+        RemCompDeferred<RMCRecentlyVendedComponent>(ent);
+        // Stories-FixDeletedEntityRef-End
     }
 
     protected virtual void OnVendBui(Entity<CMAutomatedVendorComponent> vendor, ref CMVendorVendBuiMsg args)
@@ -995,14 +998,9 @@ public abstract partial class SharedCMAutomatedVendorSystem : EntitySystem
     {
         _rmcPower.AddOneOffEnergy(vendor, Comp<CMAutomatedVendorComponent>(vendor).VendEnergy);
 
-        var recently = EnsureComp<RMCRecentlyVendedComponent>(spawn);
-        var anchored = _rmcMap.GetAnchoredEntitiesEnumerator(spawn);
-        while (anchored.MoveNext(out var uid))
-        {
-            recently.PreventCollide.Add(uid);
-        }
-
-        Dirty(spawn, recently);
+        // Stories-FixDeletedEntityRef-Start
+        EnsureComp<RMCRecentlyVendedComponent>(spawn);
+        // Stories-FixDeletedEntityRef-End
 
         var mount = EnsureComp<WallMountComponent>(spawn);
         mount.Arc = Angle.FromDegrees(360);

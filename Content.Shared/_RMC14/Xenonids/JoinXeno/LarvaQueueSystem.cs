@@ -225,7 +225,13 @@ public sealed partial class LarvaQueueSystem : EntitySystem
             return;
         }
 
-        var deathJoinTime = ghost.TimeOfDeathInSim.TotalSeconds + _config.GetCVar(RMCCVars.RMCLarvaQueueWaitSeconds);
+        // Stories-LarvaQueue-Start
+        var hasDeathTime = TryComp(actor.PlayerSession.AttachedEntity, out Content.Shared.Mind.MindComponent? _)
+                           || ghost.TimeOfDeath != TimeSpan.Zero;
+        var deathJoinTime = hasDeathTime && !HasComp<JoinXenoCooldownIgnoreComponent>(actorEntity.Value)
+            ? ghost.TimeOfDeathInSim.TotalSeconds + _config.GetCVar(RMCCVars.RMCLarvaQueueWaitSeconds)
+            : 0;
+        // Stories-LarvaQueue-End
         var delayJoinTime = _gameTicker.RoundStartTimeSpan.TotalSeconds + _config.GetCVar(RMCCVars.RMCLarvaQueueRoundstartDelaySeconds);
         delayJoinTime += _gameTicker.RoundDuration().TotalSeconds / 1_000_000; // tiny value so players who queue earlier get a better spot
         var deathCausedDelay = deathJoinTime > delayJoinTime;

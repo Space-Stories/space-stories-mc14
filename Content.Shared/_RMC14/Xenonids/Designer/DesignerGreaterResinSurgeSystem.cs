@@ -21,6 +21,9 @@ public sealed partial class DesignerGreaterResinSurgeSystem : EntitySystem
     private const float EffectSearchPaddingMultiplier = 2f;
 
     [Dependency] private INetManager _net = default!;
+    // Stories-FixDeletedEntityRef-Start
+    [Dependency] private DesignerNodeBindingSystem _designerBinding = default!;
+    // Stories-FixDeletedEntityRef-End
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TurfSystem _turf = default!;
@@ -245,6 +248,10 @@ public sealed partial class DesignerGreaterResinSurgeSystem : EntitySystem
 
     private void OnDesignerTerminating(Entity<DesignerStrainComponent> ent, ref EntityTerminatingEvent args)
     {
+        // Stories-FixDeletedEntityRef-Start
+        _designerBinding.CleanupDesigner(ent);
+        // Stories-FixDeletedEntityRef-End
+
         if (!_net.IsServer)
             return;
 

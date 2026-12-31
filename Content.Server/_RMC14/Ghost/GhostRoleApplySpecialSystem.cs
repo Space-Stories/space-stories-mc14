@@ -5,6 +5,7 @@ using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Marines.Squads;
 using Content.Shared._RMC14.Roles;
 using Content.Shared.Access.Components;
+using Content.Shared.Body.Systems;
 using Content.Shared.Clothing;
 using Content.Shared.Inventory;
 using Robust.Shared.Prototypes;
@@ -24,10 +25,12 @@ public sealed partial class GhostRoleApplySpecialSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<GhostRoleApplySpecialComponent, ComponentStartup>(OnStartup);
+        // Stories-ERTWeapons-Start
+        SubscribeLocalEvent<GhostRoleApplySpecialComponent, MapInitEvent>(OnMapInit, after: [typeof(SharedBodySystem)]);
+        // Stories-ERTWeapons-End
     }
 
-    private void OnStartup(Entity<GhostRoleApplySpecialComponent> ent, ref ComponentStartup args)
+    private void OnMapInit(Entity<GhostRoleApplySpecialComponent> ent, ref MapInitEvent args)
     {
         if (!TryComp<GhostRoleComponent>(ent, out var ghostRole) ||
             !TryComp(ent, out MetaDataComponent? metaData))

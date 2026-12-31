@@ -27,7 +27,7 @@ namespace Content.Server._RMC14.TacticalMap;
 
 public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
 {
-    private const double JobTime = 0.002;
+    private const double JobTime = 0.012; // Stories-TacticalMapZLevels
 
     private static readonly EntProtoId LiveFeedPrototype = "RMCTacticalMapLiveFeed";
 

@@ -16,6 +16,8 @@ using Content.Shared._RMC14.Weapons.Ranged.Overheat;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Acid;
 using Content.Shared._RMC14.Xenonids.Charge;
+using Content.Shared._RMC14.Weapons.Ranged;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Buckle;
@@ -96,6 +98,7 @@ public abstract partial class SharedWeaponMountSystem : EntitySystem
     [Dependency] private SharedToolSystem _tool = default!;
     [Dependency] private RMCSharedWeaponControllerSystem _weaponController = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!; // Stories-LadderNoBuild
 
     private const string AmmoExamineColor = "yellow";
     private const string FireRateExamineColor = "yellow";
@@ -121,7 +124,7 @@ public abstract partial class SharedWeaponMountSystem : EntitySystem
         SubscribeLocalEvent<WeaponMountComponent, RMCCheckTileFreeEvent>(OnCheckTileFree);
         SubscribeLocalEvent<WeaponMountComponent, GetIFFGunUserEvent>(OnGetGunUser);
         SubscribeLocalEvent<WeaponMountComponent, InteractHandEvent>(OnInteractHand, before: new[] { typeof(SharedBuckleSystem) });
-        SubscribeLocalEvent<WeaponMountComponent, XenoToggleChargingCollideEvent>(OnChargeCollide);
+        SubscribeLocalEvent<WeaponMountComponent, XenoToggleChargingCollideEvent>(OnChargeCollide, after: [typeof(XenoToggleChargingSystem)]);
 
         // Relayed events
         SubscribeLocalEvent<WeaponMountComponent, MountableWeaponRelayedEvent<OverheatedEvent>>(OnWeaponOverheated);
@@ -248,7 +251,27 @@ public abstract partial class SharedWeaponMountSystem : EntitySystem
         if (TryComp(ent, out FoldableComponent? foldable) && foldable.IsFolded)
         {
             args.Cancel();
+            return;
         }
+
+        // Stories-SentryExclusion-Start
+        var coords = _transform.GetMoverCoordinates(ent);
+        if (_placement.TryFindBlocker(coords, ent.Comp.PlacementRestrictions, out var blockingEntity, ent))
+        {
+            var msg = Loc.GetString("emplacement-mount-too-close", ("mount", blockingEntity));
+            _popup.PopupClient(msg, args.User, args.User, PopupType.SmallCaution);
+            args.Cancel();
+            return;
+        }
+
+        var grid = _transform.GetGrid((ent, Transform(ent)));
+        if (TryComp(grid, out MapGridComponent? mapGrid) &&
+            ent.Comp.SentryExclusionAreaSize > 0 &&
+            HasSentryNearbyPopup((grid.Value, mapGrid), coords, ent.Comp.SentryExclusionAreaSize, args.User))
+        {
+            args.Cancel();
+        }
+        // Stories-SentryExclusion-End
     }
 
     private void OnUnanchorAttempt(Entity<WeaponMountComponent> ent, ref UnanchorAttemptEvent args)
@@ -519,6 +542,15 @@ public abstract partial class SharedWeaponMountSystem : EntitySystem
             _popup.PopupClient(msg, user, user, PopupType.SmallCaution);
             return false;
         }
+
+        // Stories-LadderNoBuild-Start
+        if (_zLevels.IsNearLadderOrStairs(_transform.ToMapCoordinates(coordinates), 2f))
+        {
+            var msg = Loc.GetString("rmc-sentry-need-open-area", ("sentry", ent));
+            _popup.PopupClient(msg, user, user, PopupType.SmallCaution);
+            return false;
+        }
+        // Stories-LadderNoBuild-End
 
         if (_placement.TryFindBlocker(coordinates, ent.Comp.PlacementRestrictions, out var blockingEntity, ent))
         {
@@ -870,14 +902,23 @@ public abstract partial class SharedWeaponMountSystem : EntitySystem
     /// <returns>True if the mount can be assembled</returns>
     private bool CanAssembleMount(Entity<WeaponMountComponent> ent, EntityUid user)
     {
-        if (!_placement.TryFindBlocker(_transform.GetMoverCoordinates(ent), ent.Comp.PlacementRestrictions, out var blockingEntity, ent))
-            return true;
+        var coords = _transform.GetMoverCoordinates(ent);
+        if (_placement.TryFindBlocker(coords, ent.Comp.PlacementRestrictions, out var blockingEntity, ent))
+        {
+            var msg = Loc.GetString("emplacement-mount-too-close", ("mount", blockingEntity));
+            _popup.PopupClient(msg, user, user, PopupType.SmallCaution);
+            return false;
+        }
 
-        var msg = Loc.GetString("emplacement-mount-too-close", ("mount", blockingEntity));
-        _popup.PopupClient(msg, user, user, PopupType.SmallCaution);
+        var grid = _transform.GetGrid((ent, Transform(ent)));
+        if (TryComp(grid, out MapGridComponent? mapGrid) &&
+            ent.Comp.SentryExclusionAreaSize > 0 &&
+            HasSentryNearbyPopup((grid.Value, mapGrid), coords, ent.Comp.SentryExclusionAreaSize, user))
+        {
+            return false;
+        }
 
-        return false;
-
+        return true;
     }
     // Stories-SentryExclusion-End
 

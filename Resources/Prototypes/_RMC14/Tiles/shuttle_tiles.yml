@@ -10,6 +10,11 @@
   id: CMShuttleTileInvisible
   name: invisible
   sprite: /Textures/_RMC14/Tiles/shuttle/invisible.png
+  # Stories-ZLevels-Start
+  transparent: true
+  blocksWeather: false
+  weather: true
+  # Stories-ZLevels-End
 
 - type: tile
   parent: CMShuttleTileBase

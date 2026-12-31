@@ -71,7 +71,10 @@ public sealed partial class StencilOverlay : Overlay
             _blep = _clyde.CreateRenderTarget(args.Viewport.Size, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), name: "weather-stencil");
         }
 
-        if (_entManager.TryGetComponent<WeatherComponent>(mapUid, out var comp))
+        // Stories-ZLevels-Start
+        var isOtherZLevel = args.Viewport.Eye is Content.Client.Viewport.ScalingViewport.ZEye zEye && zEye.Depth != 0;
+        if (!isOtherZLevel && _entManager.TryGetComponent<WeatherComponent>(mapUid, out var comp))
+        // Stories-ZLevels-End
         {
             foreach (var (proto, weather) in comp.Weather)
             {

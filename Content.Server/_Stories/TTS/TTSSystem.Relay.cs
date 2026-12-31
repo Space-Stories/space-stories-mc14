@@ -36,6 +36,8 @@ public sealed partial class TTSSystem
             GetNetEntity(playbackSource),
             originalSourceUid: GetNetEntity(speaker),
             isRadio: isRadio);
-        RaiseNetworkEvent(ev, recipients);
+        var connectedRecipients = recipients.Clone().RemoveWhere(session => session.Channel is not { IsConnected: true });
+        if (connectedRecipients.Count > 0)
+            RaiseNetworkEvent(ev, connectedRecipients);
     }
 }

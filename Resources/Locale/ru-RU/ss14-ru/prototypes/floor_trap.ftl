@@ -19,5 +19,3 @@ ent-SpawnFloorTrapXenoDrone = { ent-CollideFloorTrapSpawn }
 ent-SpawnFloorTrapXenoBurrower = { ent-CollideFloorTrapSpawn }
     .desc = { ent-CollideFloorTrapSpawn.desc }
     .suffix = Ксено. Бурильщик
-ent-FloorTrapEMP = напольная ловушка ЭМИ
-    .desc = { ent-CollideFloorTrap.desc }

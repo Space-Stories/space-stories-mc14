@@ -1,4 +1,5 @@
 using Content.Client.Administration.Managers;
+using Content.Shared.Administration;
 using Content.Shared.CCVar;
 using Robust.Client;
 using Robust.Client.UserInterface;
@@ -27,8 +28,14 @@ internal sealed partial class DebugMonitorManager
             }
 
             _userInterface.DebugMonitors.SetMonitor(DebugMonitor.Time, false);
-            _userInterface.DebugMonitors.SetMonitor(DebugMonitor.Prof, false);
         }
         // Stoires-DebugMonitors-End
+
+        // Stories-ProductionProfiler-Start
+        if (_baseClient.RunLevel == ClientRunLevel.InGame && !_admin.HasFlag(AdminFlags.Debug))
+        {
+            _userInterface.DebugMonitors.SetMonitor(DebugMonitor.Prof, false);
+        }
+        // Stories-ProductionProfiler-End
     }
 }

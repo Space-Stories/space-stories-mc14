@@ -1,4 +1,5 @@
 using Content.Server._Stories.ZLevels.Core;
+using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.TacticalMap;
 using Robust.Shared.EntitySerialization;
@@ -11,6 +12,7 @@ namespace Content.Server._Stories.ZLevels.Planet;
 
 public sealed class RMCPlanetServerSystem : EntitySystem
 {
+    [Dependency] private readonly AreaSystem _area = default!;
     [Dependency] private readonly IComponentFactory _compFactory = default!;
     [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
     [Dependency] private readonly RMCPlanetSystem _planet = default!;
@@ -39,16 +41,17 @@ public sealed class RMCPlanetServerSystem : EntitySystem
         var planetNetwork = _zLevels.CreateMapNetwork();
         var dict = new Dictionary<EntityUid, int> { { args.MapUid, 0 } };
 
-        var depth = -planetComp.MapsBelow.Count;
+        var depth = -1;
         foreach (var mapBelow in planetComp.MapsBelow)
         {
             if (_mapLoader.TryLoadMap(mapBelow, out var mapEnt, out _, options) && mapEnt is { } map)
             {
                 EnsureComp<RMCPlanetComponent>(map.Owner);
                 EnsureComp<TacticalMapComponent>(map.Owner);
+                _area.EnsureInheritedAreaGrid(map.Owner, args.MapUid);
                 dict.Add(map.Owner, depth);
             }
-            depth++;
+            depth--;
         }
 
         depth = 1;
@@ -58,6 +61,7 @@ public sealed class RMCPlanetServerSystem : EntitySystem
             {
                 EnsureComp<RMCPlanetComponent>(map.Owner);
                 EnsureComp<TacticalMapComponent>(map.Owner);
+                _area.EnsureInheritedAreaGrid(map.Owner, args.MapUid);
                 dict.Add(map.Owner, depth);
             }
             depth++;

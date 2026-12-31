@@ -112,15 +112,23 @@ public sealed partial class RadioSystem : EntitySystem
         var voiceId = GetVoiceId(messageSource);
         var soundData = await _tts.GenerateTTS(message, voiceId);
 
-        if (soundData == null)
+        // Stories-TTS-Start
+        if (soundData == null || TerminatingOrDeleted(messageSource))
             return;
 
         var processedSoundData = await _ttsProcessing.ProcessRadioAudio(messageSource, soundData);
+        if (TerminatingOrDeleted(messageSource))
+            return;
 
-        var ttsEvent = new PlayTTSEvent(processedSoundData, message, sourceUid: null, isWhisper: false, originalSourceUid: GetNetEntity(messageSource), isRadio: true, radioChannel: channel.ID); // Stories-TTS
+        var ttsEvent = new PlayTTSEvent(processedSoundData, message, sourceUid: null, isWhisper: false, originalSourceUid: GetNetEntity(messageSource), isRadio: true, radioChannel: channel.ID);
 
-        var filter = Filter.Empty().AddPlayers(recipients.ToList());
+        var connectedRecipients = recipients.Where(s => s.Channel is { IsConnected: true }).ToList();
+        if (connectedRecipients.Count == 0)
+            return;
+
+        var filter = Filter.Empty().AddPlayers(connectedRecipients);
         RaiseNetworkEvent(ttsEvent, filter);
+        // Stories-TTS-End
     }
     // RMC14
 

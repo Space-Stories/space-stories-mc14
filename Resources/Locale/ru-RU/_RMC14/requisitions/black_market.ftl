@@ -16,3 +16,6 @@ rmc-black-market-clf-super-trap = Здесь полно взведённых м�
 
 rmc-black-market-nailgun-kit = Гвоздемёт с кобурой
 rmc-black-market-nailgun-kit-description = Содержит заряженный гвоздемёт, кобуру и два запасных магазина.
+
+rmc-requisitions-black-market-stock = В наличии: { $amount }
+rmc-requisitions-black-market-insufficient-stock = Недостаточно товара в наличии.

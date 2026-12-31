@@ -22,6 +22,7 @@ using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.UserInterface;
 using Robust.Shared.Configuration;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -69,6 +70,9 @@ public abstract partial class SharedMarineControlComputerSystem : EntitySystem
         SubscribeLocalEvent<MarineControlComputerComponent, MarineControlComputerAlertEvent>(OnComputerAlert);
         SubscribeLocalEvent<MarineControlComputerComponent, MarineControlComputerShipAnnouncementDialogEvent>(OnShipAnnouncementDialog);
         SubscribeLocalEvent<MarineControlComputerComponent, MapInitEvent>(OnComputerMapInit);
+        // Stories-FixDeletedEntityRef-Start
+        SubscribeLocalEvent<MapComponent, EntityTerminatingEvent>(OnMapTerminating);
+        // Stories-FixDeletedEntityRef-End
 
         Subs.BuiEvents<MarineControlComputerComponent>(MarineControlComputerUi.Key,
             subs =>
@@ -394,6 +398,25 @@ public abstract partial class SharedMarineControlComputerSystem : EntitySystem
         Dirty(ent);
     }
 
+    // Stories-FixDeletedEntityRef-Start
+    private void OnMapTerminating(Entity<MapComponent> ent, ref EntityTerminatingEvent args)
+    {
+        if (!_net.IsServer)
+            return;
+
+        var computers = EntityQueryEnumerator<MarineControlComputerComponent>();
+        while (computers.MoveNext(out var uid, out var comp))
+        {
+            if (comp.EvacuationMap != ent.Owner)
+                continue;
+
+            comp.EvacuationMap = null;
+            if (!TerminatingOrDeleted(uid))
+                Dirty(uid, comp);
+        }
+    }
+    // Stories-FixDeletedEntityRef-End
+
     private void OnMedal(Entity<MarineControlComputerComponent> ent, ref MarineControlComputerMedalMsg args)
     {
         // Handle messages from both Key and MedalsPanel UI keys
@@ -603,7 +626,11 @@ public abstract partial class SharedMarineControlComputerSystem : EntitySystem
 
         ent.Comp.LastToggle = time;
 
-        var evacuationMap = ent.Comp.EvacuationMap ?? _transform.GetMap(ent.Owner);
+        // Stories-FixDeletedEntityRef-Start
+        var evacuationMap = ent.Comp.EvacuationMap is { } map && Exists(map)
+            ? map
+            : _transform.GetMap(ent.Owner);
+        // Stories-FixDeletedEntityRef-End
         // TODO RMC14 evacuation start sound
         _evacuation.ToggleEvacuation(null, ent.Comp.EvacuationCancelledSound, evacuationMap);
         RefreshComputers();

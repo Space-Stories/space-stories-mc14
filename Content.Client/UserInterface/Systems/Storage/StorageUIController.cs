@@ -55,6 +55,7 @@ public sealed partial class StorageUIController : UIController, IOnSystemChanged
     public ItemGridPiece? CurrentlyDragging => _menuDragHelper.Dragged;
 
     public bool WindowTitle { get; private set; } = false;
+    private readonly Dictionary<EntityUid, StorageWindow> _readOnlyWindows = new(); // Stories-GhostSpectate
 
     public StorageUIController()
     {
@@ -179,12 +180,120 @@ public sealed partial class StorageUIController : UIController, IOnSystemChanged
     public void OnSystemLoaded(StorageSystem system)
     {
         _input.FirstChanceOnKeyEvent += OnMiddleMouse;
+        // Stories-GhostSpectate-Start
+        system.OnStorageUpdated += RefreshReadOnlyStorage;
+        // Stories-GhostSpectate-End
     }
 
     public void OnSystemUnloaded(StorageSystem system)
     {
         _input.FirstChanceOnKeyEvent -= OnMiddleMouse;
+        // Stories-GhostSpectate-Start
+        system.OnStorageUpdated -= RefreshReadOnlyStorage;
+        CloseAllReadOnlyStorage();
+        // Stories-GhostSpectate-End
     }
+
+    // Stories-GhostSpectate-Start
+    public void OpenReadOnlyStorage(EntityUid storageUid)
+    {
+        if (!EntityManager.TryGetComponent<StorageComponent>(storageUid, out var storageComp))
+            return;
+
+        if (_readOnlyWindows.TryGetValue(storageUid, out var existing))
+        {
+            if (existing.IsOpen || existing.Parent != null)
+            {
+                CloseAllReadOnlyStorage();
+                return;
+            }
+
+            _readOnlyWindows.Remove(storageUid);
+        }
+
+        CloseAllReadOnlyStorage();
+
+        var window = new StorageWindow();
+        window.ReadOnly = true;
+        window.MouseFilter = Control.MouseFilterMode.Pass;
+        window.OnPiecePressed += (args, piece) =>
+        {
+            OnPiecePressed(args, window, piece);
+        };
+        window.OnPieceUnpressed += (args, piece) =>
+        {
+            OnPieceUnpressed(args, window, piece);
+        };
+        window.OnClose += () =>
+        {
+            _readOnlyWindows.Remove(storageUid);
+            window.Orphan();
+        };
+
+        _readOnlyWindows[storageUid] = window;
+        window.UpdateContainer((storageUid, storageComp));
+        window.FlagDirty();
+
+        if (StaticStorageUIEnabled)
+        {
+            var hotbar = UIManager.GetActiveUIWidgetOrNull<HotbarGui>();
+            if (hotbar != null)
+            {
+                hotbar.DoubleStorageContainer.Visible = _openStorageLimit == 2;
+                hotbar.SingleStorageContainer.Visible = _openStorageLimit != 2;
+
+                if (_openStorageLimit == 2)
+                {
+                    if (hotbar.LeftStorageContainer.Children.Any(c => c.Visible) == false)
+                        hotbar.LeftStorageContainer.AddChild(window);
+                    else
+                        hotbar.RightStorageContainer.AddChild(window);
+                }
+                else
+                {
+                    hotbar.SingleStorageContainer.AddChild(window);
+                }
+            }
+            else
+            {
+                window.OpenCenteredLeft();
+            }
+        }
+        else
+        {
+            window.OpenCenteredLeft();
+        }
+    }
+
+    private void RefreshReadOnlyStorage(EntityUid storageUid)
+    {
+        if (!_readOnlyWindows.TryGetValue(storageUid, out var window))
+            return;
+
+        if (!EntityManager.TryGetComponent<StorageComponent>(storageUid, out var storageComp) ||
+            EntityManager.Deleted(storageUid))
+        {
+            window.Close();
+            window.Orphan();
+            _readOnlyWindows.Remove(storageUid);
+            return;
+        }
+
+        window.UpdateContainer((storageUid, storageComp));
+        window.FlagDirty();
+    }
+
+    public void CloseAllReadOnlyStorage()
+    {
+        foreach (var window in _readOnlyWindows.Values.ToList())
+        {
+            window.Close();
+            window.Orphan();
+        }
+
+        _readOnlyWindows.Clear();
+    }
+    // Stories-GhostSpectate-End
 
     /// One might ask, Hey Emo, why are you parsing raw keyboard input just to rotate a rectangle?
     /// The answer is, that input bindings regarding mouse inputs are always intercepted by the UI,
@@ -243,6 +352,29 @@ public sealed partial class StorageUIController : UIController, IOnSystemChanged
         if (IsDragging || !window.IsOpen)
             return;
 
+        // Stories-GhostSpectate-Start
+        if (window.ReadOnly)
+        {
+            if (args.Function == ContentKeyFunctions.ExamineEntity)
+            {
+                EntityManager.System<ExamineSystem>().DoExamine(control.Entity);
+                args.Handle();
+            }
+            else if ((args.Function == ContentKeyFunctions.MoveStoredItem || args.Function == EngineKeyFunctions.UIClick) &&
+                     EntityManager.HasComponent<StorageComponent>(control.Entity))
+            {
+                OpenReadOnlyStorage(control.Entity);
+                args.Handle();
+            }
+            else
+            {
+                args.Handle();
+            }
+
+            return;
+        }
+        // Stories-GhostSpectate-End
+
         if (args.Function == ContentKeyFunctions.MoveStoredItem)
         {
             // DraggingRotation = control.Location.Rotation;
@@ -289,6 +421,11 @@ public sealed partial class StorageUIController : UIController, IOnSystemChanged
 
     private void OnPieceUnpressed(GUIBoundKeyEventArgs args, StorageWindow window, ItemGridPiece control)
     {
+        // Stories-GhostSpectate-Start
+        if (window.ReadOnly)
+            return;
+        // Stories-GhostSpectate-End
+
         if (args.Function != ContentKeyFunctions.MoveStoredItem)
             return;
 

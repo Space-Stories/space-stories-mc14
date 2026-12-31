@@ -20,6 +20,7 @@ public sealed partial class StorageSystem : SharedStorageSystem
     private Dictionary<EntityUid, ItemStorageLocation> _oldStoredItems = new();
 
     private List<(StorageBoundUserInterface Bui, bool Value)> _queuedBuis = new();
+    public event Action<EntityUid>? OnStorageUpdated; // Stories-GhostSpectate
 
     public override void Initialize()
     {
@@ -67,6 +68,13 @@ public sealed partial class StorageSystem : SharedStorageSystem
 
         var uiDirty = !component.StoredItems.SequenceEqual(_oldStoredItems);
 
+        if (uiDirty)
+        {
+            // Stories-GhostSpectate-Start
+            OnStorageUpdated?.Invoke(uid);
+            // Stories-GhostSpectate-End
+        }
+
         if (uiDirty && UI.TryGetOpenUi<StorageBoundUserInterface>(uid, StorageComponent.StorageUiKey.Key, out var storageBui))
         {
             storageBui.Refresh();
@@ -83,6 +91,10 @@ public sealed partial class StorageSystem : SharedStorageSystem
 
     public override void UpdateUI(Entity<StorageComponent?> entity)
     {
+        // Stories-GhostSpectate-Start
+        OnStorageUpdated?.Invoke(entity.Owner);
+        // Stories-GhostSpectate-End
+
         if (UI.TryGetOpenUi<StorageBoundUserInterface>(entity.Owner, StorageComponent.StorageUiKey.Key, out var sBui))
         {
             sBui.Refresh();

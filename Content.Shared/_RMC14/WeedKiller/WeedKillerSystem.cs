@@ -6,6 +6,7 @@ using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Map;
 using Content.Shared._RMC14.Marines.Announce;
 using Content.Shared._RMC14.Xenonids.Construction;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.Coordinates;
 using Content.Shared.Destructible;
 using Robust.Shared.Audio.Systems;
@@ -32,6 +33,7 @@ public sealed partial class WeedKillerSystem : EntitySystem
     [Dependency] private RMCMapSystem _rmcMap = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!;
 
     private EntityQuery<DeletedByWeedKillerComponent> _deletedByWeedKillerQuery;
 
@@ -102,8 +104,25 @@ public sealed partial class WeedKillerSystem : EntitySystem
         }
 
         var gridId = _transform.GetGrid(coordinates);
-        if (TryComp(gridId, out MapGridComponent? grid) &&
-            TryComp(gridId, out AreaGridComponent? areaGrid))
+        // Stories-ZLevels-Start
+        if (gridId is { } gId && _zLevels.TryGetMapNetwork(gId, out var zNet))
+        {
+            foreach (var layerUidNullable in zNet.Comp.ZLevels.Values)
+            {
+                if (layerUidNullable is { } layerUid &&
+                    TryComp(layerUid, out MapGridComponent? layerGrid) &&
+                    TryComp(layerUid, out AreaGridComponent? layerAreaGrid))
+                {
+                    foreach (var (position, areaId) in layerAreaGrid.Areas)
+                    {
+                        if (comp.AreaPrototypes.Contains(areaId))
+                            comp.Positions.Add(((layerUid, layerGrid), position));
+                    }
+                }
+            }
+        }
+        else if (TryComp(gridId, out MapGridComponent? grid) &&
+                 TryComp(gridId, out AreaGridComponent? areaGrid))
         {
             foreach (var (position, areaId) in areaGrid.Areas)
             {
@@ -111,6 +130,7 @@ public sealed partial class WeedKillerSystem : EntitySystem
                     comp.Positions.Add(((gridId.Value, grid), position));
             }
         }
+        // Stories-ZLevels-End
     }
 
     /// <summary>

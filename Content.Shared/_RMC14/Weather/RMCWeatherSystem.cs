@@ -12,6 +12,7 @@ using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.Ghost;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
+using Content.Shared.Maps;
 using Content.Shared.Popups;
 using Content.Shared.Weather;
 using Robust.Shared.Audio;
@@ -55,6 +56,7 @@ public sealed partial class RMCWeatherSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private RMCAmbientLightSystem _rmcLight = default!;
     [Dependency] private SharedRoofSystem _roof = default!;
+    [Dependency] private ITileDefinitionManager _tileDef = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedWeatherSystem _weather = default!;
@@ -130,7 +132,7 @@ public sealed partial class RMCWeatherSystem : EntitySystem
         var weatherQuery = EntityQueryEnumerator<RMCWeatherCycleComponent>();
         while (weatherQuery.MoveNext(out var uid, out var cycle))
         {
-            if (Transform(uid).MapID != mapId || cycle.FirstDropComplete)
+            if (!IsSameMapOrZNetwork(Transform(uid).MapID, mapId) || cycle.FirstDropComplete) // Stories-ZLevels
                 continue;
 
             cycle.FirstDropComplete = true;
@@ -245,6 +247,16 @@ public sealed partial class RMCWeatherSystem : EntitySystem
         // Roofs and area data are the map-level gates; RMC blockers are local props placed on affected tiles.
         if (Resolve(uid, ref roofComp, false) && _roof.IsRooved((uid, grid, roofComp), tileRef.GridIndices))
             return false;
+
+        // Stories-ZLevels-Start
+        if (!_area.TryGetArea((uid, grid), tileRef.GridIndices, out _, out _))
+        {
+            if (tileRef.Tile.IsEmpty || ((ContentTileDefinition) _tileDef[tileRef.Tile.TypeId]).Transparent)
+                return true;
+
+            return false;
+        }
+        // Stories-ZLevels-End
 
         if (!_area.IsWeatherEnabled((uid, grid), tileRef.GridIndices))
             return false;

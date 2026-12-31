@@ -10,3 +10,5 @@ ent-RMCRandomHumanoidSPPSpecialistShotgunHostile = spp ghost role specialist
 ent-RMCRandomHumanoidSPPSpecialistShotgunFriendly = spp ghost role specialist
     .desc = { "" }
     .suffix = Spawner, Player, Friendly, Shotgun
+ent-RMCSurvivorPresetSPPSpecialistSidearm = пресет личного оружия специалиста СПН
+    .desc = { "" }

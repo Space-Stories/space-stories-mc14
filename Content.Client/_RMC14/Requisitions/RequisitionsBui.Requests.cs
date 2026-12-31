@@ -45,6 +45,10 @@ public sealed partial class RequisitionsBui
 
         if (!RequestOnly)
         {
+            // Stories-BlackMarketStock-Start
+            if (TryGetBlackMarketStock(entry, out var bmStock))
+                maximum = Math.Min(maximum, bmStock);
+            // Stories-BlackMarketStock-End
             maximum = Math.Min(maximum,
                 Math.Max(0, Math.Max(1, _state.MaxProcessingAmount) - (GetCartAmount() - current)));
             while (maximum > 0 && GetCartSlots(key, maximum) > GetRemainingCapacity())

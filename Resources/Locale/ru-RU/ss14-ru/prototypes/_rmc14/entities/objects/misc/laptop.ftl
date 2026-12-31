@@ -13,5 +13,3 @@ ent-RMCLaptopOff = { ent-RMCLaptop }
 ent-RMCLaptopOn = { ent-RMCLaptopOff }
     .desc = { ent-RMCLaptopOff.desc }
     .suffix = Вкл.
-ent-RMCLaptopBudget = ноутбук
-    .desc = Экран застрял в каком-то цикле загрузки ужасного кричаще-зелёного цвета. Весь текст на русоке — креольском языке, возникшем в корейских поселениях на границе пространства США и СПН.

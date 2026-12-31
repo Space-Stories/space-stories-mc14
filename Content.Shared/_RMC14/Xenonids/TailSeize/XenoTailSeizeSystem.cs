@@ -76,22 +76,31 @@ public sealed partial class XenoTailSeizeSystem : EntitySystem
         if (!TryComp<XenoHookComponent>(xeno, out var hookComp))
             return;
 
-        if (!_hook.TryHookTarget((xeno.Value, hookComp), hit))
-            return;
-
-        _pulling.TryStopAllPullsFromAndOn(hit);
-
+        // Stories-HookZLevelFix-Start
         var origin = _transform.GetMoverCoordinates(xeno.Value);
         var mapCoords = _transform.GetMapCoordinates(xeno.Value);
         var target = _transform.GetMoverCoordinates(hit);
         if (!origin.TryDistance(EntityManager, target, out var dis))
             return;
 
+        if (!_hook.TryHookTarget((xeno.Value, hookComp), hit))
+            return;
+
+        _pulling.TryStopAllPullsFromAndOn(hit);
+        // Stories-HookZLevelFix-End
+
         var knockBackDistance = dis < hook.Comp.TargetStopDistance
             ? -hook.Comp.MinimumHookDistance
             : -(dis - hook.Comp.TargetStopDistance);
         _obstacleSlamming.MakeImmune(hit);
         _size.KnockBack(hit, mapCoords, knockBackDistance, knockBackDistance, 10, true);
+        // Stories-HookZLevelFix-Start
+        if (!HasComp<ThrownItemComponent>(hit))
+        {
+            RemCompDeferred<XenoHookedComponent>(hit);
+            return;
+        }
+        // Stories-HookZLevelFix-End
         EnsureComp<VictimTailSeizedComponent>(hit);
     }
 

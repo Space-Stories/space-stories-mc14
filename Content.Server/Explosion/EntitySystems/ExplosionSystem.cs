@@ -174,16 +174,51 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             totalIntensity ??= RadiusToIntensity((float)radius, explosive.IntensitySlope, explosive.MaxIntensity);
         totalIntensity ??= explosive.TotalIntensity;
 
-        QueueExplosion(uid,
-            explosive.ExplosionType,
-            (float)totalIntensity,
-            explosive.IntensitySlope,
-            explosive.MaxIntensity,
-            explosive.TileBreakScale,
-            explosive.MaxTileBreak,
-            explosive.CanCreateVacuum,
-            user,
-            throwDirection: throwDirection); // RMC14
+        // Stories-RocketExplosion-Start
+        var queued = false;
+        if (HasComp<ProjectileComponent>(uid) &&
+            TryComp<PhysicsComponent>(uid, out var physics) &&
+            physics.LinearVelocity.LengthSquared() > 0.01f)
+        {
+            var xform = Transform(uid);
+            if (xform.GridUid is { } gridUid &&
+                TryComp<MapGridComponent>(gridUid, out var grid) &&
+                _airtightMap.TryGetValue(gridUid, out var airtightTiles) &&
+                airtightTiles.TryGetValue(_mapSystem.CoordinatesToTile(gridUid, grid, xform.Coordinates), out var tileData) &&
+                tileData.BlockedDirections != 0)
+            {
+                var mapCoords = _transformSystem.GetMapCoordinates(xform);
+                var offsetCoords = mapCoords.Offset(-0.5f * Vector2.Normalize(physics.LinearVelocity));
+                QueueExplosion(
+                    offsetCoords,
+                    explosive.ExplosionType,
+                    (float)totalIntensity,
+                    explosive.IntensitySlope,
+                    explosive.MaxIntensity,
+                    uid,
+                    explosive.TileBreakScale,
+                    explosive.MaxTileBreak,
+                    explosive.CanCreateVacuum,
+                    throwDirection: throwDirection,
+                    user: user);
+                queued = true;
+            }
+        }
+
+        if (!queued)
+        {
+            QueueExplosion(uid,
+                explosive.ExplosionType,
+                (float)totalIntensity,
+                explosive.IntensitySlope,
+                explosive.MaxIntensity,
+                explosive.TileBreakScale,
+                explosive.MaxTileBreak,
+                explosive.CanCreateVacuum,
+                user,
+                throwDirection: throwDirection); // RMC14
+        }
+        // Stories-RocketExplosion-End
 
         var ev = new CMExplosiveTriggeredEvent();
         RaiseLocalEvent(uid, ref ev);

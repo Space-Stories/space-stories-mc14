@@ -96,7 +96,9 @@
       # - VehicleTankArmorPaladin
       - VehicleTankSnowplow
       - VehicleTankLTAAAPMinigun
-      # - VehicleTankLTBCannon parity :c
+      # Stories-TankLTB-Start
+      - VehicleTankLTBCannon
+      # Stories-TankLTB-End
       - VehicleTankAceAutocannon
       - VehicleTankDragonFlamer
       - VehicleTankFlamer

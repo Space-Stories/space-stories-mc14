@@ -62,8 +62,11 @@ public sealed partial class DamageOverlay : Overlay
         if (!_entityManager.TryGetComponent(_playerManager.LocalEntity, out EyeComponent? eyeComp))
             return;
 
-        if (args.Viewport.Eye != eyeComp.Eye)
+        // Stories-ZLevels-Start
+        if (args.Viewport.Eye != eyeComp.Eye &&
+            (args.Viewport.Eye is not Content.Client.Viewport.ScalingViewport.ZEye zEye || zEye.Depth != zEye.HighestDepth))
             return;
+        // Stories-ZLevels-End
 
         /*
          * Here's the rundown:

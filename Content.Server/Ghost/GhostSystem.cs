@@ -8,6 +8,7 @@ using Content.Server.GameTicking;
 using Content.Server.Ghost.Components;
 using Content.Server.Mind;
 using Content.Server.Roles.Jobs;
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared._RMC14.Ghost;
 using Content.Shared._RMC14.Mentor.ImaginaryFriend;
 using Content.Shared._RMC14.Xenonids;
@@ -122,6 +123,12 @@ namespace Content.Server.Ghost
 
         private void OnGhostVis(Entity<GhostComponent> ent, ref GetVisMaskEvent args)
         {
+            // Stories-GhostSpectate-Start
+            if (TryComp<GhostSpectateComponent>(ent, out var spectate) &&
+                spectate.LifeStage <= ComponentLifeStage.Running)
+                return;
+            // Stories-GhostSpectate-End
+
             // If component not deleting they can see ghosts.
             if (ent.Comp.LifeStage <= ComponentLifeStage.Running)
             {

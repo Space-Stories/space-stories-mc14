@@ -1,10 +1,2 @@
 ent-RMCLightTubeBase = { ent-RMCLightBulbBase }
     .desc = { ent-RMCLightBulbBase.desc }
-ent-CMLightTubeBase = { ent-CMLightBulbBase }
-    .desc = { ent-CMLightBulbBase.desc }
-ent-CMLightTube = световая трубка
-    .desc = Сменная световая трубка.
-    .suffix = Теплый
-ent-CMLightTubeBroken = световая трубка
-    .desc = Запасная световая трубка.
-    .suffix = Сломанный

@@ -2,9 +2,14 @@ using System.Numerics;
 using Content.Server.Atmos.Components;
 using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.Atmos;
+using Content.Shared._RMC14.Entrenching;
 using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Vehicle;
 using Content.Shared._Stories.Snowfall;
+using Content.Shared._Stories.ZLevels;
+using Content.Shared._Stories.ZLevels.Core.Components;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
+using Content.Shared._Stories.ZLevels.Roof;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.Maps;
@@ -29,6 +34,7 @@ public sealed partial class SnowfallSystem : EntitySystem
 
     private static readonly SoundSpecifier PlowSound = new SoundPathSpecifier("/Audio/Effects/Footsteps/snowstep3.ogg");
 
+    [Dependency] private AreaSystem _area = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private IComponentFactory _compFactory = default!;
     [Dependency] private HardpointSystem _hardpoints = default!;
@@ -40,10 +46,15 @@ public sealed partial class SnowfallSystem : EntitySystem
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private ITileDefinitionManager _tile = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!;
 
+    private static readonly ProtoId<TagPrototype> PlatformTag = "Platform";
+    private static readonly ProtoId<TagPrototype> StairsTag = "RMCStairs";
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
 
     private readonly List<(Vector2 Pos, float RangeSq)> _roofingEntities = new();
+    private readonly List<EntityUid> _mapsAboveIds = new();
+    private readonly List<(EntityUid Uid, MapGridComponent Grid, RoofComponent? Roof)> _mapsAbove = new();
     private readonly HashSet<Vector2i> _eligibleTiles = new();
     private readonly HashSet<Vector2i> _snowTiles = new();
     private readonly List<Vector2i> _toAdd = new();
@@ -53,7 +64,9 @@ public sealed partial class SnowfallSystem : EntitySystem
     private readonly HashSet<Entity<SnowDriftComponent>> _plowSnow = new();
 
     private EntityQuery<AirtightComponent> _airtightQuery;
+    private EntityQuery<BarricadeComponent> _barricadeQuery;
     private EntityQuery<BlockWeatherComponent> _blockWeatherQuery;
+    private EntityQuery<ZLevelHighGroundComponent> _highGroundQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
     private EntityQuery<SnowDriftComponent> _snowQuery;
     private EntityQuery<VehicleSnowplowAttachmentComponent> _snowplowQuery;
@@ -65,7 +78,9 @@ public sealed partial class SnowfallSystem : EntitySystem
         base.Initialize();
 
         _airtightQuery = GetEntityQuery<AirtightComponent>();
+        _barricadeQuery = GetEntityQuery<BarricadeComponent>();
         _blockWeatherQuery = GetEntityQuery<BlockWeatherComponent>();
+        _highGroundQuery = GetEntityQuery<ZLevelHighGroundComponent>();
         _physicsQuery = GetEntityQuery<PhysicsComponent>();
         _snowQuery = GetEntityQuery<SnowDriftComponent>();
         _snowplowQuery = GetEntityQuery<VehicleSnowplowAttachmentComponent>();
@@ -158,7 +173,24 @@ public sealed partial class SnowfallSystem : EntitySystem
         }
 
         TryComp<RoofComponent>(gridUid, out var roofComp);
+        TryComp<STOceanDeathMapComponent>(gridUid, out var oceanMap);
+        TryComp<ZLevelRoofComponent>(gridUid, out var zRoof);
         var mapId = Transform(gridUid).MapID;
+
+        _mapsAboveIds.Clear();
+        _mapsAbove.Clear();
+        if (TryComp<ZMapComponent>(gridUid, out var zMap))
+        {
+            _zLevels.GetAllMapsAbove((gridUid, zMap), _mapsAboveIds);
+            foreach (var aboveUid in _mapsAboveIds)
+            {
+                if (!TryComp<MapGridComponent>(aboveUid, out var aboveGrid))
+                    continue;
+
+                TryComp<RoofComponent>(aboveUid, out var aboveRoof);
+                _mapsAbove.Add((aboveUid, aboveGrid, aboveRoof));
+            }
+        }
 
         _roofingEntities.Clear();
         var roofQuery = EntityQueryEnumerator<RoofingEntityComponent, TransformComponent>();
@@ -197,6 +229,15 @@ public sealed partial class SnowfallSystem : EntitySystem
             }
 
             if (IsIgnoredTile(tileDef.ID, config))
+                continue;
+
+            if (oceanMap != null && tileDef.ID == oceanMap.OceanTileId)
+                continue;
+
+            if (tileDef.ID == "STTileZLevelTransparent" || tileDef.ID == "CMShuttleTileInvisible")
+                continue;
+
+            if (zRoof != null && _mapsAbove.Count > 0 && IsCoveredByHigherZLevel(indices))
                 continue;
 
             if (_roofingEntities.Count > 0 && IsWithinRoofingEntity(gridUid, indices))
@@ -241,6 +282,33 @@ public sealed partial class SnowfallSystem : EntitySystem
         return false;
     }
 
+    private bool IsCoveredByHigherZLevel(Vector2i indices)
+    {
+        foreach (var (aboveUid, aboveGrid, aboveRoof) in _mapsAbove)
+        {
+            if (aboveRoof != null && _roof.IsRooved((aboveUid, aboveGrid, aboveRoof), indices))
+                return true;
+
+            if (_map.TryGetTileRef(aboveUid, aboveGrid, indices, out var aboveTile) &&
+                !aboveTile.Tile.IsEmpty &&
+                _tile.TryGetDefinition(aboveTile.Tile.TypeId, out var aboveDef) &&
+                aboveDef.ID != ContentTileDefinition.SpaceID &&
+                aboveDef.ID != "STTileZLevelTransparent" &&
+                aboveDef.ID != "CMShuttleTileInvisible")
+            {
+                return true;
+            }
+
+            if (_area.TryGetArea((aboveUid, aboveGrid), indices, out var aboveArea, out _) &&
+                !aboveArea.Value.Comp.WeatherEnabled)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private bool IsWithinRoofingEntity(EntityUid gridUid, Vector2i indices)
     {
         var worldPos = _transform.ToMapCoordinates(_map.ToCoordinates(gridUid, indices)).Position;
@@ -258,6 +326,12 @@ public sealed partial class SnowfallSystem : EntitySystem
         var anchored = _map.GetAnchoredEntities(grid.Owner, grid.Comp, indices);
         while (anchored.MoveNext(out var uid))
         {
+            if (_tag.HasTag(uid.Value, StairsTag) || _highGroundQuery.HasComp(uid.Value))
+                return true;
+
+            if (_tag.HasTag(uid.Value, PlatformTag) || _barricadeQuery.HasComp(uid.Value))
+                continue;
+
             if (_snowQuery.HasComp(uid.Value) ||
                 _blockWeatherQuery.HasComp(uid.Value) ||
                 _tag.HasTag(uid.Value, WallTag))

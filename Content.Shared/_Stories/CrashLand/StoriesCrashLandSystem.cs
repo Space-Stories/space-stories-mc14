@@ -1,6 +1,7 @@
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.CrashLand;
 using Content.Shared._RMC14.ParaDrop;
+using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Vehicle;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Containers.ItemSlots;
@@ -47,12 +48,6 @@ public sealed class StoriesCrashLandSystem : EntitySystem
         if (!args.ShouldDamage || _net.IsClient)
             return;
 
-        if (TryComp(ent, out HardpointIntegrityComponent? frameIntegrity) && frameIntegrity.Integrity > 0f)
-            _hardpoint.DamageHardpoint(ent.Owner, ent.Owner, frameIntegrity.Integrity, frameIntegrity);
-
-        _visitedHardpoints.Clear();
-        DamageInstalledHardpoints(ent.Owner, ent.Owner);
-
         _occupants.Clear();
 
         if (ent.Comp.Operator is { } operatorUid)
@@ -78,6 +73,12 @@ public sealed class StoriesCrashLandSystem : EntitySystem
                 _occupants.Add(buckled);
             }
         }
+
+        if (TryComp(ent, out HardpointIntegrityComponent? frameIntegrity) && frameIntegrity.Integrity > 0f)
+            _hardpoint.DamageHardpoint(ent.Owner, ent.Owner, frameIntegrity.Integrity, frameIntegrity);
+
+        _visitedHardpoints.Clear();
+        DamageInstalledHardpoints(ent.Owner, ent.Owner);
 
         foreach (var occupant in _occupants)
         {
@@ -134,6 +135,22 @@ public sealed class StoriesCrashLandSystem : EntitySystem
 
                 _crashLand.TryCrashLand((child, crashLandable), true);
             }
+        }
+
+        var vehicles = EntityQueryEnumerator<VehicleComponent, CrashLandableComponent, TransformComponent>();
+        while (vehicles.MoveNext(out var uid, out _, out var crashLandable, out var xform))
+        {
+            if (xform.GridUid != null || xform.MapUid is not { } mapUid || HasComp<RMCPlanetComponent>(mapUid))
+                continue;
+
+            if (_crashLandingQuery.HasComp(uid) ||
+                _skyFallingQuery.HasComp(uid) ||
+                _ftlQuery.HasComp(uid))
+            {
+                continue;
+            }
+
+            _crashLand.TryCrashLand((uid, crashLandable), true);
         }
     }
 }

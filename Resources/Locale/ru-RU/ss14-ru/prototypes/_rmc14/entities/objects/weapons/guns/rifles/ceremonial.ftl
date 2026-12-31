@@ -1,8 +1,8 @@
-ent-WeaponRifleCeremonial = Ceremonial Rifle
-    .desc = The  Ceremonial Rifle is a modernized adaptation of a century old weapon, modified predominantly for the use during ceremonial traditions pre-dating most of those alive today. Not advised for use in combat.
+ent-WeaponRifleCeremonial = церемониальная винтовка
+    .desc = Церемониальная винтовка — модернизированная версия древнего оружия, модифицированная преимущественно для использования в традиционных церемониях, родившихся задолго до большинства ныне живущих. Не рекомендуется к боевому применению.
 ent-BulletRifleBlank10x24mm = { ent-BulletRifle10x24mm }
     .desc = { ent-BulletRifle10x24mm.desc }
-ent-RMCCartridgeRifleBlank10x24mm = blank cartridge (10x24mm)
-    .desc = An 10x24mm Blank cartridge. Fits in 10x24mm Blank magazines.
-ent-RMCMagazineRifleCeremonial =  Blank magazine (10x24mm)
-    .desc = A magazine of blank 10x24mm rounds for use in the  Ceremonial rifle.
+ent-RMCCartridgeRifleBlank10x24mm = холостой патрон (10x24 мм)
+    .desc = Холостой патрон 10x24 мм. Подходит для холостых магазинов 10x24 мм.
+ent-RMCMagazineRifleCeremonial = холостой магазин (10x24 мм)
+    .desc = Магазин с холостыми патронами 10x24 мм, используемый церемониальной винтовкой.

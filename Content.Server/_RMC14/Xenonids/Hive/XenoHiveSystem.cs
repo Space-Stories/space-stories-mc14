@@ -6,6 +6,7 @@ using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.Chat;
 using Content.Shared._RMC14.Explosion;
 using Content.Shared._RMC14.Marines;
+using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Sprite;
 using Content.Shared._RMC14.Synth;
 using Content.Shared._RMC14.Xenonids;
@@ -16,6 +17,7 @@ using Content.Shared.Chat;
 using Content.Shared.Coordinates;
 using Content.Shared.Damage;
 using Content.Shared.GameTicking;
+using Content.Shared.GameTicking.Components;
 using Content.Shared.Popups;
 using Content.Shared.Roles;
 using Robust.Server.Audio;
@@ -88,11 +90,13 @@ public sealed partial class XenoHiveSystem : SharedXenoHiveSystem
             return;
         }
 
-        var time = _timing.CurTime;
-        var lateJoinsPer = _marinesPerXeno;
+        // Stories-AutoBalance-Start
+        var time = _gameTicker.RoundDuration();
+        var lateJoinsPer = GetEffectiveMarinesPerXeno();
         if (time >= _lateJoinsPerBurrowedAdjustmentThreshold)
             lateJoinsPer += _lateJoinsPerBurrowedAdjustment;
         lateJoinsPer = Math.Max(lateJoinsPer, _lateJoinsPerBurrowedMinimum);
+        // Stories-AutoBalance-End
 
         var hives = EntityQueryEnumerator<HiveComponent>();
         while (hives.MoveNext(out var uid, out var hive))
@@ -147,6 +151,20 @@ public sealed partial class XenoHiveSystem : SharedXenoHiveSystem
         _metaData.SetEntityName(ent, name);
         return ent;
     }
+
+    // Stories-AutoBalance-Start
+    private float GetEffectiveMarinesPerXeno()
+    {
+        var rules = EntityQueryEnumerator<CMDistressSignalRuleComponent, ActiveGameRuleComponent>();
+        while (rules.MoveNext(out _, out var rule, out _))
+        {
+            if (rule.EffectiveMarinesPerXeno is { } effective)
+                return effective;
+        }
+
+        return _marinesPerXeno;
+    }
+    // Stories-AutoBalance-End
 
     public void EvoScreech(HiveComponent hive)
     {

@@ -1,9 +1,9 @@
 - type: gameMapPool
   id: STDefaultMapPool
   maps:
-  - STAlmayer
+  - STZAlmayer
 
 - type: gameMapPool
   id: STLowPopMapPool
   maps:
-  - STAlmayerLowPop
+  - STZAlmayerLowPop

@@ -4,5 +4,3 @@ ent-RMCBullet458SOCOM = { ent-BulletRifle10x24mm }
     .desc = { ent-BulletRifle10x24mm.desc }
 ent-RMCBox458SOCOM = коробка .458 SOCOM
     .desc = Коробка, наполненная горстями патронов калибра .458 SOCOM, предназначенных для тяжелой винтовки XM88.
-ent-RMCCartridge458SOCOM-p = { ent-BulletRifle10x24mm }
-    .desc = { ent-BulletRifle10x24mm.desc }

@@ -64,6 +64,10 @@ public sealed partial class RequisitionsBui
         if (GetCartAmount() >= Math.Max(1, _state.MaxProcessingAmount))
             return false;
         var blackMarketTotal = GetCartBlackMarketTotal() + entry.BlackMarketCost;
+        // Stories-BlackMarketStock-Start
+        if (TryGetBlackMarketStock(entry, out var bmStock) && GetCartAmount(key) >= bmStock)
+            return false;
+        // Stories-BlackMarketStock-End
         return (!entry.BlackMarket || CanUseBlackMarket()) && total <= _state.Balance &&
                blackMarketTotal <= _state.BlackMarketBalance &&
                GetCartSlots(key, GetCartAmount(key) + 1) <= GetRemainingCapacity();
@@ -237,6 +241,10 @@ public sealed partial class RequisitionsBui
             status = Loc.GetString("rmc-requisitions-cart-insufficient-funds");
         else if (_state != null && blackMarketTotal > _state.BlackMarketBalance)
             status = Loc.GetString("rmc-requisitions-cart-insufficient-wy");
+        // Stories-BlackMarketStock-Start
+        else if (HasBlackMarketStockExceeded())
+            status = Loc.GetString("rmc-requisitions-black-market-insufficient-stock");
+        // Stories-BlackMarketStock-End
         else if (!RequestOnly && _state != null &&
                  GetCartAmount() > Math.Max(1, _state.MaxProcessingAmount))
             status = Loc.GetString("rmc-requisitions-process-limit", ("limit", Math.Max(1, _state.MaxProcessingAmount)));
@@ -252,7 +260,7 @@ public sealed partial class RequisitionsBui
                                      _submittingRequest ||
                                      (RequestOnly && (string.IsNullOrWhiteSpace(_window.RequestReason.Text) ||
                                       supplyTotal > int.MaxValue)) ||
-                                     (_blackMarketMode && !CanUseBlackMarket()) ||
+                                     (_blackMarketMode && (!CanUseBlackMarket() || HasBlackMarketStockExceeded())) || // Stories-BlackMarketStock
                                      (!RequestOnly && (supplyTotal > _state.Balance ||
                                       blackMarketTotal > _state.BlackMarketBalance ||
                                       GetCartAmount() > Math.Max(1, _state.MaxProcessingAmount) ||
@@ -298,4 +306,24 @@ public sealed partial class RequisitionsBui
 
         return total;
     }
+
+    // Stories-BlackMarketStock-Start
+    private bool HasBlackMarketStockExceeded()
+    {
+        if (!_blackMarketMode)
+            return false;
+
+        foreach (var (key, amount) in _blackMarketCart)
+        {
+            if (TryGetEntry(key, out var entry) &&
+                TryGetBlackMarketStock(entry, out var stock) &&
+                amount > stock)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+    // Stories-BlackMarketStock-End
 }

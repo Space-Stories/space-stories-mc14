@@ -62,7 +62,3 @@ ent-RMCBoxBulletsRifleL24AP = ящик винтовочных боеприпас
 ent-RMCBoxBulletsRifleTSEAPEmpty = { ent-RMCBoxBulletsRifleL24AP }
     .desc = { ent-RMCBoxBulletsRifleL24AP.desc }
     .suffix = Пустой
-ent-RMCBoxBulletsRifleTSE = ящик винтовочных боеприпасов (8.88x51мм)
-    .desc = Ящик для боеприпасов 8.88x51 мм. Используется для пополнения магазинов L24 и L64A3. Поставляется с кожаным ремешком, позволяющим носить его на спине.
-ent-RMCBoxBulletsRifleTSEAP = ящик винтовочных боеприпасов (8.88x51мм ББ)
-    .desc = Ящик для боеприпасов 8.88x51 мм. Используется для пополнения магазинов L24 и L64A3 ББ. Поставляется с кожаным ремешком, позволяющим носить его на спине.

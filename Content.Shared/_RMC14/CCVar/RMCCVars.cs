@@ -678,6 +678,9 @@ public sealed partial class RMCCVars : CVars
     public static readonly CVarDef<bool> RMCLobbyStartPaused =
         CVarDef.Create("rmc.lobby_start_paused", false, CVar.REPLICATED | CVar.SERVER);
 
+    public static readonly CVarDef<bool> RMCChatRepeatEnabled =
+        CVarDef.Create("rmc.chat_repeat_enabled", true, CVar.REPLICATED | CVar.SERVER);
+
     public static readonly CVarDef<int> RMCChatRepeatHistory =
         CVarDef.Create("rmc.chat_repeat_history", 5, CVar.REPLICATED | CVar.SERVER);
 
@@ -838,8 +841,13 @@ public sealed partial class RMCCVars : CVars
     /// <summary>
     /// How many entities to damage/delete per tick after nukemap/scuttle.
     /// </summary>
+    // Stories-ScuttleNukeOptimization-Start
     public static readonly CVarDef<int> RMCNukeChunkSize =
-        CVarDef.Create("rmc.nukemap_chunk_size", 1024, CVar.SERVER | CVar.SERVERONLY);
+        CVarDef.Create("rmc.nukemap_chunk_size", 128, CVar.SERVER | CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> RMCNukeMaxProcessingTimeMs =
+        CVarDef.Create("rmc.nukemap_max_processing_time_ms", 4f, CVar.SERVER | CVar.SERVERONLY);
+    // Stories-ScuttleNukeOptimization-End
 
     public static readonly CVarDef<bool> RMCEnableIgnitionSourceSystemUpdate =
         CVarDef.Create("rmc.enable_ignition_source_system_update", false, CVar.SERVER | CVar.REPLICATED);

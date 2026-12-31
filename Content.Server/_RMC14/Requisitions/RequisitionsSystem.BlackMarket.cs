@@ -152,6 +152,8 @@ public sealed partial class RequisitionsSystem
             return;
         }
 
+        EnsureBlackMarketStockInitialized((accountUid, account), computer.Comp); // Stories-BlackMarketStock
+
         var purchases = new List<(RequisitionsEntry Product, int Amount, int Line)>();
         var seen = new HashSet<(int Category, int Order)>();
         var totalCost = 0;
@@ -183,6 +185,14 @@ public sealed partial class RequisitionsSystem
                 Log.Error($"Player {ToPrettyString(actor)} tried to buy a non-black-market order from the black market catalog: category {item.Category}, order {item.Order}");
                 return;
             }
+
+            // Stories-BlackMarketStock-Start
+            if (account.BlackMarketStock.TryGetValue(order.Crate, out var availableStock) &&
+                item.Amount > availableStock)
+            {
+                return;
+            }
+            // Stories-BlackMarketStock-End
 
             if (order.Cost > 0 && item.Amount > (int.MaxValue - totalCost) / order.Cost)
                 return;
@@ -219,6 +229,14 @@ public sealed partial class RequisitionsSystem
         account.Balance -= totalCost;
         account.BlackMarketBalance -= totalBlackMarketCost;
 
+        // Stories-BlackMarketStock-Start
+        foreach (var purchase in purchases)
+        {
+            if (account.BlackMarketStock.TryGetValue(purchase.Product.Crate, out var currentStock))
+                account.BlackMarketStock[purchase.Product.Crate] = Math.Max(0, currentStock - purchase.Amount);
+        }
+        // Stories-BlackMarketStock-End
+
         var oldHeat = account.BlackMarketHeat;
         foreach (var purchase in purchases)
         {
@@ -240,6 +258,32 @@ public sealed partial class RequisitionsSystem
         SendUIStateAll();
         _adminLogs.Add(LogType.RMCRequisitionsBuy, $"{ToPrettyString(actor):actor} bought {totalAmount} black market products in {orders.Count} shipments for WY${totalBlackMarketCost} and ${totalCost}");
     }
+
+    // Stories-BlackMarketStock-Start
+    private void EnsureBlackMarketStockInitialized(Entity<RequisitionsAccountComponent> account, RequisitionsComputerComponent computer)
+    {
+        if (account.Comp.BlackMarketStockInitialized || computer.BlackMarketCategories.Count == 0)
+            return;
+
+        account.Comp.BlackMarketStockInitialized = true;
+        account.Comp.BlackMarketStock.Clear();
+
+        foreach (var category in computer.BlackMarketCategories)
+        {
+            foreach (var entry in category.Entries)
+            {
+                if (!entry.BlackMarket || (entry.BlackMarketMinStock == null && entry.BlackMarketMaxStock == null))
+                    continue;
+
+                var min = Math.Max(0, entry.BlackMarketMinStock ?? 0);
+                var max = Math.Max(min, entry.BlackMarketMaxStock ?? min);
+                account.Comp.BlackMarketStock[entry.Crate] = _random.Next(min, max + 1);
+            }
+        }
+
+        Dirty(account);
+    }
+    // Stories-BlackMarketStock-End
 
     private void AddBlackMarketHeat(RequisitionsAccountComponent account, int heat)
     {

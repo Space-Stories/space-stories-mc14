@@ -1,3 +1,4 @@
+using Content.Shared._Stories.GhostSpectate;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Content.Shared.Eye.Blinding.Components;
@@ -8,6 +9,7 @@ namespace Content.Client.Eye.Blinding;
 
 public sealed partial class BlindingSystem : EntitySystem
 {
+    [Dependency] private SharedGhostSpectateSystem _ghostSpectate = default!; // Stories-GhostSpectate
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IOverlayManager _overlayMan = default!;
     [Dependency] ILightManager _lightManager = default!;
@@ -26,9 +28,27 @@ public sealed partial class BlindingSystem : EntitySystem
         SubscribeLocalEvent<BlindableComponent, LocalPlayerDetachedEvent>(OnPlayerDetached);
 
         SubscribeNetworkEvent<RoundRestartCleanupEvent>(RoundRestartCleanup);
+        // Stories-GhostSpectate-Start
+        SubscribeLocalEvent<ViewedEntityChangedEvent>(OnViewedEntityChanged);
+        // Stories-GhostSpectate-End
 
         _overlay = new();
     }
+
+    // Stories-GhostSpectate-Start
+    private void OnViewedEntityChanged(ref ViewedEntityChangedEvent args)
+    {
+        if (args.NewEntity is { } newEnt && HasComp<BlindableComponent>(newEnt))
+        {
+            _overlayMan.AddOverlay(_overlay);
+        }
+        else
+        {
+            _overlayMan.RemoveOverlay(_overlay);
+            _lightManager.Enabled = true;
+        }
+    }
+    // Stories-GhostSpectate-End
 
     private void OnPlayerAttached(EntityUid uid, BlindableComponent component, LocalPlayerAttachedEvent args)
     {
@@ -43,15 +63,20 @@ public sealed partial class BlindingSystem : EntitySystem
 
     private void OnBlindInit(EntityUid uid, BlindableComponent component, ComponentInit args)
     {
-        if (_player.LocalEntity == uid)
+        // Stories-GhostSpectate-Start
+        if (_ghostSpectate.GetViewedEntity(_player.LocalEntity) == uid)
+        // Stories-GhostSpectate-End
             _overlayMan.AddOverlay(_overlay);
     }
 
     private void OnBlindShutdown(EntityUid uid, BlindableComponent component, ref ComponentShutdown args)
     {
-        if (_player.LocalEntity == uid)
+        // Stories-GhostSpectate-Start
+        if (_ghostSpectate.GetViewedEntity(_player.LocalEntity) == uid)
+        // Stories-GhostSpectate-End
         {
             _overlayMan.RemoveOverlay(_overlay);
+            _lightManager.Enabled = true; // Stories-GhostSpectate
         }
     }
 

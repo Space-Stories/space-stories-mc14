@@ -6,5 +6,3 @@ ent-RMCArmorSantaSuit = костюм Санты
     .desc = Празднично!
 ent-RMCArmorParamedic = рабочий костюм фельдшера
     .desc = Рабочий костюм фельдшера, красного цвета.
-ent-RMCArmorParamedicGreen = { ent-RMCArmorParamedic }
-    .desc = Рабочий костюм фельдшера, зелёного цвета.

@@ -22,6 +22,9 @@ public sealed partial class TacticalMapSystem
     {
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         SubscribeLocalEvent<TacticalMapComponent, MapInitEvent>(OnTacticalMapMapInit);
+        // Stories-TacticalMapZLevels-Start
+        SubscribeLocalEvent<TacticalMapComponent, ComponentStartup>(OnTacticalMapStartup);
+        // Stories-TacticalMapZLevels-End
         SubscribeLocalEvent<TacticalMapComponent, ComponentShutdown>(OnTacticalMapShutdown);
         SubscribeLocalEvent<SquadObjectivesChangedEvent>(OnSquadObjectivesChanged);
 
@@ -50,13 +53,35 @@ public sealed partial class TacticalMapSystem
 
     private string GetMapDisplayName(EntityUid map)
     {
-        if (HasComp<RMCPlanetComponent>(map) && _distressSignal.SelectedPlanetMapName is { } planet)
-            return planet;
+        // Stories-TacticalMapZLevels-Start
+        if (HasComp<RMCPlanetComponent>(map))
+        {
+            var metaName = Name(map);
+            if (!string.IsNullOrWhiteSpace(metaName))
+                return metaName;
+
+            if (_distressSignal.SelectedPlanetMapName is { } planet)
+                return planet;
+        }
+        // Stories-TacticalMapZLevels-End
 
         return Name(map);
     }
 
     private void OnTacticalMapMapInit(Entity<TacticalMapComponent> ent, ref MapInitEvent args)
+    {
+        InitTacticalMap(ent);
+    }
+
+    // Stories-TacticalMapZLevels-Start
+    private void OnTacticalMapStartup(Entity<TacticalMapComponent> ent, ref ComponentStartup args)
+    {
+        if (MetaData(ent).EntityLifeStage >= EntityLifeStage.MapInitialized)
+            InitTacticalMap(ent);
+    }
+    // Stories-TacticalMapZLevels-End
+
+    private void InitTacticalMap(Entity<TacticalMapComponent> ent)
     {
         if (string.IsNullOrWhiteSpace(ent.Comp.DisplayName))
             ent.Comp.DisplayName = GetMapDisplayName(ent);

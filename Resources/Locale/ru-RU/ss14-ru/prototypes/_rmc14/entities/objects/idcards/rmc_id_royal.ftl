@@ -50,5 +50,3 @@ ent-RMCIDRoyalParamarinesSupportSynthetic = жетон синтетика под
     .desc = { ent-RMCIDRoyalMarines.desc }
 ent-RMCIDRoyalParamarinesCommander = ID-карта командира
     .desc = { ent-RMCIDCardGoldRoyalMarines.desc }
-ent-RMCDogtagRoyalSmartGunOperator = жетон ОС королевской морской пехоты
-    .desc = { ent-CMIDCardStandardDogtag.desc }

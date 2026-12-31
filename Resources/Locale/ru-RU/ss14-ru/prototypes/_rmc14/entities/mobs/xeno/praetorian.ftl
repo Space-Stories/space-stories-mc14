@@ -14,6 +14,3 @@ ent-RMCXenoPraetorianVanguard = { ent-CMXenoPraetorianBase }
 ent-RMCXenoPraetorianOppressor = { ent-CMXenoPraetorianBase }
     .desc = { ent-CMXenoPraetorianBase.desc }
     .suffix = Угнетатель
-ent-RMCXenoPraetorianWarden = { ent-CMXenoPraetorianBase }
-    .suffix = Смотритель
-    .desc = { ent-CMXenoPraetorianBase.desc }

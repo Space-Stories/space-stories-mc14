@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.NightVision;
+using Content.Shared._Stories.GhostSpectate;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Configuration;
@@ -18,6 +19,7 @@ public sealed partial class NightVisionFilterOverlay : Overlay
 
     private static readonly ProtoId<ShaderPrototype> ShaderId = "RMCNightVision";
 
+    private readonly SharedGhostSpectateSystem _ghostSpectate; // Stories-GhostSpectate
     private readonly ShaderInstance _shader;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
@@ -26,13 +28,16 @@ public sealed partial class NightVisionFilterOverlay : Overlay
     public NightVisionFilterOverlay()
     {
         IoCManager.InjectDependencies(this);
+        _ghostSpectate = _entity.System<SharedGhostSpectateSystem>(); // Stories-GhostSpectate
         _shader = _prototypes.Index(ShaderId).InstanceUnique();
     }
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (!_entity.TryGetComponent(_players.LocalEntity, out NightVisionComponent? nightVision) ||
+        // Stories-GhostSpectate-Start
+        if (!_entity.TryGetComponent(_ghostSpectate.GetViewedEntity(_players.LocalEntity), out NightVisionComponent? nightVision) ||
             nightVision.State == NightVisionState.Off)
+        // Stories-GhostSpectate-End
         {
             return;
         }

@@ -88,6 +88,3 @@ ent-RMCClosetRCMTroopCommanderGear = шкафчик командира роты
 ent-RMCClosetRCMSapperGear = саперный шкафчик
     .desc = { ent-RMCClosetGoldenArrowGear.desc }
     .suffix = PVE, Королевский, Сапер
-ent-RMCClosetRCMGPMGGear = шкафчик стрелка с пулеметом общего назначения
-    .desc = { ent-RMCClosetGoldenArrowGear.desc }
-    .suffix = PVE, Королевский, Стрелок с пулеметом общего назначения

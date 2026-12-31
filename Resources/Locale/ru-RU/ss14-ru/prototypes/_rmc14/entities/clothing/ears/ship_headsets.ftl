@@ -53,6 +53,3 @@ ent-RMCHeadsetPrisoner = гарнитура для заключенных
     .desc = Гарнитура, выдаваемая заключенным в соответствии с морским законодательством.
 ent-RMCHeadsetCrewman = радиогарнитура экипажа техники морпехов
     .desc = Используется экипажами техники КМП США, оснащена нестандартным креплением.
-ent-RMCHeadsetHighCommandProvostLead = { ent-CMHeadsetHighCommand }
-    .desc = { ent-CMHeadsetHighCommand.desc }
-    .suffix = КО Трекер

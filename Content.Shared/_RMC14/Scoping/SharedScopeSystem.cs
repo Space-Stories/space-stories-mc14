@@ -136,7 +136,10 @@ public abstract partial class SharedScopeSystem : EntitySystem
         // Stories-Hunter-Start
         if (TryComp<HunterVisionMaskComponent>(ent, out var mask))
         {
-            if (!_inventory.TryGetSlotEntity(performer, "mask", out var equippedMask) || equippedMask != ent.Owner)
+            _inventory.TryGetSlotEntity(performer, "mask", out var equippedMask);
+            _inventory.TryGetSlotEntity(performer, "head", out var equippedHead);
+
+            if (equippedMask != ent.Owner && equippedHead != ent.Owner)
             {
                 args.Handled = true;
                 return;
@@ -501,4 +504,20 @@ public abstract partial class SharedScopeSystem : EntitySystem
         RaiseLocalEvent(user, ref ev);
         _eye.SetOffset(user, ev.Offset);
     }
+
+    // Stories-GhostSpectate-Start
+    public bool TryGetScopeRelay(EntityUid user, out EntityUid? relay)
+    {
+        relay = null;
+        if (!TryComp<ScopingComponent>(user, out var scoping) ||
+            scoping.Scope is not { } scopeUid ||
+            !TryComp<ScopeComponent>(scopeUid, out var scope))
+        {
+            return false;
+        }
+
+        relay = scope.RelayEntity;
+        return relay != null;
+    }
+    // Stories-GhostSpectate-End
 }

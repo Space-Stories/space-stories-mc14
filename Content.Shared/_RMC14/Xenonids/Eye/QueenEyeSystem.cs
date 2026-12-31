@@ -249,16 +249,18 @@ public sealed partial class QueenEyeSystem : EntitySystem
         if (!TryComp<ActorComponent>(viewer, out var actor))
             return;
 
+        // Stories-QueenEyePerf-Start
         if (HasComp<GhostComponent>(viewer))
         {
             var eyes = EntityQueryEnumerator<QueenEyeComponent>();
             while (eyes.MoveNext(out var queenEye, out _))
             {
-                _viewSubscriber.AddViewSubscriber(queenEye, actor.PlayerSession);
+                _viewSubscriber.RemoveViewSubscriber(queenEye, actor.PlayerSession);
             }
 
             return;
         }
+        // Stories-QueenEyePerf-End
 
         if (!HasComp<XenoComponent>(viewer))
         {
@@ -270,16 +272,16 @@ public sealed partial class QueenEyeSystem : EntitySystem
             return;
         }
 
+        // Stories-QueenEyePerf-Start
         var xenoEyes = EntityQueryEnumerator<QueenEyeComponent>();
-        while (xenoEyes.MoveNext(out var queenEye, out _))
+        while (xenoEyes.MoveNext(out var queenEye, out var eyeComp))
         {
-            var sameHive = _hive.FromSameHive(viewer, queenEye);
-
-            if (sameHive)
+            if (eyeComp.Queen == viewer)
                 _viewSubscriber.AddViewSubscriber(queenEye, actor.PlayerSession);
             else
                 _viewSubscriber.RemoveViewSubscriber(queenEye, actor.PlayerSession);
         }
+        // Stories-QueenEyePerf-End
     }
 
     private void RemoveViewerFromActiveEyes(ICommonSession player)
@@ -460,6 +462,10 @@ public sealed partial class QueenEyeSystem : EntitySystem
         _singleTiles.Clear();
         _job.Grid = (grid.Owner, grid.Comp2);
         _job.VisibleTiles = _singleTiles;
+        // Stories-QueenEyePerf-Start
+        _job.InvMatrix = _transform.GetInvWorldMatrix(grid);
+        _job.LocalViewportBounds = localBounds;
+        // Stories-QueenEyePerf-End
         _parallel.ProcessNow(_job, _job.Data.Count);
 
         return _job.VisibleTiles.Contains(tile);

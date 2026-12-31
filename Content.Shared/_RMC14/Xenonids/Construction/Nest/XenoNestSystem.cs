@@ -54,6 +54,7 @@ public sealed partial class XenoNestSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private OccluderSystem _occluder = default!;
     [Dependency] private SharedXenoHiveSystem _hive = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!; // Stories-NestWallFix
     [Dependency] private SharedXenoParasiteSystem _parasite = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -359,8 +360,14 @@ public sealed partial class XenoNestSystem : EntitySystem
             _ => Vector2.Zero,
         };
 
-        var nest = SpawnAttachedTo(ent.Comp.Nest, nestCoordinates, rotation: direction.Value.ToAngle());
-        _transform.SetCoordinates(nest, nestCoordinates.Offset(offset));
+        // Stories-NestWallRotationFix-Start
+        var wallRot = Transform(ent.Owner).LocalRotation;
+        var localOffset = (-wallRot).RotateVec(offset);
+        var localRotation = direction.Value.ToAngle() - wallRot;
+
+        var nest = SpawnAttachedTo(ent.Comp.Nest, nestCoordinates, rotation: localRotation);
+        _transform.SetCoordinates(nest, nestCoordinates.Offset(localOffset));
+        // Stories-NestWallRotationFix-End
 
         _hive.SetSameHive(args.User, nest);
 
@@ -622,12 +629,23 @@ public sealed partial class XenoNestSystem : EntitySystem
         string? response = null;
         foreach (var dir in directions)
         {
-            if (_turf.GetTileRef(nestCoords.Offset(dir.ToVec())) is not { } tile ||
-                _turf.IsTileBlocked(tile, CollisionGroup.Impassable))
+            var targetCoords = nestCoords.Offset(dir.ToVec());
+            // Stories-NestWallFix-Start
+            if (!IsNestSurfaceFromHiveWeeds((surface.Owner, surface.Comp), dir, user))
             {
                 response ??= Loc.GetString("cm-xeno-nest-failed-cant-there");
                 continue;
             }
+
+            if (_turf.GetTileRef(targetCoords) is not { } tile ||
+                tile.Tile.IsEmpty ||
+                _turf.IsTileBlocked(tile, CollisionGroup.Impassable) ||
+                !_interaction.InRangeUnobstructed(user, targetCoords))
+            {
+                response ??= Loc.GetString("cm-xeno-nest-failed-cant-there");
+                continue;
+            }
+            // Stories-NestWallFix-End
 
             if (surface.Comp.Nests.ContainsKey(dir))
             {
@@ -785,16 +803,7 @@ public sealed partial class XenoNestSystem : EntitySystem
 
     public override void Update(float frameTime)
     {
-        if (_net.IsServer)
-            return;
-
-        if (_player.LocalEntity is not { } ent)
-            return;
-
-        if (TryComp(ent, out XenoNestedComponent? nested) &&
-            TryGetNestedWallOccluder((ent, nested), out var occluder))
-        {
-            _occluder.SetEnabled(occluder, false, occluder);
-        }
+        // Stories-NestOccluder-Start
+        // Stories-NestOccluder-End
     }
 }

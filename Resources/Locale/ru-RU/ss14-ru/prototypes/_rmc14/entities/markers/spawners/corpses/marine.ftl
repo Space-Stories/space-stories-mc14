@@ -19,6 +19,3 @@ ent-RMCSpawnerCorpseUNMCPilot = спавнер трупов — Пилот КМ�
 ent-RMCSpawnerCorpseUNMCCrewman = спавнер трупов — Член экипажа КМП США
     .desc = { ent-RMCSpawnerCorpse.desc }
     .suffix = { ent-RMCSpawnerCorpse.suffix }
-ent-RMCSpawnerCorpseUNMCMilitaryPoliceRandom = спавнер трупов — Военная полиция базы КМП США
-    .desc = { ent-RMCSpawnerCorpse.desc }
-    .suffix = { ent-RMCSpawnerCorpse.suffix }

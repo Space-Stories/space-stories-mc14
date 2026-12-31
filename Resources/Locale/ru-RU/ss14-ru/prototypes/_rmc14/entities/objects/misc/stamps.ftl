@@ -50,7 +50,3 @@ ent-RMCStampTSE = печать империи трех солнц
 ent-RMCStampFreePress = печать свободной прессы
     .desc = { ent-CMStampBase.desc }
     .suffix = Админ, Пресса
-ent-CMStampWeyYu = печать Вестон-Ямада
-    .desc = { ent-CMStampBase.desc }
-ent-CMStampUSCM = печать КМП США
-    .desc = { ent-CMStampBase.desc }

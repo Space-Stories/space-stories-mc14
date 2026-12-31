@@ -105,6 +105,12 @@ public sealed partial class RequisitionsComputerComponent : Component
     [AutoNetworkedField]
     public RequisitionsBlackMarketStatus BlackMarketStatus;
 
+    // Stories-BlackMarketStock-Start
+    [AutoNetworkedField]
+    [Access(typeof(SharedRequisitionsSystem), Other = AccessPermissions.ReadExecute)]
+    public Dictionary<EntProtoId, int> BlackMarketStock = new();
+    // Stories-BlackMarketStock-End
+
     [AutoNetworkedField]
     public List<RequisitionsPendingOrder> PendingOrders = new();
 

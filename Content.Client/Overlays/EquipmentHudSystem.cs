@@ -1,3 +1,4 @@
+using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
@@ -14,6 +15,7 @@ namespace Content.Client.Overlays;
 public abstract partial class EquipmentHudSystem<T> : EntitySystem where T : IComponent
 {
     [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private SharedGhostSpectateSystem _ghostSpectate = default!; // Stories-GhostSpectate
 
     [ViewVariables]
     protected bool IsActive;
@@ -36,7 +38,17 @@ public abstract partial class EquipmentHudSystem<T> : EntitySystem where T : ICo
         SubscribeLocalEvent<T, InventoryRelayedEvent<RefreshEquipmentHudEvent<T>>>(OnRefreshEquipmentHud);
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        // Stories-GhostSpectate-Start
+        SubscribeLocalEvent<ViewedEntityChangedEvent>(OnViewedEntityChanged);
+        // Stories-GhostSpectate-End
     }
+
+    // Stories-GhostSpectate-Start
+    private void OnViewedEntityChanged(ref ViewedEntityChangedEvent args)
+    {
+        RefreshOverlay();
+    }
+    // Stories-GhostSpectate-End
 
     private void Update(RefreshEquipmentHudEvent<T> ev)
     {
@@ -106,7 +118,9 @@ public abstract partial class EquipmentHudSystem<T> : EntitySystem where T : ICo
 
     protected void RefreshOverlay()
     {
-        if (_player.LocalSession?.AttachedEntity is not { } entity)
+        // Stories-GhostSpectate-Start
+        if (_ghostSpectate.GetViewedEntity(_player.LocalSession?.AttachedEntity) is not { } entity)
+        // Stories-GhostSpectate-End
             return;
 
         var ev = new RefreshEquipmentHudEvent<T>(TargetSlots);

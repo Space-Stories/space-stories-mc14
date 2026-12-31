@@ -142,7 +142,7 @@ public sealed partial class XenoBombardSystem : EntitySystem
             }
             else if (!lookUp && _zLevels.TryMapDown(originMapUid, out var mapBelow))
             {
-                if (_zLevels.IsTileTransparentOrEmpty(originMapUid, args.Coordinates.Position))
+                if (_zLevels.IsTileOpenDrop(originMapUid, args.Coordinates.Position))
                 {
                     zOffset = -1;
                     targetMapUid = mapBelow.Owner;
@@ -153,7 +153,7 @@ public sealed partial class XenoBombardSystem : EntitySystem
                     for (var step = 1; step <= 3; step++)
                     {
                         var checkPos = source.Position + flightDir * step;
-                        if (_zLevels.IsTileTransparentOrEmpty(originMapUid, checkPos))
+                        if (_zLevels.IsTileOpenDrop(originMapUid, checkPos))
                         {
                             zOffset = -1;
                             targetMapUid = mapBelow.Owner;

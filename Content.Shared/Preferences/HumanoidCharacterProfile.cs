@@ -881,7 +881,10 @@ namespace Content.Shared.Preferences
 
             foreach (var (roleName, loadouts) in _loadouts)
             {
-                if (!prototypeManager.HasIndex<RoleLoadoutPrototype>(roleName))
+                // Stories-AntiBot-Start
+                if (!prototypeManager.HasIndex<RoleLoadoutPrototype>(roleName) ||
+                    loadouts.Role.Id != roleName)
+                // Stories-AntiBot-End
                 {
                     toRemove.Add(roleName);
                     continue;

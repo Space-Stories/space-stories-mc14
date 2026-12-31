@@ -145,8 +145,13 @@ public sealed class OrdnanceExplosionSystem : EntitySystem
         var uid = ent.Owner;
         var comp = ent.Comp;
 
+        if (comp.Detonated || TerminatingOrDeleted(uid))
+            return;
+
         var coordinates = _transform.GetMoverCoordinates(uid);
         var effectiveCasing = _casing.GetEffectiveCasing(uid, comp, out var effectiveUid);
+        if (effectiveCasing.Detonated)
+            return;
 
         if (!_casing.HasValidTrigger(effectiveUid, effectiveCasing))
         {
@@ -170,6 +175,9 @@ public sealed class OrdnanceExplosionSystem : EntitySystem
             RemComp<ActiveTimerTriggerComponent>(uid);
             return;
         }
+
+        comp.Detonated = true;
+        effectiveCasing.Detonated = true;
 
         ExecuteExplosion(coordinates, stats, effectiveCasing, uid, user);
         QueueDel(uid);

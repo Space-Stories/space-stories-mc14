@@ -1,6 +1,7 @@
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
+using Content.Shared.Item;
 using Content.Shared.Popups;
 using Content.Shared.Sticky.Components;
 using Content.Shared.Verbs;
@@ -28,7 +29,16 @@ public sealed partial class StickySystem : EntitySystem
         SubscribeLocalEvent<StickyComponent, AfterInteractEvent>(OnAfterInteract);
         SubscribeLocalEvent<StickyComponent, StickyDoAfterEvent>(OnStickyDoAfter);
         SubscribeLocalEvent<StickyComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
+        SubscribeLocalEvent<StickyComponent, GettingPickedUpAttemptEvent>(OnGettingPickedUpAttempt); // Stories-C4NoUnstick
     }
+
+    // Stories-C4NoUnstick-Start
+    private void OnGettingPickedUpAttempt(Entity<StickyComponent> ent, ref GettingPickedUpAttemptEvent args)
+    {
+        if (ent.Comp.StuckTo != null && !ent.Comp.CanUnstick)
+            args.Cancel();
+    }
+    // Stories-C4NoUnstick-End
 
     private void OnAfterInteract(Entity<StickyComponent> ent, ref AfterInteractEvent args)
     {
