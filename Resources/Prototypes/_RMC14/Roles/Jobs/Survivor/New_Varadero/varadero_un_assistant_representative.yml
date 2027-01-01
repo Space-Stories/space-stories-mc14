@@ -65,11 +65,16 @@
   parent: RMCGearSurvivorBase
   id: RMCGearSurvivorUNRepresentative
   equipment:
-    jumpsuit: CMJumpsuitLiaisonBlack
+    jumpsuit: RMCJumpsuitLiaisonExpensiveSuitBrown
     back: CMSatchelLiaisonSecure
-    id: RMCIDCardColonistScientist
-    outerClothing: RMCJacketCorporateBlue
-    shoes: CMBootsUrbanFilled
+    id: CMIDCardLiaisonColony
+    outerClothing:
+      - RMCCoatExpensiveFur
+      - RMCCoatExpensiveFurAlt
+    shoes:
+      - RMCShoesLaceup
+      - RMCShoesLaceupBrown
+      - RMCBootsCorporate
     gloves: RMCHandsVeteran
     ears: RMCHeadsetMarineNV
   storage:
@@ -77,7 +82,6 @@
     - CMSheetMetal20
     - CMClipboard
     - CMPenClicky
-    - RMCBusinessCardHolderFilled
 
 - type: entity
   parent: CMSpawnPointJobBase
