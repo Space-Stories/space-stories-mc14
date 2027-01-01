@@ -1,16 +1,15 @@
 using Robust.Shared.Timing;
 using System.Globalization;
+using System.IO;
 using Content.Client._Stories.Chat;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._Stories.SCCVars;
 using Content.Shared._Stories.TTS;
 using Robust.Client.Audio;
-using Robust.Client.ResourceManagement;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
-using Robust.Shared.ContentPack;
 using Robust.Shared.Utility;
 
 namespace Content.Client._Stories.TTS;
@@ -18,16 +17,13 @@ namespace Content.Client._Stories.TTS;
 public sealed class TTSSystem : EntitySystem
 {
     [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IResourceManager _res = default!;
+    [Dependency] private readonly IAudioManager _audioManager = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly ChatFilterSystem _chatFilter = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
 
     private TimeSpan _lastPreviewRequest;
     private static readonly TimeSpan PreviewCooldown = TimeSpan.FromSeconds(1.0);
-
-    private MemoryContentRoot? _contentRoot;
-    private static readonly ResPath Prefix = ResPath.Root / "TTS";
 
     private const float WhisperFade = 4f;
     public const int VoiceRange = 10;
@@ -42,13 +38,6 @@ public sealed class TTSSystem : EntitySystem
 
     public override void Initialize()
     {
-
-        if (_contentRoot == null)
-        {
-            _contentRoot = new MemoryContentRoot();
-            _res.AddRoot(Prefix, _contentRoot);
-        }
-
         SubscribeNetworkEvent<PlayTTSEvent>(OnPlayTTS);
     }
 
@@ -90,7 +79,7 @@ public sealed class TTSSystem : EntitySystem
         if (ev.OriginalSourceUid.HasValue && IsMuted(ev.OriginalSourceUid.Value))
             return;
 
-        if (_contentRoot == null)
+        if (ev.Data.Length == 0)
         {
             return;
         }
@@ -102,10 +91,8 @@ public sealed class TTSSystem : EntitySystem
         }
 
         var filePath = new ResPath($"{_fileIdx++}.ogg");
-        _contentRoot.AddOrUpdateFile(filePath, ev.Data);
-
-        var audioResource = new AudioResource();
-        audioResource.Load(IoCManager.Instance!, Prefix / filePath);
+        using var stream = new MemoryStream(ev.Data);
+        var audioStream = _audioManager.LoadAudioOggVorbis(stream, filePath.ToString());
 
         float volumeCVar = _cfg.GetCVar(SCCVars.TTSVolumeOther);
 
@@ -155,14 +142,12 @@ public sealed class TTSSystem : EntitySystem
 
         if (ev.SourceUid != null && TryGetEntity(ev.SourceUid.Value, out var sourceUid))
         {
-            _audio.PlayEntity(audioResource.AudioStream, sourceUid.Value, new ResolvedPathSpecifier(filePath), audioParams);
+            _audio.PlayEntity(audioStream, sourceUid.Value, new ResolvedPathSpecifier(filePath), audioParams);
         }
         else
         {
-            _audio.PlayGlobal(audioResource.AudioStream, new ResolvedPathSpecifier(filePath), audioParams);
+            _audio.PlayGlobal(audioStream, new ResolvedPathSpecifier(filePath), audioParams);
         }
-
-        _contentRoot.RemoveFile(filePath);
     }
 
     private float AdjustVolume(bool isWhisper, float volumeCVar, float volumeMultiplier)
