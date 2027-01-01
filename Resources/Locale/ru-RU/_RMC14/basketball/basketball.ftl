@@ -19,12 +19,12 @@ rmc-basketball-shot = { $side } набирает { $points } { $points ->
     [one] очко
     [few] очка
     *[other] очков
-  }!
+}!
 rmc-basketball-dunk = { $side } забивает сверху и получает { $points } { $points ->
     [one] очко
     [few] очка
     *[other] очков
-  }!
+}!
 rmc-basketball-miss = Мяч отскакивает от кольца!
 rmc-basketball-reset = Счёт баскетбольного матча сброшен.
 rmc-basketball-reset-cooldown = Кнопка сброса перезаряжается.

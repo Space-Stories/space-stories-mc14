@@ -35,10 +35,10 @@ cm-chatsan-word-eorg-marine = eorg
 cm-chatsan-replacement-eorg-marine = военные преступления
 
 cm-chatsan-word-xx121-marine = xx121
-cm-chatsan-replacement-xx121-marine = ксенониды
+cm-chatsan-replacement-xx121-marine = ксеноморфы
 
 cm-chatsan-word-xx-121-marine = xx-121
-cm-chatsan-replacement-xx-121-marine = ксенониды
+cm-chatsan-replacement-xx-121-marine = ксеноморфы
 
 cm-chatsan-word-xenoid = xenoid
 cm-chatsan-replacement-xenoid = ксеноморф
@@ -245,28 +245,28 @@ cm-chatsan-word-exec-officer = исп. офицер
 cm-chatsan-replacement-exec-officer = носитель королева
 
 cm-chatsan-word-senior-enlisted = старший по званию
-cm-chatsan-replacement-senior-enlisted = молодая носитель королева
+cm-chatsan-replacement-senior-enlisted = носитель — молодая королева
 
 cm-chatsan-word-senior-enlisted-advisor = старший советник
-cm-chatsan-replacement-senior-enlisted-advisor = молодая носитель королева
+cm-chatsan-replacement-senior-enlisted-advisor = носитель — молодая королева
 
 cm-chatsan-word-senior-enlisted-advisors = старшие советники
-cm-chatsan-replacement-senior-enlisted-advisors = молодые носители королевы
+cm-chatsan-replacement-senior-enlisted-advisors = носители — молодые королевы
 
 rmc-chatsan-word-auxiliary-support-officer = офицер поддержки
-rmc-chatsan-replacement-auxiliary-support-officer = молодая носитель королева
+rmc-chatsan-replacement-auxiliary-support-officer = носитель — молодая королева
 
 rmc-chatsan-word-aux-support-officer = вспом. офицер
-rmc-chatsan-replacement-aux-support-officer = молодая носитель королева
+rmc-chatsan-replacement-aux-support-officer = носитель — молодая королева
 
 rmc-chatsan-word-aso = овп
-rmc-chatsan-replacement-aso = молодая носитель королева
+rmc-chatsan-replacement-aso = носитель — молодая королева
 
 rmc-chatsan-word-honor-guard = почётный караул
-rmc-chatsan-replacement-honor-guard = носитель преторианец
+rmc-chatsan-replacement-honor-guard = носитель-преторианец
 
 rmc-chatsan-word-honor-guards = почётные караульные
-rmc-chatsan-replacement-honor-guards = носитель преторианцы
+rmc-chatsan-replacement-honor-guards = носители-преторианцы
 
 rmc-chatsan-word-brigadier = бригадир
 rmc-chatsan-replacement-brigadier = носитель королева-мать
@@ -838,10 +838,10 @@ cm-chatsan-word-zerkers = зеркеры
 cm-chatsan-word-replacement-zerkers = берсерки
 
 cm-chatsan-word-rav = рав
-cm-chatsan-word-replacement-rav = разрушитель
+cm-chatsan-word-replacement-rav = опустошитель
 
 cm-chatsan-word-ravs = равы
-cm-chatsan-word-replacement-ravs = разрушители
+cm-chatsan-word-replacement-ravs = опустошители
 
 cm-chatsan-word-prae = претор
 cm-chatsan-word-replacement-prae = преторианец
@@ -850,10 +850,10 @@ cm-chatsan-word-praes = преторы
 cm-chatsan-word-replacement-praes = преторианцы
 
 cm-chatsan-word-hivey = хайв
-cm-chatsan-word-replacement-hivey = лорд улья
+cm-chatsan-word-replacement-hivey = повелитель улья
 
 cm-chatsan-word-hiveys = хайвы
-cm-chatsan-word-replacement-hiveys = лорды улья
+cm-chatsan-word-replacement-hiveys = повелители улья
 
 cm-chatsan-word-cap = кап
 cm-chatsan-word-replacement-cap = захват

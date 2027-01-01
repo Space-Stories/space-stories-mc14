@@ -1,5 +1,6 @@
 ignored_paths: # Игнорирует указанные пути до папок/файлов
 - "Resources/Locale/ru-RU/_stories"
+- "Resources/Locale/ru-RU/speech/speech-chatsan.ftl"
 ignored_untranslated_paths: # Игнорирует предупреждения в указанных путях до папок/файлов
 - "Resources/Locale/ru-RU/_RMC14/feroxi"
 - "Resources/Locale/ru-RU/_RMC14/felinid"

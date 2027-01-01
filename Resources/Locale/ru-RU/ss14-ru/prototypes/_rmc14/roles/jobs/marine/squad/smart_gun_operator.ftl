@@ -1,4 +1,4 @@
-ent-CMSpawnPointSmartGunOperator = смартганнера (точка появления)
+ent-CMSpawnPointSmartGunOperator = оператора смартгана (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-CMSpawnPointSmartGunOperatorAlpha = { ent-CMSpawnPointSmartGunOperator }

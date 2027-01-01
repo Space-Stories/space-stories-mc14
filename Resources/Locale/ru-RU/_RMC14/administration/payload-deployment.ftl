@@ -22,7 +22,7 @@ rmc-payload-deployment-result-success = Успешно подготовлено 
     [one] один манифест развёртывания
     [few] { $manifests } манифеста развёртывания
     *[other] { $manifests } манифестов развёртывания
-  }.
+}.
 rmc-payload-deployment-result-invalid-payload = { $manifest } содержит недопустимую или недоступную сущность груза.
 rmc-payload-deployment-result-invalid-prototype = { $manifest } содержит недопустимый прототип для этого типа доставки.
 rmc-payload-deployment-result-invalid-settings = { $manifest } имеет недопустимые настройки развёртывания.
@@ -68,7 +68,7 @@ rmc-payload-deployment-landing-tiles = { $tiles ->
     [one] 1 клетка
     [few] { $tiles } клетки
     *[other] { $tiles } клеток
-  }
+}
 rmc-payload-deployment-ignore-paradrop-restrictions = Игнорировать ограничения зоны десантирования
 rmc-payload-deployment-ignore-paradrop-restrictions-tooltip = Разрешает зоны с крышей или ограниченные зоны, но по-прежнему отклоняет космос и физически заблокированные клетки.
 rmc-orbital-drop-use-pods = Использовать капсулы

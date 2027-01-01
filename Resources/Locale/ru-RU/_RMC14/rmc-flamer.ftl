@@ -23,6 +23,6 @@ rmc-flamer-guidebook-description-base = Горит с интенсивность
 rmc-flamer-guidebook-description-radius = Может достигать [bold]{ $radius }[/bold] метров{ $spread ->
     [true] { " " }и может [bold]распространяться[/bold]
     *[false] { "" }
-  }.
+}.
 rmc-flamer-guidebook-description-shred = [bold]Реагирует[/bold] с неорганическими материалами.
 rmc-flamer-guidebook-description-bypass = [bold]Пробивает[/bold] лучшую огнеупорную защиту.

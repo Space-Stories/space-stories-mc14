@@ -20,14 +20,14 @@ cm-job-prefix-weapons-specialist = СПВ
 CMJobWeaponsSpecialist = Специалист по вооружению
 
 cm-job-name-smart-gun-operator = Оператор смартгана
-cm-job-description-smart-gun-operator = Поддерживайте свой отряд тяжелым вооружением и ведите подавляющий огонь по врагу.
+cm-job-description-smart-gun-operator = Поддерживайте свой отряд тяжёлым вооружением и ведите подавляющий огонь по врагу.
 cm-job-prefix-gun-operator = ОС
 CMJobSmartGunOperator = Оператор смартгана
 
-cm-job-name-hospital-corpsman = Санитар госпиталя
+cm-job-name-hospital-corpsman = Санитар
 cm-job-description-hospital-corpsman = Поддерживайте морпехов в боеспособном состоянии или насколько это возможно. Проводите медицинскую эвакуацию тех, кого нужно отправить в медблок для лечения.
-cm-job-prefix-hospital-corpsman = СГ
-CMJobHospitalCorpsman = Санитар госпиталя
+cm-job-prefix-hospital-corpsman = СН
+CMJobHospitalCorpsman = Санитар
 
 cm-job-name-combat-tech = Боевой техник
 cm-job-description-combat-tech = Стройте и разрушайте укрепления. Создавайте и поддерживайте ПОП и энергоснабжение. Обеспечивайте доступ к заблокированным территориям.
@@ -90,8 +90,8 @@ rmc-job-name-pve-forecon-rto = Радиотелефонист
 rmc-job-description-pve-forecon-rto = Вы — радиотелефонист. Обеспечьте поддержание надёжной связи между вашим отрядом и командованием роты.
 rmc-job-prefix-pve-forecon-rto = РТБ
 
-rmc-job-name-pve-forecon-assistant-lead = Помощник командира группы
+rmc-job-name-pve-forecon-assistant-lead = Помощник командира огневой группы
 rmc-job-prefix-pve-forecon-assistant-lead = ПКГ
 
-rmc-job-name-pve-forecon-squad-lead = Командир группы
+rmc-job-name-pve-forecon-squad-lead = Командир отряда
 rmc-job-prefix-pve-forecon-squad-lead = КГ

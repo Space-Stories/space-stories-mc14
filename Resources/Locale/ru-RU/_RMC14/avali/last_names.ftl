@@ -1,4 +1,4 @@
-rmc-name-avali-last-1 = {""}
+rmc-name-avali-last-1 = { "" }
 rmc-name-avali-last-2 = ха
 rmc-name-avali-last-3 = хала
 rmc-name-avali-last-4 = хали
