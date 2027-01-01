@@ -69,4 +69,9 @@ public sealed partial class XenoComponent : Component
 
     [DataField, AutoNetworkedField]
     public XenoPheromones? IgnorePheromones;
+
+    // Stories-Xenocult-Start
+    public EntityUid? XenocultSlashingLastPopupTarget;
+    public TimeSpan? XenocultSlashingNextPopupTime;
+    // Stories-Xenocult-End
 }

@@ -30,6 +30,9 @@ using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared._RMC14.Xenonids.Rest;
 using Content.Shared._RMC14.Xenonids.ScissorCut;
 using Content.Shared._RMC14.Xenonids.Weeds;
+// Stories-Xenocult-Start
+using Content.Shared._RMC14.Xenocult;
+// Stories-Xenocult-End
 using Content.Shared._Stories.Hunter.Marking.Components;
 using Content.Shared.Access.Components;
 using Content.Shared.Actions;
@@ -309,6 +312,30 @@ public sealed partial class XenoSystem : EntitySystem
     {
         if (args.Target is not { } target)
             return;
+
+        // Stories-Xenocult-Start
+        if (!args.Disarm &&
+            TryComp<XenocultMemberComponent>(target, out var cultist) &&
+            cultist.Hive is { } cultHive &&
+            _hive.GetHive(xeno.Owner)?.Owner == cultHive &&
+            TryComp<HiveComponent>(cultHive, out var hive) &&
+            hive.CurrentQueen is { } queen &&
+            TryComp<XenocultHiveControllerComponent>(queen, out var controller) &&
+            controller.RestrictedSlashing)
+        {
+            args.Cancel();
+            if (xeno.Comp.XenocultSlashingLastPopupTarget != target ||
+                xeno.Comp.XenocultSlashingNextPopupTime is not { } nextPopup ||
+                _timing.CurTime >= nextPopup)
+            {
+                _popup.PopupEntity(Loc.GetString("xenocult-slashing-blocked"), xeno, xeno, PopupType.MediumCaution);
+                xeno.Comp.XenocultSlashingLastPopupTarget = target;
+                xeno.Comp.XenocultSlashingNextPopupTime = _timing.CurTime + TimeSpan.FromSeconds(3);
+            }
+
+            return;
+        }
+        // Stories-Xenocult-End
 
         // Stories-XenoInteract-Start
         if (_itemQuery.HasComp(target))

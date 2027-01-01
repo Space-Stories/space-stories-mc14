@@ -202,7 +202,9 @@ public sealed partial class ChatSystem
         var languageIcon = showLanguageName ? languagePrototype?.DisplayedLanguageIcon : null;
         var visibleLanguage = !(languagePrototype?.NeedsSpeech ?? true);
 
-        foreach (var (session, data) in GetRecipients(source, ChatChannel.Whisper, WhisperMuffledRange))
+        // Stories-Xenocult-Start
+        foreach (var (session, data) in GetRecipients(source, ChatChannel.Whisper, WhisperMuffledRange, channel))
+        // Stories-Xenocult-End
         {
             if (session.AttachedEntity is not { Valid: true } listener)
                 continue;

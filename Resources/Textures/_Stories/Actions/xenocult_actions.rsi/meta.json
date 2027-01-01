@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Sprites by CM13",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "psychic_stun"
+    },
+    {
+      "name": "convert"
+    },
+    {
+      "name": "obtain_equipment"
+    },
+    {
+      "name": "speak_in_hivemind"
+    }
+  ]
+}
