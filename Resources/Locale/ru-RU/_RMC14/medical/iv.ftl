@@ -10,15 +10,15 @@ cm-iv-detach-no-skill = Вы не знаете, как это отсоедини
 
 cm-iv-rip = Игла вырвана из { $target }, разве это не больно?
 cm-iv-now-injecting = Капельница теперь вкалывает кровь.
-cm-iv-now-taking = Капельница теперь берет кровь.
+cm-iv-now-taking = Капельница теперь берёт кровь.
 cm-iv-verb-toggle-inject = Переключить инъекцию
 
 cm-iv-examine-injecting = { CAPITALIZE($iv) } вводит.
-cm-iv-examine-drawing = { CAPITALIZE($iv) } берет кровь.
+cm-iv-examine-drawing = { CAPITALIZE($iv) } берёт кровь.
 cm-iv-examine-chemicals = Прилагается { $attached } с { $units } единицы жидкости.
 cm-iv-examine-chemicals-none = Химикаты не прикреплены.
-cm-iv-examine-attached = { $attached } прикреплен.
-cm-iv-examine-attached-none = Никто не прикреплен.
+cm-iv-examine-attached = { $attached } прикреплён.
+cm-iv-examine-attached-none = Никто не прикреплён.
 
 cm-blood-pack-cannot-self = Вы не можете присоединить это к себе.
 cm-blood-pack-poke-self = Вы тыкаете { $target } с помощью { $pack }.

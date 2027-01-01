@@ -1,8 +1,8 @@
 using Content.Client._RMC14.Explosion;
 using Content.Client._RMC14.Xenonids.Screech;
+using Content.Client._Stories.BrowserCaptcha;
 using Content.Client._Stories.DiscordAuth;
 using Content.Client._Stories.JoinQueue;
-using Content.Client._Stories.LobbyCaptcha;
 using Content.Client._Stories.Sponsors;
 using Content.Client.Administration.Managers;
 using Content.Client.Changelog;
@@ -88,7 +88,7 @@ namespace Content.Client.Entry
         [Dependency] private SponsorsManager _sponsorsManager = default!; // Stories-Sponsors
         [Dependency] private JoinQueueManager _queueManager = default!; // Stories-Queue
         [Dependency] private DiscordAuthManager _discordAuthManager = default!; // Stories-DiscordAuth
-        [Dependency] private STLobbyCaptchaManager _lobbyCaptchaManager = default!; // Stories-AntiBot
+        [Dependency] private STBrowserCaptchaManager _browserCaptchaManager = default!; // Stories-AntiBot
 
         public override void Init()
         {
@@ -224,7 +224,7 @@ namespace Content.Client.Entry
             _sponsorsManager.Initialize(); // Stories-Sponsors
             _queueManager.Initialize(); // Stories-Queue
             _discordAuthManager.Initialize(); // Stories-DiscordAuth
-            _lobbyCaptchaManager.Initialize(); // Stories-AntiBot
+            _browserCaptchaManager.Initialize(); // Stories-AntiBot
             _documentParsingManager.Initialize();
             _titleWindowManager.Initialize();
 

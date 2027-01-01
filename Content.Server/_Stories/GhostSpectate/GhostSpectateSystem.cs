@@ -2,9 +2,11 @@ using System.Numerics;
 using Content.Shared._RMC14.Scoping;
 using Content.Shared._Stories.GhostSpectate;
 using Content.Shared.Follower;
+using Content.Shared.Follower.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Systems;
 using Robust.Server.GameObjects;
 using Robust.Server.GameStates;
@@ -25,9 +27,16 @@ public sealed class GhostSpectateSystem : SharedGhostSpectateSystem
         base.Initialize();
 
         SubscribeLocalEvent<GhostSpectateComponent, ExpandPvsEvent>(OnExpandPvs);
+        SubscribeLocalEvent<GhostSpectateComponent, MoveInputEvent>(OnMoveInput);
         SubscribeLocalEvent<GhostSpectateComponent, StoppedFollowingEntityEvent>(OnStoppedFollowing);
         SubscribeLocalEvent<GhostSpectateComponent, PlayerDetachedEvent>(OnPlayerDetached);
         SubscribeLocalEvent<GhostSpectateComponent, ComponentShutdown>(OnSpectateShutdown);
+    }
+
+    private void OnMoveInput(Entity<GhostSpectateComponent> ent, ref MoveInputEvent args)
+    {
+        if (args.HasDirectionalMovement)
+            StopSpectating(ent.Owner);
     }
 
     private void OnExpandPvs(Entity<GhostSpectateComponent> ent, ref ExpandPvsEvent args)
@@ -88,19 +97,27 @@ public sealed class GhostSpectateSystem : SharedGhostSpectateSystem
             return;
         }
 
-        var hadComp = TryComp<GhostSpectateComponent>(ghost, out var comp);
-        if (!hadComp)
-        {
-            comp = AddComp<GhostSpectateComponent>(ghost);
-            if (TryComp<EyeComponent>(ghost, out var ghostEye))
-                SetPreviousEyeState(comp, ghostEye.DrawFov, ghostEye.DrawLight);
+        if (TryComp<FollowerComponent>(ghost, out var existingFollower))
+            _follower.StopFollowingEntity(ghost, existingFollower.Following);
 
-            if (TryComp<ContentEyeComponent>(ghost, out var ghostContentEye))
-                SetPreviousTargetZoom(comp, ghostContentEye.TargetZoom);
-        }
+        if (HasComp<GhostSpectateComponent>(ghost))
+            RemComp<GhostSpectateComponent>(ghost);
+
+        var comp = AddComp<GhostSpectateComponent>(ghost);
+        if (TryComp<EyeComponent>(ghost, out var ghostEye))
+            SetPreviousEyeState(comp, ghostEye.DrawFov, ghostEye.DrawLight);
+
+        if (TryComp<ContentEyeComponent>(ghost, out var ghostContentEye))
+            SetPreviousTargetZoom(comp, ghostContentEye.TargetZoom);
 
         _follower.StartFollowingEntity(ghost, target);
-        SetSpectateTarget(ghost, comp!, target);
+        if (!TryComp<FollowerComponent>(ghost, out var newFollower) || newFollower.Following != target)
+        {
+            StopSpectating(ghost);
+            return;
+        }
+
+        SetSpectateTarget(ghost, comp, target);
         _eye.SetTarget(ghost, target);
 
         if (TryComp<EyeComponent>(target, out var targetEye))
@@ -113,14 +130,24 @@ public sealed class GhostSpectateSystem : SharedGhostSpectateSystem
         if (TryComp<ContentEyeComponent>(target, out var targetContentEye))
             _contentEye.SetZoom(ghost, targetContentEye.TargetZoom, true);
 
-        UpdateRelaySubscription(ghost, comp!, target);
+        UpdateRelaySubscription(ghost, comp, target);
         _eye.RefreshVisibilityMask(ghost);
     }
 
     public override void StopSpectating(EntityUid ghost)
     {
+        if (TryComp<FollowerComponent>(ghost, out var follower))
+            _follower.StopFollowingEntity(ghost, follower.Following);
+
         if (!HasComp<GhostSpectateComponent>(ghost))
+        {
+            if (TryComp<EyeComponent>(ghost, out var eye) && eye.Target != null)
+            {
+                _eye.SetTarget(ghost, null, eye);
+                _eye.RefreshVisibilityMask(ghost);
+            }
             return;
+        }
 
         RemComp<GhostSpectateComponent>(ghost);
     }
@@ -150,7 +177,11 @@ public sealed class GhostSpectateSystem : SharedGhostSpectateSystem
         var query = EntityQueryEnumerator<GhostSpectateComponent, EyeComponent>();
         while (query.MoveNext(out var uid, out var comp, out var eye))
         {
-            if (comp.Target is not { } target || !Exists(target) || TerminatingOrDeleted(target))
+            if (comp.Target is not { } target ||
+                !Exists(target) ||
+                TerminatingOrDeleted(target) ||
+                !TryComp<FollowerComponent>(uid, out var follower) ||
+                follower.Following != target)
             {
                 StopSpectating(uid);
                 continue;

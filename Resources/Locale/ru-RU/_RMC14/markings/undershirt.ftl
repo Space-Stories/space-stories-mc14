@@ -1,13 +1,13 @@
 marking-RMCUndershirtStandard = Нижняя рубашка (стандартная)
 marking-RMCUndershirtStandard-t_undershirt = Нижняя рубашка
 
-marking-RMCUndershirtStandardDark = Черная нижняя рубашка (стандартная)
+marking-RMCUndershirtStandardDark = Чёрная нижняя рубашка (стандартная)
 marking-RMCUndershirtStandardDark-b_undershirt = Нижняя рубашка
 
 marking-RMCUndershirtSleeveless = Нижняя рубашка (без рукавов)
 marking-RMCUndershirtSleeveless-t_undershirt_sleeveless = Нижняя рубашка
 
-marking-RMCUndershirtSleevelessDark = Черная нижняя рубашка (без рукавов)
+marking-RMCUndershirtSleevelessDark = Чёрная нижняя рубашка (без рукавов)
 marking-RMCUndershirtSleevelessDark-b_undershirt_sleeveless = Нижняя рубашка
 
 marking-RMCUndershirtRolled = Нижняя рубашка в рубчик
@@ -19,7 +19,7 @@ marking-RMCUndershirtRolledSleeveless-t_rolled_undershirt_sleeveless = Нижн�
 marking-RMCUndershirtLong = Нижняя рубашка (длинная)
 marking-RMCUndershirtLong-t_long_undershirt = Нижняя рубашка
 
-marking-RMCUndershirtLongDark = Черная нижняя рубашка (длинная)
+marking-RMCUndershirtLongDark = Чёрная нижняя рубашка (длинная)
 marking-RMCUndershirtLongDark-b_long_undershirt = Нижняя рубашка
 
 marking-RMCUndershirtClassic = Бюстгальтер (классический)

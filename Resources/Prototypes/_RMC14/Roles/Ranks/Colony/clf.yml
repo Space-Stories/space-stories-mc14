@@ -4,6 +4,11 @@
   prefix: Повст.
 
 - type: rank
+  id: RMCRankCLFRebelLeader
+  name: Rebel Leader
+  prefix: REBLDR.
+
+- type: rank
   id: RMCRankCLFRebelCommander
   name: Командир Повстанцев
   prefix: Повст. Ком.

@@ -6,6 +6,8 @@ using Content.Server.Mind.Commands;
 using Content.Server.PDA;
 using Content.Server.Station.Components;
 using Content.Shared._RMC14.Admin;
+using Content.Shared._RMC14.Survivor;
+using Content.Shared._Stories.Callsign;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.CCVar;
@@ -36,6 +38,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
 {
     [Dependency] private SharedAccessSystem _accessSystem = default!;
     [Dependency] private ActorSystem _actors = default!;
+    [Dependency] private CallsignSystem _callsign = default!; // Stories-Callsign
     [Dependency] private IdCardSystem _cardSystem = default!;
     [Dependency] private IConfigurationManager _configurationManager = default!;
     [Dependency] private HumanoidAppearanceSystem _humanoidSystem = default!;
@@ -167,10 +170,15 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
             profile = GetJobProfile(profile, prototype);
         // Stories-SynthAppearance-End
 
+        string? parsedCallsign = null; // Stories-Callsign
         if (profile != null)
         {
             _humanoidSystem.LoadProfile(entity.Value, profile);
-            _metaSystem.SetEntityName(entity.Value, profile.Name);
+            // Stories-Callsign-Start
+            var (cleanName, callsign) = CallsignHelper.SplitNameAndCallsign(profile.Name);
+            parsedCallsign = callsign;
+            _metaSystem.SetEntityName(entity.Value, cleanName);
+            // Stories-Callsign-End
 
             if (profile.FlavorText != "" && _configurationManager.GetCVar(CCVars.FlavorText))
             {
@@ -198,6 +206,31 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         }
 
         DoJobSpecials(job, entity.Value);
+        // Stories-Callsign-Start
+        if (!string.IsNullOrEmpty(parsedCallsign))
+        {
+            var isColonist = HasComp<RMCSurvivorComponent>(entity.Value);
+            var colonyId = isColonist && Transform(entity.Value).MapUid is { } mapUid
+                ? MetaData(mapUid).EntityName
+                : string.Empty;
+            _callsign.SetCallsign(entity.Value, parsedCallsign, isColonist, colonyId);
+
+            if (!isColonist && InventorySystem.TryGetSlotEntity(entity.Value, "id", out var idUid))
+            {
+                var idName = CallsignHelper.FormatIdCardName(Name(entity.Value), parsedCallsign);
+                var cardId = idUid.Value;
+                if (TryComp<PdaComponent>(idUid, out var pdaComponent))
+                {
+                    _pdaSystem.SetOwner(idUid.Value, pdaComponent, entity.Value, idName);
+                    if (pdaComponent.ContainedId != null)
+                        cardId = pdaComponent.ContainedId.Value;
+                }
+
+                if (TryComp<IdCardComponent>(cardId, out var idCard))
+                    _cardSystem.TryChangeFullName(cardId, idName, idCard);
+            }
+        }
+        // Stories-Callsign-End
         _identity.QueueIdentityUpdate(entity.Value);
         return entity.Value;
     }

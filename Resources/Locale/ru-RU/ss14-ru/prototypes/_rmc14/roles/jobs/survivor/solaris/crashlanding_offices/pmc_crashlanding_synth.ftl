@@ -1,3 +1,3 @@
-ent-RMCSpawnPointPMCSynth = точка появления синтетика поддержки ЧВК
+ent-RMCSpawnPointPMCSynth = синтетика поддержки ЧВК (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = Спец. выживший, Крушение на Солярисе

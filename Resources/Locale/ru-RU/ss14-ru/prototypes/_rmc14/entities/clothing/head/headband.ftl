@@ -1,4 +1,4 @@
-ent-CMHeadBandGreen = зеленая повязка на голову
+ent-CMHeadBandGreen = зелёная повязка на голову
     .desc = Кусок ткани для обматывания вокруг головы.
 ent-CMHeadBandBrown = коричневая повязка
     .desc = { ent-CMHeadBandGreen.desc }

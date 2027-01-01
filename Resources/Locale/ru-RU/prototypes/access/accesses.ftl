@@ -21,7 +21,7 @@ id-card-access-level-research = Научный
 
 id-card-access-level-chief-medical-officer = Главный врач
 id-card-access-level-medical = Медицинский
-id-card-access-level-morgue = Morgue
+id-card-access-level-morgue = Морг
 id-card-access-level-chemistry = Химия
 id-card-access-level-paramedic = Парамедик
 

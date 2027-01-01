@@ -1,4 +1,4 @@
-ent-RMCXenoRavagerBase = Разрушитель
+ent-RMCXenoRavagerBase = Опустошитель
     .desc = Огромный, противный красный пришелец с огромными косыми когтями.
 ent-CMXenoRavager = { ent-RMCXenoRavagerBase }
     .desc = { ent-RMCXenoRavagerBase.desc }

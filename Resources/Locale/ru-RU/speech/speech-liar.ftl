@@ -53,13 +53,13 @@ liar-word-18 = ничто
 liar-word-replacement-18 = что-то
 
 liar-word-19 = тут
-liar-word-replacement-19 = ""
+liar-word-replacement-19 = { "" }
 
 liar-word-20 = не тут
 liar-word-replacement-20 = тут
 
 liar-word-21 = здесь
-liar-word-replacement-21 = ""
+liar-word-replacement-21 = { "" }
 
 liar-word-22 = не здесь
 liar-word-replacement-22 = здесь
@@ -82,51 +82,51 @@ liar-word-replacement-27 = ранен
 liar-word-28 = здорова
 liar-word-replacement-28 = ранена
 
-liar-word-29 = do
-liar-word-replacement-29 = "don't"
+liar-word-29 = правда
+liar-word-replacement-29 = ложь
 
-liar-word-30 = "don't"
-liar-word-replacement-30 = ""
+liar-word-30 = ложь
+liar-word-replacement-30 = правда
 
-liar-word-31 = does
-liar-word-replacement-31 = "doesn't"
+liar-word-31 = всегда
+liar-word-replacement-31 = никогда
 
-liar-word-32 = did
-liar-word-replacement-32 = "didn't"
+liar-word-32 = никогда
+liar-word-replacement-32 = всегда
 
-liar-word-33 = "didn't"
-liar-word-replacement-33 = did
+liar-word-33 = убить
+liar-word-replacement-33 = спасти
 
-liar-word-34 = ye
-liar-word-34-2 = ya
-liar-word-replacement-34 = na
+liar-word-34 = спасти
+liar-word-34-2 = вылечить
+liar-word-replacement-34 = добить
 
-liar-word-35 = na
-liar-word-replacement-35 = ye
+liar-word-35 = друг
+liar-word-replacement-35 = враг
 
-liar-word-36 = yuh
-liar-word-replacement-36 = nuh
+liar-word-36 = враг
+liar-word-replacement-36 = друг
 
-liar-word-37 = nuh
-liar-word-replacement-37 = yuh
+liar-word-37 = мёртв
+liar-word-replacement-37 = жив
 
-liar-word-38 = love
-liar-word-replacement-38 = hate
+liar-word-38 = люблю
+liar-word-replacement-38 = ненавижу
 
-liar-word-39 = hate
-liar-word-replacement-39 = love
+liar-word-39 = ненавижу
+liar-word-replacement-39 = люблю
 
-liar-word-40 = like
-liar-word-replacement-40 = don't like
+liar-word-40 = нравится
+liar-word-replacement-40 = не нравится
 
-liar-word-41 = good
-liar-word-replacement-41 = bad
+liar-word-41 = хорошо
+liar-word-replacement-41 = плохо
 
-liar-word-42 = bad
-liar-word-replacement-42 = good
+liar-word-42 = плохо
+liar-word-replacement-42 = хорошо
 
-liar-word-43 = want
-liar-word-replacement-43 = "don't want"
+liar-word-43 = нужно
+liar-word-replacement-43 = не нужно
 
-liar-word-44 = not
-liar-word-replacement-44 = ""
+liar-word-44 = не
+liar-word-replacement-44 = { "" }

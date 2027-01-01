@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSurvivorSolarisEngineer = точка появления выжившего инженера Соляриса
+ent-RMCSpawnPointSurvivorSolarisEngineer = выжившего инженера (Хребет Солярис) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

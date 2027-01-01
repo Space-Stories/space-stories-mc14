@@ -12,6 +12,8 @@ using Content.Shared.Projectiles;
 using Content.Shared.Tag;
 // RMC14
 using Content.Shared._RMC14.Vehicle;
+using Content.Shared._Stories.Explosion;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Vehicle.Components;
 // RMC14
 using Robust.Shared.Map;
@@ -30,6 +32,7 @@ namespace Content.Server.Explosion.EntitySystems;
 
 public sealed partial class ExplosionSystem
 {
+    [Dependency] private ExplosionBoundsPushbackSystem _boundsPushback = default!;
     [Dependency] private FlammableSystem _flammableSystem = default!;
 
     /// <summary>
@@ -528,13 +531,22 @@ public sealed partial class ExplosionSystem
             var dir = throwDirection ?? pos - epicenter.Position;
             if (dir.IsLengthZero())
                 dir = _robustRandom.NextVector2().Normalized();
+            // Stories-ExplosionBoundsPushback-Start
+            if (_boundsPushback.IsOutOfBounds(xform))
+                return;
+
+            if (HasComp<MobStateComponent>(uid) && xform.GridUid != null)
+                _boundsPushback.TrackExplosionThrow(uid, xform, pos);
+
+            var clampedForce = MathF.Min(throwForce, 12f);
+            // Stories-ExplosionBoundsPushback-End
             _throwingSystem.TryThrow(
                 uid,
                 dir,
                 physics,
                 xform,
                 _projectileQuery,
-                throwForce);
+                clampedForce);
         }
     }
 

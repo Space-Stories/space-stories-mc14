@@ -1,3 +1,3 @@
-ent-CMSpawnPointTyrargoCommander = точка появления командира Тирарго
+ent-CMSpawnPointTyrargoCommander = командира Тирарго (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

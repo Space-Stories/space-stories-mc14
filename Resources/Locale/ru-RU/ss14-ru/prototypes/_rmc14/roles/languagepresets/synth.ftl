@@ -1,8 +1,6 @@
-ent-RMCLanguagePresetSynth = Synth Languages
+ent-RMCLanguagePresetSynth = Языки синтетиков
     .desc = { "" }
-ent-RMCLanguageLearningPresetSynth = Synth Language Learning
+ent-RMCLanguageLearningPresetSynth = Изучение языков синтетиков
     .desc = { "" }
 ent-RMCLanguageLearningPresetSynthColonist = Изучение языков выжившего синтетика-колониста
     .desc = { ent-RMCLanguageLearningPresetSynth.desc }
-ent-RMCLanguagePresetSynthColonist = Языки выжившего синтетика-колониста
-    .desc = { "" }

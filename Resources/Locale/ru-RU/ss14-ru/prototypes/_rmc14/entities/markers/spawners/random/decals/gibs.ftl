@@ -1,9 +1,9 @@
 ent-RMCDecalSpawnerGibsBase = { ent-DecalSpawnerBase }
     .desc = { ent-DecalSpawnerBase.desc }
     .suffix = RMC14, Ошметки
-ent-RMCDecalSpawnerGibsDrone = спаунер ошмётков
+ent-RMCDecalSpawnerGibsDrone = ошмётков дрона (точка появления)
     .desc = { ent-RMCDecalSpawnerGibsBase.desc }
     .suffix = RMC14, Дрон
-ent-RMCDecalSpawnerGibsLesserDrone = спаунер ошмётков
+ent-RMCDecalSpawnerGibsLesserDrone = ошмётков малого дрона (точка появления)
     .desc = { ent-RMCDecalSpawnerGibsBase.desc }
     .suffix = RMC14, Малый дрон

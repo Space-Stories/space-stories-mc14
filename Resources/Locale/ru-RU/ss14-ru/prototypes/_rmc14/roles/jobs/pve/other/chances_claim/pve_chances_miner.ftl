@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorChancesMiner = точка появления шахтёра «Претензии Шанса»
+ent-RMCSpawnPointSurvivorChancesMiner = шахтёра «Прииск Ченса» (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCRandomHumanoidSurvivorChancesMiner = роль призрака горного геодезиста «Претензии Шанса»
+ent-RMCRandomHumanoidSurvivorChancesMiner = горный геодезист «Прииск Ченса» (роль призрака)
     .desc = { ent-MarkerBase.desc }

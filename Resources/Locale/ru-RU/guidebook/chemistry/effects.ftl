@@ -388,7 +388,7 @@ reagent-effect-guidebook-artifact-unlock =
     } разблокировать инопланетный артефакт.
 
 reagent-effect-guidebook-artifact-durability-restore =
-    Restores { $restored } durability in active alien artifact nodes.
+    Восстанавливает { $restored } ед. прочности в активных узлах инопланетного артефакта.
 
 reagent-effect-guidebook-plant-attribute =
     { $chance ->

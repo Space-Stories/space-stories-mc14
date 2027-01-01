@@ -1,6 +1,6 @@
-ent-RMCRandomHumanoidPMCGunner = роль призрака ЧВК Ве-Я смартганнер
+ent-RMCRandomHumanoidPMCGunner = оператор смартгана ЧВК Ве-Я (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок
-ent-RMCSpawnPointPMCGunner = точка появления ЧВК Ве-Я смартганнер
+ent-RMCSpawnPointPMCGunner = оператора смартгана ЧВК Ве-Я (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

@@ -26,7 +26,7 @@ rmc-guide-entry-marine-sop-equipment = Снаряжение
 rmc-guide-entry-marine-sop-department = Департамент
 rmc-guide-entry-marine-sop-nonmod-department = Не изменяемый; Департамент
 rmc-guide-entry-marine-sop-nonmod-command = Не изменяемый; Командование
-rmc-guide-entry-marine-sop-nonmod-deployment = Не изменяемый; Развертывание
+rmc-guide-entry-marine-sop-nonmod-deployment = Не изменяемый; Развёртывание
 rmc-guide-entry-marine-sop-nonmod-thirdparty = Не изменяемый; Третьи Стороны
 rmc-guide-entry-marine-law-ranks = Звания
 

@@ -1,6 +1,6 @@
-ent-AltarSpawner = спавнер случайный алтарь
+ent-AltarSpawner = случайного алтаря (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-ConvertAltarSpawner = спавнер случайный конверт-алтарь
+ent-ConvertAltarSpawner = случайного конверт-алтаря (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-CultAltarSpawner = спавнер случайный культ-алтарь
+ent-CultAltarSpawner = случайного культ-алтаря (точка появления)
     .desc = { ent-MarkerBase.desc }

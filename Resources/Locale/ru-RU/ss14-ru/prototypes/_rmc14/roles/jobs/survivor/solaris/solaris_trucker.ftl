@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSurvivorSolarisTrucker = точка появления оператора тяжелой техники Соляриса
+ent-RMCSpawnPointSurvivorSolarisTrucker = оператора тяжёлой техники (Хребет Солярис) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

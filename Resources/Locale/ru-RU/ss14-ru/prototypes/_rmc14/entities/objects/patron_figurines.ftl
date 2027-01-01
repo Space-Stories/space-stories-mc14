@@ -686,23 +686,3 @@ ent-RMCFigurinePatronMAT = MAT figurine
         Its glossy purple exoskeleton blends into the darkness. Once its claws close around you, there's no escape. You're dragged into the dark, and the dark doesn't give you back.
 
         Every step is a risk. Every weed is a tripwire.
-ent-RMCFigurinePatronCadeStripesSagan = Cade 'Stripes' Sagan figurine
-    .desc = { ent-RMCBaseFigurinePatron.desc }
-ent-RMCFigurinePatronRikkiNakesone = Rikki Nakesone figurine
-    .desc = When one loaf of banana bread isn't enough.
-ent-RMCFigurinePatronEats-The-Crayons = Eats-The-Crayons figurine
-    .desc = { ent-RMCBaseFigurinePatron.desc }
-ent-RMCFigurinePatronCarlosKennedy = Carlos Kennedy figurine
-    .desc = Small little thing, a label on the stand says "MOEW YOU'RE GUNNA GET IT!!!"
-ent-RMCFigurinePatronGunnerWilo = Gunner Wilo figurine
-    .desc = "Clogging arteries is my hobby. In the Corps, you only live once and not for long, so why not enjoy it?"
-ent-RMCFigurinePatronCaineRuffRuffalo = Caine 'Ruff' Ruffalo figurine
-    .desc = Ruff as a Ruffalo. Always Ruffs. Is always Rough as a Ruff.
-ent-RMCFigurinePatronKillsTheMice = мусор
-    .desc = мусор
-ent-RMCFigurinePatronJermaineBaitMcClune = мусор
-    .desc = мусор
-ent-RMCFigurinePatronMazyTheFortressTusji = мусор
-    .desc = мусор
-ent-RMCFigurinePatronSethSleeper = мусор
-    .desc = мусор

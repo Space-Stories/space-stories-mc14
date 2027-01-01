@@ -1,5 +1,3 @@
-ent-RMCSpawnPointSurvivorKutjevoCorporate = точка появления выжившего представителя (Кутьево)
+ent-RMCSpawnPointSurvivorKutjevoCorporate = выжившего представителя (Кутьево) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCGearSurvivorPresetKutjevoCorporate = пресет представителя (Кутьево)
-    .desc = { ent-RMCSurvivorPresetCorporate.desc }

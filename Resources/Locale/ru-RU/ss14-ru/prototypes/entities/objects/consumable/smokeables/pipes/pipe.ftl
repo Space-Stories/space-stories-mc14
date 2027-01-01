@@ -1,10 +1,10 @@
 ent-SmokingPipe = курительная трубка
     .desc = Прямо как курил дедуля.
 ent-SmokingPipeFilledTobacco = курительная трубка
-    .desc = Just like grandpappy used to smoke.
+    .desc = Прямо как та, что курил дедушка.
     .suffix = Табак
 ent-SmokingPipeFilledCannabis = курительная трубка
-    .desc = Just like grandpappy used to smoke.
+    .desc = Прямо как та, что курил дедушка.
     .suffix = Конопля
 ent-SmokingPipeFilledCannabisRainbow = курительная трубка
     .desc = Прямо как курил дедуля.

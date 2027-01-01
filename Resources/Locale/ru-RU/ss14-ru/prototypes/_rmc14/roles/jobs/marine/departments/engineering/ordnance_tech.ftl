@@ -1,3 +1,3 @@
-ent-CMSpawnPointOrdnanceTech = точка появления оружейного техника
+ent-CMSpawnPointOrdnanceTech = оружейного техника (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

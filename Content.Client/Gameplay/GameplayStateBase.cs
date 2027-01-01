@@ -189,14 +189,17 @@ namespace Content.Client.Gameplay
 
                 // Check current player map
                 var currentEntities = QueryClickableEntitiesForMap(coordinates.MapId, coordinates.Position, eye, excludeFaded, ignoreInteractionTransparency, spriteTree, clickQuery, clickables);
-                if (currentEntities.Count > 0)
+                var onlyStairs = currentEntities.Count > 0 && currentEntities.All(e =>
+                    _entityManager.HasComponent<Content.Shared._Stories.ZLevels.Core.Components.ZLevelHighGroundComponent>(e.Item1));
+
+                if (currentEntities.Count > 0 && !onlyStairs)
                 {
                     currentEntities.Sort(_comparer);
                     return currentEntities.Select(a => a.Item1);
                 }
 
-                // If no entity on current map, check if tile is open/empty/transparent, and check map below
-                if (zLevels.TryMapDown(playerMapUid, out var mapBelow) && zLevels.IsTileOpenDrop(playerMapUid, coordinates.Position) && mapQuery.TryComp(mapBelow.Owner, out var mapCompBelow))
+                // If no entity on current map (or only stairs), check if tile is shootable down, and check map below
+                if (zLevels.TryMapDown(playerMapUid, out var mapBelow) && zLevels.IsTileShootableDown(playerMapUid, coordinates.Position) && mapQuery.TryComp(mapBelow.Owner, out var mapCompBelow))
                 {
                     var lowerEntities = QueryClickableEntitiesForMap(mapCompBelow.MapId, coordinates.Position, eye, excludeFaded, ignoreInteractionTransparency, spriteTree, clickQuery, clickables);
                     if (lowerEntities.Count > 0)
@@ -204,6 +207,12 @@ namespace Content.Client.Gameplay
                         lowerEntities.Sort(_comparer);
                         return lowerEntities.Select(a => a.Item1);
                     }
+                }
+
+                if (currentEntities.Count > 0)
+                {
+                    currentEntities.Sort(_comparer);
+                    return currentEntities.Select(a => a.Item1);
                 }
 
                 return Array.Empty<EntityUid>();

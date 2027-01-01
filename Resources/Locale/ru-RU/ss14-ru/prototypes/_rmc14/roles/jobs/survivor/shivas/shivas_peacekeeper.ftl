@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSurvivorShivasILRCPeacekeeper = точка появления выжившего миротворца США Шивы
+ent-RMCSpawnPointSurvivorShivasILRCPeacekeeper = выжившего миротворца США (Снежок Шивы) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

@@ -1,6 +1,6 @@
-rmc-mortar-deploy-start = Вы начинаете развертывание { $mortar }.
-rmc-mortar-deploy-end-not-planet = Вы развертываете переносной комплект миномета M402. Это плохая идея.
-rmc-mortar-shell-busy = Кто-то еще в настоящее время использует { $mortar }
+rmc-mortar-deploy-start = Вы начинаете развёртывание { $mortar }.
+rmc-mortar-deploy-end-not-planet = Вы развертываете переносной комплект миномёта M402. Это плохая идея.
+rmc-mortar-shell-busy = Кто-то ещё в настоящее время использует { $mortar }
 rmc-mortar-not-aimed = { CAPITALIZE($mortar) } должен быть сначала нацелен.
 rmc-mortar-covered = Возможно, вам не стоит разворачивать { $mortar } в помещении.
 rmc-mortar-target-invalid = Вы не можете выстрелить { $mortar } в эту цель.
@@ -10,7 +10,7 @@ rmc-mortar-target-is-lz = Нельзя бомбить посадочную пл�
 rmc-mortar-bad-idea = Вы понимаете, насколько это плохая идея, и быстро останавливаетесь.
 rmc-mortar-cant-insert = Вы не можете поместить { $shell } в { $mortar }!
 rmc-mortar-not-deployed = Сначала нужно развернуть { $mortar }!
-rmc-mortar-fire-cooldown = { CAPITALIZE($mortar) } Ствол все еще горячий. Подождите несколько секунд что бы продолжить стрельбу.
+rmc-mortar-fire-cooldown = { CAPITALIZE($mortar) } Ствол все ещё горячий. Подождите несколько секунд что бы продолжить стрельбу.
 rmc-mortar-less-accurate-with-range = [color=red]Он будет тем менее точным, чем дальше цель![/color]
 rmc-mortar-target-start-self = Вы начинаете корректировать угол и расстояние стрельбы { $mortar } в соответствии с новыми координатами.
 rmc-mortar-target-start-others = { $user } начинает корректировать угол и дистанцию стрельбы { $mortar }.
@@ -31,7 +31,7 @@ rmc-mortar-shell-warning-above = ПРЯМО НАД ВАМИ ПАДАЕТ СНА�
 rmc-mortar-shell-impact-warning = СНАРЯД ВОТ-ВОТ УДАРИТ РЯДОМ { $direction }
 rmc-mortar-shell-impact-warning-above = СНАРЯД ВОТ-ВОТ УПАДЕТ ПРЯМО НАД ВАМИ.
 
-rmc-mortar-interface = Интерфейс миномета
+rmc-mortar-interface = Интерфейс миномёта
 rmc-mortar-target-title = Координаты цели
 rmc-mortar-offset-title = Смещение цели
 
@@ -52,7 +52,7 @@ rmc-mortar-offset-max = Максимальный набор
 rmc-mortar-view-camera = Посмотреть
   Камеру
 
-rmc-mortar-camera-title = Интерфейс камеры миномета
+rmc-mortar-camera-title = Интерфейс камеры миномёта
 rmc-mortar-camera-name = Паракам ({ $x }):({ $y })
 
 # Targeting mode

@@ -6,6 +6,7 @@ using Content.Shared._RMC14.Dropship.Weapon;
 using Content.Shared._RMC14.GameStates;
 using Content.Shared._RMC14.Warps;
 using Content.Shared._RMC14.Xenonids.Construction;
+using Content.Shared._Stories.ZLevels.Roof;
 using Content.Shared.Coordinates;
 using Content.Shared.Damage;
 using Content.Shared.GameTicking;
@@ -36,6 +37,7 @@ public sealed partial class AreaSystem : EntitySystem // Stories-ZLevels
     [Dependency] private TurfSystem _turf = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedDropshipWeaponSystem _weapon = default!;
+    [Dependency] private SharedZLevelsRoofSystem _zRoof = default!; // Stories-ZLevels
 
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
     private static readonly Color DefaultMinimapColor = Color.FromHex("#6c6767d8");
@@ -404,6 +406,11 @@ public sealed partial class AreaSystem : EntitySystem // Stories-ZLevels
 
     private bool IsRoofed(EntityCoordinates coordinates, Predicate<Entity<RoofingEntityComponent>> predicate)
     {
+        // Stories-ZLevels-Start
+        if (IsZLevelRoofed(coordinates))
+            return true;
+        // Stories-ZLevels-End
+
         var roofs = EntityQueryEnumerator<RoofingEntityComponent>();
         while (roofs.MoveNext(out var uid, out var roof))
         {
@@ -422,13 +429,23 @@ public sealed partial class AreaSystem : EntitySystem // Stories-ZLevels
 
     private bool IsRoofed(MapCoordinates mapCoordinates, Predicate<Entity<RoofingEntityComponent>> predicate)
     {
+        // Stories-ZLevels-Start
+        var entCoords = _transform.ToCoordinates(mapCoordinates);
+        if (IsZLevelRoofed(entCoords))
+            return true;
+        // Stories-ZLevels-End
+
         var roofs = EntityQueryEnumerator<RoofingEntityComponent>();
         while (roofs.MoveNext(out var uid, out var roof))
         {
             if (!predicate((uid, roof)))
                 continue;
 
-            var distance = (mapCoordinates.Position - _transform.ToMapCoordinates(uid.ToCoordinates()).Position).Length();
+            var roofMap = _transform.ToMapCoordinates(uid.ToCoordinates());
+            if (roofMap.MapId != mapCoordinates.MapId) // Stories-ZLevels
+                continue;
+
+            var distance = (mapCoordinates.Position - roofMap.Position).Length();
 
             if (distance <= roof.Range)
             {
@@ -438,6 +455,20 @@ public sealed partial class AreaSystem : EntitySystem // Stories-ZLevels
 
         return false;
     }
+
+    // Stories-ZLevels-Start
+    private bool IsZLevelRoofed(EntityCoordinates coordinates)
+    {
+        if (_transform.GetGrid(coordinates) is not { } gridUid ||
+            !_mapGridQuery.TryComp(gridUid, out var grid))
+        {
+            return false;
+        }
+
+        var indices = _map.TileIndicesFor(gridUid, grid, coordinates);
+        return _zRoof.IsWeatherBlocked(gridUid, indices);
+    }
+    // Stories-ZLevels-End
 
     public bool CanResinPopup(Entity<MapGridComponent, AreaGridComponent?> grid, Vector2i indices, EntityUid? user, bool popup = true)
     {

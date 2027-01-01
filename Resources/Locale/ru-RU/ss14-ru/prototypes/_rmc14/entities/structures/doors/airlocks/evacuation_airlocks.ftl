@@ -5,4 +5,4 @@ ent-RMCAirlockEvacuationBlack = { ent-RMCAirlockEvacuation }
 ent-RMCAirlockEvacuationWhite = { ent-RMCAirlockEvacuation }
     .desc = { ent-RMCAirlockEvacuation.desc }
 ent-RMCAirlockLifeboat = стыковочный люк спасательной шлюпки
-    .desc = Тяжелая переборка для спасательной шлюпки.
+    .desc = Тяжёлая переборка для спасательной шлюпки.

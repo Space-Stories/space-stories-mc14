@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSPPSpetsnazTrjientCommander = точка появления командира спецназа СПН особый выживший
+ent-RMCSpawnPointSPPSpetsnazTrjientCommander = командира спецназа СПН — особого выжившего (Трайджент) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
-    .suffix = Trijent
+    .suffix = Трайджент

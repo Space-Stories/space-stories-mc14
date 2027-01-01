@@ -39,11 +39,11 @@ rmc-ghost-name-pmc-detainer = Офицер безопасности ЧВК Ве-
 rmc-job-name-pmc-detainer = Офицер безопасности ЧВК Ве-Я
 rmc-job-prefix-pmc-detainer = ОБ.
 
-rmc-ghost-name-pmc-gunner = Пулеметчик ЧВК Ве-Я (Нейтральный)
-rmc-job-name-pmc-gunner = Пулеметчик ЧВК Ве-Я
+rmc-ghost-name-pmc-gunner = Пулемётчик ЧВК Ве-Я (Нейтральный)
+rmc-job-name-pmc-gunner = Пулемётчик ЧВК Ве-Я
 rmc-job-prefix-pmc-gunner = ОС.
 
-rmc-job-description-pmc-pve-gunner = Используйте свою систему тяжелого вооружения, чтобы вести огонь и поддерживать остальную часть команды.
+rmc-job-description-pmc-pve-gunner = Используйте свою систему тяжёлого вооружения, чтобы вести огонь и поддерживать остальную часть команды.
 
 rmc-ghost-name-pmc-sniper = Снайпер ЧВК Ве-Я (Нейтральный)
 rmc-job-name-pmc-sniper = Снайпер ЧВК Ве-Я

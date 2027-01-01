@@ -4,8 +4,8 @@ meta:
   engineVersion: 264.0.2-fix-physics
   forkId: ""
   forkVersion: ""
-  time: 12/16/2026 05:03:45
-  entityCount: 14203
+  time: 12/20/2026 18:52:40
+  entityCount: 14202
 maps:
 - 1
 grids:
@@ -29964,31 +29964,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -0.5,3.5
-- proto: CMDoubleDoorSecurityGlass
-  entities:
-  - uid: 2349
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -108.5,6.5
-  - uid: 2350
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -111.5,7.5
-  - uid: 2351
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -109.5,6.5
-  - uid: 2352
-    components:
-    - type: Transform
-      parent: 1
-      pos: -111.5,8.5
 - proto: CMDoubleDoorSecurityGlassLocked
   entities:
   - uid: 2355
@@ -68055,6 +68030,14 @@ entities:
     - type: Transform
       parent: 1
       pos: -19.5,2.5
+- proto: RMCChemStorageDrinks
+  entities:
+  - uid: 2351
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 0.5,-2.5
 - proto: RMCChemStorageGround
   entities:
   - uid: 14073
@@ -73410,6 +73393,24 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -107.5,4.5
+    - type: ZPhysics
+      currentZLevel: 2
+- proto: RMCDoubleDoorSecurityGlassBrig
+  entities:
+  - uid: 2349
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -111.5,8.5
+    - type: ZPhysics
+      currentZLevel: 2
+  - uid: 2350
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -108.5,6.5
     - type: ZPhysics
       currentZLevel: 2
 - proto: RMCDrinkAlcoholBlueCuracao
@@ -86737,11 +86738,11 @@ entities:
       - OT
       - Nurse
       - CombatTech
-      - MarineMain
       - FTL
+      - MarineMain
       - QuarterMaster
-      - DropshipCrewChief
       - Pilot
+      - DropshipCrewChief
       - SquadLeader
       - SEA
       - RMCWeYaExec
@@ -86842,11 +86843,11 @@ entities:
       - OT
       - Nurse
       - CombatTech
-      - MarineMain
       - FTL
+      - MarineMain
       - QuarterMaster
-      - DropshipCrewChief
       - Pilot
+      - DropshipCrewChief
       - SquadLeader
       - SEA
       - RMCWeYaExec
@@ -86947,11 +86948,11 @@ entities:
       - OT
       - Nurse
       - CombatTech
-      - MarineMain
       - FTL
+      - MarineMain
       - QuarterMaster
-      - DropshipCrewChief
       - Pilot
+      - DropshipCrewChief
       - SquadLeader
       - SEA
       - RMCWeYaExec
@@ -87051,11 +87052,11 @@ entities:
       - OT
       - Nurse
       - CombatTech
-      - MarineMain
       - FTL
+      - MarineMain
       - QuarterMaster
-      - DropshipCrewChief
       - Pilot
+      - DropshipCrewChief
       - SquadLeader
       - SEA
       - RMCWeYaExec

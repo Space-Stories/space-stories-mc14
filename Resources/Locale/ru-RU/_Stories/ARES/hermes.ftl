@@ -105,6 +105,6 @@ stories-hermes-access-Technician = Техник обслуживания ИИ
 stories-hermes-iff-Marines = Только морпехи
 stories-hermes-iff-Corporate = Только корпорация
 stories-hermes-iff-Combined = Морпехи и корпорация
-stories-hermes-iff-Ares = Только ARES
+stories-hermes-iff-Ares = Только АРИС
 stories-hermes-sensor-beep = Вы слышите тихий писк датчика безопасности.
 stories-hermes-sensor-access-revoked = Датчик издаёт резкий сигнал: ваш временный доступ в ядро отозван.

@@ -36,7 +36,7 @@ rmc-xeno-construction-resin-hole-destroyed = Мы чувствуем, что о�
 cm-xeno-construction-resin-hole-burned-down = Мы чувствуем, что одна из ловушек нашего улья { $type } в { $location } была сожжена!
 rmc-xeno-construction-resin-hole-activate = Мы чувствуем, что сработала одна из ловушек нашего улья { $type } в { $location }!
 rmc-xeno-construction-resin-hole-no-acid = Мы не можем выделять кислоту в отверстие для смолы!
-rmc-xeno-construction-resin-hole-good-acid = В нем уже есть хорошая кислота.
+rmc-xeno-construction-resin-hole-good-acid = В нём уже есть хорошая кислота.
 
 cm-xeno-construction-resin-hole-full = В смоляной ловушке уже что-то есть!
 
@@ -96,7 +96,7 @@ rmc-xeno-order-construction-limited-structure-designated = Мы назначае
 
 rmc-xeno-construction-repair-structure-start-attempt = Мы начинаем добавлять плазму в { $struct } для его ремонта.
 rmc-xeno-construction-repair-structure-success = Мы успешно отремонтировали { $struct }.
-rmc-xeno-construction-repair-structure-no-damage-failure = Конструкция { $struct } находится в хорошем состоянии, вам не нужно ее ремонтировать.
+rmc-xeno-construction-repair-structure-no-damage-failure = Конструкция { $struct } находится в хорошем состоянии, вам не нужно её ремонтировать.
 rmc-xeno-construction-repair-structure-insufficient-plasma-warn = Для ремонта { $struct } требуется на { $remainingPlasma } больше плазмы.
 
 rmc-xeno-construction-egg-morpher-no-parasites = В морфере для яиц нет лицехватов!

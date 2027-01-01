@@ -1,3 +1,3 @@
-ent-RandomIngredient = спавнер случайный ингредиент
+ent-RandomIngredient = случайного ингредиента (точка появления)
     .desc = { ent-MarkerBase.desc }
     .suffix = не растение

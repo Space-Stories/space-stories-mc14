@@ -4,7 +4,7 @@ meta:
   engineVersion: 264.0.2-fix-physics
   forkId: ""
   forkVersion: ""
-  time: 12/16/2026 05:03:40
+  time: 12/20/2026 18:52:29
   entityCount: 14209
 maps:
 - 1
@@ -222,8 +222,8 @@ tilemap:
   160: RMCFloorAsphalt
   147: RMCFloorHybrisaRedCarpetOrange
   126: RMCFloorMono
-  167: RMCFloorPlateNoBuild
-  119: RMCFloorPlatingNoBuild
+  167: CMFloorPlate
+  119: RMCFloorPlatingNorthEast
   99: RMCFloorPlatingNorthEast
   112: RMCFloorResearchContainmentCornerVar1ContainmentCornerVariant2
   110: RMCFloorResearchContainmentEast
@@ -239,8 +239,8 @@ tilemap:
   131: RMCFloorSupplyPadDelta
   129: RMCFloorSupplyPadEcho
   137: RMCFloorTComms
-  166: RMCFloorUnderplatingNoBuild
-  100: RMCFloorUnderplatingNoWeeds
+  166: CMFloorSteel
+  100: RMCFloorPlatingNorthEast
   135: RMCWoodInside
 entities:
 - proto: ""

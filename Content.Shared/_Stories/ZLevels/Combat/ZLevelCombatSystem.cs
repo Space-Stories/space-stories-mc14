@@ -6,6 +6,7 @@ using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
+using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
 
 namespace Content.Shared._Stories.ZLevels.Combat;
@@ -38,7 +39,7 @@ public sealed class ZLevelCombatSystem : EntitySystem
 
             if (traj.ZOffset < 0)
             {
-                if (distTraveled >= 0.2f && _zLevels.IsTileOpenDrop(currentMapUid, currentPos))
+                if (distTraveled >= traj.TotalDistance * 0.5f && _zLevels.IsTileShootableDown(currentMapUid, currentPos))
                 {
                     if (_zLevels.TryMoveDown(uid))
                     {
@@ -52,7 +53,7 @@ public sealed class ZLevelCombatSystem : EntitySystem
             }
             else if (traj.ZOffset > 0)
             {
-                if (distTraveled >= 0.2f && !_zLevels.HasOpaqueAbove(currentPos, currentMapUid))
+                if (distTraveled >= traj.TotalDistance * 0.5f && !_zLevels.HasOpaqueAbove(currentPos, currentMapUid))
                 {
                     if (_zLevels.TryMoveUp(uid))
                     {
@@ -106,8 +107,19 @@ public sealed class ZLevelCombatSystem : EntitySystem
             return;
 
         var shooterWorldPos = _transform.GetWorldPosition(shooterXform);
-        var dir = _transform.GetWorldRotation(projXform).ToWorldVec();
+        var dir = TryComp<PhysicsComponent>(proj, out var projPhysics) && projPhysics.LinearVelocity.LengthSquared() > 0.0001f
+            ? projPhysics.LinearVelocity.Normalized()
+            : _transform.GetWorldRotation(projXform).ToWorldVec();
         var targetWorldPos = shooterWorldPos + dir * 15f;
+
+        if (projComp.Weapon is { } weaponUid &&
+            TryComp<GunComponent>(weaponUid, out var gunComp) &&
+            gunComp.ShootCoordinates is { } shootCoords)
+        {
+            var clickMap = _transform.ToMapCoordinates(shootCoords);
+            if (clickMap.MapId != MapId.Nullspace)
+                targetWorldPos = clickMap.Position;
+        }
 
         var targetMapUid = (EntityUid?) null;
         var zOffset = 0;
@@ -121,7 +133,8 @@ public sealed class ZLevelCombatSystem : EntitySystem
             var tMapUid = Transform(targetUid).MapUid;
             if (tMapUid == shooterMapUid)
             {
-                sameLevelTarget = true;
+                if (!HasComp<ZLevelHighGroundComponent>(targetUid))
+                    sameLevelTarget = true;
             }
             else
             {
@@ -151,7 +164,7 @@ public sealed class ZLevelCombatSystem : EntitySystem
             }
         }
 
-        if (zOffset == 0 && !lookUp)
+        if (zOffset == 0 && !lookUp && !sameLevelTarget)
         {
             if (TryComp<ZPhysicsComponent>(shooter, out var shooterZPhys) && shooterZPhys.LocalPosition > 0.2f)
             {
@@ -165,24 +178,11 @@ public sealed class ZLevelCombatSystem : EntitySystem
 
         if (zOffset == 0 && !lookUp && !sameLevelTarget)
         {
-            if (_zLevels.TryMapOffset(shooterMapUid, -1, out var mapBelow))
+            if (_zLevels.TryMapOffset(shooterMapUid, -1, out var mapBelow) &&
+                _zLevels.IsTileShootableDown(shooterMapUid, targetWorldPos))
             {
-                var hasLedgeAhead = false;
-                for (var step = 1; step <= 3; step++)
-                {
-                    var checkPos = shooterWorldPos + dir * step;
-                    if (_zLevels.IsTileOpenDrop(shooterMapUid, checkPos))
-                    {
-                        hasLedgeAhead = true;
-                        break;
-                    }
-                }
-
-                if (hasLedgeAhead || _zLevels.IsTileOpenDrop(shooterMapUid, targetWorldPos))
-                {
-                    zOffset = -1;
-                    targetMapUid = mapBelow.Owner;
-                }
+                zOffset = -1;
+                targetMapUid = mapBelow.Owner;
             }
         }
 
@@ -199,6 +199,7 @@ public sealed class ZLevelCombatSystem : EntitySystem
             traj.TargetMapUid = targetMapUid.Value;
             traj.ZOffset = zOffset;
             traj.HasTransferred = false;
+            Dirty(proj, traj);
         }
     }
 }

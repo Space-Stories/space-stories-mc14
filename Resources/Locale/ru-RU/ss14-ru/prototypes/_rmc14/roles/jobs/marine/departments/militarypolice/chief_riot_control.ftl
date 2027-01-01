@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidRiotControlLeader = роль призрака командира отряда по борьбе с беспорядками
+ent-RMCRandomHumanoidRiotControlLeader = командир отряда по борьбе с беспорядками КМП США (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок

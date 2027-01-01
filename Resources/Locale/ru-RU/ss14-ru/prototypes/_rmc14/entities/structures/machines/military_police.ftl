@@ -1,9 +1,9 @@
 ent-RMCPoliceConsoleBase = { ent-RMCPropComputerBase }
     .desc = { ent-RMCPropComputerBase.desc }
-ent-RMCSentencingConsole = Jurisdictional Automated System
+ent-RMCSentencingConsole = Автоматизированная система вынесения приговоров
     .desc = { ent-RMCSecurityRecordsConsole.desc }
     .suffix = { ent-RMCSecurityRecordsConsole.suffix }
-ent-RMCPoliceRecordsConsole = security records console
+ent-RMCPoliceRecordsConsole = консоль архива безопасности
     .desc = { ent-RMCSecurityRecordsConsoleAlt.desc }
     .suffix = { ent-RMCSecurityRecordsConsoleAlt.suffix }
 ent-RMCPolicePrintedPaper = { ent-CMPaper }

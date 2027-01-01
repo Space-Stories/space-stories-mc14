@@ -17,6 +17,18 @@ namespace Content.Server._RMC14.Synth;
 public sealed partial class SynthSystem : SharedSynthSystem
 {
     private const string GrenadeTag = "Grenade";
+    // Stories-SynthNonLethalGrenades-Start
+    private static readonly ProtoId<TagPrototype>[] NonLethalGrenadeTags =
+    [
+        "RMCGrenadeRiot",
+        "RMCGrenadeFlashBang",
+        "RMCGrenadeM15Rubber",
+        "RMCGrenadeHEFAToy",
+        "RMCGrenadeTraining",
+        "RMCGrenadeMetalFoam",
+        "RMCGrenadeWeedkiller",
+    ];
+    // Stories-SynthNonLethalGrenades-End
 
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private BloodstreamSystem _bloodstream = default!;
@@ -76,6 +88,11 @@ public sealed partial class SynthSystem : SharedSynthSystem
 
         if (!_tags.HasTag(ent.Owner, GrenadeTag))
             return;
+
+        // Stories-SynthNonLethalGrenades-Start
+        if (_tags.HasAnyTag(ent.Owner, NonLethalGrenadeTags))
+            return;
+        // Stories-SynthNonLethalGrenades-End
 
         if (!HasComp<OnUseTimerTriggerComponent>(ent.Owner))
             return;

@@ -39,6 +39,7 @@ public abstract partial class SharedSynthSystem : EntitySystem
 {
     private static readonly TimeSpan UnableUsePopupCooldown = TimeSpan.FromSeconds(1);
     private static readonly ProtoId<TagPrototype> SynthAllowedArmorTag = "RMCSynthAllowedArmor";
+    private static readonly ProtoId<TagPrototype> TaserTag = "Taser"; // Stories-SynthTaser
 
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
@@ -131,7 +132,7 @@ public abstract partial class SharedSynthSystem : EntitySystem
 
     private void OnShotAttempted(Entity<SynthComponent> ent, ref ShotAttemptedEvent args)
     {
-        if (ent.Comp.CanUseGuns)
+        if (ent.Comp.CanUseGuns || _tags.HasTag(args.Used, TaserTag)) // Stories-SynthTaser
             return;
 
         args.Cancel();
@@ -158,7 +159,7 @@ public abstract partial class SharedSynthSystem : EntitySystem
 
         var ev = new RMCSynthRepairEvent();
         var repairTime = selfRepair ? synth.Comp.SelfRepairTime : synth.Comp.RepairTime;
-        var doAfter = new DoAfterArgs(EntityManager, user, repairTime, ev, synth, used: args.Used)
+        var doAfter = new DoAfterArgs(EntityManager, user, repairTime, ev, synth, synth, args.Used) // Stories-SynthRepairRange
         {
             NeedHand = true,
             BreakOnMove = true,

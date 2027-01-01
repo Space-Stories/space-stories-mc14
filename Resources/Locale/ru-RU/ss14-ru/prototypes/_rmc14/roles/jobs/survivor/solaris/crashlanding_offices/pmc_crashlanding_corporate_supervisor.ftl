@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSurvivorSolarisCorporateSupervisor = точка появления спец. выжившего корпоративный супервайзер (офисы после крушения)
+ent-RMCSpawnPointSurvivorSolarisCorporateSupervisor = особого выжившего — корпоративного супервайзера (офисы после крушения) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

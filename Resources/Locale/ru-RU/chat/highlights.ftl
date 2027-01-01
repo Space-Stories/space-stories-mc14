@@ -1,57 +1,57 @@
 # Command
-highlights-captain = Captain, "Cap", Bridge, Command
-highlights-head-of-personnel = Head Of Personnel, "HoP", Service, Bridge, Command
+highlights-captain = Капитан, "Кэп", Мостик, Командование
+highlights-head-of-personnel = Глава персонала, "ГП", Сервис, Мостик, Командование
 # highlights-chief-engineer = Chief Engineer, "CE", Engineering, Engineer, "Engi", Bridge, Command // RMC14
 # highlights-chief-medical-officer = Chief Medical Officer, "CMO", MedBay, "Med", Bridge, Command // RMC14
-highlights-head-of-security = Head of Security, "HoS", Security, "Sec", Bridge, Command
+highlights-head-of-security = Глава службы безопасности, "ГСБ", Служба безопасности, "СБ", Мостик, Командование
 # highlights-quartermaster = Quartermaster, "QM", Cargo, Bridge, Command // RMC14
-highlights-research-director = Research Director, "RD", Science, "Sci", Bridge, Command
+highlights-research-director = Научный руководитель, "НР", Научный отдел, "РНД", Мостик, Командование
 
 # Security
-highlights-detective = Detective, "Det", Security, "Sec"
-highlights-security-cadet = Security Cadet, Secoff, Cadet, Security, "Sec"
-highlights-security-officer = Security Officer, Secoff, Officer, Security, "Sec"
-highlights-warden = Warden, "Ward", Security, "Sec"
+highlights-detective = Детектив, "Дет", Служба безопасности, "СБ"
+highlights-security-cadet = Кадет СБ, Кадет, Служба безопасности, "СБ"
+highlights-security-officer = Офицер СБ, Офицер, Служба безопасности, "СБ"
+highlights-warden = Смотритель, Служба безопасности, "СБ"
 
 # Cargo
 # highlights-cargo-technician = Cargo Technician, Cargo Tech, "Cargo" // RMC14
-highlights-salvage-specialist = Salvage Specialist, Salvager, Salvage, "Salv", "Cargo", Miner
+highlights-salvage-specialist = Специалист по утилизации, Утилизатор, Утиль, "Карго", Шахтёр
 
 # Engineering
-highlights-atmospheric-technician = Atmospheric Technician, Atmos tech, Atmospheric, Engineering, "Atmos", "Engi"
-highlights-station-engineer = Station Engineer, Engineering, Engineer, "Engi"
-highlights-technical-assistant = Technical Assistant, Tech Assistant, Engineering, Engineer, "Engi"
+highlights-atmospheric-technician = Атмосферный техник, Атмостех, Атмос, Инженерия, "Инж"
+highlights-station-engineer = Инженер станции, Инженерия, Инженер, "Инж"
+highlights-technical-assistant = Технический ассистент, Техассистент, Инженерия, Инженер, "Инж"
 
 # Medical
-highlights-chemist = Chemist, Chemistry, "Chem", MedBay, "Med"
-highlights-medical-doctor = Medical Doctor, Doctor, "Doc", MedBay, "Med"
-highlights-medical-intern = Medical Intern, "Doc", Intern, MedBay, "Med"
-highlights-paramedic = Paramedic, "Para", MedBay, "Med"
+highlights-chemist = Химик, Химия, "Хим", Медбей, "Мед"
+highlights-medical-doctor = Врач, Доктор, "Док", Медбей, "Мед"
+highlights-medical-intern = Интерн, "Док", Медбей, "Мед"
+highlights-paramedic = Парамедик, "Пара", Медбей, "Мед"
 
 # Science
-highlights-scientist = Scientist, Science, "Sci"
-highlights-research-assistant = Research Assistant, Science, "Sci"
+highlights-scientist = Учёный, Научный отдел, "РНД"
+highlights-research-assistant = Научный ассистент, Научный отдел, "РНД"
 
 # Civilian
-highlights-bartender = Bartender, Barkeeper, Barkeep, "Bar"
-highlights-botanist = Botanist, Botany, Hydroponics
-highlights-chaplain = Chaplain, "Chap", Chapel
-highlights-chef = Chef, "Cook", Kitchen
-highlights-clown = Clown, Jester
-highlights-janitor = Janitor, "Jani"
-highlights-lawyer = Lawyer, Attorney
-highlights-librarian = Librarian, Library
-highlights-mime = Mime
-highlights-passenger = Passenger, Greytider, "Tider"
-highlights-service-worker = Service Worker
+highlights-bartender = Бармен, "Бар"
+highlights-botanist = Ботаник, Ботаника, Гидропоника
+highlights-chaplain = Священник, Капеллан, Часовня
+highlights-chef = Шеф-повар, Повар, Кухня
+highlights-clown = Клоун, Шут
+highlights-janitor = Уборщик
+highlights-lawyer = Юрист, Адвокат
+highlights-librarian = Библиотекарь, Библиотека
+highlights-mime = Мим
+highlights-passenger = Пассажир, Ассистент, "Тайдер"
+highlights-service-worker = Сервисный работник
 
 # Station-specific
-highlights-boxer = Boxer
-highlights-reporter = Reporter, Journalist
-highlights-zookeeper = Zookeeper
-highlights-psychologist = Psychologist, Psychology
+highlights-boxer = Боксёр
+highlights-reporter = Репортёр, Журналист
+highlights-zookeeper = Смотритель зоопарка
+highlights-psychologist = Психолог, Психология
 
 # Silicon
-highlights-personal-ai = Personal AI, "pAI"
-highlights-cyborg = Cyborg, Silicon, Borg
-highlights-station-ai = Station AI, Silicon, "AI", "sAI"
+highlights-personal-ai = Персональный ИИ, "пИИ"
+highlights-cyborg = Киборг, Синтетик, Борг
+highlights-station-ai = ИИ станции, Синтетик, "ИИ"

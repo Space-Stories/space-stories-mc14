@@ -1,91 +1,91 @@
-species-name-felinid = Felinid
+species-name-felinid = Фелинид
 
-marking-FelinidEarsBasic = Basic Ears
-marking-FelinidEarsBasic-basic_outer = Outer ear
-marking-FelinidEarsBasic-basic_inner = Inner ear
+marking-FelinidEarsBasic = Обычные уши
+marking-FelinidEarsBasic-basic_outer = Внешнее ухо
+marking-FelinidEarsBasic-basic_inner = Внутреннее ухо
 
-marking-FelinidEarsCurled = Curled Ears
-marking-FelinidEarsCurled-curled_outer = Outer ear
-marking-FelinidEarsCurled-curled_inner = Inner ear
+marking-FelinidEarsCurled = Загнутые уши
+marking-FelinidEarsCurled-curled_outer = Внешнее ухо
+marking-FelinidEarsCurled-curled_inner = Внутреннее ухо
 
-marking-FelinidEarsDroopy = Droopy Ears
-marking-FelinidEarsDroopy-droopy_outer = Outer ear
-marking-FelinidEarsDroopy-droopy_inner = Inner ear
+marking-FelinidEarsDroopy = Висячие уши
+marking-FelinidEarsDroopy-droopy_outer = Внешнее ухо
+marking-FelinidEarsDroopy-droopy_inner = Внутреннее ухо
 
-marking-FelinidEarsFuzzy = Fuzzy Ears
-marking-FelinidEarsFuzzy-basic_outer = Outer ear
-marking-FelinidEarsFuzzy-fuzzy_inner = Ear fuzz
+marking-FelinidEarsFuzzy = Пушистые уши
+marking-FelinidEarsFuzzy-basic_outer = Внешнее ухо
+marking-FelinidEarsFuzzy-fuzzy_inner = Пух в ушах
 
-marking-FelinidEarsStubby = Stubby Ears
-marking-FelinidEarsStubby-stubby_outer = Outer ear
-marking-FelinidEarsStubby-stubby_inner = Inner ear
+marking-FelinidEarsStubby = Короткие уши
+marking-FelinidEarsStubby-stubby_outer = Внешнее ухо
+marking-FelinidEarsStubby-stubby_inner = Внутреннее ухо
 
-marking-FelinidEarsTall = Tall Ears
-marking-FelinidEarsTall-tall_outer = Outer ear
-marking-FelinidEarsTall-tall_inner = Inner ear
-marking-FelinidEarsTall-tall_fuzz = Ear fuzz
+marking-FelinidEarsTall = Высокие уши
+marking-FelinidEarsTall-tall_outer = Внешнее ухо
+marking-FelinidEarsTall-tall_inner = Внутреннее ухо
+marking-FelinidEarsTall-tall_fuzz = Пух в ушах
 
-marking-FelinidEarsTorn = Torn Ears
-marking-FelinidEarsTorn-torn_outer = Outer ear
-marking-FelinidEarsTorn-torn_inner = Inner ear
+marking-FelinidEarsTorn = Порванные уши
+marking-FelinidEarsTorn-torn_outer = Внешнее ухо
+marking-FelinidEarsTorn-torn_inner = Внутреннее ухо
 
-marking-FelinidEarsWide = Wide Ears
-marking-FelinidEarsWide-wide_outer = Outer ear
-marking-FelinidEarsWide-wide_inner = Inner ear
+marking-FelinidEarsWide = Широкие уши
+marking-FelinidEarsWide-wide_outer = Внешнее ухо
+marking-FelinidEarsWide-wide_inner = Внутреннее ухо
 
-marking-FelinidEarsFlat = Flat Ears
-marking-FelinidEarsFlat-wide_outer = Outer ear
-marking-FelinidEarsFlat-wide_inner = Inner ear
+marking-FelinidEarsFlat = Прижатые уши
+marking-FelinidEarsFlat-wide_outer = Внешнее ухо
+marking-FelinidEarsFlat-wide_inner = Внутреннее ухо
 
-marking-FelinidTailBasic = Basic Tail
-marking-FelinidTailBasic-basic_tail_tip = Tail tip
-marking-FelinidTailBasic-basic_tail_stripes_even = Tail stripes, even
-marking-FelinidTailBasic-basic_tail_stripes_odd = Tail stripes, odd
+marking-FelinidTailBasic = Обычный хвост
+marking-FelinidTailBasic-basic_tail_tip = Кончик хвоста
+marking-FelinidTailBasic-basic_tail_stripes_even = Полосы на хвосте (чётные)
+marking-FelinidTailBasic-basic_tail_stripes_odd = Полосы на хвосте (нечётные)
 
-marking-FelinidTailBasicWithBow = Basic Tail with Bow
-marking-FelinidTailBasicWithBow-basic_tail_tip = Tail tip
-marking-FelinidTailBasicWithBow-basic_tail_stripes_even = Tail stripes, even
-marking-FelinidTailBasicWithBow-basic_tail_stripes_odd = Tail stripes, odd
-marking-FelinidTailBasicWithBow-basic_bow = Bow
+marking-FelinidTailBasicWithBow = Обычный хвост с бантиком
+marking-FelinidTailBasicWithBow-basic_tail_tip = Кончик хвоста
+marking-FelinidTailBasicWithBow-basic_tail_stripes_even = Полосы на хвосте (чётные)
+marking-FelinidTailBasicWithBow-basic_tail_stripes_odd = Полосы на хвосте (нечётные)
+marking-FelinidTailBasicWithBow-basic_bow = Бантик
 
-marking-FelinidTailBasicWithBell = Basic Tail with Bell
-marking-FelinidTailBasicWithBell-basic_tail_tip = Tail tip
-marking-FelinidTailBasicWithBell-basic_tail_stripes_even = Tail stripes, even
-marking-FelinidTailBasicWithBell-basic_tail_stripes_odd = Tail stripes, odd
-marking-FelinidTailBasicWithBell-basic_bell = Bell
+marking-FelinidTailBasicWithBell = Обычный хвост с колокольчиком
+marking-FelinidTailBasicWithBell-basic_tail_tip = Кончик хвоста
+marking-FelinidTailBasicWithBell-basic_tail_stripes_even = Полосы на хвосте (чётные)
+marking-FelinidTailBasicWithBell-basic_tail_stripes_odd = Полосы на хвосте (нечётные)
+marking-FelinidTailBasicWithBell-basic_bell = Колокольчик
 
-marking-FelinidTailBasicWithBowAndBell = Basic Tail with Bow & Bell
-marking-FelinidTailBasicWithBowAndBell-basic_tail_tip = Tail tip
-marking-FelinidTailBasicWithBowAndBell-basic_tail_stripes_even = Tail stripes, even
-marking-FelinidTailBasicWithBowAndBell-basic_tail_stripes_odd = Tail stripes, odd
-marking-FelinidTailBasicWithBowAndBell-basic_bow = Bow
-marking-FelinidTailBasicWithBowAndBell-basic_bell = Bell
+marking-FelinidTailBasicWithBowAndBell = Обычный хвост с бантиком и колокольчиком
+marking-FelinidTailBasicWithBowAndBell-basic_tail_tip = Кончик хвоста
+marking-FelinidTailBasicWithBowAndBell-basic_tail_stripes_even = Полосы на хвосте (чётные)
+marking-FelinidTailBasicWithBowAndBell-basic_tail_stripes_odd = Полосы на хвосте (нечётные)
+marking-FelinidTailBasicWithBowAndBell-basic_bow = Бантик
+marking-FelinidTailBasicWithBowAndBell-basic_bell = Колокольчик
 
-marking-FelinidTiger = Tiger tail
-marking-FelinidTiger-m_tail_tiger_primary = Primary
-marking-FelinidTiger-m_tail_tiger_secondary = Tip of tail
-marking-FelinidTiger-m_tail_tiger_tertiary = Stripes
+marking-FelinidTiger = Тигриный хвост
+marking-FelinidTiger-m_tail_tiger_primary = Основной
+marking-FelinidTiger-m_tail_tiger_secondary = Кончик хвоста
+marking-FelinidTiger-m_tail_tiger_tertiary = Полосы
 
-marking-FelinidCatSnout = Cat Snout
-marking-FelinidCatSnout-snout_cat = Primary
-marking-FelinidCatSnout-snout_cat_nose = Nose
+marking-FelinidCatSnout = Кошачья морда
+marking-FelinidCatSnout-snout_cat = Основной
+marking-FelinidCatSnout-snout_cat_nose = Нос
 
-marking-FelinidFurMale = Fur
-marking-FelinidFurMale-fur_mas = Color
-marking-FelinidFurFemale = Fur
-marking-FelinidFurMale-fur_fem = Color
+marking-FelinidFurMale = Шерсть
+marking-FelinidFurMale-fur_mas = Цвет
+marking-FelinidFurFemale = Шерсть
+marking-FelinidFurMale-fur_fem = Цвет
 
-marking-FelinidLeopard = Leopard tail
-marking-FelinidLeopard-m_tail_leopard_primary = Primary
-marking-FelinidLeopard-m_tail_leopard_tertiary = Spots
+marking-FelinidLeopard = Леопардовый хвост
+marking-FelinidLeopard-m_tail_leopard_primary = Основной
+marking-FelinidLeopard-m_tail_leopard_tertiary = Пятна
 
-marking-FelinidCatBig = Big Cat tail
-marking-FelinidCatBig-m_tail_catbig_primary = Primary
+marking-FelinidCatBig = Большой кошачий хвост
+marking-FelinidCatBig-m_tail_catbig_primary = Основной
 
-marking-FelinidTigerDouble = Double Tiger Tail
-marking-FelinidTigerDouble-m_tail_tiger2_ = Primary
-marking-FelinidTigerDouble-m_tail_tiger2_secondary = Tip
-marking-FelinidTigerDouble-m_tail_tiger2_tertiary = Stripes
+marking-FelinidTigerDouble = Двойной тигриный хвост
+marking-FelinidTigerDouble-m_tail_tiger2_ = Основной
+marking-FelinidTigerDouble-m_tail_tiger2_secondary = Кончик
+marking-FelinidTigerDouble-m_tail_tiger2_tertiary = Полосы
 
-marking-FelinidDouble = Double Cat Tail
-marking-FelinidDouble-m_tail_twocat = Primary
+marking-FelinidDouble = Двойной кошачий хвост
+marking-FelinidDouble-m_tail_twocat = Основной

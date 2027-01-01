@@ -1,4 +1,4 @@
-ent-CMSpawnPointSeniorEnlistedAdvisor = старший сержантский советник
+ent-CMSpawnPointSeniorEnlistedAdvisor = старшего сержантского советника (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-CMGuidebookRoleSEA = старший сержантский советник

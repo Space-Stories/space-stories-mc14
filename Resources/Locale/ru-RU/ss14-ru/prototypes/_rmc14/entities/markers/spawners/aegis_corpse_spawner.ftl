@@ -1,6 +1,4 @@
-ent-RMCAegisCorpseSpawner = спавнер трупов ЭГИДЫ — Учёный
+ent-RMCAegisCorpseSpawner = трупа учёного ЭГИДА (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-RMCAegisCorpseSpawnerShiva = спавнер трупов ЭГИДА — Учёный ШИВА
+ent-RMCAegisCorpseSpawnerShiva = трупа учёного ЭГИДА — Снежок Шивы (точка появления)
     .desc = { ent-RMCAegisCorpseSpawner.desc }
-ent-RMCAegisCorpseSpawnerBase = спавнер трупов ЭГИДЫ
-    .desc = { ent-MarkerBase.desc }

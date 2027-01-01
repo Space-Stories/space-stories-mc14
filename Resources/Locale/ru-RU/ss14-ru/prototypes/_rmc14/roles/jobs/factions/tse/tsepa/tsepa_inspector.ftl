@@ -1,3 +1,3 @@
-ent-RMCSpawnPointTSEPAInspector = точка спавна инспектор ИТСПД
+ent-RMCSpawnPointTSEPAInspector = инспектора ИТСПД (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

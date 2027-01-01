@@ -1,6 +1,6 @@
-ent-RMCRandomHumanoidPMCMedic = роль призрака ЧВК Ве-Я медик
+ent-RMCRandomHumanoidPMCMedic = медик ЧВК Ве-Я (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок
-ent-RMCSpawnPointPMCMedic = точка появления ЧВК Ве-Я медик
+ent-RMCSpawnPointPMCMedic = медика ЧВК Ве-Я (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

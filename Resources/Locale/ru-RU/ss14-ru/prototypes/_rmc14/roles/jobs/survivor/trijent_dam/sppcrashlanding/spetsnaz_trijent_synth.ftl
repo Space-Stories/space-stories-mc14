@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSPPSpetsnazTrijentSynth = точка появления синтетика спецназа СПН (Триджент)
+ent-RMCSpawnPointSPPSpetsnazTrijentSynth = синтетика спецназа СПН (Трайджент) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
-    .suffix = Триджент
+    .suffix = Трайджент

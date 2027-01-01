@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Shared._RMC14.Tools;
 using Content.Shared._RMC14.Xenonids.Acid;
 using Content.Shared._RMC14.Xenonids.Energy;
@@ -6,9 +7,11 @@ using Content.Shared.DoAfter;
 using Content.Shared.Explosion.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.Interaction;
+using Content.Shared.Item;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared.Sticky;
 using Content.Shared.Sticky.Components;
 using Content.Shared.Sticky.Systems;
 using Content.Shared.Trigger;
@@ -28,6 +31,7 @@ public sealed class RMCC4DisarmableSystem : EntitySystem
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly StickySystem _sticky = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly XenoEnergySystem _xenoEnergy = default!;
     [Dependency] private readonly XenoPlasmaSystem _xenoPlasma = default!;
 
@@ -41,6 +45,8 @@ public sealed class RMCC4DisarmableSystem : EntitySystem
 
         SubscribeLocalEvent<RMCC4DisarmableComponent, InteractUsingEvent>(OnC4InteractUsing);
         SubscribeLocalEvent<RMCC4DisarmableComponent, RMCC4MultitoolDisarmDoAfterEvent>(OnMultitoolDoAfter);
+        SubscribeLocalEvent<RMCC4DisarmableComponent, EntityStuckEvent>(OnC4Stuck); // Stories-C4AcidSide
+        SubscribeLocalEvent<RMCC4DisarmableComponent, GettingPickedUpAttemptEvent>(OnC4GettingPickedUpAttempt); // Stories-C4NoUnstick
         SubscribeLocalEvent<MobStateComponent, AccessibleOverrideEvent>(OnMobAccessibleOverride);
         SubscribeLocalEvent<MobStateComponent, InRangeOverrideEvent>(OnMobInRangeOverride);
         SubscribeLocalEvent<MobStateComponent, InteractUsingEvent>(OnMobInteractUsing);
@@ -54,6 +60,20 @@ public sealed class RMCC4DisarmableSystem : EntitySystem
 
         if (!TryGetC4(args.Target, out var c4))
             return;
+
+        // Stories-C4AcidSide-Start
+        if (c4.Comp.PlantedSide is { } plantedSide &&
+            TryGetStickySurface(c4.Owner, out var surface))
+        {
+            var wallPos = _transform.GetMapCoordinates(surface).Position;
+            var toXeno = _transform.GetMapCoordinates(xeno.Owner).Position - wallPos;
+            if (toXeno.LengthSquared() > 0.0001f && Vector2.Dot(toXeno, plantedSide.ToVec()) <= 0f)
+            {
+                args.Handled = true;
+                return;
+            }
+        }
+        // Stories-C4AcidSide-End
 
         var acid = args.Acid;
         if (acid.Strength < c4.Comp.MinimumAcidStrength)
@@ -140,6 +160,31 @@ public sealed class RMCC4DisarmableSystem : EntitySystem
     {
         TryStartMultitoolDisarm(c4, args.User, args.Used, GetDisarmTarget(c4.Owner), ref args);
     }
+
+    // Stories-C4NoUnstick-Start
+    private void OnC4GettingPickedUpAttempt(Entity<RMCC4DisarmableComponent> c4, ref GettingPickedUpAttemptEvent args)
+    {
+        if (TryComp(c4.Owner, out StickyComponent? sticky) && sticky.StuckTo != null)
+            args.Cancel();
+    }
+    // Stories-C4NoUnstick-End
+
+    // Stories-C4AcidSide-Start
+    private void OnC4Stuck(Entity<RMCC4DisarmableComponent> c4, ref EntityStuckEvent args)
+    {
+        var userCoords = _transform.GetMapCoordinates(args.User);
+        var targetCoords = _transform.GetMapCoordinates(args.Target);
+        if (userCoords.MapId != targetCoords.MapId)
+            return;
+
+        var toPlanter = userCoords.Position - targetCoords.Position;
+        if (toPlanter.LengthSquared() <= 0.0001f)
+            return;
+
+        c4.Comp.PlantedSide = toPlanter.ToWorldAngle().GetCardinalDir();
+        Dirty(c4);
+    }
+    // Stories-C4AcidSide-End
 
     private void OnMobAccessibleOverride(Entity<MobStateComponent> user, ref AccessibleOverrideEvent args)
     {
@@ -240,8 +285,10 @@ public sealed class RMCC4DisarmableSystem : EntitySystem
 
         StopTimer(c4.Owner);
 
-        if (TryComp(c4.Owner, out StickyComponent? sticky))
-            _sticky.UnstickFromEntity((c4.Owner, sticky), args.User);
+        // Stories-C4NoUnstick-Start
+        // if (TryComp(c4.Owner, out StickyComponent? sticky))
+        //     _sticky.UnstickFromEntity((c4.Owner, sticky), args.User);
+        // Stories-C4NoUnstick-End
 
         _popup.PopupEntity(
             Loc.GetString(c4.Comp.MultitoolFinishPopup, ("explosive", c4.Owner)),

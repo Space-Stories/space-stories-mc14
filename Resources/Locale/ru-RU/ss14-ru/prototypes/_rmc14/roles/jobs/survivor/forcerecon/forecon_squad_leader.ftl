@@ -1,5 +1,5 @@
-ent-CMSpawnPointForeconSquadLeader = точка спавна командира отряда ФОРКОН
+ent-CMSpawnPointForeconSquadLeader = командира отряда ФОРРЕКОН (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCSurvivorPresetForeconSquadLead = набор снаряжения командира отряда ФОРКОН
+ent-RMCSurvivorPresetForeconSquadLead = набор снаряжения командира отряда ФОРРЕКОН
     .desc = { ent-RMCSurvivorPresetForecon.desc }

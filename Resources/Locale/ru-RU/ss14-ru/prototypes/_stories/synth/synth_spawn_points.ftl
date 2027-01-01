@@ -1,6 +1,6 @@
-ent-STSpawnPointSynthRoundStart = точка спавна синтетика (старт раунда)
+ent-STSpawnPointSynthRoundStart = синтетика (старт раунда) (точка появления)
     .desc = { ent-RMCSpawnPointSynth.desc }
-    .suffix = Спавн профессии, старт раунда
-ent-STSpawnPointSynthLateJoin = точка спавна синтетика (поздний вход)
+    .suffix = Точка появления профессии, старт раунда
+ent-STSpawnPointSynthLateJoin = синтетика (поздний вход) (точка появления)
     .desc = { ent-RMCSpawnPointSynth.desc }
-    .suffix = Спавн профессии, поздний вход
+    .suffix = Точка появления профессии, поздний вход

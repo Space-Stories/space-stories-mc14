@@ -5,7 +5,7 @@ cm-job-prefix-chief-engineer = ГИ
 CMJobChiefEngineer = Главный инженер
 
 cm-job-name-ordnance-tech = Оружейный техник
-cm-job-description-ordnance-tech = Изготавливайте боеприпасы для пехотинцев. Поддерживайте в рабочем состоянии орбитальные пушки и дропшипы.
+cm-job-description-ordnance-tech = Изготавливайте боеприпасы для пехотинцев. Поддерживайте в рабочем состоянии орбитальные пушки и шаттлы.
 cm-job-prefix-ordnance-tech = ОТ
 CMJobOrdnanceTech = Оружейный техник
 

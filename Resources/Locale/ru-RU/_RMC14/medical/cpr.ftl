@@ -8,10 +8,10 @@ cm-cpr-other-perform-fail = { $performer } не удалось сделать и
 rmc-cpr-self-cancel-no-hands = Для проведения СЛР вам нужна свободная рука!
 
 rmc-cpr-dummy-verb-pickup = Поднять
-rmc-cpr-dummy-verb-reset = Сбросить счетчик сердечно-легочной реанимации
+rmc-cpr-dummy-verb-reset = Сбросить счётчик сердечно-легочной реанимации
 rmc-cpr-dummy-deploy-self = Вы подготовили манекен для проведения сердечно-легочной реанимации к использованию.
 rmc-cpr-dummy-deploy-others = { $user } подготавливает манекен для проведения сердечно-легочной реанимации!
 rmc-cpr-dummy-examine-successful = [color=green]Успешно выполнено СЛР: { $count }.[/color]
 rmc-cpr-dummy-examine-failed = [color=red]Провалено СЛР: { $count }.[/color]
-rmc-cpr-dummy-reset-success = Вы обнулили счетчик на манекене для проведения сердечно-легочной реанимации.
+rmc-cpr-dummy-reset-success = Вы обнулили счётчик на манекене для проведения сердечно-легочной реанимации.
 rmc-cpr-dummy-reset-denied = Сброс счетчика возможен только для: { $jobs }

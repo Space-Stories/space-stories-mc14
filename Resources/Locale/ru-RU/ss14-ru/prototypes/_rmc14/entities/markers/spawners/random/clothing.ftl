@@ -1,7 +1,7 @@
-ent-RMCSpawnerRandomClothingBase = спаунер оружия
+ent-RMCSpawnerRandomClothingBase = случайной одежды (точка появления)
     .desc = создает случайный предмет одежды
     .suffix = Базовый
-ent-RMCSpawnerRandomGoggles = спаунер лута для очков
+ent-RMCSpawnerRandomGoggles = случайных очков (точка появления)
     .desc = Это случайный комплект очков для выживших.
     .suffix = Гарантированный
 ent-RMCSpawnerRandomGogglesLowChance = { ent-RMCSpawnerRandomGoggles }

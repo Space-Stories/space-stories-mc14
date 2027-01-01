@@ -2304,12 +2304,13 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         if (TryComp(xeno, out XenoRaffleCandidateComponent? oldCand) && proto != oldCand.Target)
         {
             List<EntProtoId>? nextPath = null;
-            if (oldCand.Path.Count > 1 && oldCand.Path[0] == proto)
+            var protoIdx = oldCand.Path.IndexOf(proto);
+            if (oldCand.Path.Count > 1 && protoIdx >= 0 && protoIdx < oldCand.Path.Count - 1)
             {
-                nextPath = oldCand.Path.Skip(1).ToList();
+                nextPath = oldCand.Path.Skip(protoIdx + 1).ToList();
             }
             else if (TryComp(newXeno, out XenoEvolutionComponent? newEvo) &&
-                     ValidateEvolutionPath((newXeno, newEvo), oldCand.Target, null, out var foundPath))
+                     ValidateEvolutionPath((newXeno, newEvo), oldCand.Target, oldCand.Path, out var foundPath))
             {
                 nextPath = foundPath;
             }

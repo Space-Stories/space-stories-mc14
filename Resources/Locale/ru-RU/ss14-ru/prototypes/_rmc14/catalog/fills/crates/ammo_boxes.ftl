@@ -1,10 +1,10 @@
-ent-RMCCrateBoxShellsShotgunSlugs = ящик (100 пули)
+ent-RMCCrateBoxShellsShotgunSlugs = ящик патронов (100x ружейные пули)
     .desc = { ent-RMCCrateAmmo.desc }
-ent-RMCCrateBoxShellsShotgunBuckshot = ящик (100 картечь)
+ent-RMCCrateBoxShellsShotgunBuckshot = ящик патронов (100x ружейная дробь)
     .desc = { ent-RMCCrateAmmo.desc }
-ent-RMCCrateBoxShellsShotgunFlechette = ящик (100 флешетта)
+ent-RMCCrateBoxShellsShotgunFlechette = ящик патронов (100x ружейные флешетты)
     .desc = { ent-RMCCrateAmmo.desc }
-ent-RMCCrateBoxShellsShotgunBreaching = ящик (120 разрывная дробь)
+ent-RMCCrateBoxShellsShotgunBreaching = ящик патронов (120x пробивные патроны)
     .desc = { ent-RMCCrateAmmo.desc }
-ent-RMCCrateBoxAmmo458 = ящик (300 .458)
+ent-RMCCrateBoxAmmo458 = ящик патронов .458 (300x .458)
     .desc = { ent-RMCCrateAmmo.desc }

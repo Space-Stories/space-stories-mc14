@@ -1,4 +1,4 @@
-ent-RMCSpawnerRandomSentry = спавнер турелей
+ent-RMCSpawnerRandomSentry = турели (точка появления)
     .desc = Это случайная турель для выживших.
     .suffix = Гарантированный
 ent-RMCSpawnerRandomSentryLowChance = { ent-RMCSpawnerRandomSentry }

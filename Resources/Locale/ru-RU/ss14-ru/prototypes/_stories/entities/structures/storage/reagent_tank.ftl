@@ -1,6 +1,6 @@
-ent-STTankReagentEmpty = reagent tank
-    .desc = A reagent tank, typically used to store large quantities of chemicals.
-    .suffix = Empty
+ent-STTankReagentEmpty = бак для реагентов
+    .desc = Бак для реагентов, обычно используемый для хранения больших объёмов химикатов.
+    .suffix = Пустой
 ent-STTankReagentFuelHunter = топливный бак
     .desc = Бак, наполненный топливом.
     .suffix = Топливо

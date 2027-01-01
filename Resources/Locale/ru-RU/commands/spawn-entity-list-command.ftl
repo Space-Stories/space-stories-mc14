@@ -1,4 +1,4 @@
-cmd-spawnentitylist-desc = Spawns a list of entities around you.
-cmd-spawnentitylist-help = Usage: spawnentitylist <entityListPrototypeId>
-cmd-spawnentitylist-failed = No { $prototype } found with id { $id },
-cmd-spawnentitylist-success = Spawned { $count } entities.
+cmd-spawnentitylist-desc = Спавнит список сущностей вокруг вас.
+cmd-spawnentitylist-help = Использование: spawnentitylist <ID прототипа списка сущностей>
+cmd-spawnentitylist-failed = Не найден { $prototype } с ID { $id }.
+cmd-spawnentitylist-success = Заспавнено сущностей: { $count }.

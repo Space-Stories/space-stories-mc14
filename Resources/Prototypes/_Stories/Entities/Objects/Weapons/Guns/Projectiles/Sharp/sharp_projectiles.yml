@@ -10,6 +10,8 @@
     layers: [ { state: explosive_dart } ]
 
   - type: IgnoreArc
+  - type: ProjectileCoverInteraction
+    ignoreCover: true
 
   - type: EmbeddableProjectile
     sound: /Audio/_Stories/Weapons/spike_hit.ogg
@@ -62,6 +64,8 @@
     layers: [ { state: incendiary_dart } ]
 
   - type: IgnoreArc
+  - type: ProjectileCoverInteraction
+    ignoreCover: true
 
   - type: EmbeddableProjectile
     sound: /Audio/_Stories/Weapons/spike_hit.ogg
@@ -115,6 +119,8 @@
     layers: [ { state: flechette_dart } ]
 
   - type: IgnoreArc
+  - type: ProjectileCoverInteraction
+    ignoreCover: true
 
   - type: Projectile
     deleteOnCollide: false
@@ -155,6 +161,8 @@
     drawdepth: Overlays
     layers: [ { state: flechette_dart } ]
   - type: IgnoreArc
+  - type: ProjectileCoverInteraction
+    ignoreCover: true
   - type: Projectile
     deleteOnCollide: true
     onlyCollideWhenShot: true

@@ -379,10 +379,12 @@ public sealed partial class TTSSystem : EntitySystem
         string? channelId = null)
     {
         var soundData = await GenerateTTS(message, speaker);
-        if (soundData is null)
+        if (soundData is null || TerminatingOrDeleted(uid))
             return;
 
         soundData = await ProcessTtsAudio(uid, soundData, playbackModifiers.AudioEffects);
+        if (TerminatingOrDeleted(uid))
+            return;
 
         var ttsEvent = new PlayTTSEvent(
             soundData,
@@ -411,10 +413,12 @@ public sealed partial class TTSSystem : EntitySystem
         TTSPlaybackModifiers playbackModifiers)
     {
         var fullSoundData = await GenerateTTS(message, speaker, true);
-        if (fullSoundData is null)
+        if (fullSoundData is null || TerminatingOrDeleted(uid))
             return;
 
         fullSoundData = await ProcessTtsAudio(uid, fullSoundData, playbackModifiers.AudioEffects);
+        if (TerminatingOrDeleted(uid))
+            return;
 
         var fullTtsEvent = new PlayTTSEvent(
             fullSoundData,
@@ -488,7 +492,8 @@ public sealed partial class TTSSystem : EntitySystem
     private void FilterAndSend(EntityUid source, PlayTTSEvent ev, float range, ProtoId<LanguagePrototype> language)
     {
         var xformQuery = GetEntityQuery<TransformComponent>();
-        var sourceXform = xformQuery.GetComponent(source);
+        if (!xformQuery.TryGetComponent(source, out var sourceXform))
+            return;
         var sourceMapCoords = _xforms.GetMapCoordinates(sourceXform);
 
         var isHunter = HasComp<HunterComponent>(source);
@@ -504,10 +509,11 @@ public sealed partial class TTSSystem : EntitySystem
         var recipients = new List<ICommonSession>();
         foreach (var player in _playerManager.Sessions)
         {
-            if (player.AttachedEntity is not { } listener)
+            if (player.Channel is not { IsConnected: true } || player.AttachedEntity is not { } listener)
                 continue;
 
-            var listenerXform = xformQuery.GetComponent(listener);
+            if (!xformQuery.TryGetComponent(listener, out var listenerXform))
+                continue;
             var listenerMapCoords = _xforms.GetMapCoordinates(listenerXform);
 
             if (listenerMapCoords.MapId != sourceMapCoords.MapId)

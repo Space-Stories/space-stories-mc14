@@ -1,12 +1,12 @@
-ent-RMCRandomHumanoidBureauRiotOfficer = bureau ghost role riot control officer
+ent-RMCRandomHumanoidBureauRiotOfficer = офицер отряда подавления беспорядков БКМ (роль призрака)
     .desc = { ent-RMCRandomHumanoidBureauDeputy.desc }
-    .suffix = Spawner, Player, Friendly, Riot
+    .suffix = Спавнер, Игрок, Дружелюбный, Бунт
 ent-RMCRandomHumanoidBureauRiotOfficerShotgun = { ent-RMCRandomHumanoidBureauRiotOfficer }
     .desc = { ent-RMCRandomHumanoidBureauRiotOfficer.desc }
-    .suffix = Spawner, Player, Friendly, Riot, Shotgun
+    .suffix = Спавнер, Игрок, Дружелюбный, Бунт, Дробовик
 ent-RMCRandomHumanoidBureauRiotOfficerLauncher = { ent-RMCRandomHumanoidBureauRiotOfficer }
     .desc = { ent-RMCRandomHumanoidBureauRiotOfficer.desc }
-    .suffix = Spawner, Player, Friendly, Riot, Launcher
+    .suffix = Спавнер, Игрок, Дружелюбный, Бунт, Гранатомёт
 ent-RMCRandomHumanoidBureauRiotOfficerSMG = { ent-RMCRandomHumanoidBureauRiotOfficer }
     .desc = { ent-RMCRandomHumanoidBureauRiotOfficer.desc }
-    .suffix = Spawner, Player, Friendly, Riot, SMG
+    .suffix = Спавнер, Игрок, Дружелюбный, Бунт, ПП

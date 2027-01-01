@@ -24,6 +24,7 @@
     offset: 1, 1
   - type: Clickable
   - type: DeleteOnExplosion
+  - type: VehicleSmashable # Stories-VehicleSmashable
   - type: RMCMesonsNonviewable
 
 - type: entity
@@ -70,6 +71,11 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
+  - type: MeleeReceivedMultiplier
+    xenoDamage:
+      types:
+        Slash: 150
+    otherMultiplier: 1
   - type: CrateOpenable
   - type: RMCMesonsNonviewable
   - type: SpawnOnTerminate

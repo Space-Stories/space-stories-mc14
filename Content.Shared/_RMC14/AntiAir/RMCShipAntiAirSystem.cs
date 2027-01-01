@@ -5,6 +5,7 @@ using Content.Shared._RMC14.CameraShake;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Marines.Announce;
 using Content.Shared._RMC14.UserInterface;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.Popups;
@@ -35,6 +36,7 @@ public sealed class RMCShipAntiAirSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private readonly SharedZLevelsSystem _zLevels = default!;
 
     private static readonly EntProtoId<ARESLogTypeComponent> LogCat = "ARESTabDropshipLogs";
     private readonly List<EntityUid> _destinations = new();
@@ -451,8 +453,13 @@ public sealed class RMCShipAntiAirSystem : EntitySystem
         return GetDefenseKey(Transform(uid));
     }
 
-    private static RMCShipDefenseGridKey GetDefenseKey(TransformComponent xform)
+    private RMCShipDefenseGridKey GetDefenseKey(TransformComponent xform)
     {
+        // Stories-ZLevelAntiAir-Start
+        if (xform.MapUid is { } mapUid && _zLevels.TryGetMapNetwork(mapUid, out var network))
+            return new RMCShipDefenseGridKey(MapId.Nullspace, network.Owner);
+        // Stories-ZLevelAntiAir-End
+
         return new RMCShipDefenseGridKey(xform.MapID, xform.GridUid);
     }
 }

@@ -1,6 +1,6 @@
-ent-RMCSpawnerCorpseConstable = спавнер трупов — Констебль ИТСПД
+ent-RMCSpawnerCorpseConstable = трупа констебля ИТСПД (точка появления)
     .desc = { ent-RMCSpawnerCorpse.desc }
     .suffix = { ent-RMCSpawnerCorpse.suffix }
-ent-RMCSpawnerCorpseConstableBurst = спавнер трупов — Констебль ИТСПД
+ent-RMCSpawnerCorpseConstableBurst = трупа констебля ИТСПД (точка появления)
     .desc = { ent-RMCSpawnerCorpseConstable.desc }
     .suffix = RMC14, Разорванный

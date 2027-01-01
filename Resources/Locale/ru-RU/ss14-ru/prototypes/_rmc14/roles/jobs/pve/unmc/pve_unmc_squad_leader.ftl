@@ -1,3 +1,3 @@
-ent-RMCSpawnPointPVESquadLeader = точка появления командира отряда PVE
+ent-RMCSpawnPointPVESquadLeader = командира отряда PVE (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

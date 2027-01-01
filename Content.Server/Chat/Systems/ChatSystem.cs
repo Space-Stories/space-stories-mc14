@@ -805,7 +805,10 @@ public sealed partial class ChatSystem : SharedChatSystem
         var ghostHearing = GetEntityQuery<GhostHearingComponent>();
         var xforms = GetEntityQuery<TransformComponent>();
 
-        var transformSource = xforms.GetComponent(source);
+        // Stories-SafeGetRecipients-Start
+        if (!xforms.TryGetComponent(source, out var transformSource))
+            return recipients;
+        // Stories-SafeGetRecipients-End
         var sourceMapId = transformSource.MapID;
         var sourceCoords = transformSource.Coordinates;
 
@@ -814,7 +817,10 @@ public sealed partial class ChatSystem : SharedChatSystem
             if (player.AttachedEntity is not { Valid: true } playerEntity)
                 continue;
 
-            var transformEntity = xforms.GetComponent(playerEntity);
+            // Stories-SafeGetRecipients-Start
+            if (!xforms.TryGetComponent(playerEntity, out var transformEntity))
+                continue;
+            // Stories-SafeGetRecipients-End
 
             if (transformEntity.MapID != sourceMapId)
                 continue;

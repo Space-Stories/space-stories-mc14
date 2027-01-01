@@ -1,9 +1,9 @@
-ent-RMCSpawnerCorpseSPPSoldier = спавнер трупов — Солдат СПН
+ent-RMCSpawnerCorpseSPPSoldier = трупа солдата СПН (точка появления)
     .desc = { ent-RMCSpawnerCorpse.desc }
     .suffix = { ent-RMCSpawnerCorpse.suffix }
-ent-RMCSpawnerCorpseSPPColonist = спавнер трупов — Колонист СПН (Случайная работа)
+ent-RMCSpawnerCorpseSPPColonist = трупа колониста СПН (случайная роль) (точка появления)
     .desc = { ent-RMCSpawnerCorpse.desc }
     .suffix = { ent-RMCSpawnerCorpse.suffix }
-ent-RMCSpawnerCorpseSPPChef = спавнер трупов — повар СПН
+ent-RMCSpawnerCorpseSPPChef = трупа повара СПН (точка появления)
     .desc = { ent-RMCSpawnerCorpse.desc }
     .suffix = { ent-RMCSpawnerCorpse.suffix }

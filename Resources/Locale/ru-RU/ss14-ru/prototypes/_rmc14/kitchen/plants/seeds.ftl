@@ -10,5 +10,3 @@ ent-SunflowerSeeds = пакетик семян подсолнечника
     .desc = { ent-SeedBase.desc }
 ent-RMCMangoSeeds = пакетик семян манго
     .desc = { ent-SeedBase.desc }
-ent-MangoSeeds = пакетик семян манго
-    .desc = { ent-SeedBase.desc }

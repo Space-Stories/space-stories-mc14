@@ -144,7 +144,7 @@ public sealed partial class XenoLeapSystem : EntitySystem
         for (var read = 0; read < _predictedHits.Count; ++read)
         {
             var item = _predictedHits[read];
-            if (item.Tick < tick - 1)
+            if (item.Tick < tick - 3) // Stories-LeapTolerance
             {
                 // delete and don't handle
                 continue;

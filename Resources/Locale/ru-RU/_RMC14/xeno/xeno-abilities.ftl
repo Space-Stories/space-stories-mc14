@@ -61,7 +61,7 @@ cm-xeno-evolution-ready = Наш панцирь потрескивает, а с�
 cm-xeno-evolution-failed-already-have = Уже есть живая { $prototype }!
 cm-xeno-evolution-failed-hive-shaken = Улей потрясен смертью последней королевы. Мы не можем найти в себе силы для эволюции.
 cm-xeno-evolution-failed-cannot-support = Улей пока не может поддерживать эту касту!
-cm-xeno-evolution-failed-hive-full = Улей не может поддержать еще один ярус { $tier }, подождите, пока либо родятся новые пришельцы, либо кто-то умрет.
+cm-xeno-evolution-failed-hive-full = Улей не может поддержать ещё один ярус { $tier }, подождите, пока либо родятся новые пришельцы, либо кто-то умрет.
 rmc-xeno-evolution-devolve-title = Деградировать до
 rmc-xeno-evolution-devolve = Вы превращаетесь в { $xeno }!
 rmc-xeno-evolution-cant-evolve-damaged = Чтобы развиваться, мы должны быть полностью здоровы.
@@ -70,9 +70,9 @@ rmc-xeno-evolution-cant-devolve-damaged = Мы слишком слабы для 
 rmc-xeno-evolution-cant-evolve-recent-queen-death-minutes = Мы должны подождать около { $minutes } минут и { $seconds } секунд, чтобы улей оправился от смерти предыдущей королевы.
 rmc-xeno-evolution-cant-evolve-recent-queen-death-seconds = Мы должны подождать около { $seconds } секунд, чтобы улей оправился от смерти предыдущей королевы.
 rmc-xeno-evolution-cant-evolve-caste-cooldown = Мы не можем снова превратиться в эту касту! (Осталось { $minutes } минут и { $seconds } секунд)
-rmc-xeno-evolution-failed-early-weeds = Улей еще не настолько развился, чтобы вы могли эволюционировать от сорняков!
+rmc-xeno-evolution-failed-early-weeds = Улей ещё не настолько развился, чтобы вы могли эволюционировать от сорняков!
 rmc-xeno-evolution-failed-bad-location = Мы не можем развиваться здесь.
-rmc-xeno-evolution-failed-marines-dropped = Небесные верзилы уже высадились, мы больше не можем принять эту форму.
+rmc-xeno-evolution-failed-marines-dropped = Морпехи уже высадились, мы больше не можем принять эту форму.
 rmc-xeno-evolution-failed-queen-exists = В улье уже есть Королева!
 rmc-xeno-evolution-failed-queen-requirement-minutes = Мы ещё не доказали, что достойны вести улей. Любой сможет откликнуться на зов через { $minutes } { $minutes ->
     [one] минуту
@@ -96,7 +96,7 @@ rmc-xeno-evolution-raffle-won = Улей выбрал нас!
 rmc-xeno-evolution-raffle-grace-health = Место открылось для нас, но мы должны быть полностью здоровы! У нас есть { $seconds } секунд.
 rmc-xeno-evolution-raffle-grace-location = Место открылось для нас, но мы не можем развиваться здесь! У нас есть { $seconds } секунд.
 rmc-xeno-evolution-raffle-grace-weeds = Место открылось для нас, но мы должны быть на сорняках! У нас есть { $seconds } секунд.
-rmc-xeno-evolution-raffle-missed = Мы не успели подготовиться вовремя и потеряли свое место в лотерее.
+rmc-xeno-evolution-raffle-missed = Мы не успели подготовиться вовремя и потеряли своё место в лотерее.
 rmc-xeno-evolution-raffle-out-of-line = Эта каста больше не входит в нашу ветку эволюции. Мы теряем своё место в очереди.
 rmc-xeno-evolution-raffle-left-changed = Наша новая форма не может стать этой кастой. Мы теряем своё место в очереди.
 rmc-xeno-evolution-raffle-left-closed = Улей сделал выбор без нас. Нам придётся эволюционировать обычным путём.
@@ -153,7 +153,7 @@ rmc-xeno-acid-structure-unmeltable = Мы можем плавить только
 rmc-xeno-acid-too-weak = { CAPITALIZE($target) } слишком прочный, чтобы его расплавила наша слабая кислота.
 rmc-acid-pickup-blocked = { CAPITALIZE($target) } покрыт коррозийной кислотой!
 rmc-acid-hole-already-weakened = Оно уже ослаблено.
-rmc-acid-hole-only-small-xenos = Только маленькие ксеносы могут пролезть через это отверстие.
+rmc-acid-hole-only-small-xenos = Только маленькие ксеноморфы могут пролезть через это отверстие.
 rmc-acid-hole-too-large-non-xeno = Вы слишком велики, чтобы пролезть через это отверстие.
 rmc-acid-hole-wrong-side = Нам нужно подойти к отверстию со стороны входа!
 rmc-acid-hole-entrance-blocked = Что-то заслоняет эту сторону отверстия.
@@ -175,7 +175,7 @@ cm-xeno-crippling-strike-hit = Мы значительно усиливаем н
 
 # Pheromones
 rmc-xeno-pheromones-help =
-    Феромоны ежесекундно дают бафф всем ксеносам в радиусе действия за счет некоторого количества запасенной плазмы, как показано ниже:
+    Феромоны ежесекундно дают бафф всем ксеноморфам в радиусе действия за счёт некоторого количества запасённой плазмы, как показано ниже:
 
     Безумие (красный) — увеличивает скорость бега, урон и шанс сбить маски охотников за головами.
 
@@ -244,7 +244,7 @@ cm-xeno-retrieve-egg-no-eggs = У нас не хранятся яйца!
 cm-xeno-retrieve-egg-too-many-eggs = Мы не можем нести больше яиц!
 cm-xeno-retrieve-egg-stash-egg = Мы складываем яйцо в надежном месте. Сейчас хранится: { $cur_eggs }/{ $max_eggs }.
 cm-xeno-retrieve-egg-unstash-egg = Мы берем яйцо из нашего хранилища. Сейчас хранится: { $cur_eggs }/{ $max_eggs }.
-rmc-xeno-retrieve-egg-current = { CAPITALIZE(SUBJECT($xeno)) } { CONJUGATE-BE($xeno) } хранит: { $cur_eggs }/{ $max_eggs } яйца.
+rmc-xeno-retrieve-egg-current = { CAPITALIZE(SUBJECT($xeno)) } хранит: { $cur_eggs }/{ $max_eggs } яиц.
 rmc-xeno-retrieve-egg-fill = Мы начинаем заполнять { $morpher } нашими лицехватами.
 rmc-xeno-retrieve-egg-fill-finish = Мы переносим наших лицехватов из яиц в { $morpher }. Сейчас внутри: { $cur_eggs }/{ $max_eggs }.
 
@@ -253,11 +253,12 @@ cm-xeno-throw-parasite-no-parasites = У нас нет никаких лицех
 cm-xeno-throw-parasite-too-many-parasites = Мы не можем носить больше лицехватов!
 cm-xeno-throw-parasite-stash-parasite = Мы складываем лицехватов в надежном месте. Сейчас хранится: { $cur_parasites }/{ $max_parasites }.
 cm-xeno-throw-parasite-unstash-parasite = Мы берем лицехвата из нашего хранилища. Сейчас хранится: { $cur_parasites }/{ $max_parasites }.
-rmc-xeno-throw-parasite-current = { CAPITALIZE(SUBJECT($xeno)) } { CONJUGATE-BE($xeno) } укрытие: { $cur_paras }/{ $max_paras } лицехватов.
-rmc-xeno-throw-parasite-reserves = { CAPITALIZE(SUBJECT($xeno)) } { CONJUGATE-HAVE($xeno) } { $rev_paras } призрак лицехвата { $rev_paras ->
+rmc-xeno-throw-parasite-current = { CAPITALIZE(SUBJECT($xeno)) } укрывает: { $cur_paras }/{ $max_paras } лицехватов.
+rmc-xeno-throw-parasite-reserves = У { OBJECT($xeno) } доступно { $rev_paras } { $rev_paras ->
     [one] роль
-    *[other] роли
-} доступно.
+    [few] роли
+    *[other] ролей
+} лицехвата.
 rmc-xeno-throw-parasite-empty = Мы берём лицехватов из { $morpher }. Сейчас хранится: { $cur_parasites }/{ $max_parasites }.
 rmc-xeno-throw-parasite-empty-on-fire = Нельзя касаться { $morpher }, пока мы горим, это сожжёт лицехватов!
 rmc-xeno-throw-parasite-throw-cooldown = Мы должны подождать, прежде чем бросить ещё одного лицехвата.
@@ -280,7 +281,7 @@ rmc-xeno-not-same-hive = Мы должны выбрать одну из наши
 rmc-xeno-retrieve-self = Мы не можем вернуть себя!
 rmc-xeno-retrieve-anchored = Эта сестра не может двигаться!
 rmc-xeno-retrieve-too-big = { $target } слишком велик, чтобы достать его стоя!
-rmc-xeno-retrieve-dead = { $target } уже мертв!
+rmc-xeno-retrieve-dead = { $target } уже мёртв!
 rmc-xeno-retrieve-blocked = Мы не можем достичь { $target } с помощью нашего крюка!
 rmc-xeno-retrieve-finish-self = Мы перебрасываем { $target } через голову нашим смоляным крюком!
 rmc-xeno-retrieve-finish-target = Нас тянет к { $user }!
@@ -288,8 +289,8 @@ rmc-xeno-retrieve-finish-others = { $user } перебрасывает { $target
 
 # Aid
 rmc-xeno-aid-self = Мы не можем исцелить себя сами!
-rmc-xeno-aid-dead = { $target } уже мертв!
-rmc-xeno-aid-on-fire = Мы не можем исцелить этого ксеноса!
+rmc-xeno-aid-dead = { $target } уже мёртв!
+rmc-xeno-aid-on-fire = Мы не можем исцелить этого ксеноморфа!
 rmc-xeno-heal-self = Мы исцеляем { $target }!
 rmc-xeno-heal-target = Мы исцелены { $target }!
 rmc-xeno-heal-others = { $user } накладывает свои когти на { $target }, и его раны быстро затягиваются!
@@ -299,11 +300,11 @@ rmc-xeno-heal-ailments-others = { $user } наводит на { $target }, и о
 rmc-xeno-heal-sisters = Мы должны выбрать одну из наших сестер!
 
 # Resin Surge
-rmc-xeno-resin-surge-shield-self = Мы высвобождаем смолу вокруг { $target }, делая ее временно практически несокрушимой!
-rmc-xeno-resin-surge-shield-others = { CAPITALIZE($xeno) } увеличивает количество смолы вокруг { $target }, делая ее временно практически несокрушимой!
+rmc-xeno-resin-surge-shield-self = Мы высвобождаем смолу вокруг { $target }, делая её временно практически несокрушимой!
+rmc-xeno-resin-surge-shield-others = { CAPITALIZE($xeno) } увеличивает количество смолы вокруг { $target }, делая её временно практически несокрушимой!
 rmc-xeno-resin-surge-shield-fail = Мы незадачливо пытаемся высвободить смолу вокруг { $target }, но она уже укреплена. Нам понадобится время, чтобы восстановиться.
-rmc-xeno-resin-surge-fruit = Мы высвобождаем смолу вокруг { $target }, несколько ускоряя ее рост!
-rmc-xeno-resin-surge-fruit-fail = { CAPITALIZE($target) } уже созрел. Всплеск смолы ничего не дает.
+rmc-xeno-resin-surge-fruit = Мы высвобождаем смолу вокруг { $target }, несколько ускоряя её рост!
+rmc-xeno-resin-surge-fruit-fail = { CAPITALIZE($target) } уже созрел. Всплеск смолы ничего не даёт.
 rmc-xeno-resin-surge-wall-self = Мы высвобождаем смолу, создавая неустойчивую стену!
 rmc-xeno-resin-surge-wall-others = { CAPITALIZE($xeno) } высвобождает смолу, создавая неустойчивую стену!
 rmc-xeno-resin-surge-sticky-self = Мы высвобождаем глубинную смолу, создавая нестабильную липкую смоляную заплатку!
@@ -354,11 +355,11 @@ rmc-xeno-apply-salve-target-not-xeno-failure = Цель не может быть
 rmc-xeno-apply-salve-target-self-failure = Мы не можем исцелить себя собственной смоляной мазью!
 rmc-xeno-apply-salve-target-hostile-failure = { $target_xeno } враждебен нашему улью!
 rmc-xeno-apply-salve-target-too-far-away-failure = Мы не можем нанести нашу смоляную мазь отсюда!
-rmc-xeno-apply-salve-target-dead-failure = { $target_xeno } мертв!
-rmc-xeno-apply-salve-target-on-fire-failure = Сначала потушите { $target_xeno }, иначе пламя сожжет нашу смоляную мазь!
+rmc-xeno-apply-salve-target-dead-failure = { $target_xeno } мёртв!
+rmc-xeno-apply-salve-target-on-fire-failure = Сначала потушите { $target_xeno }, иначе пламя сожжёт нашу смоляную мазь!
 rmc-xeno-apply-salve-target-full-health-failure = { $target_xeno } уже имеет полное здоровье!
 
-rmc-xeno-apply-salve-self = Мы срыгиваем нашу жизненную жидкость и немного плазмы, чтобы создать восстанавливающую смолу-мазь и нанести ее на раны { $target_xeno }. Мы чувствуем себя ослабленными...
+rmc-xeno-apply-salve-self = Мы срыгиваем нашу жизненную жидкость и немного плазмы, чтобы создать восстанавливающую смолу-мазь и нанести её на раны { $target_xeno }. Мы чувствуем себя ослабленными...
 rmc-xeno-apply-salve-target = { $healer_xeno } покрывает наши раны регенерирующей смоляной мазью. Мы чувствуем себя бодрыми!
 
 # Sacrificial Heal
@@ -369,7 +370,7 @@ rmc-xeno-sacrifice-heal-target-self-failure = Мы не можем исцели�
 rmc-xeno-sacrifice-heal-target-hostile-failure = { $target_xeno } враждебен нашему улью!
 rmc-xeno-sacrifice-heal-target-low-level-failure = Это было бы пустой тратой времени...
 rmc-xeno-sacrifice-heal-target-too-far-away-failure = Нам нужно быть ближе к { $target_xeno }.
-rmc-xeno-sacrifice-heal-target-dead-failure = { $target_xeno } мертв!
+rmc-xeno-sacrifice-heal-target-dead-failure = { $target_xeno } мёртв!
 rmc-xeno-sacrifice-heal-target-full-health-failure = { $target_xeno } уже имеет полное здоровье!
 
 rmc-xeno-sacrifice-heal-target-announcement = { $healer_xeno } жертвует собой, чтобы исцелить { $target_xeno }!

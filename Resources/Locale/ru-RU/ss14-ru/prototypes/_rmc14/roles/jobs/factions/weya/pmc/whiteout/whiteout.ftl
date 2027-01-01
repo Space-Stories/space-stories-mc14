@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidPMCWhiteout = роль призрака боевого юнита ЧВК Ве-Я "Белая мгла" (DEATHSQUAD)
+ent-RMCRandomHumanoidPMCWhiteout = боевой юнит ЧВК Ве-Я «Белая мгла» (DEATHSQUAD) (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок

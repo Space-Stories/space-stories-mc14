@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Linq;
 using System.Numerics;
-using Content.Server._Stories.LobbyCaptcha;
 using Content.Server._Stories.Sponsors;
 using Content.Shared._Stories.AntiGrief.Cadet;
 using Content.Server.Administration.Managers;
@@ -51,10 +50,8 @@ namespace Content.Server.GameTicking
         [Dependency] private ISharedPlaytimeManager _playtimeManager = default!; // Stories-AntiGrief
         [Dependency] private MarinePresenceAnnounceSystem _marinePresenceAnnounce = default!;
         [Dependency] private RMCObserverAppearanceSystem _rmcObserverAppearance = default!;
-        // Stories-AntiBot-Start
+        // Stories-AntiBot
         [Dependency] private RulesManager _rulesManager = default!;
-        [Dependency] private STLobbyCaptchaManager _lobbyCaptcha = default!;
-        // Stories-AntiBot-End
 
         public static readonly EntProtoId ObserverPrototypeName = "MobObserver";
         public static readonly EntProtoId AdminObserverPrototypeName = "RMCAdminObserver";
@@ -448,9 +445,6 @@ namespace Content.Server.GameTicking
 
             // Stories-AntiBot-Start
             if (_rulesManager.TryKickUnacceptedRules(player))
-                return;
-
-            if (_lobbyCaptcha.TryRequireCaptchaForLateJoin(player, station, jobId))
                 return;
             // Stories-AntiBot-End
 

@@ -1,7 +1,5 @@
-ent-RMCSpawnPointSurvivorGoonTrijent = точка появления выжившего охранника Плотины Триджент
+ent-RMCSpawnPointSurvivorGoonTrijent = выжившего охранника (Дамба Трайджент) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCSurvivorPresetGoonTrijent = пресет выжившего охранника Плотины Триджент
+ent-RMCSurvivorPresetGoonTrijent = пресет выжившего охранника (Дамба Трайджент)
     .desc = { "" }
-ent-RMCGearSurvivorPresetTrijentGoon = пресет триджента-гСШАа-колониста
-    .desc = { ent-RMCSurvivorPresetSecurity.desc }

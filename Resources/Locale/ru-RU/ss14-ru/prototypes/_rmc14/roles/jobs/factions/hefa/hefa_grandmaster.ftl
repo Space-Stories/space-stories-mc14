@@ -1,6 +1,6 @@
-ent-RMCRandomHumanoidHEFAShrapnelswornHostile = роль призрака поклявшегося осколками ОППГ
+ent-RMCRandomHumanoidHEFAShrapnelswornHostile = поклявшийся осколками ОППГ (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Враждебный
-ent-RMCRandomHumanoidHEFAShrapnelswornFriendly = роль призрака поклявшегося осколками ОППГ
+ent-RMCRandomHumanoidHEFAShrapnelswornFriendly = поклявшийся осколками ОППГ (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Дружелюбный

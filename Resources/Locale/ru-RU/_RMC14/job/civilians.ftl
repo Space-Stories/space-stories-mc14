@@ -20,16 +20,16 @@ RMCJobSynthetic = Синтетик
 rmc-job-name-synth-colony = Колониальный синтетик
 rmc-job-description-synth-colony = Поддержка и помощь персоналу колонии.
 
-rmc-job-name-dynagrid-engineer = Инженер "Динагрида"
-rmc-job-description-dynagrid-engineer = Поддерживайте работу узла "Динагрид" и других энергетических объектов "Гибриса Проспера".
+rmc-job-name-dynagrid-engineer = Инженер "ДайнаГрида"
+rmc-job-description-dynagrid-engineer = Поддерживайте работу узла "ДайнаГрид" и других энергетических объектов "Процветающая Гибриза".
 rmc-job-prefix-dynagrid-engineer = ИД
 
 rmc-job-name-novamed-doctor = Врач "Нова Медика"
 rmc-job-description-novamed-doctor = Лечите поступающих пациентов в больнице "Нова Медика".
 rmc-job-prefix-novamed-doctor = НМ ВРАЧ
 
-rmc-job-name-hybrisa-civilian = Колонист "Гибриса Проспера"
-rmc-job-description-hybrisa-civilian = Проживите свою жизнь в "Гибриса Проспера".
+rmc-job-name-hybrisa-civilian = Колонист "Процветающая Гибриза"
+rmc-job-description-hybrisa-civilian = Проживите свою жизнь в "Процветающая Гибриза".
 
 rmc-job-name-corp-synthetic = Корпоративный синтетик
 rmc-job-description-corp-synthetic = Оказывайте поддержку интересам и персоналу компании Вестон-Ямада везде, где это необходимо.

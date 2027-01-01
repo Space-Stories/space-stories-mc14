@@ -3,6 +3,7 @@ using Content.Server.Access.Systems;
 using Content.Server.Forensics;
 using Content.Server._RMC14.FaxResponder;
 using Content.Shared._RMC14.Marines.Squads;
+using Content.Shared._Stories.Callsign;
 using Content.Shared.Access.Components;
 using Content.Shared.Forensics.Components;
 using Content.Shared.GameTicking;
@@ -105,7 +106,10 @@ public sealed partial class StationRecordsSystem : SharedStationRecordsSystem
         TryComp<FingerprintComponent>(player, out var fingerprintComponent);
         TryComp<DnaComponent>(player, out var dnaComponent);
 
-        CreateGeneralRecord(station, idUid.Value, profile.Name, profile.Age, profile.Species, profile.Gender, jobId, fingerprintComponent?.Fingerprint, dnaComponent?.DNA, profile, records);
+        // Stories-Callsign-Start
+        var cleanName = CallsignHelper.SplitNameAndCallsign(Name(player)).CleanName;
+        CreateGeneralRecord(station, idUid.Value, cleanName, profile.Age, profile.Species, profile.Gender, jobId, fingerprintComponent?.Fingerprint, dnaComponent?.DNA, profile, records);
+        // Stories-Callsign-End
     }
 
 

@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidRoyalMarinesSGO = роль призрака оператор смартгана королевских морпехов
+ent-RMCRandomHumanoidRoyalMarinesSGO = оператор смартгана Королевской морской пехоты (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Дружелюбный

@@ -33,5 +33,3 @@ ent-RMCBoxMREWEYAEmpty = коробка фирменных ИРП Ве-Я (x12)
 ent-RMCBoxMREWEYA = { ent-RMCBoxMREWEYAEmpty }
     .desc = { ent-RMCBoxMREWEYAEmpty.desc }
     .suffix = Заполненный, Ве-Я
-ent-RMCBoxMREBase = коробка ИРП
-    .desc = Коробка ИРП. Питательно, но не вкусно.
