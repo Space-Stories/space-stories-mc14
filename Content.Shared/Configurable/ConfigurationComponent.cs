@@ -31,8 +31,12 @@ namespace Content.Shared.Configurable
         /// <summary>
         /// Validate tags in <see cref="Config"/>.
         /// </summary>
+        // Stories-RegexLeakFix-Start
+        private static readonly Regex DefaultValidation = new("^[a-zA-Z0-9 ]*$", RegexOptions.Compiled);
+
         [DataField]
-        public Regex Validation = new("^[a-zA-Z0-9 ]*$", RegexOptions.Compiled);
+        public Regex Validation = DefaultValidation;
+        // Stories-RegexLeakFix-End
 
         /// <summary>
         ///     Message data sent from client to server when the device configuration is updated.

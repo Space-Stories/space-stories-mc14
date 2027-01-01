@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidWeYaLawyerSupervisor = роль призрака руководитель юристов ВеЯ
+ent-RMCRandomHumanoidWeYaLawyerSupervisor = руководитель юристов Ве-Я (роль призрака)
     .desc = { ent-MarkerBase.desc }
     .suffix = Спавнер, Игрок

@@ -3141,29 +3141,45 @@ entities:
     - type: MapLight
     - type: RMCWeatherCycle
       weatherEvents:
-      - weatherType: STWeatherSnow
-        screenOverlay: None
-        name: Snow
+      - weatherType: RMCStrataStormTropical
+        screenOverlay: Low
+        name: Tropical Storm
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
-        duration: 600
-        displayName: rmc-weather-name-snow
-        cleansDecals: False
-      - weatherType: STWeatherSnowstorm
-        screenOverlay: High
-        name: Snowstorm
-        lightningSound: !type:SoundCollectionSpecifier
-          collection: RMCThunder
-        lightningEffects:
-        - RMCColorSequenceLightningSharpPeak
-        - RMCColorSequenceLightningFlicker
+        lightningChance: 0.01
         fireSmotheringStrength: 1
-        duration: 360
-        displayName: rmc-weather-name-snowstorm
-        cleansDecals: False
+        duration: 180
+        displayName: rmc-weather-name-tropical-storm
+      - weatherType: RMCStrataStormVaradero
+        warningSound: !type:SoundPathSpecifier
+          path: /Audio/_RMC14/Effects/weather_warning.wav
+        warningSirenKind: Weather
+        warningMode: SirenOnly
+        screenOverlay: High
+        name: Monsoon
+        lightningSound: !type:SoundCollectionSpecifier
+          collection: RMCThunder
+        lightningEffects:
+        - RMCColorSequenceLightningSharpPeak
+        - RMCColorSequenceLightningFlicker
+        lightningChance: 0.06
+        fireSmotheringStrength: 4
+        duration: 240
+        displayName: rmc-weather-name-monsoon-warning
+      - weatherType: RMCStrataStormVeryLightRainAndThunder
+        name: Soro Light Rain
+        lightningSound: !type:SoundCollectionSpecifier
+          collection: RMCThunder
+        lightningEffects:
+        - RMCColorSequenceLightningSharpPeak
+        - RMCColorSequenceLightningFlicker
+        lightningChance: 0.04
+        fireSmotheringStrength: 1
+        duration: 180
+        displayName: rmc-weather-name-light-rain
       minTimeBetweenEvents: 1800
       minTimeBetweenChecks: 900
       minCheckVariance: 600

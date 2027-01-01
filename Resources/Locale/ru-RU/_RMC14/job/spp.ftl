@@ -22,8 +22,8 @@ rmc-ghost-name-spp-friendly-rifleman = Призывник отряда СПН (�
 rmc-job-name-spp-rifleman = Призывник СПН
 rmc-job-prefix-spp-rifleman = ПЗВ
 
-rmc-ghost-name-spp-hostile-engineer = Сапер отряда СПН (Враждебный)
-rmc-ghost-name-spp-friendly-engineer = Сапер отряда СПН (Дружественный)
+rmc-ghost-name-spp-hostile-engineer = Сапёр отряда СПН (Враждебный)
+rmc-ghost-name-spp-friendly-engineer = Сапёр отряда СПН (Дружественный)
 rmc-job-name-spp-engineer = Младший сержант СПН (Инженер)
 rmc-job-prefix-spp-engineer = САП
 
@@ -49,20 +49,20 @@ rmc-ghost-name-spp-commando = Боец спецназа СПН (!DEATHSQUAD!)
 rmc-job-name-spp-commando = Младший Коммандо
 rmc-job-prefix-spp-commando = МлКомм
 
-rmc-job-name-spp-gunner = Тяжелый пулеметчик
+rmc-job-name-spp-gunner = Тяжёлый пулемётчик
 rmc-job-prefix-spp-gunner = Тяж. Пул.
-rmc-ghost-name-spp-gunner = Тяжелый пулеметчик СПН
-rmc-job-description-spp-gunner-pve = Поддерживайте свое отделение тяжелым вооружением и ведите подавляющий огонь.
+rmc-ghost-name-spp-gunner = Тяжёлый пулемётчик СПН
+rmc-job-description-spp-gunner-pve = Поддерживайте своё отделение тяжелым вооружением и ведите подавляющий огонь.
 
 rmc-job-name-spp-rifleman-pve = Стрелок
 rmc-job-prefix-spp-rifleman-pve = СТР.
 rmc-ghost-name-spp-rifleman-pve = Стрелок СПН
-rmc-job-description-spp-rifleman-pve = Следуйте приказам командира отделения. Выполняйте свою работу и стреляйте туда, куда необходимо.
+rmc-job-description-spp-rifleman-pve = Следуйте приказам командира отряда. Выполняйте свою работу и стреляйте туда, куда необходимо.
 
 rmc-job-name-spp-corpsman = Фельдшер
 rmc-job-prefix-spp-corpsman = ФЕЛЬД.
 rmc-ghost-name-spp-corpsman = Фельдшер СПН
-rmc-job-description-spp-corpsman-pve = Поддерживайте свое подразделение в боеспособном состоянии или настолько близком к нему, насколько это возможно.
+rmc-job-description-spp-corpsman-pve = Поддерживайте своё подразделение в боеспособном состоянии или настолько близком к нему, насколько это возможно.
 
 rmc-job-name-spp-overwatch = Командир взвода
 rmc-job-prefix-spp-overwatch = КВ

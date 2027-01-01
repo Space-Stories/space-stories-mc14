@@ -352,6 +352,7 @@ public abstract partial class SharedZLevelsSystem
                 _physics.SetLinearVelocity(ent, linVel, body: entPhysics);
             if (angVel != 0f)
                 _physics.SetAngularVelocity(ent, angVel, body: entPhysics);
+            _broadphase.RegenerateContacts((ent, entPhysics));
         }
 
         if (carried is { } carriedUid && Exists(carriedUid))
@@ -510,3 +511,11 @@ public sealed class ZCheckGravityEvent : EntityEventArgs
 {
     public float Gravity = 1f;
 }
+
+[ByRefEvent]
+public record struct ZLevelVehicleTransitionAttemptEvent(
+    int Offset,
+    EntityUid TargetMap,
+    MapId TargetMapId,
+    bool Handled = false,
+    bool Blocked = false);

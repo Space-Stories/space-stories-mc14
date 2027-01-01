@@ -19,6 +19,6 @@ ent-RMCBeltPMCFilledCommando = { ent-RMCBeltPMC }
 ent-RMCSatchelPMCCommandoFilled = { ent-RMCSatchelPMCCommando }
     .desc = { ent-RMCSatchelPMCCommando.desc }
     .suffix = Заполненный
-ent-RMCSpawnPointSurvivorPanicRoomCommando = точка появления спец. выжившего коммандо (бункер)
+ent-RMCSpawnPointSurvivorPanicRoomCommando = особого выжившего — коммандо (бункер) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidRoyalMarinesCommando = роль призрака стрелка Королевской морской пехоты
+ent-RMCRandomHumanoidRoyalMarinesCommando = стрелок Королевской морской пехоты (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Дружелюбный

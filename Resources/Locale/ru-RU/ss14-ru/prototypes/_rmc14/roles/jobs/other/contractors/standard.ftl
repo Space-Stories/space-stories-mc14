@@ -1,9 +1,9 @@
-ent-RMCRandomHumanoidContractorStandard = роль призрака подрядчик стандартный
+ent-RMCRandomHumanoidContractorStandard = подрядчик (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Дружелюбный
 ent-RMCRandomHumanoidContractorStandardMAR40 = { ent-RMCRandomHumanoidContractorStandard }
     .desc = { ent-RMCRandomHumanoidContractorStandard.desc }
-    .suffix = Спавнер, Игрок, Дружелюбный, MAR40
+    .suffix = Спавнер, Игрок, Дружелюбный, MAR-40
 ent-RMCRandomHumanoidContractorStandardL42A = { ent-RMCRandomHumanoidContractorStandard }
     .desc = { ent-RMCRandomHumanoidContractorStandard.desc }
     .suffix = Спавнер, Игрок, Дружелюбный, L42A

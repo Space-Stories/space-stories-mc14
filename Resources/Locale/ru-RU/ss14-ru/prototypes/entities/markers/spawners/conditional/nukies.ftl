@@ -1,2 +1,2 @@
-ent-SpawnPointNukies = спавнер ядерный оперативник
+ent-SpawnPointNukies = ядерного оперативника (точка появления)
     .desc = { ent-MarkerBase.desc }

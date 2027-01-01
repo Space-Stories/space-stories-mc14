@@ -1,2 +1,2 @@
-ent-RandomDrinkSoda = спавнер случайный газировка
+ent-RandomDrinkSoda = случайной газировки (точка появления)
     .desc = { ent-MarkerBase.desc }

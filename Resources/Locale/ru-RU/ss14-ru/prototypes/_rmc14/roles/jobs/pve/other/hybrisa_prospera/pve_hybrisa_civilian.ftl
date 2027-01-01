@@ -1,3 +1,3 @@
-ent-RMCSpawnPointPVEHybrisaCivilian = точка спавна гражданский Гибрисы
+ent-RMCSpawnPointPVEHybrisaCivilian = гражданского Процветающей Гибризы (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

@@ -1,3 +1,3 @@
-ent-CMSpawnPointRCMPVEScoutSniper = точка появления разведчика-снайпера Королевской морской пехоты
+ent-CMSpawnPointRCMPVEScoutSniper = разведчика-снайпера Королевской морской пехоты (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

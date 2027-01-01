@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSurvivorUNMCRecruiter = точка появления выжившего рекрутера КМП США
+ent-RMCSpawnPointSurvivorUNMCRecruiter = выжившего рекрутера КМП США (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

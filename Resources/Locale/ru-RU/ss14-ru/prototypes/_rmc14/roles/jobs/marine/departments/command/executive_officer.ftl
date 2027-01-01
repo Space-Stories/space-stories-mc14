@@ -1,4 +1,4 @@
-ent-CMSpawnPointExecutiveOfficer = точка появления исполнительного офицера
+ent-CMSpawnPointExecutiveOfficer = исполнительного офицера (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-RMCGuidebookRoleXO = Исполнительный офицер

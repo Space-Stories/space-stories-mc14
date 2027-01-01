@@ -64,7 +64,7 @@ ui-tactical-map-label-dialog-ok = ОК
 ui-tactical-map-label-dialog-cancel = Отмена
 ui-tactical-map-label-dialog-delete = Удалить
 
-ui-tactical-map-overlay-linked-lz = Средство от сорняков
+ui-tactical-map-overlay-linked-lz = Подавление сорняков
 ui-tactical-map-overlay-active-count = { $count } вкл.
 ui-tactical-map-overlay-roof0 = Небо
 ui-tactical-map-overlay-roof1 = Крыша
@@ -102,7 +102,7 @@ ui-tactical-map-action-landing-zone = Зона высадки
 ui-tactical-map-copy-coordinates = Копировать координаты
 ui-tactical-map-copy-coords-format = { $x }, { $y }
 
-ui-tactical-map-color-black = Черный
+ui-tactical-map-color-black = Чёрный
 ui-tactical-map-color-white = Белый
 ui-tactical-map-color-red = Красный
 ui-tactical-map-color-orange = Оранжевый

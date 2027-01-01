@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorChancesCargoTech = точка появления работника склада
+ent-RMCSpawnPointSurvivorChancesCargoTech = грузчика «Прииск Ченса» (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCRandomHumanoidSurvivorChancesCargoTech = роль призрака работника склада
+ent-RMCRandomHumanoidSurvivorChancesCargoTech = грузчик «Прииск Ченса» (роль призрака)
     .desc = { ent-MarkerBase.desc }

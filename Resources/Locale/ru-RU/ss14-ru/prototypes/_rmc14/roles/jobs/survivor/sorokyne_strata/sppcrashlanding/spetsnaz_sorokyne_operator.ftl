@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSPPSpetsnazOperator = точка появления бойца спецназа СПН (Сорокина Страта)
+ent-RMCSpawnPointSPPSpetsnazOperator = бойца спецназа СПН (Сорокина Страта) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = Сорокина

@@ -206,11 +206,14 @@ public sealed partial class HTNSystem : EntitySystem
             {
                 if (comp.PlanningJob.Exception != null)
                 {
-                    Log.Fatal($"Received exception on planning job for {uid}!");
-                    _npc.SleepNPC(uid);
+                    // Stories-HTNExceptionHandling-Start
                     var exc = comp.PlanningJob.Exception;
+                    Log.Error($"Received exception on planning job for {uid}:\n{exc}");
+                    comp.PlanningJob = null;
+                    _npc.SleepNPC(uid);
                     RemComp<HTNComponent>(uid);
-                    throw exc;
+                    continue;
+                    // Stories-HTNExceptionHandling-End
                 }
 
                 // If a new planning job has finished then handle it.

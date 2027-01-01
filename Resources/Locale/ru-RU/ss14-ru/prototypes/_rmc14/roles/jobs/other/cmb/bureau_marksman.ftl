@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidBureauMarksman = роль призрак снайпер БКМ
+ent-RMCRandomHumanoidBureauMarksman = снайпер БКМ (роль призрака)
     .desc = { "" }
-    .suffix = Спавнер, Игрок, Дружественный
+    .suffix = Спавнер, Игрок, Дружелюбный

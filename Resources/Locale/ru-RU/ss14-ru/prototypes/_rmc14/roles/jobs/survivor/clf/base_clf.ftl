@@ -1,8 +1,8 @@
-ent-RMCSurvivorPresetCLFNoPrimary = clf no primary survivor preset
+ent-RMCSurvivorPresetCLFNoPrimary = пресет выжившего КОФ (без основного оружия)
     .desc = { "" }
-ent-RMCSurvivorPresetCLF = clf survivor preset
+ent-RMCSurvivorPresetCLF = пресет выжившего КОФ
     .desc = { ent-RMCSurvivorPresetCLFNoPrimary.desc }
-ent-RMCSurvivorPresetCLFSMG = clf survivor preset
+ent-RMCSurvivorPresetCLFSMG = пресет выжившего КОФ
     .desc = { ent-RMCSurvivorPresetCLFNoPrimary.desc }
-ent-RMCSurvivorPresetCLFNoPistol = clf survivor preset
+ent-RMCSurvivorPresetCLFNoPistol = пресет выжившего КОФ
     .desc = { ent-RMCSurvivorPresetCLF.desc }

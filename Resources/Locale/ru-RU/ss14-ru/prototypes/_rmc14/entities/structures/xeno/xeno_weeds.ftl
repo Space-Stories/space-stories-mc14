@@ -1,5 +1,5 @@
 ent-XenoWeeds = смола
-    .desc = Странная черная смола...
+    .desc = Странная чёрная смола...
 ent-XenoWeedsSource = смоляной узел
     .desc = Странный, пульсирующий нарост
 ent-XenoWeedsSourceHidden = { ent-XenoWeeds }

@@ -42,5 +42,5 @@ ent-RMCWallPropDeadTrooperCabinet = { ent-RMCWallPropDeadTrooper }
     .desc = { ent-RMCWallPropDeadTrooper.desc }
     .suffix = Кабинет
 ent-RMCWallPropDeadSteven = Член Палаты представителей Стив Хайфиш
-    .desc = У него на коленях лежит открытка. "С днем рождения, Стив. Желаю тебе еще одного плодотворного года!"
+    .desc = У него на коленях лежит открытка. "С днем рождения, Стив. Желаю тебе ещё одного плодотворного года!"
     .suffix = { ent-RMCWallPropDeadTrooperCabinet.suffix }

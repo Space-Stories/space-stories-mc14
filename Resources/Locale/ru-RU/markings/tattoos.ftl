@@ -34,8 +34,8 @@ marking-TattooEyeMothRight = Правый глаз
 marking-TattooEyeMothLeft-tattoo_eye_moth_l = Левый глаз
 marking-TattooEyeMothLeft = Левый глаз
 
-marking-TattooEyeVoxRight-tattoo_eye_vox_r = Right Eye
-marking-TattooEyeVoxRight = Right Eye
+marking-TattooEyeVoxRight-tattoo_eye_vox_r = Правый глаз
+marking-TattooEyeVoxRight = Правый глаз
 
-marking-TattooEyeVoxLeft-tattoo_eye_vox_l = Left Eye
-marking-TattooEyeVoxLeft = Left Eye
+marking-TattooEyeVoxLeft-tattoo_eye_vox_l = Левый глаз
+marking-TattooEyeVoxLeft = Левый глаз

@@ -6,6 +6,6 @@ ent-RMCMagazineSMGUZI = магазин УЗИ (9x21 мм)
 ent-RMCMagazineSMGUZIExt = расширенный магазин УЗИ (9x21 мм)
     .desc = { ent-RMCMagazineSMGUZI.desc }
 ent-RMCCartridge9x21mmSMGUZI = { ent-CMCartridge9mmSMG }
-    .desc = Патрон 9x21 мм для пистолета-пулемета УЗИ.
+    .desc = Патрон 9x21 мм для пистолета-пулемёта УЗИ.
 ent-Bullet9x21mmUZI = { ent-Bullet10x20mm }
     .desc = { ent-Bullet10x20mm.desc }

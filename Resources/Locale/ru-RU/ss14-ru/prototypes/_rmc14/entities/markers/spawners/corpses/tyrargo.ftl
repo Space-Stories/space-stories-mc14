@@ -1,6 +1,6 @@
-ent-RMCSpawnerCorpseTyrargoTrooper = спавнер трупов — Стрелок Тирарго
+ent-RMCSpawnerCorpseTyrargoTrooper = трупа стрелка Тирарго (точка появления)
     .desc = { ent-RMCSpawnerCorpse.desc }
     .suffix = { ent-RMCSpawnerCorpse.suffix }
-ent-RMCSpawnerCorpseTyrargoMedic = спавнер трупов — Медик Тирарго
+ent-RMCSpawnerCorpseTyrargoMedic = трупа медика Тирарго (точка появления)
     .desc = { ent-RMCSpawnerCorpse.desc }
     .suffix = { ent-RMCSpawnerCorpse.suffix }

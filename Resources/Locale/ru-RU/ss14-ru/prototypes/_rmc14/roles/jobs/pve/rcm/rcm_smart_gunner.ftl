@@ -1,3 +1,3 @@
-ent-CMSpawnPointRCMPVESmartGunner = точка появления оператора смартгана Королевской морской пехоты
+ent-CMSpawnPointRCMPVESmartGunner = оператора смартгана Королевской морской пехоты (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

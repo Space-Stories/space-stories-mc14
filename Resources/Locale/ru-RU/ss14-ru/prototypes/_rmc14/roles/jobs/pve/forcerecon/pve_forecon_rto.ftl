@@ -1,3 +1,3 @@
-ent-RMCSpawnPointFORECONPVERadioTelephoneOperator = точка появления радиотелефонист форкон
+ent-RMCSpawnPointFORECONPVERadioTelephoneOperator = радиотелефониста ФОРРЕКОН (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = PVE

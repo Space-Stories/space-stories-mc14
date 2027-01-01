@@ -1,3 +1,6 @@
+ent-CMAirlockSecureLockedCommand = { ent-CMAirlockSecure }
+    .desc = { ent-CMAirlockSecure.desc }
+    .suffix = Командный, Закрытый
 ent-CMAirlockCommandLocked = { ent-CMAirlockCommand }
     .desc = { ent-CMAirlockCommand.desc }
     .suffix = Командный, Закрытый
@@ -9,7 +12,7 @@ ent-CMAirlockCMPLocked = { ent-CMAirlockCommand }
     .suffix = НВП, Закрытый
 ent-CMAirlockQuartermasterLocked = { ent-CMAirlockCommand }
     .desc = { ent-CMAirlockCommand.desc }
-    .suffix = Квартирмейстер, Закрытый
+    .suffix = Офицер снабжения, Закрытый
 ent-CMAirlockSEALocked = { ent-CMAirlockCommand }
     .desc = { ent-CMAirlockCommand.desc }
     .suffix = ССС, Закрытый

@@ -1,4 +1,4 @@
 ent-RMCSurvivorPresetCivilianUnique = пресет уникального гражданского колониста
     .desc = { ent-RMCSurvivorPresetCivilianRareItem.desc }
-ent-RMCRandomHumanoidSurvivorCivilianUnique = роль призрака: уникальный гражданский колонист
+ent-RMCRandomHumanoidSurvivorCivilianUnique = уникальный гражданский колонист (роль призрака)
     .desc = { ent-MarkerBase.desc }

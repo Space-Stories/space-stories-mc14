@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidCBRNWS = роль призрака специалиста по вооружению РХБЗ
+ent-RMCRandomHumanoidCBRNWS = специалист по вооружению РХБЗ (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок

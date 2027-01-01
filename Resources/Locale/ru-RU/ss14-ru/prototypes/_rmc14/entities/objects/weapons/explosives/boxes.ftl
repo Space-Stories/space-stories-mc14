@@ -1,5 +1,5 @@
 ent-RMCBoxSmallBase = коробка
     .desc = { ent-CMPacketBase.desc }
-ent-RMCBoxClaymoreMineFilled = коробка мин М20
-    .desc = Защищенная коробка, содержащая пять противопехотных мин М20.
+ent-RMCBoxClaymoreMineFilled = коробка мин M20
+    .desc = Защищенная коробка, содержащая пять противопехотных мин M20.
     .suffix = Заполненный

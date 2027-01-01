@@ -1,6 +1,6 @@
-ent-RMCAreaDesertDam = Плотина Триджент
+ent-RMCAreaDesertDam = Дамба Трайджент
     .desc = { ent-RMCAreaBase.desc }
-    .suffix = Плотина Триджент
+    .suffix = Дамба Трайджент
 ent-RMCAreaDesertDamInterior = { ent-RMCAreaDesertDam }
     .desc = { ent-RMCAreaDesertDam.desc }
     .suffix = { ent-RMCAreaDesertDam.suffix }
@@ -598,7 +598,7 @@ ent-RMCAreaDesertDamExteriorValleyValleySecurity = Долина безопасн
 ent-RMCAreaDesertDamExteriorValleyValleyBridge = Мост долины
     .desc = { ent-RMCAreaDesertDamExteriorValley.desc }
     .suffix = { ent-RMCAreaDesertDamExteriorValley.suffix }
-ent-RMCAreaDesertDamExteriorTelecomm = Релейная станция связи плотины Триджент
+ent-RMCAreaDesertDamExteriorTelecomm = Релейная станция связи Дамбы Трайджент
     .desc = { ent-RMCAreaDesertDamExterior.desc }
     .suffix = { ent-RMCAreaDesertDamExterior.suffix }
 ent-RMCAreaDesertDamExteriorTelecommLz2Containers = Релейная станция связи контейнеров

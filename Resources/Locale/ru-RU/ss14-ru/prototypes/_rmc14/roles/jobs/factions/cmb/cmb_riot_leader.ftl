@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidBureauRiotLeader = bureau ghost role riot control leader
+ent-RMCRandomHumanoidBureauRiotLeader = командир отряда подавления беспорядков БКМ (роль призрака)
     .desc = { ent-RMCRandomHumanoidBureauMarshal.desc }
-    .suffix = Spawner, Player, Friendly, Riot
+    .suffix = Спавнер, Игрок, Дружелюбный, Бунт

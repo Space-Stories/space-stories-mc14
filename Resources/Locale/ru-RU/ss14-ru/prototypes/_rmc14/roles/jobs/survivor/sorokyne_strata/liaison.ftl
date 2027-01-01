@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorHalcyonLiaison = точка появления связной Хальцион
+ent-RMCSpawnPointSurvivorHalcyonLiaison = связной Халкион (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCGearSurvivorPresetHalcyonLiaison = пресет связной Хальцион
+ent-RMCGearSurvivorPresetHalcyonLiaison = пресет связной Халкион
     .desc = { ent-RMCSurvivorPresetCivilian.desc }

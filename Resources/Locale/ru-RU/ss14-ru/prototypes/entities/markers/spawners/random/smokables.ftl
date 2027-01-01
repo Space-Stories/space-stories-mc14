@@ -1,4 +1,4 @@
-ent-RandomSmokables = случайный спавнер табачные изделия
+ent-RandomSmokables = случайных табачных изделий (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-RandomSoakedCigarette = случайный спавнер пропитанная сигарета
+ent-RandomSoakedCigarette = случайной пропитанной сигареты (точка появления)
     .desc = { ent-MarkerBase.desc }

@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidContractorMedic = роль призрака подрядчик медик
+ent-RMCRandomHumanoidContractorMedic = медик подрядчиков (роль призрака)
     .desc = { ent-RMCRandomHumanoidContractorStandard.desc }
     .suffix = Спавнер, Игрок, Дружелюбный

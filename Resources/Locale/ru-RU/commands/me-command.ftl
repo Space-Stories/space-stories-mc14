@@ -1,2 +1,2 @@
-cmd-me-desc = Perform an action.
-cmd-me-help = Usage: me <text>
+cmd-me-desc = Выполнить действие (эмоцию).
+cmd-me-help = Использование: me <текст>

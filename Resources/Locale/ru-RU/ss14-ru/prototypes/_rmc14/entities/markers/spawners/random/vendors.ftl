@@ -1,2 +1,2 @@
-ent-RMCRandomVendor = спавнер случайного продавца еды
+ent-RMCRandomVendor = случайного торгового автомата еды (точка появления)
     .desc = { ent-MarkerBase.desc }

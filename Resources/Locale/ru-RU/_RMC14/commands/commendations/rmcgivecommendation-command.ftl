@@ -11,20 +11,20 @@ cmd-rmcgivecommendation-help = Использование: rmcgivecommendation <
   roundId: Номер раунда, по умолчанию — текущий раунд (необязательный аргумент)
 
   Примеры:
-    rmcgivecommendation "КМП США Высшее Командование" PlayerName "John Doe" medal 1 "For exceptional bravery"
-    rmcgivecommendation "Королева Мать" XenoPlayer "XX-Alpha" jelly 2 "For defending the hive"
-    rmcgivecommendation "КМП США Высшее Командование" PlayerName "John Doe" medal 1 "For exceptional bravery" 42
+    rmcgivecommendation "КМП США Высшее Командование" PlayerName "John Doe" medal 1 "За исключительную храбрость"
+    rmcgivecommendation "Королева-мать" XenoPlayer "XX-Alpha" jelly 2 "За защиту улья"
+    rmcgivecommendation "КМП США Высшее Командование" PlayerName "John Doe" medal 1 "За исключительную храбрость" 42
 
 # Errors
 cmd-rmcgivecommendation-invalid-arguments = Неверное количество аргументов!
 cmd-rmcgivecommendation-invalid-type = Неизвестный тип! Должен быть 'medal' или 'jelly'.
-cmd-rmcgivecommendation-invalid-award-type = Неверный вид награды '{ $type }' type! Должен быть 1-{ $max }.
+cmd-rmcgivecommendation-invalid-award-type = Неверный вид награды '{ $type }'! Должен быть 1-{ $max }.
 cmd-rmcgivecommendation-empty-citation = Должна быть причина!
 cmd-rmcgivecommendation-player-not-found = Игрок '{ $player }' не найден.
 
 # Success
 cmd-rmcgivecommendation-success = { $award } выдана { $player }!
-cmd-rmcgivecommendation-admin-announcement = { $admin } выдал { $type } "{ $award }"  { $receiver } (Имя: { $character }) for Round { $round }
+cmd-rmcgivecommendation-admin-announcement = { $admin } выдал { $type } "{ $award }" { $receiver } (Имя: { $character }) за раунд { $round }
 
 # Completion hints
 cmd-rmcgivecommendation-hint-giver = Имя персонажа выдающего (будьте внимательны при вводе)
@@ -32,7 +32,7 @@ cmd-rmcgivecommendation-hint-giver-highcommand = Стандартный нагр
 cmd-rmcgivecommendation-hint-giver-queen-mother = Стандартный награждающий для ксеноморфов
 cmd-rmcgivecommendation-hint-receiver = CKey или ID получателя
 cmd-rmcgivecommendation-hint-receiver-name = Имя персонажа получателя (будьте внимательны при вводе)
-cmd-rmcgivecommendation-hint-type = Тип (medal or jelly)
+cmd-rmcgivecommendation-hint-type = Тип (медаль или желе)
 cmd-rmcgivecommendation-hint-type-medal = Наградить морского пехотинца медалью
 cmd-rmcgivecommendation-hint-type-jelly = Наградить ксеноморфа королевским желе
 cmd-rmcgivecommendation-hint-medal-type = Вид медали (1-{ $count })

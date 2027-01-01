@@ -1,6 +1,6 @@
-ent-RMCHeadsetK9 = military dog squad radio headset
-    .desc = A military radio headset made to fit on a dog. Too small to fix on anything else!
+ent-RMCHeadsetK9 = военная радиогарнитура для служебных собак
+    .desc = Военная радиогарнитура, подогнанная под собаку. Слишком мала для кого-либо ещё!
     .suffix = PVE
-ent-RMCHeadsetK9NoRadio = military dog squad headset
-    .desc = A military headset made to fit on a dog. Too small to fix on anything else!
-    .suffix = PVE, No Radio
+ent-RMCHeadsetK9NoRadio = военная гарнитура для служебных собак
+    .desc = Военная гарнитура, подогнанная под собаку. Слишком мала для кого-либо ещё!
+    .suffix = PVE, Без рации

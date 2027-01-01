@@ -1,5 +1,5 @@
-stories-xeno-boxer-jab-self-message = Вы нанесли прямой левой удар по { $target }
-stories-xeno-boxer-jab-other-message = { $boxer } наносит прямой левой удар по { $target }
+stories-xeno-boxer-jab-self-message = Вы наносите прямой левый удар по { $target }
+stories-xeno-boxer-jab-other-message = { $boxer } наносит прямой левый удар по { $target }
 stories-xeno-boxer-strain-other-uppercut-weak = { $boxer } наносит слабый апперкот { $target }!
 stories-xeno-boxer-strain-self-uppercut-weak = Вы наносите слабый апперкот { $target }!
 stories-xeno-boxer-strain-other-uppercut-good = { $boxer } наносит хороший апперкот { $target }!
@@ -14,7 +14,7 @@ stories-xeno-boxer-can-use-titanic-uppercut = Вы готовы нанести �
 stories-xeno-boxer-reset-ko = Ваше тело слабеет!
 
 rmc-xeno-deploy-acid-mine-empowered = Мы задействуем наши резервы, чтобы подготовить более мощную кислотную мину!
-rmc-xeno-insight-empowered = Вы получили достаточно прозрения о своей добыче, чтобы усилить вашу следующую ловушку.
+rmc-xeno-insight-empowered = Вы достаточно изучили свою добычу, чтобы усилить следующую ловушку.
 rmc-xeno-boost-on-hit-recharge = Вы чувствуете, как ваши адреналиновые железы наполняются! Ваше ускорение снова готово к активации.
 rmc-xeno-boost-on-hit-boost = Адреналин ускоряет вас!
 
@@ -24,7 +24,7 @@ st-xeno-bulwark-tail-sweep-self = Вы сметаете врагов хвост�
 st-xeno-bulwark-tail-sweep-grenade = Вы отбиваете гранату хвостом!
 st-xeno-bulwark-reflective-shield-activate = Ваши пластины начинают отражать снаряды!
 st-xeno-bulwark-reflective-shield-deactivate = Ваши пластины перестают отражать снаряды.
-st-xeno-bulwark-encased-plates-shield-active = Нельзя опустить плиты пока активен отражающий щит!
+st-xeno-bulwark-encased-plates-shield-active = Нельзя опустить плиты, пока активен отражающий щит!
 st-xeno-bulwark-encased-plates-cant-rest = Нельзя лечь с поднятыми плитами!
 
 st-xeno-despoiler-no-hypertension = Недостаточно стаков Гипертензии.

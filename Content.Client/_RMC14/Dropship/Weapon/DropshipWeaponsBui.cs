@@ -427,14 +427,16 @@ public sealed class DropshipWeaponsBui : RMCPopOutBui<DropshipWeaponsWindow>
                 if (terminal.Target != null &&
                     _weaponSystem.TryGetTargetEye((Owner, terminal), terminal.Target.Value, out var eyeId))
                 {
-                    if (!EntMan.HasComponent<LerpingEyeComponent>(eyeId))
-                        _eyeLerping.AddEye(eyeId);
-
+                    // Stories-DropshipCameraRefresh-Start
                     if (EntMan.TryGetComponent(eyeId, out EyeComponent? eye))
                     {
+                        if (!EntMan.HasComponent<LerpingEyeComponent>(eyeId))
+                            _eyeLerping.AddEye(eyeId, eye);
+
                         screen.Viewport.Eye = eye.Eye;
                         screen.Viewport.Visible = true;
                     }
+                    // Stories-DropshipCameraRefresh-End
                 }
 
                 screen.BottomRow.SetData(exit);

@@ -10013,7 +10013,7 @@ entities:
     - type: Transform
       pos: -3.5,-29.5
       parent: 2
-- proto: RMCCalendarTWE
+- proto: RMCCalendarTSE
   entities:
   - uid: 2374
     components:

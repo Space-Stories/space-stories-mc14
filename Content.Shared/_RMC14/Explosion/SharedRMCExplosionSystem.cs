@@ -168,8 +168,10 @@ public abstract partial class SharedRMCExplosionSystem : EntitySystem
 
             var knockBackDistance = (float)Math.Clamp(severity / 5 / dir.Length(), 0.5, Math.Max(severity / 10, 0.5));
 
+            // Stories-ExplosionKnockbackFix-Start
             if (!HasComp<XenoNestedComponent>(ent))
-                _sizeStun.KnockBack(ent, knockBackOrigin, knockBackDistance, knockBackDistance, knockBackSpeed: (float)severity);
+                _sizeStun.KnockBack(ent, knockBackOrigin, knockBackDistance, knockBackDistance, knockBackSpeed: MathF.Min((float)severity, 15f));
+            // Stories-ExplosionKnockbackFix-End
 
             var knockdownValue = severity * 0.1;
             var knockoutValue = damage.Double() * 0.1;

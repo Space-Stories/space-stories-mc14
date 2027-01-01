@@ -47,7 +47,7 @@ rmc-chem-master-create-transfer-bottle = Создать и перенести
 rmc-chem-master-not-enough-space-solution = В буфере недостаточно реагентов!
 
 rmc-chem-master-presets = Пресеты
-rmc-chem-master-preset-saved-title = Сохраненные пресеты:
+rmc-chem-master-preset-saved-title = Сохранённые пресеты:
 rmc-chem-master-preset-none-saved = [italic]Нет сохраненных пресетов.[/italic]
 rmc-chem-master-preset-create-new = Создать новый пресет
 rmc-chem-master-preset-show-quick-access = Отобразить быстрый доступ

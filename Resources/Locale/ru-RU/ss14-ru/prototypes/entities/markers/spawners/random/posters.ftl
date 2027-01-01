@@ -1,6 +1,6 @@
-ent-RandomPosterAny = спавнер случайный плакат
+ent-RandomPosterAny = случайного плаката (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-RandomPosterContraband = спавнер случайный контрабанда плакат
+ent-RandomPosterContraband = случайного контрабандного плаката (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-RandomPosterLegit = спавнер случайный легальный плакат
+ent-RandomPosterLegit = случайного легального плаката (точка появления)
     .desc = { ent-MarkerBase.desc }

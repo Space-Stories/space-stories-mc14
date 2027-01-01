@@ -16,4 +16,4 @@ ent-RMCIDCardGoldSPPSpetsnazCommander = { ent-CMIDCardGold }
     .desc = Голо-значок с золотым покрытием, символизирующий власть и могущество.
 ent-RMCIDCardHalcyon = корпоративный голо-значок
     .desc = Корпоративный голо-значок. Он выполнен в фирменном оранжево-чёрном цвете Корпорации.
-    .suffix = Хальцион
+    .suffix = Халкион

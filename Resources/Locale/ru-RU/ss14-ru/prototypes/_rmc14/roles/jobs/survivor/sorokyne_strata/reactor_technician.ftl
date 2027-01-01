@@ -1,4 +1,4 @@
-ent-RMCSpawnPointSurvivorReactorTechnician = точка появления техника реактора
+ent-RMCSpawnPointSurvivorReactorTechnician = техника реактора (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-RMCGearSurvivorPresetReactorTechnician = пресет техника реактора

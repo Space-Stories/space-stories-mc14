@@ -232,7 +232,6 @@
 - type: entity
   parent: RMCBaseTree
   id: RMCFloraTree01
-  suffix: RMCFloraTree01
   name: tree
   components:
   - type: Sprite
@@ -241,7 +240,6 @@
 - type: entity
   parent: RMCBaseTree
   id: RMCFloraTree02
-  suffix: RMCFloraTree02
   name: tree
   components:
   - type: Sprite
@@ -250,7 +248,6 @@
 - type: entity
   parent: RMCBaseTree
   id: RMCFloraTree03
-  suffix: RMCFloraTree03
   name: tree
   components:
   - type: Sprite
@@ -259,7 +256,6 @@
 - type: entity
   parent: RMCBaseTree
   id: RMCFloraTree04
-  suffix: RMCFloraTree04
   name: tree
   components:
   - type: Sprite
@@ -268,7 +264,6 @@
 - type: entity
   parent: RMCBaseTree
   id: RMCFloraTree05
-  suffix: RMCFloraTree05
   name: tree
   components:
   - type: Sprite
@@ -277,7 +272,6 @@
 - type: entity
   parent: RMCBaseTree
   id: RMCFloraTree06
-  suffix: RMCFloraTree06
   name: tree
   components:
   - type: Sprite
@@ -286,7 +280,6 @@
 - type: entity
   parent: RMCBaseTreeSnow
   id: RMCFloraTreeSnow01
-  suffix: RMCFloraTreeSnow01
   name: snowy tree
   components:
   - type: Sprite
@@ -295,7 +288,6 @@
 - type: entity
   parent: RMCBaseTreeSnow
   id: RMCFloraTreeSnow02
-  suffix: RMCFloraTreeSnow02
   name: snowy tree
   components:
   - type: Sprite
@@ -304,7 +296,6 @@
 - type: entity
   parent: RMCBaseTreeSnow
   id: RMCFloraTreeSnow03
-  suffix: RMCFloraTreeSnow03
   name: snowy tree
   components:
   - type: Sprite
@@ -313,7 +304,6 @@
 - type: entity
   parent: RMCBaseTreeSnow
   id: RMCFloraTreeSnow04
-  suffix: RMCFloraTreeSnow04
   name: snowy tree
   components:
   - type: Sprite
@@ -322,7 +312,6 @@
 - type: entity
   parent: RMCBaseTreeSnow
   id: RMCFloraTreeSnow05
-  suffix: RMCFloraTreeSnow05
   name: snowy tree
   components:
   - type: Sprite
@@ -331,7 +320,6 @@
 - type: entity
   parent: RMCBaseTreeSnow
   id: RMCFloraTreeSnow06
-  suffix: RMCFloraTreeSnow06
   name: snowy tree
   components:
   - type: Sprite
@@ -340,7 +328,6 @@
 - type: entity
   parent: RMCBaseTreeSnow
   id: RMCFloraTreeStump
-  suffix: RMCFloraTreeStump
   name: tree stump
   components:
   - type: Sprite
@@ -349,7 +336,6 @@
 - type: entity
   parent: RMCBaseTreeLarge
   id: RMCFloraTreeLarge01
-  suffix: RMCFloraTreeLarge01
   name: large tree
   components:
   - type: Sprite
@@ -358,7 +344,6 @@
 - type: entity
   parent: RMCBaseTreeLarge
   id: RMCFloraTreeLarge02
-  suffix: RMCFloraTreeLarge02
   name: large tree
   components:
   - type: Sprite
@@ -367,7 +352,6 @@
 - type: entity
   parent: RMCBaseTreeLarge
   id: RMCFloraTreeLarge03
-  suffix: RMCFloraTreeLarge03
   name: large tree
   components:
   - type: Sprite
@@ -376,7 +360,6 @@
 - type: entity
   parent: RMCBaseTreeLarge
   id: RMCFloraTreeLarge04
-  suffix: RMCFloraTreeLarge04
   name: large tree
   components:
   - type: Sprite
@@ -385,7 +368,6 @@
 - type: entity
   parent: RMCBaseTreeLarge
   id: RMCFloraTreeLarge05
-  suffix: RMCFloraTreeLarge05
   name: large tree
   components:
   - type: Sprite
@@ -394,7 +376,6 @@
 - type: entity
   parent: RMCBaseTreeLarge
   id: RMCFloraTreeLarge06
-  suffix: RMCFloraTreeLarge06
   name: large tree
   components:
   - type: Sprite
@@ -403,7 +384,6 @@
 - type: entity
   parent: RMCBaseTreeConifer
   id: RMCFloraTreeConifer01
-  suffix: RMCFloraTreeConifer01
   name: snowy conifer
   components:
   - type: Sprite
@@ -412,7 +392,6 @@
 - type: entity
   parent: RMCBaseTreeConifer
   id: RMCFloraTreeConifer02
-  suffix: RMCFloraTreeConifer02
   name: snowy conifer
   components:
   - type: Sprite
@@ -421,7 +400,6 @@
 - type: entity
   parent: RMCBaseTreeConifer
   id: RMCFloraTreeConifer03
-  suffix: RMCFloraTreeConifer03
   name: snowy conifer
   components:
   - type: Sprite
@@ -430,7 +408,6 @@
 - type: entity
   parent: RMCBaseTreeConifer
   id: RMCFloraTreeStumpConifer
-  suffix: RMCFloraTreeStumpConifer
   name: tree stump
   components:
   - type: Sprite

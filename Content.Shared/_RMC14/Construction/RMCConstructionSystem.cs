@@ -6,6 +6,8 @@ using Content.Shared._RMC14.Entrenching;
 using Content.Shared._RMC14.Ladder;
 using Content.Shared._RMC14.Map;
 using Content.Shared._RMC14.Marines.Skills;
+using Content.Shared._RMC14.Weapons.Ranged;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.Construction.Components;
 using Content.Shared.Coordinates;
 using Content.Shared.DoAfter;
@@ -45,6 +47,7 @@ public sealed partial class RMCConstructionSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private ExamineSystemShared _examine = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!; // Stories-LadderNoBuild
 
     private static readonly EntProtoId Blocker = "RMCDropshipDoorBlocker";
 
@@ -86,6 +89,11 @@ public sealed partial class RMCConstructionSystem : EntitySystem
         var query = EntityQueryEnumerator<RMCReplaceOnHijackLandComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
+            // Stories-HijackReplaceFix-Start
+            if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
+                continue;
+            // Stories-HijackReplaceFix-End
+
             if (!TryComp(uid, out TransformComponent? xform) || xform.MapUid != ev.Map)
                 continue;
 
@@ -533,6 +541,14 @@ public sealed partial class RMCConstructionSystem : EntitySystem
             popup = Loc.GetString("rmc-construction-not-proper-surface", ("construction", prototypeName));
             return false;
         }
+
+        // Stories-LadderNoBuild-Start
+        if (_zLevels.IsNearLadderOrStairs(_transform.ToMapCoordinates(coordinates), 2f))
+        {
+            popup = Loc.GetString("rmc-construction-not-proper-surface", ("construction", prototypeName));
+            return false;
+        }
+        // Stories-LadderNoBuild-End
 
         if (direction != Direction.Invalid && _rmcMap.HasAnchoredEntityEnumerator<BarricadeComponent>(coordinates, facing: direction.AsFlag()))
         {

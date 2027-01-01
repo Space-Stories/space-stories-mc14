@@ -1,3 +1,3 @@
-ent-RMCSpawnPointPMCForceLeadPVE = точка появления чвк вея лидер силы
+ent-RMCSpawnPointPMCForceLeadPVE = лидера сил ЧВК Ве-Я (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = PVE

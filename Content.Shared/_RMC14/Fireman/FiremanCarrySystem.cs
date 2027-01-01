@@ -336,6 +336,9 @@ public sealed partial class FiremanCarrySystem : EntitySystem
         // Stories-ZLevels-End
 
         StopCarry(puller.Value, (ent, ent));
+        // Stories-SynthHeavyGrab-Start
+        _rmcPulling.TryStopPullsOn(ent);
+        // Stories-SynthHeavyGrab-End
         var selfMsg = Loc.GetString("rmc-pull-break-finish-self", ("puller", puller.Value));
         _popup.PopupClient(selfMsg, ent, ent, PopupType.MediumCaution);
 

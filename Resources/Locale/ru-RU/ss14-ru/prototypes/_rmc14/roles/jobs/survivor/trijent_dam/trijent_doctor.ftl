@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorTrijentDoctor = точка возрождения триджент-доктора выжившего
+ent-RMCSpawnPointSurvivorTrijentDoctor = доктора-выжившего (Дамба Трайджент) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCGearSurvivorPresetTrijentDoctor = предустановка колониста триджент-доктора
+ent-RMCGearSurvivorPresetTrijentDoctor = пресет колониста — доктора (Дамба Трайджент)
     .desc = { ent-RMCSurvivorPresetDoctor.desc }

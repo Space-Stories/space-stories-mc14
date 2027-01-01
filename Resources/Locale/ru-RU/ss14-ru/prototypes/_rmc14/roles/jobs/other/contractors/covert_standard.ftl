@@ -1,9 +1,9 @@
-ent-RMCRandomHumanoidContractorCovertStandard = роль призрака подрядчик под прикрытием стандартный
+ent-RMCRandomHumanoidContractorCovertStandard = подрядчик под прикрытием (роль призрака)
     .desc = { ent-RMCRandomHumanoidContractorStandard.desc }
     .suffix = Спавнер, Игрок, Дружелюбный, Под прикрытием
 ent-RMCRandomHumanoidContractorCovertStandardMAR40 = { ent-RMCRandomHumanoidContractorCovertStandard }
     .desc = { ent-RMCRandomHumanoidContractorCovertStandard.desc }
-    .suffix = Спавнер, Игрок, Дружелюбный, Под прикрытием, MAR40
+    .suffix = Спавнер, Игрок, Дружелюбный, Под прикрытием, MAR-40
 ent-RMCRandomHumanoidContractorCovertStandardL42A = { ent-RMCRandomHumanoidContractorCovertStandard }
     .desc = { ent-RMCRandomHumanoidContractorCovertStandard.desc }
     .suffix = Спавнер, Игрок, Дружелюбный, Под прикрытием, L42A

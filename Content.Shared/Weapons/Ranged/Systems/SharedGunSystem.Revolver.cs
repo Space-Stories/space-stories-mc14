@@ -60,6 +60,14 @@ public partial class SharedGunSystem
         if (args.Handled)
             return;
 
+        // Stories-GunBalance-Start
+        if (HasComp<GunComponent>(uid) && !IsGunInHands(args.User, uid))
+        {
+            args.Handled = true;
+            return;
+        }
+        // Stories-GunBalance-End
+
         if (TryRevolverInsert(uid, component, args.Used, args.User))
             args.Handled = true;
     }

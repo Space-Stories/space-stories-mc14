@@ -24,6 +24,7 @@
     offset: 1, 1
   - type: Clickable
   - type: DeleteOnExplosion
+  - type: VehicleSmashable # Stories-VehicleSmashable
   - type: RMCMesonsNonviewable
 
 - type: entity

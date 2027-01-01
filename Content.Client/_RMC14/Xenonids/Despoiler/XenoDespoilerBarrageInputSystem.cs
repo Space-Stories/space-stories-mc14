@@ -1,3 +1,4 @@
+using Content.Client.UserInterface.Systems.Actions;
 using Content.Shared._RMC14.Xenonids.Despoiler.Barrage;
 using Content.Shared.ActionBlocker;
 using Content.Shared.GameTicking;
@@ -5,10 +6,12 @@ using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
 using Robust.Client.Player;
+using Robust.Client.UserInterface;
 using Robust.Shared.Input;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Systems;
+using Robust.Shared.Player;
 using Robust.Shared.Timing;
 
 namespace Content.Client._RMC14.Xenonids.Despoiler;
@@ -22,6 +25,7 @@ public sealed partial class XenoDespoilerBarrageInputSystem : EntitySystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private IUserInterfaceManager _uiManager = default!; // Stories-DespoilerCancel
 
     private EntityQuery<XenoDespoilerArmedBarrageComponent> _armedQuery;
     private EntityQuery<XenoDespoilerChargingBarrageComponent> _chargingQuery;
@@ -36,6 +40,8 @@ public sealed partial class XenoDespoilerBarrageInputSystem : EntitySystem
         _chargingQuery = GetEntityQuery<XenoDespoilerChargingBarrageComponent>();
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnCleanup);
+        SubscribeLocalEvent<XenoDespoilerArmedBarrageComponent, LocalPlayerAttachedEvent>(OnArmedAttached); // Stories-DespoilerCancel
+        SubscribeLocalEvent<XenoDespoilerArmedBarrageComponent, ComponentStartup>(OnArmedStartup); // Stories-DespoilerCancel
 
         // Stories-DespoilerCancel-Start
         CommandBinds.Builder
@@ -52,6 +58,27 @@ public sealed partial class XenoDespoilerBarrageInputSystem : EntitySystem
     {
         _queuedRequests.Clear();
     }
+
+    // Stories-DespoilerCancel-Start
+    private void OnArmedAttached(Entity<XenoDespoilerArmedBarrageComponent> ent, ref LocalPlayerAttachedEvent args)
+    {
+        _uiManager.GetUIController<ActionUIController>().StopTargeting();
+    }
+
+    private void OnArmedStartup(Entity<XenoDespoilerArmedBarrageComponent> ent, ref ComponentStartup args)
+    {
+        if (_player.LocalEntity == ent.Owner)
+            _uiManager.GetUIController<ActionUIController>().StopTargeting();
+    }
+
+    public void CancelBarrage()
+    {
+        if (_player.LocalEntity is not { } ent || !_armedQuery.HasComp(ent))
+            return;
+
+        _queuedRequests.Enqueue((null, null, new XenoDespoilerBarrageCancelRequest()));
+    }
+    // Stories-DespoilerCancel-End
 
     public override void Shutdown()
     {

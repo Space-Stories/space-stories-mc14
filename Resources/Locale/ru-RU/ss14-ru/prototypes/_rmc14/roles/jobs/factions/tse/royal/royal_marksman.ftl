@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidRoyalMarinesMarksman = роль призрака марксмана Королевской морской пехоты
+ent-RMCRandomHumanoidRoyalMarinesMarksman = марксман Королевской морской пехоты (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Дружелюбный

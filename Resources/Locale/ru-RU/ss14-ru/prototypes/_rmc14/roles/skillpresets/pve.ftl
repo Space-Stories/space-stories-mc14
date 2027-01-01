@@ -12,5 +12,5 @@ ent-RMCSkillPresetPVERifleman = Стрелок
     .desc = { "" }
 ent-RMCSkillPresetPVECLFDoctor = Доктор КОФ
     .desc = { ent-RMCSkillPresetPVECorpsman.desc }
-ent-RMCSkillPresetPVEForeconRTO = Радист ФОРКОН
+ent-RMCSkillPresetPVEForeconRTO = Радист ФОРРЕКОН
     .desc = { ent-RMCSkillPresetPVERifleman.desc }

@@ -13,6 +13,7 @@ namespace Content.Shared._Stories.ZLevels.Core.Components;
 public sealed partial class ZLevelViewerComponent : Component
 {
     public HashSet<EntityUid> Eyes = new();
+    public EntityUid? LastObservedMap;
 
     /// <summary>
     /// We can look at 1 z-level up.

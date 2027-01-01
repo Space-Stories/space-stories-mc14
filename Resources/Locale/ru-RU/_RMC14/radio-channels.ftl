@@ -30,7 +30,7 @@ chat-radio-spp = СПН
 chat-radio-spp-engi = СПН Инж
 chat-radio-spp-med = СПН Мед
 chat-radio-spp-cct = СПН CCT
-chat-radio-halcyon = Хальцион
+chat-radio-halcyon = Халкион
 
 chat-radio-royal-marine = Королевские Морпехи
 chat-radio-tse = Империя Трёх Солнц

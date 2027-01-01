@@ -1,3 +1,3 @@
-ent-RMCSpawnPointParamarine = точка появления стрелка парадесанта
+ent-RMCSpawnPointParamarine = стрелка парадесанта (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

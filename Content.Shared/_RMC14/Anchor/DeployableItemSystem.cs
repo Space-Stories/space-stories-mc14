@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared._RMC14.Inventory;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Construction.EntitySystems;
 using Content.Shared.Coordinates.Helpers;
@@ -37,6 +38,7 @@ public sealed partial class DeployableItemSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!; // Stories-LadderNoBuild
 
     private readonly HashSet<Entity<DeployableItemComponent>> _deployables = new();
 
@@ -223,7 +225,17 @@ public sealed partial class DeployableItemSystem : EntitySystem
             return;
 
         var map = _transform.GetMapId(transformEnt);
-        var worldPos = _transform.ToMapCoordinates(location).Position;
+        var mapCoords = _transform.ToMapCoordinates(location);
+        var worldPos = mapCoords.Position;
+
+        // Stories-LadderNoBuild-Start
+        if (_zLevels.IsNearLadderOrStairs(mapCoords, 2f))
+        {
+            _popup.PopupClient(Loc.GetString("cm-magazine-box-no-space"), user, PopupType.SmallCaution);
+            return;
+        }
+        // Stories-LadderNoBuild-End
+
         _deployables.Clear();
         _entityLookup.GetEntitiesInRange(map, worldPos, 0.3f, _deployables);
 

@@ -47,41 +47,101 @@
     u: у
     z: з
   replacements:
-    - pattern: 'США'
+    - pattern: '\bКМП США\b'
+      replacedWith: 'ка эм пэ сэ шэ а'
+      isRegex: true
+    - pattern: '\bКМП\b'
+      replacedWith: 'ка эм пэ'
+      isRegex: true
+    - pattern: '\bСША\b'
       replacedWith: 'сэ шэ а'
       isRegex: true
-    - pattern: 'ВКСШ'
-      replacedWith: 'вэ ке сэ шэ'
+    - pattern: '\bУДКТ\b'
+      replacedWith: 'у дэ ка тэ'
       isRegex: true
-    - pattern: 'ARES v3.2'
-      replacedWith: 'Арес.'
+    - pattern: '\bАРИС v3\.2\b'
+      replacedWith: 'Арис.'
       isRegex: true
-    - pattern: 'ARES'
-      replacedWith: 'Арес'
+    - pattern: '\bАРИС\b'
+      replacedWith: 'Арис'
       isRegex: true
-    - pattern: 'USCM'
+    - pattern: '\bARES v3\.2\b'
+      replacedWith: 'Арис.'
+      isRegex: true
+    - pattern: '\bARES\b'
+      replacedWith: 'Арис'
+      isRegex: true
+    - pattern: '\bUSCM\b'
       replacedWith: 'ю эс си эм'
       isRegex: true
-    - pattern: '\bКом-Серж\b'
+    - pattern: '\bВе-Я\b'
+      replacedWith: 'вэ я'
+      isRegex: true
+    - pattern: '\bСПН\b'
+      replacedWith: 'эс пэ эн'
+      isRegex: true
+    - pattern: '\bКОФ\b'
+      replacedWith: 'ка о эф'
+      isRegex: true
+    - pattern: '\bБКМ\b'
+      replacedWith: 'бэ ка эм'
+      isRegex: true
+    - pattern: '\bИТСПД\b'
+      replacedWith: 'и тэ эс пэ дэ'
+      isRegex: true
+    - pattern: '\bИТС\b'
+      replacedWith: 'и тэ эс'
+      isRegex: true
+    - pattern: '\bЧВК\b'
+      replacedWith: 'че вэ ка'
+      isRegex: true
+    - pattern: '\bОБР\b'
+      replacedWith: 'о бэ эр'
+      isRegex: true
+    - pattern: '\bССО\b'
+      replacedWith: 'эс эс о'
+      isRegex: true
+    - pattern: '\bМст\. Ком-Серж\.(?!\.)'
+      replacedWith: 'мастер комендор сержант'
+      isRegex: true
+    - pattern: '\bКом-Серж\.(?!\.)'
       replacedWith: 'комендор сержант'
       isRegex: true
     - pattern: '\bСерж\.-Майор\b'
       replacedWith: 'сержант майор'
       isRegex: true
+    - pattern: '\bСерж\. Майор\b'
+      replacedWith: 'сержант майор'
+      isRegex: true
     - pattern: '\b1-й Сержант\b'
       replacedWith: 'первый сержант'
       isRegex: true
-    - pattern: '\bМст-Серж\b'
+    - pattern: '\bМаст\. Серж\.(?!\.)'
       replacedWith: 'мастер сержант'
       isRegex: true
-    - pattern: '\bШтаб-Серж\b'
+    - pattern: '\bМст-Серж\.(?!\.)'
+      replacedWith: 'мастер сержант'
+      isRegex: true
+    - pattern: '\bШтаб-Серж\.(?!\.)'
       replacedWith: 'штаб сержант'
       isRegex: true
-    - pattern: '\bСерж\b'
+    - pattern: '\bСт\. Серж\.(?!\.)'
+      replacedWith: 'старший сержант'
+      isRegex: true
+    - pattern: '\bМСерж\.(?!\.)'
+      replacedWith: 'мастер сержант'
+      isRegex: true
+    - pattern: '\bССерж\.(?!\.)'
+      replacedWith: 'старший сержант'
+      isRegex: true
+    - pattern: '\bСЕРЖ\. ОТД\.(?!\.)'
+      replacedWith: 'сержант отделения'
+      isRegex: true
+    - pattern: '\bСерж\.(?!\.)'
       replacedWith: 'сержант'
       isRegex: true
-    - pattern: '\bКапрал\b'
-      replacedWith: 'капрал'
+    - pattern: '\bСтрСгт\b'
+      replacedWith: 'сержант отделения'
       isRegex: true
     - pattern: '\bМл\. Капрал\b'
       replacedWith: 'младший капрал'
@@ -89,104 +149,188 @@
     - pattern: '\bМл\.Капрал\b'
       replacedWith: 'младший капрал'
       isRegex: true
-    - pattern: '\bРяд\. 1-го Кл\b'
+    - pattern: '\bМКпрл\.(?!\.)'
+      replacedWith: 'младший капрал'
+      isRegex: true
+    - pattern: '\bКпрл\.(?!\.)'
+      replacedWith: 'капрал'
+      isRegex: true
+    - pattern: '\bРяд\. 1-го Кл\.(?!\.)'
       replacedWith: 'рядовой первого класса'
       isRegex: true
-    - pattern: '\bРяд\b'
+    - pattern: '\bРяд\.2\.(?!\.)'
+      replacedWith: 'рядовой второго класса'
+      isRegex: true
+    - pattern: '\bРяд\.(?!\.)'
       replacedWith: 'рядовой'
       isRegex: true
-    - pattern: '\bРекр\b'
+    - pattern: '\bРекр\.(?!\.)'
       replacedWith: 'рекрут'
       isRegex: true
-    - pattern: '\bМат-Рек\b'
+    - pattern: '\bМат-Рек\.(?!\.)'
       replacedWith: 'матрос рекрут'
       isRegex: true
-    - pattern: '\bМл\. Мат\b'
+    - pattern: '\bМл\. Мат\.(?!\.)'
       replacedWith: 'младший матрос'
       isRegex: true
-    - pattern: '\bМат\b'
+    - pattern: '\bМат\.(?!\.)'
       replacedWith: 'матрос'
       isRegex: true
-    - pattern: '\bПОIII\b'
+    - pattern: '\bЕфр\.(?!\.)'
+      replacedWith: 'ефрейтор'
+      isRegex: true
+    - pattern: '\bПОIII\.(?!\.)'
       replacedWith: 'петти офицер третьего класса'
       isRegex: true
-    - pattern: '\bПОII\b'
+    - pattern: '\bПОII\.(?!\.)'
       replacedWith: 'петти офицер второго класса'
       isRegex: true
-    - pattern: '\bПОI\b'
+    - pattern: '\bПОI\.(?!\.)'
       replacedWith: 'петти офицер первого класса'
       isRegex: true
-    - pattern: '\bЧПО\b'
-      replacedWith: 'чиф петти офицер'
+    - pattern: '\bГМЧПО\.(?!\.)'
+      replacedWith: 'гэ эм чэ пэ о'
       isRegex: true
-    - pattern: '\bСЧПО\b'
-      replacedWith: 'старший чиф петти офицер'
+    - pattern: '\bГСЧПО\.(?!\.)'
+      replacedWith: 'гэ эс чэ пэ о'
       isRegex: true
-    - pattern: '\bГСЧПО\b'
-      replacedWith: 'главный старший чиф петти офицер'
+    - pattern: '\bСЧПО\.(?!\.)'
+      replacedWith: 'эс чэ пэ о'
       isRegex: true
-    - pattern: '\bМЧПО\b'
-      replacedWith: 'мастер чиф петти офицер'
+    - pattern: '\bМЧПО\.(?!\.)'
+      replacedWith: 'эм чэ пэ о'
       isRegex: true
-    - pattern: '\bГМЧПО\b'
-      replacedWith: 'главный мастер чиф петти офицер'
+    - pattern: '\bЧПО\.(?!\.)'
+      replacedWith: 'чэ пэ о'
       isRegex: true
-    - pattern: '\bЛКМД\b'
-      replacedWith: 'лейтенант коммандер'
+    - pattern: '\bЛКМД\.(?!\.)'
+      replacedWith: 'эл ка эм дэ'
       isRegex: true
-    - pattern: '\bКМД\b'
-      replacedWith: 'коммандер'
+    - pattern: '\bКМД\.(?!\.)'
+      replacedWith: 'ка эм дэ'
       isRegex: true
-    - pattern: '\bКМДР\b'
-      replacedWith: 'коммодор'
-      isRegex: true
-    - pattern: '\bСт\. КМДР\b'
+    - pattern: '\bСт\. КМДР\.(?!\.)'
       replacedWith: 'старший коммодор'
       isRegex: true
-    - pattern: '\bМл\. К-Адм\b'
+    - pattern: '\bКМДР\.(?!\.)'
+      replacedWith: 'ка эм дэ эр'
+      isRegex: true
+    - pattern: '\bМл\. К-Адм\.(?!\.)'
       replacedWith: 'младший контр адмирал'
       isRegex: true
-    - pattern: '\bК-Адм\b'
+    - pattern: '\bК-Адм\.(?!\.)'
       replacedWith: 'контр адмирал'
       isRegex: true
-    - pattern: '\bВ-Адм\b'
+    - pattern: '\bВ-Адм\.(?!\.)'
       replacedWith: 'вице адмирал'
       isRegex: true
-    - pattern: '\bАдм\b'
+    - pattern: '\bВсп\. син\.(?!\.)'
+      replacedWith: 'вспомогательный синтетик'
+      isRegex: true
+    - pattern: '\bАсс\. син\.(?!\.)'
+      replacedWith: 'ассистент синтетик'
+      isRegex: true
+    - pattern: '\bАдм\. син\.(?!\.)'
+      replacedWith: 'административный синтетик'
+      isRegex: true
+    - pattern: '\bАдм\.(?!\.)'
       replacedWith: 'адмирал'
       isRegex: true
-    - pattern: '\bГМО\b'
-      replacedWith: 'глава морских операций'
+    - pattern: '\bГМО\.(?!\.)'
+      replacedWith: 'гэ эм о'
+      isRegex: true
+    - pattern: '\bГен\.-Майор\b'
+      replacedWith: 'генерал майор'
       isRegex: true
     - pattern: '\bГен\. Майор\b'
       replacedWith: 'генерал майор'
       isRegex: true
-    - pattern: '\bБриг\. Ген\b'
+    - pattern: '\bМайор Ген\.(?!\.)'
+      replacedWith: 'генерал майор'
+      isRegex: true
+    - pattern: '\bБриг\. Ген\.(?!\.)'
       replacedWith: 'бригадный генерал'
       isRegex: true
-    - pattern: '\bПолк\b'
-      replacedWith: 'полковник'
+    - pattern: '\bБриг\.Ген\.(?!\.)'
+      replacedWith: 'бригадный генерал'
       isRegex: true
-    - pattern: '\bПодполк\b'
+    - pattern: '\bБриг\. комис\.(?!\.)'
+      replacedWith: 'бригадный комиссар'
+      isRegex: true
+    - pattern: '\bБриг\.(?!\.)'
+      replacedWith: 'бригадир'
+      isRegex: true
+    - pattern: '\bГенАрм\.(?!\.)'
+      replacedWith: 'генерал армии'
+      isRegex: true
+    - pattern: '\bГенПлк\.(?!\.)'
+      replacedWith: 'генерал полковник'
+      isRegex: true
+    - pattern: '\bГенЛт\.(?!\.)'
+      replacedWith: 'генерал лейтенант'
+      isRegex: true
+    - pattern: '\bГенМай\.(?!\.)'
+      replacedWith: 'генерал майор'
+      isRegex: true
+    - pattern: '\bЛт Ген\.(?!\.)'
+      replacedWith: 'генерал лейтенант'
+      isRegex: true
+    - pattern: '\bГен\.(?!\.)'
+      replacedWith: 'генерал'
+      isRegex: true
+    - pattern: '\bЛт\.Полк\.(?!\.)'
       replacedWith: 'подполковник'
       isRegex: true
-    - pattern: '\bМайор\b'
-      replacedWith: 'майор'
+    - pattern: '\bПодполк\.(?!\.)'
+      replacedWith: 'подполковник'
       isRegex: true
-    - pattern: '\bКапитан\b'
-      replacedWith: 'капитан'
+    - pattern: '\bПолк\. комис\.(?!\.)'
+      replacedWith: 'полковой комиссар'
       isRegex: true
-    - pattern: '\b1-ый\. Лейт\b'
+    - pattern: '\bПолк\.(?!\.)'
+      replacedWith: 'полковник'
+      isRegex: true
+    - pattern: '\bПлк\.(?!\.)'
+      replacedWith: 'полковник'
+      isRegex: true
+    - pattern: '\bПдк\.(?!\.)'
+      replacedWith: 'подполковник'
+      isRegex: true
+    - pattern: '\b1-ый\. Лейт\.(?!\.)'
       replacedWith: 'первый лейтенант'
       isRegex: true
-    - pattern: '\b2-ой\. Лейт\b'
+    - pattern: '\b2-ой\. Лейт\.(?!\.)'
       replacedWith: 'второй лейтенант'
       isRegex: true
-    - pattern: '\bСт\. Уор\. Оф\b'
+    - pattern: '\bМл\. Лейт\.(?!\.)'
+      replacedWith: 'младший лейтенант'
+      isRegex: true
+    - pattern: '\bСтЛт\.(?!\.)'
+      replacedWith: 'старший лейтенант'
+      isRegex: true
+    - pattern: '\bМлЛт\.(?!\.)'
+      replacedWith: 'младший лейтенант'
+      isRegex: true
+    - pattern: '\bЛейт\.(?!\.)'
+      replacedWith: 'лейтенант'
+      isRegex: true
+    - pattern: '\b2-й Лт\.(?!\.)'
+      replacedWith: 'второй лейтенант'
+      isRegex: true
+    - pattern: '\bЛт\.(?!\.)'
+      replacedWith: 'лейтенант'
+      isRegex: true
+    - pattern: '\bСт\. Уор\. Оф\.(?!\.)'
       replacedWith: 'старший уоррент офицер'
       isRegex: true
-    - pattern: '\bУор\. Оф\b'
+    - pattern: '\bУор\. Оф\.(?!\.)'
       replacedWith: 'уоррент офицер'
+      isRegex: true
+    - pattern: '\bЭнс\.(?!\.)'
+      replacedWith: 'энсин'
+      isRegex: true
+    - pattern: '\bКомВз\b'
+      replacedWith: 'командир взвода'
       isRegex: true
     - pattern: '\bСек\. Маршал\b'
       replacedWith: 'секторальный маршал'
@@ -194,74 +338,74 @@
     - pattern: '\bСт\. Маршал\b'
       replacedWith: 'старший маршал'
       isRegex: true
-    - pattern: '\bМаршал\b'
-      replacedWith: 'маршал'
-      isRegex: true
     - pattern: '\bЗам\. Маршала\b'
       replacedWith: 'заместитель маршала'
       isRegex: true
-    - pattern: '\bГлав\. Инсп\b'
+    - pattern: '\bГлав\. Инсп\.(?!\.)'
+      replacedWith: 'главный инспектор'
+      isRegex: true
+    - pattern: '\bГл\. Инсп\.(?!\.)'
       replacedWith: 'главный инспектор'
       isRegex: true
     - pattern: '\bИнсп\. ВП\b'
-      replacedWith: 'инспектор военной полиции'
+      replacedWith: 'инспектор вэ пэ'
+      isRegex: true
+    - pattern: '\bИнсп\.(?!\.)'
+      replacedWith: 'инспектор'
       isRegex: true
     - pattern: '\bОфиц\. связи\b'
       replacedWith: 'офицер связи'
       isRegex: true
-    - pattern: '\bСтж\b'
-      replacedWith: 'стажер'
+    - pattern: '\bСт\. Офиц\.(?!\.)'
+      replacedWith: 'старший офицер'
       isRegex: true
-    - pattern: '\bМл\. Рук\b'
-      replacedWith: 'младший руководитель'
+    - pattern: '\bОфиц\.(?!\.)'
+      replacedWith: 'офицер'
       isRegex: true
-    - pattern: '\bРук\b'
-      replacedWith: 'руководитель'
+    - pattern: '\bСт\. бат\. комис\.(?!\.)'
+      replacedWith: 'старший батальонный комиссар'
       isRegex: true
-    - pattern: '\bСт\. Рук\b'
-      replacedWith: 'старший руководитель'
+    - pattern: '\bБат\. комис\.(?!\.)'
+      replacedWith: 'батальонный комиссар'
       isRegex: true
-    - pattern: '\bИсп\. Спц\b'
-      replacedWith: 'исполнительный специалист'
+    - pattern: '\bДив\. комис\.(?!\.)'
+      replacedWith: 'дивизионный комиссар'
       isRegex: true
-    - pattern: '\bИсп\. Спвайз\b'
-      replacedWith: 'исполнительный супервайзер'
+    - pattern: '\bКомис\.(?!\.)'
+      replacedWith: 'комиссар'
       isRegex: true
-    - pattern: '\bАссист\. Мндж\b'
-      replacedWith: 'ассистент менеджера'
+    - pattern: '\bЗам\. Кмс\.(?!\.)'
+      replacedWith: 'заместитель комиссара'
       isRegex: true
-    - pattern: '\bПодр\. Мндж\b'
-      replacedWith: 'менеджер подразделения'
+    - pattern: '\bКмс\.(?!\.)'
+      replacedWith: 'комиссар'
       isRegex: true
-    - pattern: '\bГл\. Рук\b'
-      replacedWith: 'главный руководитель'
+    - pattern: '\bСт\. Кстб\.(?!\.)'
+      replacedWith: 'старший констебль'
       isRegex: true
-    - pattern: '\bЗам\. Директор\b'
-      replacedWith: 'заместитель директора'
+    - pattern: '\bКстб\.(?!\.)'
+      replacedWith: 'констебль'
       isRegex: true
-    - pattern: '\bДиректор\b'
-      replacedWith: 'директор'
+    - pattern: '\bСт\. Милиц\.(?!\.)'
+      replacedWith: 'старший милиционер'
       isRegex: true
-    - pattern: '\bЮр\. Спц\b'
-      replacedWith: 'юридический специалист'
+    - pattern: '\bМилиц\.(?!\.)'
+      replacedWith: 'милиционер'
       isRegex: true
-    - pattern: '\bЮр\. Спвайз\b'
-      replacedWith: 'юридический супервайзер'
+    - pattern: '\bПовст\. Ком\.(?!\.)'
+      replacedWith: 'командир повстанцев'
       isRegex: true
-    - pattern: '\bВсп\. син\b'
-      replacedWith: 'вспомогательный синтетик'
+    - pattern: '\bПовст\.(?!\.)'
+      replacedWith: 'повстанец'
       isRegex: true
-    - pattern: '\bАсс\. син\b'
-      replacedWith: 'ассистент синтетик'
+    - pattern: '\bСтрш\.(?!\.)'
+      replacedWith: 'старшина'
       isRegex: true
-    - pattern: '\bАдм\. син\b'
-      replacedWith: 'административный синтетик'
+    - pattern: '\bМрпх\.(?!\.)'
+      replacedWith: 'морской пехотинец'
       isRegex: true
     - pattern: '\bСтж\.ТХ\b'
-      replacedWith: 'стажер телохранитель'
-      isRegex: true
-    - pattern: '\bТелохр\b'
-      replacedWith: 'телохранитель'
+      replacedWith: 'стажёр телохранитель'
       isRegex: true
     - pattern: '\bСпц\.ТХ\b'
       replacedWith: 'специалист телохранитель'
@@ -269,53 +413,204 @@
     - pattern: '\bКоорд\.ТХ\b'
       replacedWith: 'координатор телохранителей'
       isRegex: true
-    - pattern: '\bОПР\b'
-      replacedWith: 'оператор'
+    - pattern: '\bСтж\.(?!\.)'
+      replacedWith: 'стажёр'
       isRegex: true
-    - pattern: '\bСИЛ\b'
-      replacedWith: 'силовик'
+    - pattern: '\bТелохр\.(?!\.)'
+      replacedWith: 'телохранитель'
       isRegex: true
-    - pattern: '\bСПЦТ\b'
-      replacedWith: 'специалист транспорта'
+    - pattern: '\bМл\. Рук\.(?!\.)'
+      replacedWith: 'младший руководитель'
       isRegex: true
-    - pattern: '\bСПЦП\b'
-      replacedWith: 'специалист поддержки'
+    - pattern: '\bСт\. Рук\.(?!\.)'
+      replacedWith: 'старший руководитель'
       isRegex: true
-    - pattern: '\bСПЦМ\b'
-      replacedWith: 'специалист медицины'
+    - pattern: '\bГл\. Рук\.(?!\.)'
+      replacedWith: 'главный руководитель'
       isRegex: true
-    - pattern: '\bСПЦОР\b'
-      replacedWith: 'специалист по оружию'
+    - pattern: '\bРук\.(?!\.)'
+      replacedWith: 'руководитель'
       isRegex: true
-    - pattern: '\bСПЦКС\b'
-      replacedWith: 'специалист ксено'
+    - pattern: '\bИсп\. Спц\.(?!\.)'
+      replacedWith: 'исполнительный специалист'
       isRegex: true
-    - pattern: '\bТЕХ\b'
-      replacedWith: 'техник'
+    - pattern: '\bИсп\. Спвайз\.(?!\.)'
+      replacedWith: 'исполнительный супервайзер'
       isRegex: true
-    - pattern: '\bЭОП\b'
-      replacedWith: 'элитный оператор'
+    - pattern: '\bАссист\. Мндж\.(?!\.)'
+      replacedWith: 'ассистент менеджера'
       isRegex: true
-    - pattern: '\bЭЛМ\b'
-      replacedWith: 'элитный медик'
+    - pattern: '\bПодр\. Мндж\.(?!\.)'
+      replacedWith: 'менеджер подразделения'
       isRegex: true
-    - pattern: '\bЭЛС\b'
-      replacedWith: 'элитный стрелок'
+    - pattern: '\bЗам\. Директор\b'
+      replacedWith: 'заместитель директора'
       isRegex: true
-    - pattern: '\bСин\b'
+    - pattern: '\bЮр\. Спц\.(?!\.)'
+      replacedWith: 'юридический специалист'
+      isRegex: true
+    - pattern: '\bЮр\. Спвайз\.(?!\.)'
+      replacedWith: 'юридический супервайзер'
+      isRegex: true
+    - pattern: '\bСинт\.(?!\.)'
       replacedWith: 'синтетик'
       isRegex: true
-    - pattern: '\bЛИД\b'
-      replacedWith: 'лидер группы'
+    - pattern: '\bСин\.(?!\.)'
+      replacedWith: 'синтетик'
       isRegex: true
-    - pattern: '\bРПО\b'
-      replacedWith: 'руководитель полевых операций'
+    - pattern: '\bАсс\. проф\.(?!\.)'
+      replacedWith: 'ассистент профессора'
       isRegex: true
-    - pattern: '\bКС\b'
-      replacedWith: 'командир сил'
+    - pattern: '\bПочет\. проф\.(?!\.)'
+      replacedWith: 'почётный профессор'
       isRegex: true
-    - pattern: '\bЭЛИД\b'
-      replacedWith: 'элитный лидер группы'
+    - pattern: '\bПроф\.(?!\.)'
+      replacedWith: 'профессор'
+      isRegex: true
+    - pattern: '\bДоц\.(?!\.)'
+      replacedWith: 'доцент'
+      isRegex: true
+    - pattern: '\bПредс\.(?!\.)'
+      replacedWith: 'председатель'
+      isRegex: true
+    - pattern: '\bГражд\.(?!\.)'
+      replacedWith: 'гражданский'
+      isRegex: true
+    - pattern: '\bНблд\.(?!\.)'
+      replacedWith: 'наблюдатель'
+      isRegex: true
+    - pattern: '\bИнж\.(?!\.)'
+      replacedWith: 'инженер'
+      isRegex: true
+    - pattern: '\bИнт\.(?!\.)'
+      replacedWith: 'интендант'
+      isRegex: true
+    - pattern: '\bФельд\.(?!\.)'
+      replacedWith: 'фельдшер'
+      isRegex: true
+    - pattern: '\bДок\.(?!\.)'
+      replacedWith: 'доктор'
+      isRegex: true
+    - pattern: '\bМед\.(?!\.)'
+      replacedWith: 'медик'
+      isRegex: true
+    - pattern: '\bТЕХ\.(?!\.)'
+      replacedWith: 'тэ е ха'
+      isRegex: true
+    - pattern: '\bСИЛ\.(?!\.)'
+      replacedWith: 'эс и эл'
+      isRegex: true
+    - pattern: '\bОПР\.(?!\.)'
+      replacedWith: 'о пэ эр'
+      isRegex: true
+    - pattern: '\bКС\.(?!\.)'
+      replacedWith: 'ка эс'
+      isRegex: true
+    - pattern: '\bББФ\b'
+      replacedWith: 'бэ бэ эф'
+      isRegex: true
+    - pattern: '\bББ\b'
+      replacedWith: 'бэ бэ'
+      isRegex: true
+    - pattern: '\bБФ\b'
+      replacedWith: 'бэ эф'
+      isRegex: true
+    - pattern: '\bОФ\b'
+      replacedWith: 'о эф'
+      isRegex: true
+    - pattern: '\bПНВ\b'
+      replacedWith: 'пэ эн вэ'
+      isRegex: true
+    - pattern: '\bЗП\b'
+      replacedWith: 'зэ пэ'
+      isRegex: true
+    - pattern: '\bДВС\b'
+      replacedWith: 'дэ вэ эс'
+      isRegex: true
+    - pattern: '\bЦИК\b'
+      replacedWith: 'цэ и ка'
+      isRegex: true
+    - pattern: '\bРХБЗ\b'
+      replacedWith: 'эр ха бэ зэ'
+      isRegex: true
+    - pattern: '\bКПП\b'
+      replacedWith: 'ка пэ пэ'
+      isRegex: true
+    - pattern: '\bКПК\b'
+      replacedWith: 'ка пэ ка'
+      isRegex: true
+    - pattern: '\bПМП\b'
+      replacedWith: 'пэ эм пэ'
+      isRegex: true
+    - pattern: '\bБТР\b'
+      replacedWith: 'бэ тэ эр'
+      isRegex: true
+    - pattern: '\bАПЦ\b'
+      replacedWith: 'а пэ цэ'
+      isRegex: true
+    - pattern: '\bИИ\b'
+      replacedWith: 'и и'
+      isRegex: true
+    - pattern: '\bIFF\b'
+      replacedWith: 'ай эф эф'
+      isRegex: true
+    - pattern: '\bID\b'
+      replacedWith: 'ай ди'
       isRegex: true
     - pattern: '\bВП\b'
-      replacedWith: 'военная полиция'
+      replacedWith: 'вэ пэ'
+      isRegex: true
+    - pattern: '\bСБ\b'
+      replacedWith: 'эс бэ'
+      isRegex: true
+    - pattern: '\bГВ\b'
+      replacedWith: 'гэ вэ'
+      isRegex: true
+    - pattern: '\bГИ\b'
+      replacedWith: 'гэ и'
+      isRegex: true
+    - pattern: '\bБТ\b'
+      replacedWith: 'бэ тэ'
+      isRegex: true
+    - pattern: '\bНВП\b'
+      replacedWith: 'эн вэ пэ'
+      isRegex: true
+    - pattern: '\bОВП\b'
+      replacedWith: 'о вэ пэ'
+      isRegex: true
+    - pattern: '\bОСН\b'
+      replacedWith: 'о эс эн'
+      isRegex: true
+    - pattern: '\bОСГ\b'
+      replacedWith: 'о эс гэ'
+      isRegex: true
+    - pattern: '\bКОГ\b'
+      replacedWith: 'ка о гэ'
+      isRegex: true
+    - pattern: '\bПКГ\b'
+      replacedWith: 'пэ ка гэ'
+      isRegex: true
+    - pattern: '\bСПТВ\b'
+      replacedWith: 'эс пэ тэ вэ'
+      isRegex: true
+    - pattern: '\bСПВ\b'
+      replacedWith: 'эс пэ вэ'
+      isRegex: true
+    - pattern: '\bСВР\b'
+      replacedWith: 'эс вэ эр'
+      isRegex: true
+    - pattern: '\bСГР\b'
+      replacedWith: 'эс гэ эр'
+      isRegex: true
+    - pattern: '\bСНП\b'
+      replacedWith: 'эс эн пэ'
+      isRegex: true
+    - pattern: '\bСПР\b'
+      replacedWith: 'эс пэ эр'
+      isRegex: true
+    - pattern: '\bКЭТ\b'
+      replacedWith: 'ка э тэ'
+      isRegex: true
+    - pattern: '\bРТБ\b'
+      replacedWith: 'эр тэ бэ'
+      isRegex: true

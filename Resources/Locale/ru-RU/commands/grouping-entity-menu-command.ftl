@@ -1,4 +1,4 @@
-cmd-entitymenug-desc = Sets the entity menu grouping type.
-cmd-entitymenug-help = Usage: { $command } <0:{ $groupingTypesCount }>
-cmd-entitymenug-error = { $arg } is not a valid integer.
-cmd-entitymenug-notify = Context Menu Grouping set to type: { $cvar }
+cmd-entitymenug-desc = Задаёт тип группировки в контекстном меню сущностей.
+cmd-entitymenug-help = Использование: { $command } <0:{ $groupingTypesCount }>
+cmd-entitymenug-error = { $arg } не является допустимым целым числом.
+cmd-entitymenug-notify = Тип группировки контекстного меню установлен на: { $cvar }

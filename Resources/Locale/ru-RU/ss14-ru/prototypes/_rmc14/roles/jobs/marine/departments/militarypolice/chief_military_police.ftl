@@ -1,4 +1,4 @@
-ent-CMSpawnPointChiefMP = точка появления главы военной полиции
+ent-CMSpawnPointChiefMP = начальника военной полиции (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-RMCGuidebookRoleCMP = Начальник военной полиции

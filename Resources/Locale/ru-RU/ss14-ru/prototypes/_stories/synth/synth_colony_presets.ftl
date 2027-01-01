@@ -1,2 +1,2 @@
-ent-STSurvivorPresetSynthColonyGeneral = survivor synth colony general preset
+ent-STSurvivorPresetSynthColonyGeneral = общий пресет выжившего синтетика колонии
     .desc = { "" }

@@ -1,12 +1,12 @@
 ent-BaseCartridgeMagnum = патрон (.45 магнум)
     .desc = { ent-BaseCartridge.desc }
 ent-CartridgeMagnum = патрон (.45 магнум)
-    .desc = Heavy magnum cartridge mostly used by revolvers. Standard kinetic ammunition is common and useful in most situations.
+    .desc = Тяжёлый патрон магнум, в основном используемый в револьверах. Стандартные кинетические боеприпасы распространены и полезны в большинстве ситуаций.
 ent-CartridgeMagnumPractice = патрон (.45 магнум учебный)
-    .desc = Heavy magnum cartridge mostly used by revolvers. Chalk ammunition is generally non-harmful, used for practice.
+    .desc = Тяжёлый патрон магнум, в основном используемый в револьверах. Меловые патроны, как правило, безвредны и используются для тренировок.
 ent-CartridgeMagnumIncendiary = патрон (.45 магнум зажигательный)
-    .desc = Heavy magnum cartridge mostly used by revolvers. Incendiary ammunition contains a self-igniting compound that sets the target ablaze.
+    .desc = Тяжёлый патрон магнум, в основном используемый в револьверах. Зажигательные патроны содержат самовоспламеняющийся состав, поджигающий цель.
 ent-CartridgeMagnumAP = патрон (.45 магнум бронебойный)
-    .desc = Heavy magnum cartridge mostly used by revolvers. Armor piercing ammunition is renowned for its ability to cut straight through body armor.
+    .desc = Тяжёлый патрон магнум, в основном используемый в револьверах. Бронебойные патроны славятся способностью пробивать бронежилеты.
 ent-CartridgeMagnumUranium = патрон (.45 магнум урановый)
-    .desc = Heavy magnum cartridge mostly used by revolvers. Uranium ammunition replaces the lead core of the bullet with fissile material, irradiating the target from the inside.
+    .desc = Тяжёлый патрон магнум, в основном используемый в револьверах. В урановых патронах свинцовый сердечник заменён делящимся материалом, облучающим цель изнутри.

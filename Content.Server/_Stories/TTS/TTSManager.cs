@@ -36,6 +36,14 @@ public sealed class TTSManager
         "tts_reused_count",
         "Amount of reused TTS audio from cache.");
 
+    private static readonly Gauge CacheEntries = Metrics.CreateGauge(
+        "tts_cache_entries",
+        "Number of cached TTS audio entries.");
+
+    private static readonly Gauge CacheBytes = Metrics.CreateGauge(
+        "tts_cache_bytes",
+        "Total size of cached TTS audio in bytes.");
+
     [Dependency] private readonly IConfigurationManager _cfg = default!;
 
     private readonly HttpClient _httpClient = new();
@@ -44,6 +52,7 @@ public sealed class TTSManager
 
     private readonly ConcurrentDictionary<string, byte[]> _cache = new();
     private readonly List<string> _cacheKeysSeq = new();
+    private long _cacheBytes;
 
     private readonly ConcurrentDictionary<string, Task<byte[]?>> _pendingRequests = new();
 
@@ -113,15 +122,22 @@ public sealed class TTSManager
 
             var soundData = await response.Content.ReadAsByteArrayAsync();
 
-            _cache.TryAdd(cacheKey, soundData);
-            lock (_cacheKeysSeq)
+            if (_cache.TryAdd(cacheKey, soundData))
             {
-                _cacheKeysSeq.Add(cacheKey);
-                if (_cacheKeysSeq.Count > _maxCachedCount)
+                lock (_cacheKeysSeq)
                 {
-                    var firstKey = _cacheKeysSeq.First();
-                    _cache.TryRemove(firstKey, out _);
-                    _cacheKeysSeq.Remove(firstKey);
+                    _cacheKeysSeq.Add(cacheKey);
+                    _cacheBytes += soundData.Length;
+                    if (_cacheKeysSeq.Count > _maxCachedCount)
+                    {
+                        var firstKey = _cacheKeysSeq.First();
+                        if (_cache.TryRemove(firstKey, out var removed))
+                            _cacheBytes -= removed.Length;
+                        _cacheKeysSeq.Remove(firstKey);
+                    }
+
+                    CacheEntries.Set(_cacheKeysSeq.Count);
+                    CacheBytes.Set(_cacheBytes);
                 }
             }
 
@@ -167,6 +183,9 @@ public sealed class TTSManager
         lock (_cacheKeysSeq)
         {
             _cacheKeysSeq.Clear();
+            _cacheBytes = 0;
+            CacheEntries.Set(0);
+            CacheBytes.Set(0);
         }
     }
 

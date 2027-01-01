@@ -1,12 +1,12 @@
 ent-RMCPaperCOBriefingVaraderoUnaligned = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Нью-Варадеро, Вне фракций
+    .suffix = Новый Варадеро, Вне фракций
 ent-RMCPaperCOBriefingVaraderoHawks = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Нью-Варадеро, Ястребы
+    .suffix = Новый Варадеро, Ястребы
 ent-RMCPaperCOBriefingVaraderoDoves = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Нью-Варадеро, Голуби
+    .suffix = Новый Варадеро, Голуби
 ent-RMCPaperCOBriefingVaraderoMagpies = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Нью-Варадеро, Сороки
+    .suffix = Новый Варадеро, Сороки

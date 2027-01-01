@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSPPRiflemanPVE = точка появления спн стрелок
+ent-RMCSpawnPointSPPRiflemanPVE = стрелка СПН (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = PVE

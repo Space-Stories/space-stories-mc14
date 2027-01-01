@@ -88,6 +88,8 @@ class RunContext:
         self,
         ignore_paths: Optional[List[Path]] = None,
         ignore_untranslated_paths: Optional[List[Path]] = None,
+        ignore_untranslated_words: Optional[List[str]] = None,
+        ignore_untranslated_patterns: Optional[List[str]] = None,
     ):
         self._processed_files: Set[str] = set()
         self.parsed_ftl_cache: Dict[
@@ -100,6 +102,26 @@ class RunContext:
         self.ignore_untranslated_paths: List[str] = [
             os.path.normcase(os.path.abspath(p))
             for p in (ignore_untranslated_paths or [])
+        ]
+        cleaned_words = sorted(
+            {w.strip() for w in (ignore_untranslated_words or []) if w and w.strip()},
+            key=len,
+            reverse=True,
+        )
+        self.ignore_untranslated_words_regex: Optional[re.Pattern[str]] = (
+            re.compile(
+                r"(?<![A-Za-z])(?:"
+                + "|".join(re.escape(w) for w in cleaned_words)
+                + r")(?![A-Za-z])",
+                re.IGNORECASE,
+            )
+            if cleaned_words
+            else None
+        )
+        self.ignore_untranslated_patterns: List[re.Pattern[str]] = [
+            re.compile(p, re.IGNORECASE)
+            for p in (ignore_untranslated_patterns or [])
+            if p and isinstance(p, str)
         ]
 
     def mark_processed(self, filepath: Path) -> bool:
@@ -375,12 +397,20 @@ class LocalizationManager:
         self.prototypes_ru_dir = self.ru_ru_dir / "ss14-ru" / "prototypes"
         self.prototypes_src_dir = self.resources_dir / "Prototypes"
 
-        ignore_paths, ignore_untranslated = self._load_config(config_file)
-        self.context = RunContext(ignore_paths, ignore_untranslated)
+        ignore_paths, ignore_untranslated, ignore_words, ignore_patterns = (
+            self._load_config(config_file)
+        )
+        self.context = RunContext(
+            ignore_paths, ignore_untranslated, ignore_words, ignore_patterns
+        )
 
-    def _load_config(self, config_file: str) -> Tuple[List[Path], List[Path]]:
+    def _load_config(
+        self, config_file: str
+    ) -> Tuple[List[Path], List[Path], List[str], List[str]]:
         ignore_paths: List[Path] = []
         ignore_untranslated_paths: List[Path] = []
+        ignore_untranslated_words: List[str] = []
+        ignore_untranslated_patterns: List[str] = []
 
         config_path = Path(config_file).resolve()
         if not config_path.exists():
@@ -397,6 +427,12 @@ class LocalizationManager:
                             ignore_untranslated_paths.append(
                                 (self.root_dir / p).resolve()
                             )
+                        for w in config_data.get("ignored_untranslated_words", []):
+                            if isinstance(w, str) and w.strip():
+                                ignore_untranslated_words.append(w.strip())
+                        for pat in config_data.get("ignored_untranslated_patterns", []):
+                            if isinstance(pat, str) and pat.strip():
+                                ignore_untranslated_patterns.append(pat.strip())
                 logging.info(f"Конфигурация загружена из {config_path.name}")
             except Exception as e:
                 logging.error(f"Ошибка чтения конфигурации {config_path}: {e}")
@@ -406,7 +442,12 @@ class LocalizationManager:
                 "Игнорирование путей отключено."
             )
 
-        return ignore_paths, ignore_untranslated_paths
+        return (
+            ignore_paths,
+            ignore_untranslated_paths,
+            ignore_untranslated_words,
+            ignore_untranslated_patterns,
+        )
 
     def _get_parsed_ftl(
         self, filepath: Path
@@ -1165,12 +1206,26 @@ class LocalizationManager:
                     if entry.ignore_untranslated:
                         continue
 
+                    version_or_mult_re = re.compile(
+                        r"\bv\d+(?:\.\d+)*[a-z]?\b|\bx\d+\b|(?<![A-Za-z])[A-Za-z]{1,2}(?![A-Za-z])",
+                        re.IGNORECASE,
+                    )
+
                     def is_untranslated(text: str) -> bool:
                         if not text:
                             return False
                         clean_text = FtlParser.TAG_REGEX.sub(
                             "", FtlParser.REF_REGEX.sub("", text)
                         )
+                        if self.context.ignore_untranslated_words_regex:
+                            clean_text = (
+                                self.context.ignore_untranslated_words_regex.sub(
+                                    "", clean_text
+                                )
+                            )
+                        for pat in self.context.ignore_untranslated_patterns:
+                            clean_text = pat.sub("", clean_text)
+                        clean_text = version_or_mult_re.sub("", clean_text)
                         if not clean_text.strip():
                             return False
                         return bool(

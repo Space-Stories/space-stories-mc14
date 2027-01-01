@@ -22,6 +22,8 @@ using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Fortify;
 using Content.Shared._RMC14.Xenonids.Rest;
 using Content.Shared._RMC14.Xenonids.Weeds;
+using Content.Shared._Stories.ZLevels.Core.Components;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Content.Shared.Popups;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
@@ -71,10 +73,12 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     [Dependency] private RMCSizeStunSystem _size = default!;
     [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private ITileDefinitionManager _tileDef = default!; // Stories-VehicleDoorFix
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private VehicleSafetySystem _vehicleSafety = default!;
     [Dependency] private VehicleWheelSystem _wheels = default!;
+    [Dependency] private SharedZLevelsSystem _zLevels = default!; // Stories-VehicleDoorFix
 
     private EntityQuery<MapGridComponent> gridQ;
     private EntityQuery<PhysicsComponent> physicsQ;
@@ -116,6 +120,8 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     public static bool MovementDebugEnabled { get; set; }
 
     private readonly HashSet<EntityUid> _intersecting = new();
+    private readonly HashSet<Entity<ZLevelHighGroundComponent>> _highGroundIntersecting = new(); // Stories-VehicleZLevels
+    private readonly HashSet<EntityUid> _zLevelStaticHits = new(); // Stories-VehicleZLevels
     private readonly List<EntityUid>[] _hitsBuffers = { new(), new(), new() };
     private int _hitsDepth;
     private readonly Dictionary<EntityUid, TimeSpan> _lastMobCollision = new();
@@ -189,6 +195,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         SubscribeLocalEvent<GridVehicleMoverComponent, MoveEvent>(OnMoverMove);
         SubscribeLocalEvent<GridVehicleMoverComponent, VehicleCanRunEvent>(OnMoverCanRun);
         SubscribeLocalEvent<GridVehicleMoverComponent, PreventCollideEvent>(OnMoverPreventCollide);
+        SubscribeLocalEvent<GridVehicleMoverComponent, ZLevelVehicleTransitionAttemptEvent>(OnVehicleZLevelTransitionAttempt); // Stories-VehicleZLevels
         SubscribeLocalEvent<XenoComponent, XenoFortifyAttemptEvent>(OnXenoFortifyAttemptVehicleBounds);
         SubscribeLocalEvent<VehicleBumpedComponent, AfterAutoHandleStateEvent>(OnBumpedState);
 
@@ -275,6 +282,45 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 
         TrySyncMoverToCurrentGrid(ent, centerOnTile: false);
     }
+
+    // Stories-VehicleZLevels-Start
+    private void OnVehicleZLevelTransitionAttempt(Entity<GridVehicleMoverComponent> ent, ref ZLevelVehicleTransitionAttemptEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        var xform = Transform(ent.Owner);
+        var worldPos = _transform.GetWorldPosition(xform);
+        var worldRot = _transform.GetWorldRotation(xform);
+        var preferredDir = xform.GridUid is { } grid
+            ? GetWorldDirection(grid, GetVehicleTravelDirection(ent.Comp))
+            : Vector2.Zero;
+        if (preferredDir == Vector2.Zero)
+            preferredDir = worldRot.ToWorldVec();
+
+        if (args.Offset > 0)
+        {
+            if (!physicsQ.HasComp(ent.Owner) ||
+                !fixtureQ.TryComp(ent.Owner, out var fixtures) ||
+                !TryGetFixtureAabb(fixtures, new Transform(worldPos, worldRot), out var aabb) ||
+                !HasAlignedStairs(xform.MapID, GetMovementAabb(aabb, ent.Comp), worldPos, preferredDir, goingUp: true))
+            {
+                args.Blocked = true;
+                return;
+            }
+        }
+
+        if (TryFindClearVehiclePositionOnMap(ent.Owner, ent.Comp, args.TargetMap, args.TargetMapId, worldPos, worldRot, preferredDir, out var safePos))
+        {
+            TryTransitionVehicleZLevel(ent.Owner, ent.Comp, args.Offset, args.TargetMapId, safePos);
+            args.Handled = true;
+        }
+        else
+        {
+            args.Blocked = true;
+        }
+    }
+    // Stories-VehicleZLevels-End
 
     private bool TrySyncMoverToCurrentGrid(
         Entity<GridVehicleMoverComponent> ent,

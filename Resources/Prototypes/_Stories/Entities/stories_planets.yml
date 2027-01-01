@@ -154,13 +154,6 @@
   id: STPlanetNavalis
   name: Платформа Навалис
   components:
-  - type: SnowfallPlanet
-    ignoredTileSubstrings:
-    - Ocean
-    - Water
-    - River
-    - Transparent
-    - Invisible
   - type: RMCPlanetMapPrototype
     map: /Maps/_Stories/navalis0.yml
     mapsBelow:

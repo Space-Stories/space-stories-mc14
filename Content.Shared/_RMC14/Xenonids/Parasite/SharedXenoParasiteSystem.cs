@@ -50,6 +50,7 @@ using Content.Shared.Throwing;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
@@ -460,6 +461,22 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
         }
         _standing.Stand(victim);
 
+        // Stories-LarvaBurstFix-Start
+        if (_net.IsServer &&
+            victim.Comp.SpawnedLarva != null &&
+            _container.TryGetContainer(victim, victim.Comp.LarvaContainerId, out var container) &&
+            container.ContainedEntities.Count > 0)
+        {
+            var coords = GetBurstSpawnCoordinates(victim);
+            foreach (var larva in container.ContainedEntities)
+            {
+                RemCompDeferred<BursterComponent>(larva);
+            }
+
+            _container.EmptyContainer(container, force: true, destination: coords);
+        }
+        // Stories-LarvaBurstFix-End
+
         var ev = new VictimInfectedChangedEvent(victim);
         RaiseLocalEvent(ref ev);
     }
@@ -778,7 +795,7 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
             }
 
             // Stasis slows this, while nesting makes it happen sooner
-            if (infected.IncubationMultiplier != 1)
+            if (infected.IncubationMultiplier != 1 && infected.SpawnedLarva == null) // Stories-LarvaBurstFix
                 infected.BurstAt += TimeSpan.FromSeconds(1 - infected.IncubationMultiplier) * frameTime;
 
             // spawn the larva
@@ -994,12 +1011,28 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
             var messageLarva = Loc.GetString("rmc-xeno-infection-burst-now-xeno", ("victim", Identity.Entity(victim, EntityManager)));
             _popup.PopupClient(messageLarva, spawnedLarva, spawnedLarva, PopupType.MediumCaution);
         }
+        // Stories-LarvaBurstFix-Start
+        else
+        {
+            comp.IsBursting = false;
+            Dirty(victim, comp);
+        }
+        // Stories-LarvaBurstFix-End
     }
 
     private void OnBurst(Entity<VictimInfectedComponent> ent, ref LarvaBurstDoAfterEvent args)
     {
         if (args.Cancelled || args.Handled)
+        {
+            // Stories-LarvaBurstFix-Start
+            if (args.Cancelled)
+            {
+                ent.Comp.IsBursting = false;
+                Dirty(ent);
+            }
+            // Stories-LarvaBurstFix-End
             return;
+        }
 
         if (_net.IsClient)
             return;
@@ -1010,7 +1043,7 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
         if (TryComp(ent.Owner, out MobStateComponent? mobState))
             _mobState.UpdateMobState(ent.Owner, mobState);
 
-        var coords = _transform.GetMoverCoordinates(ent);
+        var coords = GetBurstSpawnCoordinates(ent.Owner); // Stories-LarvaBurstFix
 
         if (_container.TryGetContainer(ent, ent.Comp.LarvaContainerId, out var container))
         {
@@ -1020,7 +1053,7 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
                 _invincibility.GiveInvincibility(larva, ent.Comp.LarvaInvincibilityTime);
             }
 
-            _container.EmptyContainer(container, destination: coords);
+            _container.EmptyContainer(container, force: true, destination: coords); // Stories-LarvaBurstFix
         }
 
         Dirty(ent);
@@ -1028,6 +1061,22 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
 
         _audio.PlayPvs(ent.Comp.BurstSound, args.User);
     }
+
+    // Stories-LarvaBurstFix-Start
+    private EntityCoordinates GetBurstSpawnCoordinates(EntityUid victim)
+    {
+        var coords = _transform.GetMoverCoordinates(victim);
+        if (TryComp(victim, out XenoNestedComponent? nested) &&
+            nested.Nest is { } nest &&
+            TryComp(nest, out TransformComponent? nestXform))
+        {
+            var worldOffset = _transform.GetWorldRotation(nestXform).ToWorldVec() * 0.35f;
+            coords = coords.Offset(worldOffset);
+        }
+
+        return coords;
+    }
+    // Stories-LarvaBurstFix-End
 
     /// <summary>
     ///     Tries to rip off an entity's clothing item.

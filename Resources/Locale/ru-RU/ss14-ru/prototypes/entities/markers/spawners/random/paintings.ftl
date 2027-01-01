@@ -1,2 +1,2 @@
-ent-RandomPainting = спавнер случайная картина
+ent-RandomPainting = случайной картины (точка появления)
     .desc = { ent-MarkerBase.desc }

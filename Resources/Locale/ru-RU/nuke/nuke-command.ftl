@@ -1,5 +1,5 @@
 cmd-nukearm-desc = Переключение таймера ядерной боеголовки. Вы можете самостоятельно установить таймер. Uid является необязательным.
-cmd-nukearm-help = nukearm <timer> <uid>
+cmd-nukearm-help = nukearm <таймер> <uid>
 cmd-nukearm-not-found = Не удалось найти сущность, имеющую NukeComponent.
 
 cmd-nukearm-1-help = Время (в секундах)

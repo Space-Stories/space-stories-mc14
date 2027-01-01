@@ -20,7 +20,7 @@ genpop-prisoner-id-examine-served = Вы отбыли своё наказани�
 genpop-locker-name-default = шкаф заключённого
 genpop-locker-desc-default = Это защищённый шкафчик для персональных вещей заключённого во время его пребывания в тюрьме.
 
-genpop-locker-name-used = prisoner closet ({ $name })
+genpop-locker-name-used = шкафчик заключённого ({ $name })
 genpop-locker-desc-used = Это защищённый шкафчик для персональных вещей заключённого во время его пребывания в тюрьме. Содержит личные вещи { $name }.
 
 genpop-locker-ui-label-name = [bold]Имя осуждённого:[/bold]

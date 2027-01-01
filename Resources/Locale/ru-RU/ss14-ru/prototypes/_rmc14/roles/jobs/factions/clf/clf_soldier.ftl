@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidCLFSoldier = роль солдата КОФ
+ent-RMCRandomHumanoidCLFSoldier = солдат КОФ (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок
