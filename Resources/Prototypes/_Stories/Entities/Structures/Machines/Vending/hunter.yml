@@ -183,10 +183,9 @@
     - name: Secondary Equipment
       choices: { STAdd: 2 }
       entries:
-      # - id: STWeaponPlasmaCasterEbony
       - id: STWeaponSpikeLauncher
       - id: STWeaponPlasmaPistol
-      # - id: STFalconDrone
+      - id: STDeviceFalconDrone
       # - id: STSmartDisc
       - id: STWeaponShieldRiotHunter
       - id: STFullArmorClanHunterEbony
@@ -377,10 +376,9 @@
     - name: Secondary Equipment
       choices: { STAdd: 2 }
       entries:
-      # - id: STWeaponPlasmaCasterEbony
       - id: STWeaponSpikeLauncher
       - id: STWeaponPlasmaPistol
-      # - id: STFalconDrone
+      - id: STDeviceFalconDrone
       # - id: STSmartDisc
       - id: STWeaponShieldRiotHunter
       - id: STWeaponAncientShield

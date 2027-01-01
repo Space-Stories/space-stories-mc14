@@ -96,3 +96,8 @@ st-powerarmor-ap-boost-enabled = Ваши пластины поднимаютс�
 st-powerarmor-ap-boost-disabled = Пластины опускаются!
 st-powerarmor-ap-boost-disabled-no-bracer = Необходим наруч!
 st-powerarmor-ap-boost-disabled-no-power = Энергия закончилась!
+# Falcon
+stories-falcon-drone-recalled = Дрон возвращен
+stories-falcon-drone-deployed = Дрон запущен
+ent-STDeviceFalconDrone = дрон охотника
+   .desc = Маневренный дрон, используемый кланами Охотников для разведки охотничьих угодий.

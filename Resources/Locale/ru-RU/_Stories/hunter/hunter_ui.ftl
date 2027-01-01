@@ -14,3 +14,6 @@ st-hunter-slots-full = Все слоты охотников заняты.
 st-bracer-plasma-caster-slot = Слот плазмалива
 st-bracer-left-attachment-slot = Слот оружия (Левый)
 st-bracer-right-attachment-slot = Слот оружия (Правый)
+st-hunter-ghost-join-title = Присоединиться к охоте
+st-hunter-ghost-join-confirm = Вы точно хотите присоединиться к охоте в роли { $rank }? Это действие нельзя отменить.
+st-hunter-ghost-join-already = Вы уже стали охотником в этом раунде.

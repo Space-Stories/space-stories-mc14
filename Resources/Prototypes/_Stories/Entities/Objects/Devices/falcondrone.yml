@@ -1,0 +1,23 @@
+- type: entity
+  parent: STHunterBaseItem
+  id: STDeviceFalconDrone
+  name: falcon drone
+  description: An agile drone used by Yautja to survey the hunting grounds.
+  components:
+  - type: Sprite
+    sprite: _Stories/Objects/Devices/falcon_drone.rsi
+    state: falcon-active
+  - type: Item
+    size: Small
+    sprite: _Stories/Objects/Devices/falcon_drone.rsi
+  - type: MovementIgnoreGravity
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 10
+    baseWalkSpeed: 5
+    baseWeightlessAcceleration: 0
+    baseWeightlessFriction: 0
+    baseWeightlessModifier: 0
+  - type: Clothing
+    slots:
+    - ears
+  - type: FalconDrone

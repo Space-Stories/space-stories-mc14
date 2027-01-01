@@ -86,6 +86,9 @@
     },
     {
       "name": "looc_toggle"
+    },
+    {
+        "name": "join_pred"
     }
   ]
 }

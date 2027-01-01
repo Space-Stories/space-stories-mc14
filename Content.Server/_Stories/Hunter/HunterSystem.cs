@@ -56,13 +56,20 @@ public sealed partial class HunterSystem : SharedHunterSystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly SponsorsManager _sponsorsManager = default!;
     [Dependency] private readonly JobWhitelistManager _whitelistManager = default!;
-    private int _currentHunters;
-    private int _currentSponsorHunters;
+
+    public int CurrentHunters { get; internal set; }
+    public int CurrentSponsorHunters { get; internal set; }
+
+    public EntityUid? HunterShipMapUid => _hunterShipMapUid;
 
     private EntityUid? _hunterShipMapUid;
     private ISawmill _sawmill = default!;
 
     public bool IsHuntRound { get; set; }
+
+    public HunterSpawningSystem SpawningSystem => _hunterSpawning;
+    public IServerPreferencesManager PrefsManager => _prefsManager;
+    public SponsorsManager SponsorsManager => _sponsorsManager;
 
     public override void Initialize()
     {
@@ -122,8 +129,8 @@ public sealed partial class HunterSystem : SharedHunterSystem
         var msg = new HunterLobbyStateEvent
         {
             IsHuntRound = IsHuntRound,
-            AvailableBaseSlots = Math.Max(0, maxBase - _currentHunters),
-            AvailableSponsorSlots = Math.Max(0, maxSponsor - _currentSponsorHunters),
+            AvailableBaseSlots = Math.Max(0, maxBase - CurrentHunters),
+            AvailableSponsorSlots = Math.Max(0, maxSponsor - CurrentSponsorHunters),
             Reason = IsHuntRound ? "" : Loc.GetString("st-hunter-not-hunting-ground"),
         };
 
@@ -137,8 +144,8 @@ public sealed partial class HunterSystem : SharedHunterSystem
         var msg = new HunterLobbyStateEvent
         {
             IsHuntRound = IsHuntRound,
-            AvailableBaseSlots = Math.Max(0, maxBase - _currentHunters),
-            AvailableSponsorSlots = Math.Max(0, maxSponsor - _currentSponsorHunters),
+            AvailableBaseSlots = Math.Max(0, maxBase - CurrentHunters),
+            AvailableSponsorSlots = Math.Max(0, maxSponsor - CurrentSponsorHunters),
             Reason = IsHuntRound ? "" : Loc.GetString("st-hunter-not-hunting-ground"),
         };
 
@@ -148,8 +155,8 @@ public sealed partial class HunterSystem : SharedHunterSystem
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
     {
         IsHuntRound = false;
-        _currentHunters = 0;
-        _currentSponsorHunters = 0;
+        CurrentHunters = 0;
+        CurrentSponsorHunters = 0;
         _hunterShipMapUid = null;
         BroadcastLobbyStateUpdate();
     }
@@ -181,7 +188,7 @@ public sealed partial class HunterSystem : SharedHunterSystem
         IsHuntRound = _random.Prob(chance);
     }
 
-    private void CalculateSlots(out int baseSlots, out int sponsorSlots)
+    public void CalculateSlots(out int baseSlots, out int sponsorSlots)
     {
         var playerCount = _playerManager.PlayerCount;
         var startCount = _cfg.GetCVar(SCCVars.HunterStartCount);
@@ -257,7 +264,7 @@ public sealed partial class HunterSystem : SharedHunterSystem
         await _prefsManager.SetHunterProfile(args.SenderSession.UserId, msg.Profile);
     }
 
-    private void LoadHunterMap()
+    public void LoadHunterMap()
     {
         if (_hunterShipMapUid != null && Exists(_hunterShipMapUid))
             return;
@@ -332,12 +339,12 @@ public sealed partial class HunterSystem : SharedHunterSystem
             var approved = false;
             var usedSponsorSlot = false;
 
-            if (_currentHunters < maxBaseSlots)
+            if (CurrentHunters < maxBaseSlots)
             {
                 approved = true;
                 usedSponsorSlot = false;
             }
-            else if (isSponsor && _currentSponsorHunters < maxSponsorSlots)
+            else if (isSponsor && CurrentSponsorHunters < maxSponsorSlots)
             {
                 approved = true;
                 usedSponsorSlot = true;
@@ -352,9 +359,9 @@ public sealed partial class HunterSystem : SharedHunterSystem
             JoinAsHunter(player, hunterProfile);
 
             if (usedSponsorSlot)
-                _currentSponsorHunters++;
+                CurrentSponsorHunters++;
             else
-                _currentHunters++;
+                CurrentHunters++;
 
             BroadcastLobbyStateUpdate();
         }
@@ -367,7 +374,7 @@ public sealed partial class HunterSystem : SharedHunterSystem
         }
     }
 
-    private bool ValidateHunterStatus(ICommonSession session, HunterStatus status)
+    public bool ValidateHunterStatus(ICommonSession session, HunterStatus status)
     {
         var userId = session.UserId;
         var isWhitelisted = false;
