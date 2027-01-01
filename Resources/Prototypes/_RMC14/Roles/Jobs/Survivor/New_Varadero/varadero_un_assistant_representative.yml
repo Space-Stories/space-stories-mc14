@@ -68,13 +68,8 @@
     jumpsuit: RMCJumpsuitLiaisonExpensiveSuitBrown
     back: CMSatchelLiaisonSecure
     id: CMIDCardLiaisonColony
-    outerClothing:
-      - RMCCoatExpensiveFur
-      - RMCCoatExpensiveFurAlt
-    shoes:
-      - RMCShoesLaceup
-      - RMCShoesLaceupBrown
-      - RMCBootsCorporate
+    outerClothing: RMCCoatExpensiveFur
+    shoes: RMCBootsCorporate
     gloves: RMCHandsVeteran
     ears: RMCHeadsetMarineNV
   storage:
