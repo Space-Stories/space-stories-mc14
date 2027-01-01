@@ -32,11 +32,11 @@
     # Stories-SynthSurvivor-Start
     survivorJobs:
     - RMCSyntheticColony: 1
-    - CMSurvivorEngineer: 4
-    - CMSurvivorDoctor: 3
-    - CMSurvivorSecurity: 2
     - CMSurvivorCorporate: 2
+    - CMSurvivorSecurity: 2
     - CMSurvivorScientist: 2
+    - CMSurvivorDoctor: 3
+    - CMSurvivorEngineer: 4
     - CMSurvivor: -1
     # Stories-SynthSurvivor-End
     survivorJobVariants:
@@ -159,12 +159,12 @@
     survivorJobs:
     - RMCSurvivorCommandingOfficer: 1
     - RMCSyntheticColony: 1 # Stories-SynthSurvivor
-    - CMSurvivor: -1
     - CMSurvivorCorporate: 2
-    - CMSurvivorDoctor: 3
-    - CMSurvivorEngineer: 4
     - CMSurvivorSecurity: 2
     - CMSurvivorScientist: 2
+    - CMSurvivorDoctor: 3
+    - CMSurvivorEngineer: 4
+    - CMSurvivor: -1
     survivorJobVariants:
       # Stories-SynthSurvivor-Start
       RMCSyntheticColony:
@@ -314,11 +314,11 @@
     # Stories-SynthSurvivor-Start
     survivorJobs:
     - RMCSyntheticColony: 1
-    - CMSurvivorEngineer: 4
-    - CMSurvivorDoctor: 3
-    - CMSurvivorSecurity: 2
     - CMSurvivorCorporate: 2
+    - CMSurvivorSecurity: 2
     - CMSurvivorScientist: 2
+    - CMSurvivorDoctor: 3
+    - CMSurvivorEngineer: 4
     - CMSurvivor: -1
     # Stories-SynthSurvivor-End
     survivorJobVariants: # Civ survivor is default one
@@ -428,11 +428,11 @@
     # Stories-SynthSurvivor-Start
     survivorJobs:
     - RMCSyntheticColony: 1
-    - CMSurvivorEngineer: 4
-    - CMSurvivorDoctor: 3
-    - CMSurvivorSecurity: 2
     - CMSurvivorCorporate: 2
+    - CMSurvivorSecurity: 2
     - CMSurvivorScientist: 2
+    - CMSurvivorDoctor: 3
+    - CMSurvivorEngineer: 4
     - CMSurvivor: -1
     # Stories-SynthSurvivor-End
     survivorJobVariants:
@@ -547,11 +547,11 @@
     # Stories-SynthSurvivor-Start
     survivorJobs:
     - RMCSyntheticColony: 1
-    - CMSurvivorEngineer: 4
-    - CMSurvivorDoctor: 3
     - CMSurvivorSecurity: 2
     - CMSurvivorCorporate: 2
     - CMSurvivorScientist: 2
+    - CMSurvivorDoctor: 3
+    - CMSurvivorEngineer: 4
     - CMSurvivor: -1
     # Stories-SynthSurvivor-End
     survivorJobVariants:
@@ -725,12 +725,12 @@
     survivorJobs:
     - RMCSurvivorCommandingOfficer: 1
     - RMCSyntheticColony: 1 # Stories-SynthSurvivor
-    - CMSurvivor: -1
     - CMSurvivorCorporate: 2
+    - CMSurvivorScientist: 2
+    - CMSurvivorSecurity: 2
     - CMSurvivorDoctor: 3
     - CMSurvivorEngineer: 4
-    - CMSurvivorSecurity: 2
-    - CMSurvivorScientist: 2
+    - CMSurvivor: -1
     survivorJobVariants:
       RMCSurvivorCommandingOfficer:
       - RMCSurvivorCommanderNewVaradero: 1
@@ -828,11 +828,11 @@
     # Stories-SynthSurvivor-Start
     survivorJobs:
     - RMCSyntheticColony: 1
-    - CMSurvivorEngineer: 4
-    - CMSurvivorDoctor: 3
     - CMSurvivorSecurity: 2
     - CMSurvivorCorporate: 2
     - CMSurvivorScientist: 2
+    - CMSurvivorDoctor: 3
+    - CMSurvivorEngineer: 4
     - CMSurvivor: -1
     # Stories-SynthSurvivor-End
     survivorJobVariants:
@@ -953,11 +953,11 @@
     # Stories-SynthSurvivor-Start
     survivorJobs:
     - RMCSyntheticColony: 1
-    - CMSurvivorEngineer: 4
-    - CMSurvivorDoctor: 3
-    - CMSurvivorSecurity: 2
     - CMSurvivorCorporate: 2
+    - CMSurvivorSecurity: 2
     - CMSurvivorScientist: 2
+    - CMSurvivorDoctor: 3
+    - CMSurvivorEngineer: 4
     - CMSurvivor: -1
     # Stories-SynthSurvivor-End
     survivorJobVariants:
@@ -1093,11 +1093,11 @@
     # Stories-SynthSurvivor-Start
     survivorJobs:
     - RMCSyntheticColony: 1
-    - CMSurvivorEngineer: 4
-    - CMSurvivorDoctor: 3
     - CMSurvivorSecurity: 2
     - CMSurvivorCorporate: 2
     - CMSurvivorScientist: 2
+    - CMSurvivorDoctor: 3
+    - CMSurvivorEngineer: 4
     - CMSurvivor: -1
     # Stories-SynthSurvivor-End
     survivorJobVariants:
