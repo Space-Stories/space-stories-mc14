@@ -11,6 +11,8 @@
   parent: CMBaseStructureCorrodible
   id: CMBarricadeBase
   components:
+  - type: XenoGorillaWeight
+    weight: 300
   - type: GuideHelp
     guides:
     - RMCGuideRoleCombatTechnician
@@ -82,6 +84,26 @@
         Blunt: 150
   - type: RMCMesonsNonviewable
   - type: DamageReceivedModifierWhenUnanchored
+  - type: XenoGorillaThrowable
+    marineDamage:
+      types:
+        Blunt: 60
+    structureDamage:
+      types:
+        Blunt: 70
+    rageStructureDamage:
+      types:
+        Blunt: 110
+    selfDamage:
+      types:
+        Blunt: 35
+    landSelfDamage:
+      types:
+        Blunt: 15
+    destroyOnHit: false
+    heldSpeedMultiplier: 0.7
+    rageHeldSpeedMultiplier: 0.8
+    knockbackDistance: 0.75
   - type: Flammable
     fireSpread: false
     maximumFireStacks: 0.5

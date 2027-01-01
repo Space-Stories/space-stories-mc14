@@ -3,6 +3,9 @@ using Content.Client.Actions;
 using Content.Client.ContextMenu.UI;
 using Content.Client.Gameplay;
 using Content.Client.Weapons.Melee;
+using Content.Client.CombatMode;
+using Content.Shared._RMC14.Xenonids.Gorilla;
+using Content.Shared.CombatMode;
 using Content.Shared._RMC14.Interaction;
 using Content.Shared.GameTicking;
 using Content.Shared.Input;
@@ -17,6 +20,8 @@ using Robust.Client.State;
 using Robust.Client.UserInterface;
 using Robust.Shared.Graphics;
 using Robust.Shared.Input.Binding;
+using Robust.Shared.Input;
+using static Robust.Shared.Input.Binding.PointerInputCmdHandler;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
@@ -52,6 +57,8 @@ public sealed partial class RMCClientInteractionSystem : EntitySystem
         CommandBinds.Builder
             .Bind(ContentKeyFunctions.TryPullObject,
                 new PointerInputCmdHandler(HandleTryPullObject))
+            .Bind(EngineKeyFunctions.Use,
+                new PointerInputCmdHandler(HandleGorillaDrop, outsidePrediction: true))
             .Register<RMCClientInteractionSystem>();
 
         UpdatesOutsidePrediction = true;
@@ -62,6 +69,17 @@ public sealed partial class RMCClientInteractionSystem : EntitySystem
     private void OnCleanup(RoundRestartCleanupEvent ev)
     {
         _requestedGrabs.Clear();
+    }
+
+    private bool HandleGorillaDrop(in PointerInputCmdArgs args)
+    {
+        if (_playerManager.LocalEntity is not { } user ||
+            EntityManager.System<CombatModeSystem>().IsInCombatMode(user) ||
+            !HasComp<XenoGorillaHeldComponent>(user))
+            return false;
+
+        EntityManager.EntityNetManager?.SendSystemNetworkMessage(new XenoGorillaDropHeldEvent());
+        return true;
     }
 
     private bool HandleTryPullObject(ICommonSession? session, EntityCoordinates coords, EntityUid uid)

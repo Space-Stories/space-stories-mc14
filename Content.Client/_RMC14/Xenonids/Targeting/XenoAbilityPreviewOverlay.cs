@@ -45,6 +45,7 @@ using System.Numerics;
 using Content.Shared._RMC14.Xenonids.Leap;
 using Content.Shared._RMC14.Xenonids.Headbutt;
 using Content.Shared._RMC14.Xenonids.Charge;
+using Content.Shared._RMC14.Xenonids.Gorilla;
 
 namespace Content.Client._RMC14.Xenonids.Targeting;
 
@@ -71,6 +72,8 @@ public sealed class XenoAbilityPreviewOverlay : Overlay
     private static readonly Color LeapOutlineColor = new Color(1f, 0.5f, 0f);
     private static readonly Color ChargeOutlineColor = new Color(0.18f, 0.42f, 1f);
     private static readonly Color HeadbuttOutlineColor = new Color(0.18f, 0.75f, 1f);
+    private static readonly Color GorillaDashOutlineColor = new Color(0.18f, 0.42f, 1f);
+    private static readonly Color GorillaSweepOutlineColor = new Color(1f, 0.5f, 0f);
 
     private static readonly ProtoId<TagPrototype> AirlockTag = "Airlock";
     private static readonly ProtoId<TagPrototype> StructureTag = "Structure";
@@ -115,6 +118,8 @@ public sealed class XenoAbilityPreviewOverlay : Overlay
     private readonly EntityQuery<XenoHighGallopComponent> _highGallopQ;
     private readonly EntityQuery<XenoTailLashComponent> _tailLashQ;
     private readonly EntityQuery<XenoFlurryComponent> _flurryQ;
+    private readonly EntityQuery<XenoGorillaComponent> _gorillaQ;
+    private readonly EntityQuery<EntityTargetActionComponent> _entityTargetQ;
     private readonly EntityQuery<XenoLeapComponent> _leapQ;
     private readonly EntityQuery<XenoChargeComponent> _chargeQ;
     private readonly EntityQuery<TransformComponent> _xformQ;
@@ -160,6 +165,8 @@ public sealed class XenoAbilityPreviewOverlay : Overlay
         _highGallopQ = ents.GetEntityQuery<XenoHighGallopComponent>();
         _tailLashQ = ents.GetEntityQuery<XenoTailLashComponent>();
         _flurryQ = ents.GetEntityQuery<XenoFlurryComponent>();
+        _gorillaQ = ents.GetEntityQuery<XenoGorillaComponent>();
+        _entityTargetQ = ents.GetEntityQuery<EntityTargetActionComponent>();
         _leapQ = ents.GetEntityQuery<XenoLeapComponent>();
         _chargeQ = ents.GetEntityQuery<XenoChargeComponent>();
         _xformQ = ents.GetEntityQuery<TransformComponent>();
@@ -188,15 +195,35 @@ public sealed class XenoAbilityPreviewOverlay : Overlay
             DrawBurrowRange(args, originMap, xform.Coordinates, burrowRange.Value);
         }
 
+        var mousePos = _eye.PixelToMap(_input.MouseScreenPosition);
+        if (mousePos.MapId == MapId.Nullspace || originMap.MapId != mousePos.MapId)
+            return;
+
+        if (args.Space == OverlaySpace.WorldSpaceBelowFOV &&
+            _gorillaQ.TryComp(player.Value, out var gorilla) && gorilla.Sweeping)
+        {
+            DrawGorillaSweep(args, originMap.Position, mousePos, gorilla);
+        }
+
         if (actionController.SelectingTargetFor is not { } action)
             return;
 
-        var mousePos = _eye.PixelToMap(_input.MouseScreenPosition);
-        if (mousePos.MapId == MapId.Nullspace)
-            return;
+        if (_entityTargetQ.TryComp(action, out var entityTarget) && entityTarget.Event != null)
+        {
+            if (args.Space != OverlaySpace.WorldSpaceBelowFOV)
+                return;
 
-        if (originMap.MapId != mousePos.MapId)
+            switch (entityTarget.Event)
+            {
+                case XenoGorillaDashEvent:
+                    if (_gorillaQ.TryComp(player.Value, out gorilla))
+                        DrawBorderFromCircleRadius(args, originMap.Position, gorilla.DashRange,
+                            GorillaDashOutlineColor.WithAlpha(OutlineAlpha));
+                    break;
+            }
+
             return;
+        }
 
         if (!_worldTargetQ.TryComp(action, out var worldTarget) || worldTarget.Event == null)
             return;
@@ -827,6 +854,47 @@ public sealed class XenoAbilityPreviewOverlay : Overlay
 
         DrawPolygonBorder(args.WorldHandle, vertices, color);
 
+    }
+
+    private void DrawGorillaSweep(
+        in OverlayDrawArgs args,
+        Vector2 center,
+        MapCoordinates mousePos,
+        XenoGorillaComponent gorilla)
+    {
+        var delta = mousePos.Position - center;
+        if (delta.LengthSquared() <= 0.0001f)
+            return;
+
+        DrawSectorBorder(args.WorldHandle, center, delta.ToAngle(), gorilla.SweepAngle,
+            gorilla.SweepRadius + MathF.Max(gorilla.SweepReachPadding, 0f),
+            GorillaSweepOutlineColor.WithAlpha(OutlineAlpha));
+    }
+
+    private void DrawSectorBorder(
+        DrawingHandleWorld handle,
+        Vector2 center,
+        Angle direction,
+        float angleDegrees,
+        float radius,
+        Color color)
+    {
+        const int steps = 16;
+        var halfAngle = angleDegrees * MathF.PI / 360f;
+        var start = direction.Theta - halfAngle;
+        var step = halfAngle * 2f / steps;
+
+        var first = center + new Angle(start).RotateVec(Vector2.UnitX * radius);
+        var previous = first;
+        for (var i = 1; i <= steps; i++)
+        {
+            var point = center + new Angle(start + step * i).RotateVec(Vector2.UnitX * radius);
+            DrawEdge(handle, previous, point, color);
+            previous = point;
+        }
+
+        DrawEdge(handle, center, first, color);
+        DrawEdge(handle, center, previous, color);
     }
 
     private void DrawBorderFromBox2Rotated(in OverlayDrawArgs args, Box2Rotated box, Color color)

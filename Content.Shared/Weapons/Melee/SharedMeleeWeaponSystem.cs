@@ -5,6 +5,7 @@ using Content.Shared._RMC14.Barricade;
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.Tackle;
 using Content.Shared._RMC14.Weapons.Melee;
+using Content.Shared._RMC14.Xenonids.Gorilla;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions.Events;
@@ -526,6 +527,12 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             return false;
         }
 
+        // Gorilla: light attacks with a held object start a throw windup after standard attack checks.
+        var beforeAttack = new BeforeMeleeAttackEvent(user, weaponUid, weapon, attack);
+        RaiseLocalEvent(user, ref beforeAttack);
+        if (beforeAttack.Handled)
+            return true;
+
         // Attack confirmed
         for (var i = 0; i < swings; i++)
         {
@@ -534,6 +541,21 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             var range = weapon.Range; // RMC14
             switch (attack)
             {
+                // Gorilla: sweeping attacks replace the normal single-target melee hit.
+                case LightAttackEvent or HeavyAttackEvent
+                    when weaponUid == user &&
+                         TryComp<XenoGorillaComponent>(user, out var gorilla) &&
+                         gorilla.Sweeping:
+                    // Gorilla: aim the sweep at the target's current server position, not the client's stale click point.
+                    var aim = target is { } sweepTarget
+                        ? TransformSystem.GetMapCoordinates(sweepTarget)
+                        : TransformSystem.ToMapCoordinates(GetCoordinates(attack.Coordinates));
+                    var sweepDamage = GetDamage(weaponUid, user, weapon);
+                    if (attack is LightAttackEvent)
+                        sweepDamage *= GetHeavyDamageModifier(weaponUid, user, weapon);
+                    EntityManager.System<XenoGorillaSystem>().DoSweep(user, gorilla, aim, sweepDamage);
+                    animation = weapon.WideAnimation;
+                    break;
                 case LightAttackEvent light:
                     DoLightAttack(user, light, weaponUid, weapon, session);
                     animation = weapon.Animation;

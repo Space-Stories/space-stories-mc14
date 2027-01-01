@@ -1,0 +1,57 @@
+- type: entity
+  id: XenoGorillaBoulder
+  name: gorilla boulder
+  description: A heavy stone ripped from the ground by a gorilla.
+  components:
+  - type: XenoGorillaWeight
+    weight: 400
+  - type: Sprite
+    sprite: _RMC14/Objects/Flora/rocks.rsi
+    state: rock
+  - type: Item
+    size: Ginormous
+  - type: XenoInhandSprite
+    stateName: boulder
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 100
+        mask:
+        - ItemMask
+        layer:
+        - Opaque
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: XenoGorillaThrowable
+    marineDamage:
+      types:
+        Blunt: 60
+    structureDamage:
+      types:
+        Blunt: 70
+    wallDamage:
+      types:
+        Structural: 150
+    destroyOnHit: true
+    destroyOnLand: true
+    playImpactSound: true
+    heldSpeedMultiplier: 0.75
+    rageHeldSpeedMultiplier: 0.6
+    throwCooldown: 1.5
+    knockbackDistance: 0.9

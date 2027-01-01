@@ -80,6 +80,7 @@
       evolvesTo:
         - RMCXenoCrusher
         - CMXenoPraetorian
+        - RMCXenoGorilla # Stories-Gorilla
       strains:
         - STXenoWarriorBoxer # Stories-XenoBoxer
         - STXenoWarriorBulwark # Stories-XenoBulwark

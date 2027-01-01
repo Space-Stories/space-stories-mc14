@@ -1,0 +1,104 @@
+- type: entity
+  id: RMCXenoGorilla
+  parent:
+  - CMXenoDeveloped
+  - CMXenoTail
+  - CMXenoFlammable
+  - RMCXenoSpeechSounds
+  - RMCXenoCommendationReceiver
+  - RMCXenoMobCollision
+  name: Горилла
+  description: Чудище с огромными кулаками, которыми он может крушить всё подряд.
+  components:
+  - type: Sprite
+    sprite: _Stories/Mobs/Xenos/Gorilla/gorilla.rsi
+  - type: MobState
+    allowedStates: [Alive, Critical, Dead]
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      650: Critical
+      750: Dead
+  - type: Xeno
+    role: RMCXenoGorilla
+    tier: 3
+    unlockAt: 900
+    hudOffset: -0.15,0.25
+    hudRankIconScale: 0.95
+    hudRankIconOffset: 0,0.15
+    actionIds:
+    - ActionXenoRest
+    - ActionXenoRegurgitate
+    - ActionXenoWatch
+    - ActionXenoTailStab
+    - ActionXenoGorillaGroundSlam
+    - ActionXenoGorillaRage
+    - ActionXenoGorillaDash
+    - ActionXenoGorillaSweep
+    - ActionXenoGorillaGrab
+    - ActionXenoGorillaRockPull
+    - ActionXenoDevolve
+  - type: XenoHeavy
+  - type: XenoInhands
+    prefix: gorilla
+  - type: XenoDevolve
+    devolvesTo:
+    - CMXenoWarrior
+  - type: XenoEvolution
+  - type: AutoAssignHive
+    hive: xenonid hive
+  - type: XenoDevour
+  - type: XenoPlasma
+    plasma: 300
+    maxPlasma: 300
+    plasmaRegenOnWeeds: 1.33
+  - type: CMArmor
+    xenoArmor: 25
+    explosionArmor: 40
+  - type: RMCSize
+    size: Big
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.94
+    baseSprintSpeed: 3.5
+  - type: XenoClaws
+    clawType: Sharp
+  - type: MeleeWeapon
+    damage:
+      groups:
+        Brute: 45
+  - type: XenoTailStab
+    tailDamage:
+      groups:
+        Brute: 48
+  - type: RMCXenoDamageVisuals
+    prefix: gorilla
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/_RMC14/Interface/map_blips/Xeno/castes.rsi
+      state: warrior
+  - type: FixedIdentity
+    name: rmc-job-name-xeno-gorilla
+  - type: RMCSurgeryXenoHeart
+    item: RMCOrganXenoHeartT3
+  - type: XenoGorilla
+    slamDamage:
+      types:
+        Blunt: 75
+    dashDamage:
+      types:
+        Blunt: 50
+    throwPlasmaCost: 5
+    rockPrototype: XenoGorillaBoulder
+  - type: Tackle
+    max: 5
+    chance: 0.35
+  - type: SlowOnPull
+    slowdowns:
+    - multiplier: 0.6125
+      whitelist:
+        components:
+        - Marine
+  - type: IntelRecoverCorpseObjectiveOnDeath
+    value: 0.7
+  - type: RMCActionOrder
+    id: RMCXenoGorilla

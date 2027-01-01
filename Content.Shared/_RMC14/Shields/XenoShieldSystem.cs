@@ -27,6 +27,7 @@ public sealed partial class XenoShieldSystem : EntitySystem
         Crusher,
         Warden,
         Gardener,
+        Gorilla,
         ShieldPillar,
         King,
         CumulativeGeneric

@@ -5,6 +5,8 @@
   name: chemical barrel
   description: A small metal drum. How tropical.
   components:
+  - type: XenoGorillaWeight # Stories-Gorilla
+    weight: 250
   - type: Sprite
     sprite: Structures/Storage/barrels.rsi
     state: metalbarrel

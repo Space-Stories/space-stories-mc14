@@ -250,6 +250,19 @@ namespace Content.Client.Actions
             CommandBinds.Unregister<ActionsSystem>();
         }
 
+        public void TriggerEntityTargetAction(Entity<ActionComponent> action, EntityUid target)
+        {
+            if (_playerManager.LocalEntity is not { } user)
+                return;
+
+            if (!HasComp<EntityTargetActionComponent>(action.Owner))
+                return;
+
+            var request = new RequestPerformActionEvent(GetNetEntity(action.Owner), GetNetEntity(target),
+                _rmcLagCompensation.GetLastRealTick(null));
+            RaisePredictiveEvent(request);
+        }
+
         public void TriggerAction(Entity<ActionComponent> action)
         {
             if (_playerManager.LocalEntity is not { } user)

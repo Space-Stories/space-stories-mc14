@@ -9,6 +9,8 @@
   name: Lesser Drone
   description: An alien drone. Looks... smaller.
   components:
+  - type: XenoGorillaWeight
+    weight: 50
   - type: RMCKeybindActions
     actions:
       XenoPrimaryOne: [ ActionLesserDronePlantWeeds ]
