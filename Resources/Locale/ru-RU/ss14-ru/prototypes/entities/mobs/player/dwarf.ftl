@@ -1,2 +1,2 @@
-ent-MobDwarf = Urist McHands The Dwarf
+ent-MobDwarf = Урист МакХэндс, дварф
     .desc = { ent-BaseMobDwarf.desc }

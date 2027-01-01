@@ -80,7 +80,7 @@ rmc-ui-lobby-message-description = Отображается у игроков п
   Если вы не уверены, спросите в AHelp! (F1)
 rmc-ui-shoutout = Окончание раунда
 rmc-ui-shoutout-marine-title = Имя, которое будет использоваться в конце раунда.
-rmc-ui-shoutout-marine-description = Отображается в конце раунда в качестве спонсора опреации.
+rmc-ui-shoutout-marine-description = Отображается в конце раунда в качестве спонсора операции.
 rmc-ui-shoutout-xeno-title = Имя, которое будет использоваться в конце раунда.
 rmc-ui-shoutout-xeno-description = Отображается в конце раунда как основатель улья.
 rmc-ui-shoutout-example = Пример:
@@ -97,7 +97,7 @@ rmc-ui-ghost-color-clear = Очистить
 rmc-ui-ghost-color-save = Сохранить
 
 rmc-ui-shoutout-marine = [bold]Операция финансируется [color=green]{ $name }[/color]![/bold]
-rmc-ui-shoutout-xeno = [bold]Улей, основаный [color=purple]{ $name }[/color]![/bold]
+rmc-ui-shoutout-xeno = [bold]Улей, основанный [color=purple]{ $name }[/color]![/bold]
 
 rmc-ui-discord = Дискорд
 rmc-ui-patreon = Boosty
@@ -131,7 +131,7 @@ rmc-tacmap-alert-ceiling-level-3 = [color=red]✗[/color] Авиационная
 rmc-tacmap-alert-ceiling-level-4 = [color=red]✗[/color] Орбитальная бомбардировка
 rmc-tacmap-alert-allowed-actions = [color=green]✓[/color] { $actions }
 rmc-tacmap-alert-restricted-actions = [color=red]✗[/color] { $actions }
-rmc-tacmap-alert-no-area = Неизвесно
+rmc-tacmap-alert-no-area = Неизвестно
 
 rmc-ui-options-alternate-sprites = Используйте спрайты, не вызывающие трипофобии
 

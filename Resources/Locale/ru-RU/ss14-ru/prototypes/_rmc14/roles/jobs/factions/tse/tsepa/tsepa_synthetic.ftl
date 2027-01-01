@@ -1,3 +1,3 @@
-ent-RMCSpawnPointTSEPASynthetic = спавнер синтетик ИТСПД
+ent-RMCSpawnPointTSEPASynthetic = синтетика ИТСПД (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

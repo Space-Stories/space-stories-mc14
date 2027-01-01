@@ -1,3 +1,3 @@
-cmd-mindinfo-desc = Lists info for the mind of a specific player.
-cmd-mindinfo-help = Usage: mindinfo <session ID>
-cmd-mindinfo-mind-not-found = Can't find that mind.
+cmd-mindinfo-desc = Выводит информацию о разуме (mind) указанного игрока.
+cmd-mindinfo-help = Использование: mindinfo <ID сессии>
+cmd-mindinfo-mind-not-found = Не удалось найти этот разум.

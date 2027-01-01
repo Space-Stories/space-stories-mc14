@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidContractorCovertEngineer = роль призрака инженер подрядчик под прикрытием
+ent-RMCRandomHumanoidContractorCovertEngineer = инженер подрядчиков под прикрытием (роль призрака)
     .desc = { ent-RMCRandomHumanoidContractorEngineer.desc }
     .suffix = Спавнер, Игрок, Дружелюбный, Под прикрытием

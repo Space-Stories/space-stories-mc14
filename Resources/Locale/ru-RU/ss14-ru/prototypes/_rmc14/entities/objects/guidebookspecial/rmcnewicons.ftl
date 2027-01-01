@@ -1,12 +1,12 @@
 ent-RMCNewIconGuidebookPurple = фиолетовое «новое»
     .desc = { ent-BaseItem.desc }
-    .suffix = (GuideBookEntity)
+    .suffix = (Справочник)
 ent-RMCNewIconGuidebookRed = красное «новое»
     .desc = { ent-BaseItem.desc }
-    .suffix = (GuideBookEntity)
+    .suffix = (Справочник)
 ent-RMCNewIconGuidebookYellow = жёлтое «новое»
     .desc = { ent-BaseItem.desc }
-    .suffix = (GuideBookEntity)
+    .suffix = (Справочник)
 ent-RMCNewIconGuidebookGreen = зелёное «новое»
     .desc = { ent-BaseItem.desc }
-    .suffix = (GuideBookEntity)
+    .suffix = (Справочник)

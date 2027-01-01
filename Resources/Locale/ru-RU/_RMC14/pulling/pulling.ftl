@@ -1,5 +1,5 @@
 cm-pull-whitelist-denied = Мы не используем { $name }, зачем нам его трогать?
-cm-pull-whitelist-denied-dead = { $name } мертв, зачем нам его трогать?
+cm-pull-whitelist-denied-dead = { $name } мёртв, зачем нам его трогать?
 
 rmc-pull-paralyze-self = Вы пытаетесь потянуть { $pulled }, но получаете удар хвостом по голове!
 rmc-pull-paralyze-others = { $puller } пытается потянуть { $pulled }, но вместо этого получает удар хвостом по голове!

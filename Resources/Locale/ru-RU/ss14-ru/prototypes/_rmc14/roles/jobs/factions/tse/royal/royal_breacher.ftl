@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidRoyalMarinesBreacher = роль призрака штурмовика Королевской морской пехоты
+ent-RMCRandomHumanoidRoyalMarinesBreacher = штурмовик Королевской морской пехоты (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Дружелюбный

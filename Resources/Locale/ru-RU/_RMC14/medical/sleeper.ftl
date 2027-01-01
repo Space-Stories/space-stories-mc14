@@ -1,5 +1,5 @@
 rmc-sleeper-window-title = Консоль слипера
-rmc-sleeper-no-sleeper-connected = К этой консоли не подключен слипер.
+rmc-sleeper-no-sleeper-connected = К этой консоли не подключён слипер.
 rmc-sleeper-ejected = { $entity } выталкивается из слипера!
 rmc-sleeper-no-occupant = Пациент не обнаружен.
 
@@ -20,7 +20,7 @@ rmc-sleeper-health-label = Здоровье:
 rmc-sleeper-status-label = Статус:
 rmc-sleeper-status-alive = Жив
 rmc-sleeper-status-critical = Критическое состояние
-rmc-sleeper-status-dead = МЕРТВ
+rmc-sleeper-status-dead = МЁРТВ
 rmc-sleeper-temperature = Температура:
 
 rmc-sleeper-damage-header = Повреждения пациента

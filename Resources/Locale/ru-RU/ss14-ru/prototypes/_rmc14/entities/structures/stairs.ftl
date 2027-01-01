@@ -1,5 +1,5 @@
 ent-RMCStairs = лестница
-    .desc = Величайшее изобретение со времен гранатометов.
+    .desc = Величайшее изобретение со времен гранатомётов.
 ent-RMCStairsOffset = { ent-RMCStairs }
     .desc = { ent-RMCStairs.desc }
     .suffix = Смещение

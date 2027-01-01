@@ -1,32 +1,32 @@
 command-description-alertlevel-get = Выводит в консоль текущий уровень тревоги на военном корабле.
 command-description-alertlevel-set = Изменяет уровень тревоги на военном корабле.
 
-command-description-areas-load = Загрузите все сохраненные области на карту в виде сущностей.
-command-description-areas-loadmortar = Загрузите на карту в виде сущностей только сохраненные области с мортирами.
+command-description-areas-load = Загрузите все сохранённые области на карту в виде сущностей.
+command-description-areas-loadmortar = Загрузите на карту в виде сущностей только сохранённые области с мортирами.
 command-description-areas-save = Сохраните все отображенные области на карте.
 
-command-description-bioscan-marine = Вручную запускает биосканер ARES, чтобы сообщить пехотинцам, где находятся ксеносы и сколько их осталось.
-command-description-bioscan-xeno = Вручную запускает биосканер королевы-матери, чтобы сообщить ксеносам, где находятся морпехи и сколько их осталось.
-command-description-bioscan-all = Вручную запускает биосканеры ARES и королевы-матери, чтобы сообщить ксеносам и морпехам, где они находятся и сколько их осталось.
+command-description-bioscan-marine = Вручную запускает биосканер АРИС, чтобы сообщить пехотинцам, где находятся ксеноморфы и сколько их осталось.
+command-description-bioscan-xeno = Вручную запускает биосканер королевы-матери, чтобы сообщить ксеноморфам, где находятся морпехи и сколько их осталось.
+command-description-bioscan-all = Вручную запускает биосканеры АРИС и королевы-матери, чтобы сообщить ксеноморфам и морпехам, где они находятся и сколько их осталось.
 
 command-description-vendorpoints-get = Получает очки, которые у морского пехотинца остались для покупки предметов у автоматического продавца.
 command-description-vendorpoints-getspecialist = Получает очки, оставшиеся у специалиста по оружию для покупки предметов на стойке снаряжения.
 command-description-vendorpoints-set = Устанавливает количество очков, за которые морпех или группа морпехов могут приобрести предметы у автоматического торговца.
 command-description-vendorpoints-setspecialist = Устанавливает количество очков, за которые специалист по оружию или группа специалистов по оружию могут приобрести предметы на своей стойке.
 
-command-description-evolutionpoints-get = Получает точки эволюции ксеноса.
-command-description-evolutionpoints-set = Устанавливает точки эволюции ксеноса.
-command-description-evolutionpoints-max = Уменьшает очки эволюции ксеноса, если они ниже максимального значения.
+command-description-evolutionpoints-get = Получает точки эволюции ксеноморфа.
+command-description-evolutionpoints-set = Устанавливает точки эволюции ксеноморфа.
+command-description-evolutionpoints-max = Уменьшает очки эволюции ксеноморфа, если они ниже максимального значения.
 
 command-description-excluderoletimer-add = Исключить игрока из требований к игровому времени для определенной роли.
-command-description-excluderoletimer-get = Посмотреть все роли, для которых игрок вручную исключен из обычных требований к игровому времени.
+command-description-excluderoletimer-get = Посмотреть все роли, для которых игрок вручную исключён из обычных требований к игровому времени.
 command-description-excluderoletimer-remove = Удаляет исключение игрока из требований к игровому времени для определенной роли.
 
 command-description-figurine-export = Экспортирует текущего персонажа в виде фигурки.
 command-description-figurine-openslots = Открывает бесконечные слоты для всех заданий на всех прототипах карт, пока весь сервер не будет перезапущен.
 
-command-description-hive-alldefault = Устанавливает улей ксеноса или группы ксеносов.
-command-description-hive-set = Устанавливает улей ксеноса или группы ксеносов.
+command-description-hive-alldefault = Устанавливает улей ксеноморфа или группы ксеноморфов.
+command-description-hive-set = Устанавливает улей ксеноморфа или группы ксеноморфов.
 
 command-description-icon-get_human_readable = Получает человекочитаемое название иконки работы игрока.
 command-description-icon-get = Получает название иконки работы игрока.
@@ -55,8 +55,8 @@ command-description-intel-spawnintel = Порождает разведданны
 
 command-description-prototypecontains = Фильтрует сущности по тому, содержит ли их ID прототипа заданный текст.
 
-command-description-skills-get = Получает уровень определенного навыка для морпеха.
-command-description-skills-set = Устанавливает уровень определенного навыка для морпеха или группы морпехов.
+command-description-skills-get = Получает уровень определённого навыка для морпеха.
+command-description-skills-set = Устанавливает уровень определённого навыка для морпеха или группы морпехов.
 command-description-skills-all = Устанавливает уровень всех навыков для морпеха или группы морпехов.
 
 command-description-squad-get = Получает идентификатор отряда морпеха.
@@ -65,7 +65,7 @@ command-description-squad-set = Задает отряд морпеха или г
 command-description-squad-with = Фильтрует группу морпехов по их отряду.
 command-description-squad-refresh = Вручную обновляет членов отряда.
 
-command-description-xenomature = Мгновенное созревание ксеноса. Применяется к королеве, в этот момент она получает больше здоровья и способностей.
+command-description-xenomature = Мгновенное созревание ксеноморфа. Применяется к королеве, в этот момент она получает больше здоровья и способностей.
 
 command-description-weedkiller = Запускает средство для уничтожения сорняков на территории текущей локации. Это убивает все сорняки и смоляные структуры поблизости.
 
@@ -81,7 +81,7 @@ command-description-hijack-trigger = Запускает захват на кар
 
 command-description-setoperationname = Меняет название операции для предстоящего раунда.
 
-command-description-animationtest-setlayerstate = Устанавливает слой объекта в определенное состояние на 3 секунды.
+command-description-animationtest-setlayerstate = Устанавливает слой объекта в определённое состояние на 3 секунды.
 command-description-animationtest-flick = Один раз воспроизводит анимацию из RSI для объекта.
 
 command-description-nearbytile = Получает TileRefs для указанного диапазона вокруг объектов.
@@ -102,7 +102,7 @@ command-description-getusername = Получает имя пользовател
 
 command-description-mobstate = Фильтруйте объекты по их MobState.
 
-command-description-vehiclesupply-addstorage = Добавляет прототип транспортного средства на ближайший складской подъемник для транспортных средств.
-command-description-vehiclesupply-addstoragelift = Добавляет прототип транспортного средства на конкретный складской подъемник для транспортных средств.
+command-description-vehiclesupply-addstorage = Добавляет прототип транспортного средства на ближайший складской подъёмник для транспортных средств.
+command-description-vehiclesupply-addstoragelift = Добавляет прототип транспортного средства на конкретный складской подъёмник для транспортных средств.
 command-description-vehicleroundstart-current = Применяет пороговые значения для запуска раунда с участием транспортных средств на основе текущего количества подключенных игроков.
 command-description-vehicleroundstart-test = Применяет пороговые значения для запуска раунда с участием транспортных средств на основе заданного количества игроков для тестирования.

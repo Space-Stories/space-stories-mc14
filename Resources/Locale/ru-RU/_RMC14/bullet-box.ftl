@@ -9,5 +9,5 @@ rmc-bullet-box-transfer-done = Вы переместили { $amount ->
     [one] { $amount } патрон
     [few] { $amount } патрона
     *[other] { $amount } патронов
-} в { $used }.
+  } в { $used }.
 rmc-bullet-box-transferto = Заполнить коробку

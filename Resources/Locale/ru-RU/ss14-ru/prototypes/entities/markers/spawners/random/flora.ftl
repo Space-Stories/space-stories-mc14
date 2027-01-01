@@ -1,2 +1,2 @@
-ent-RandomFloraTree = спавнер случайное дерево
+ent-RandomFloraTree = случайного дерева (точка появления)
     .desc = { ent-MarkerBase.desc }

@@ -20,6 +20,6 @@ rmc-xeno-parasite-ai-eaten = { CAPITALIZE($parasite) } яростно поеда
 
 rmc-xeno-parasite-ghost-carrier-none = { $xeno } не имеет укрытых лицехватов!
 rmc-xeno-parasite-ghost-carrier-reserved = { $xeno } зарезервировал оставшихся лицехватов для { REFLEXIVE($xeno) }.
-rmc-xeno-parasite-ghost-carrier-dead = { $xeno } мертв, и все { POSS_ADJ($xeno) } умерли вместе с { OBJECT($xeno) }.
+rmc-xeno-parasite-ghost-carrier-dead = { $xeno } мёртв, и все { POSS_ADJ($xeno) } умерли вместе с { OBJECT($xeno) }.
 
 rmc-xeno-parasite-carrier-death = Щебечущая масса крошечных инопланетян пытается спастись { $xeno }!

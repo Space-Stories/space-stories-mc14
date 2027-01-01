@@ -1,10 +1,10 @@
 ent-BaseMagazineBoxPistol = коробка патронов (.35 авто)
     .desc = { ent-BaseItem.desc }
 ent-MagazineBoxPistol = коробка патронов (.35 авто)
-    .desc = A cardboard box of .35 auto rounds. Intended to hold general-purpose kinetic ammunition.
+    .desc = Картонная коробка патронов .35 авто. Предназначена для обычных кинетических боеприпасов.
 ent-MagazineBoxPistolPractice = коробка патронов (.35 авто учебные)
-    .desc = A cardboard box of .35 auto rounds. Intended to hold non-harmful chalk ammunition.
+    .desc = Картонная коробка патронов .35 авто. Предназначена для безвредных меловых учебных боеприпасов.
 ent-MagazineBoxPistolIncendiary = коробка патронов (.35 авто зажигательные)
-    .desc = A cardboard box of .35 auto rounds. Intended to hold self-igniting incendiary ammunition.
+    .desc = Картонная коробка патронов .35 авто. Предназначена для самовоспламеняющихся зажигательных боеприпасов.
 ent-MagazineBoxPistolUranium = коробка патронов (.35 авто урановые)
-    .desc = A cardboard box of .35 auto rounds. Intended to hold exotic uranium-core ammunition.
+    .desc = Картонная коробка патронов .35 авто. Предназначена для экзотических боеприпасов с урановым сердечником.

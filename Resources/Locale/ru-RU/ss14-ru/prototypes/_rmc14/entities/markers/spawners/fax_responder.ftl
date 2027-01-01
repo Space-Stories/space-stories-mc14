@@ -1,8 +1,8 @@
-ent-RMCSpawnPointFaxResponderWeYa = точка появления оператор факса Ве-Я
+ent-RMCSpawnPointFaxResponderWeYa = оператора факса Ве-Я (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-RMCSpawnPointFaxResponderFreePress = точка появления оператора факса Свободная пресса
+ent-RMCSpawnPointFaxResponderFreePress = оператора факса Свободной прессы (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-STSpawnPointFaxResponderProvost = точка появления оператора факса Провост
+ent-STSpawnPointFaxResponderProvost = оператора факса Провост (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-STSpawnPointFaxResponderCMB = точка появления оператора факса БКМ
+ent-STSpawnPointFaxResponderCMB = оператора факса БКМ (точка появления)
     .desc = { ent-MarkerBase.desc }

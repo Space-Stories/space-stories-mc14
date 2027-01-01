@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorTrijentResearcher = точка возрождения исследователя триджента
+ent-RMCSpawnPointSurvivorTrijentResearcher = исследователя (Дамба Трайджент) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCSurvivorPresetTrijentResearcher = предустановка колониста исследователя триджента
+ent-RMCSurvivorPresetTrijentResearcher = пресет колониста — исследователя (Дамба Трайджент)
     .desc = { ent-RMCSurvivorPresetScientist.desc }

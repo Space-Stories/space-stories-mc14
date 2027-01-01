@@ -1,3 +1,3 @@
-ent-RMCSpawnerCorpse = спавнер трупов — Неизвестный
+ent-RMCSpawnerCorpse = трупа неизвестного (точка появления)
     .desc = { ent-MarkerBase.desc }
     .suffix = RMC

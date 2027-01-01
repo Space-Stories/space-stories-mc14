@@ -1,3 +1,3 @@
-ent-RMCSpawnPointPMCOperatorPVE = точка появления чвк вея оператор
+ent-RMCSpawnPointPMCOperatorPVE = оперативника ЧВК Ве-Я (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = PVE

@@ -1,5 +1,5 @@
-rmc-dropship-pre-flight-fueling = Шаттл все еще заправляется перед полетом и пока не может отправиться. Пожалуйста, подождите еще { $minutes } минут, прежде чем повторить попытку.
-rmc-dropship-pre-hijack = Этот терминал не будет работать еще { $minutes } минут.
+rmc-dropship-pre-flight-fueling = Шаттл все ещё заправляется перед полетом и пока не может отправиться. Пожалуйста, подождите ещё { $minutes } минут, прежде чем повторить попытку.
+rmc-dropship-pre-hijack = Этот терминал не будет работать ещё { $minutes } минут.
 rmc-dropship-invalid-hijack = На терминале мигают огни, но вы не можете понять их значение.
 rmc-dropship-terminal-clueless = Вы растерянно смотрите на { $terminal }.
 rmc-dropship-no-destinations-nearby = Рядом с вами нет точек назначения для десантного корабля!
@@ -96,9 +96,9 @@ rmc-dropship-weapons-point-ammo = У него заряжено { $ammo }.
 rmc-dropship-weapons-rounds-left = У него осталось { $current } из { $max } патронов.
 
 rmc-dropship-utility-activate-not-flying = Утилитарные системы могут активироваться только в полете.
-rmc-dropship-utility-not-flyby = { $utility } можно использовать только во время полета.
+rmc-dropship-utility-not-flyby = { $utility } можно использовать только во время полёта.
 rmc-dropship-utility-not-skilled = У вас нет подготовки, чтобы использовать эту систему!
-rmc-dropship-utility-cooldown = { $utility } была только что использована, вам нужно немного подождать, прежде чем использовать ее снова.
+rmc-dropship-utility-cooldown = { $utility } была только что использована, вам нужно немного подождать, прежде чем использовать её снова.
 
 rmc-dropship-flyby-no-skill = У вас нет навыков для выполнения пролета.
 
@@ -107,7 +107,7 @@ rmc-dropship-fabricator-points = Баллы: { $points }
 rmc-dropship-fabricator-equipment = [bold]Снаряжение[/bold]
 rmc-dropship-fabricator-ammo = [bold]Патроны[/bold]
 rmc-dropship-fabricator-fabricate = Изготовить ({ $cost })
-rmc-dropship-fabricator-busy = Изготовитель деталей для дропшиппинга занят. Пожалуйста, подождите завершения предыдущей операции.
+rmc-dropship-fabricator-busy = Изготовитель деталей для шаттлов занят. Пожалуйста, подождите завершения предыдущей операции.
 rmc-dropship-fabricator-current = [bold]Сейчас:[/bold] { $item }
 rmc-dropship-fabricator-idle = [bold]Сейчас:[/bold] ожидание
 rmc-dropship-fabricator-queue = [bold]Очередь:[/bold] { $count }/{ $max }
@@ -117,10 +117,10 @@ rmc-dropship-fabricator-cancel = Отмена
 rmc-dropship-fabricator-queue-full = Очередь изготовителя деталей десантного корабля заполнена.
 rmc-dropship-fabricator-insufficient-points = У вас недостаточно очков для изготовления.
 
-rmc-dropship-firemission-warning = Десантный корабль ведет огонь в направлении { $direction }.
-rmc-dropship-firemission-warning-above = Десантный корабль ведет огонь прямо над вами!
+rmc-dropship-firemission-warning = Десантный корабль ведёт огонь в направлении { $direction }.
+rmc-dropship-firemission-warning-above = Десантный корабль ведёт огонь прямо над вами!
 
-rmc-dropship-paradrop-target-screen-text = Система развертывания десанта HPU-1
+rmc-dropship-paradrop-target-screen-text = Система развёртывания десанта HPU-1
     { $hasTarget }
 
 rmc-dropship-paradrop-target-screen-target-none = Цель не захвачена.
@@ -139,8 +139,8 @@ rmc-dropship-medevac-system-screen-text = Система медицинской 
 rmc-dropship-fulton-system-screen-text = Система подъёма РМУ-19 Фултон
 
 rmc-dropship-locked = Эта птица теперь наша на { $minutes } минут.
-rmc-dropship-locked-out = Шаттл не отвечает, попробуйте еще раз через { $minutes } минут.
-rmc-dropship-locked-out-bypass = Вы частично обошли блокировку, попробуйте еще раз!
+rmc-dropship-locked-out = Шаттл не отвечает, попробуйте ещё раз через { $minutes } минут.
+rmc-dropship-locked-out-bypass = Вы частично обошли блокировку, попробуйте ещё раз!
 rmc-dropship-locked-out-bypass-complete = Вы успешно сняли блокировку!
 rmc-dropship-terminal-xeno-clueless = Вы растерянно смотрите на { $terminal }.
 rmc-dropship-terminal-no-nearby-destinations = Рядом с вами нет точек назначения для десантного корабля!
@@ -177,8 +177,8 @@ rmc-dropship-equipment-deployer-auto-deploy = Автомат. разверт.: {
 
 rmc-dropship-equipment-enabled = ВКЛЮЧЕНО
 rmc-dropship-equipment-disabled = ВЫКЛЮЧЕНО
-rmc-dropship-equipment-deployed = РАЗВЕРНУТО
-rmc-dropship-equipment-undeployed = НЕ РАЗВЕРНУТО
+rmc-dropship-equipment-deployed = РАЗВЁРНУТО
+rmc-dropship-equipment-undeployed = НЕ РАЗВЁРНУТО
 rmc-dropship-equipment-operational = В СТРОЮ
 rmc-dropship-equipment-damaged = ПОВРЕЖДЕНО
 rmc-dropship-equipment-destroyed = УНИЧТОЖЕНО

@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidContractorLeader = роль призрака подрядчик лидер
+ent-RMCRandomHumanoidContractorLeader = командир подрядчиков (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Дружелюбный

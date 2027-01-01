@@ -7,7 +7,7 @@ rmc-suicide-cancel-others = { $user } { GENDER($user) ->
     [female] решила
     [epicene] решили
     *[other] решил
-}, что жизнь стоит того, чтобы жить.
+  }, что жизнь стоит того, чтобы жить.
 rmc-suicide-finish-self = Вы нажимаете на курок!
 rmc-suicide-finish-others = { $user } нажимает на курок!
 rmc-suicide-fumble-self = Вы неловко возитесь с оружием — быстро это не сделать!

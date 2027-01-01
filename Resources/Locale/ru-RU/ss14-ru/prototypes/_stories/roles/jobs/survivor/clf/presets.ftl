@@ -1,4 +1,4 @@
-ent-STSurvivorPresetCLFSoldier = clf soldier survivor preset
+ent-STSurvivorPresetCLFSoldier = пресет выжившего солдата КОФ
     .desc = { ent-RMCSurvivorPresetCLF.desc }
-ent-STSurvivorPresetCLFEngineer = clf engineer survivor preset
+ent-STSurvivorPresetCLFEngineer = пресет выжившего инженера КОФ
     .desc = { ent-RMCSurvivorPresetCLF.desc }

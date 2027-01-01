@@ -1,4 +1,4 @@
-ent-CMSpawnPointSurvivor = точка спавна выжившего
+ent-CMSpawnPointSurvivor = выжившего (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = Точка появления роли, Основной
 ent-CMGuidebookRoleSurvivor = Выживший
@@ -11,5 +11,5 @@ ent-RMCSurvivorPresetCivilianRareItem = пресет гражданского к
     .desc = { "" }
 ent-RMCSurvivorPresetCivilianOutfits = предварительный набор гражданских колонистов со случайными нарядами
     .desc = { ent-RMCSurvivorPresetCivilianRareItem.desc }
-ent-RMCRandomHumanoidSurvivorCivilian = гражданский колонист роль призрака
+ent-RMCRandomHumanoidSurvivorCivilian = гражданский колонист (роль призрака)
     .desc = { ent-MarkerBase.desc }

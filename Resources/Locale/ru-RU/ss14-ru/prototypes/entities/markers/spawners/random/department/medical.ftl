@@ -1,4 +1,4 @@
-ent-LootSpawnerMedicalMinor = спавнер лечебные припасы
+ent-LootSpawnerMedicalMinor = лечебных припасов (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-LootSpawnerMedicalClassy = спавнер лут медицинский
+ent-LootSpawnerMedicalClassy = медицинской добычи (точка появления)
     .desc = { ent-MarkerBase.desc }

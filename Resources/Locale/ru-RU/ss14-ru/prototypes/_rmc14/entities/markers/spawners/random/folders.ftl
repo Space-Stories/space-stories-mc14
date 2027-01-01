@@ -1,2 +1,2 @@
-ent-RMCSpawnerRandomFolder = случайный спавнер папок
+ent-RMCSpawnerRandomFolder = случайной папки (точка появления)
     .desc = { ent-MarkerBase.desc }

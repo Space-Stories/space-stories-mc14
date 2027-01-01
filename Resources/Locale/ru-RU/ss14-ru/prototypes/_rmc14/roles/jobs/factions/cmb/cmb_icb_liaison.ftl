@@ -1,4 +1,4 @@
-ent-RMCRandomHumanoidICBLiaison = роль призрака связи межзвездного торгового бюро
+ent-RMCRandomHumanoidICBLiaison = связной Межзвёздного торгового бюро (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Нейтральный
 ent-RMCJumpsuitICBLiaisonBlack = { ent-CMJumpsuitLiaisonBlack }

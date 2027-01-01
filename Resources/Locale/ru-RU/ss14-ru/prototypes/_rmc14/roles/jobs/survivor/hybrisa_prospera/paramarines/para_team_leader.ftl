@@ -1,3 +1,3 @@
-ent-RMCSpawnPointParaTeamLeader = точка появления лидера группы парадесанта
+ent-RMCSpawnPointParaTeamLeader = лидера группы парадесанта (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

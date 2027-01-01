@@ -7,6 +7,6 @@ rmc-faction-name-we-ya = Вестон-Ямада
 rmc-faction-name-civilian = Выжившие
 rmc-faction-name-royal-marines = Королевская морская пехота
 rmc-faction-name-bureau = Бюро Колониальных Маршалов
-rmc-faction-name-tse = Империя Трех Солнц
+rmc-faction-name-tse = Империя Трёх Солнц
 rmc-faction-name-provost = Провост
 rmc-faction-name-hefa = ОППГ

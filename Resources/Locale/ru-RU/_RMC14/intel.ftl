@@ -4,9 +4,9 @@ rmc-intel-label-name = { $baseName } { $label }
 rmc-intel-label-name-parenthetical = { $baseName } ({ $label })
 rmc-intel-serial-name = { $baseName } #{ $serial }
 rmc-intel-serial-examine = Серийный номер — { $serial }.
-rmc-intel-announcement = ТЕХНИЧЕСКИЙ ОТЧЕТ: доступно { $points } очков.
-rmc-intel-announcement-gain = ТЕХНИЧЕСКИЙ ОТЧЕТ: доступно { $points } очков (+{ $change }).
-rmc-intel-reports = Отчеты
+rmc-intel-announcement = ТЕХНИЧЕСКИЙ ОТЧЁТ: доступно { $points } очков.
+rmc-intel-announcement-gain = ТЕХНИЧЕСКИЙ ОТЧЁТ: доступно { $points } очков (+{ $change }).
+rmc-intel-reports = Отчёты
 rmc-intel-folders = Папки
 rmc-intel-manuals = Руководства
 rmc-intel-data = Данные
@@ -16,7 +16,7 @@ rmc-intel-personal = Личные подсказки
 
 rmc-intel-data-disk-uploaded = { $baseName } (загружен)
 rmc-intel-color-red = [color=#eb4034]красного цвета[/color]
-rmc-intel-color-black = [color=#000000]черного цвета[/color]
+rmc-intel-color-black = [color=#000000]чёрного цвета[/color]
 rmc-intel-color-blue = [color=#3449eb]синего цвета[/color]
 rmc-intel-color-yellow = [color=#ebe534]желтого цвета[/color]
 rmc-intel-color-white = [color=#ffffff]белого цвета[/color]
@@ -31,7 +31,7 @@ rmc-intel-clue-label-number = #{ $number }
 rmc-intel-clue-label-serial = #{ $serial }
 rmc-intel-clue-label-unmarked = без видимой метки
 rmc-intel-clue-paper-scrap = клочок бумаги { $label } в { $area }.
-rmc-intel-clue-progress-report = отчет о проделанной работе { $label } в { $area }.
+rmc-intel-clue-progress-report = отчёт о проделанной работе { $label } в { $area }.
 rmc-intel-clue-folder = папка { $color } { $label } в { $area }.
 rmc-intel-clue-technical-manual = техническое руководство { $label } в { $area }.
 rmc-intel-clue-experimental-device = получить { $name } { $label } в { $area }.
@@ -153,7 +153,7 @@ rmc-intel-tech-announcement-special-assets-author = СПЕЦИАЛЬНЫЕ СР�
 rmc-intel-tech-announcement-defcon-author = УРОВЕНЬ DEFCON АЛМАЙЕРА ПОВЫШЕН
 rmc-intel-tech-announcement-arc-author = ПОЛУЧЕНА БРМ M540-B
 rmc-intel-tech-announcement-arc = Бронированная разведывательная машина M540-B была одобрена и будет доставлена в ангар для транспорта.
-rmc-intel-tech-announcement-requisition-budget = Для этой операции разрешен дополнительный бюджет снабжения.
+rmc-intel-tech-announcement-requisition-budget = Для этой операции разрешён дополнительный бюджет снабжения.
 rmc-intel-tech-announcement-dropship-budget = Для этой операции разрешены дополнительные очки фабрикатора десантного корабля.
 rmc-intel-tech-announcement-tier-2 = УРОВЕНЬ ОЦЕНКИ УГРОЗЫ ПОВЫШЕН ДО 2. Средства УРОВНЯ 2 разрешены для реагирования на ситуацию.
 rmc-intel-tech-announcement-ob-he = Дополнительные боеголовки орбитальной бомбардировки (HE) доставлены в ASRS отдела снабжения.
@@ -164,7 +164,7 @@ rmc-intel-tech-announcement-wake-troops = Дополнительные войс�
 rmc-intel-tech-announcement-wake-specialist = Дополнительный специалист выводится из криосна.
 rmc-intel-tech-announcement-tier-4 = УРОВЕНЬ ОЦЕНКИ УГРОЗЫ ПОВЫШЕН ДО 4. Средства УРОВНЯ 4 разрешены для реагирования на ситуацию.
 rmc-intel-tech-announcement-nuclear-device-author = ПОЛУЧЕН ЯДЕРНЫЙ АРСЕНАЛ
-rmc-intel-tech-announcement-nuclear-device = Развертывание ядерного боеприпаса разрешено. Он будет доставлен в отдел снабжения через ASRS.
+rmc-intel-tech-announcement-nuclear-device = Развёртывание ядерного боеприпаса разрешено. Он будет доставлен в отдел снабжения через ASRS.
 
 # RMC Intel Detector
 rmc-intel-detector-not-on = Сначала включите детектор данных.

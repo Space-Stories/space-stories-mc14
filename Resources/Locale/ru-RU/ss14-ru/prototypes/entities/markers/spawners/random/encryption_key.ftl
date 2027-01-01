@@ -1,2 +1,2 @@
-ent-LootSpawnerEncryptionKey = спавнер случайный ключ шифрования
+ent-LootSpawnerEncryptionKey = случайного ключа шифрования (точка появления)
     .desc = { ent-MarkerBase.desc }

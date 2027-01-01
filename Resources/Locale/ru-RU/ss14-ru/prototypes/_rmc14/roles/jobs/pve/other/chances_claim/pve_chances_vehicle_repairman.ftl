@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorChancesVehicleRepairman = точка появления ремонтника техники
+ent-RMCSpawnPointSurvivorChancesVehicleRepairman = ремонтника техники (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCRandomHumanoidSurvivorChancesVehicleRepairman = роль призрака ремонтника техники
+ent-RMCRandomHumanoidSurvivorChancesVehicleRepairman = ремонтник техники (роль призрака)
     .desc = { ent-MarkerBase.desc }

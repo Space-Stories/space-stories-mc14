@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSurvivorLV624SecurityGuard = точка появления охранника безопасности выжившего lv624
+ent-RMCSpawnPointSurvivorLV624SecurityGuard = охранника безопасности-выжившего LV-624 (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

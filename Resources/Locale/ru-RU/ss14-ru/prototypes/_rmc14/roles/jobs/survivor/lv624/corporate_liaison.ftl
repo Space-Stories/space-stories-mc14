@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSurvivorLV624CorporateLiaison = точка появления связного корпорации выжившего lv624
+ent-RMCSpawnPointSurvivorLV624CorporateLiaison = корпоративного связного-выжившего LV-624 (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

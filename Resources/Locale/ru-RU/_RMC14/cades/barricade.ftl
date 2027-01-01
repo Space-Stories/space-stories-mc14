@@ -1,4 +1,4 @@
-rmc-barricade-examine-tip = Для максимальной эффективности рекомендуется [color=cyan]стоять на одном уровне[/color] с баррикадой или на расстоянии [color=cyan]более четырех плиток[/color].
+rmc-barricade-examine-tip = Для максимальной эффективности рекомендуется [color=cyan]стоять на одном уровне[/color] с баррикадой или на расстоянии [color=cyan]более четырёх плиток[/color].
 rmc-barricade-examine-barbed = Поверх неё натянута колючая проволока.
 
 rmc-barricade-damaged-1 = [color=lightgreen]Похоже, она в хорошем состоянии.[/color]

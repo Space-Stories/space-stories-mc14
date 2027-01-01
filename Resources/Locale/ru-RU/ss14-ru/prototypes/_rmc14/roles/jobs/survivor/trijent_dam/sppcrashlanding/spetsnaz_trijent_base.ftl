@@ -1,6 +1,6 @@
-ent-RMCSurvivorPresetSPPSpetsnazWeaponOnly = пресет выжившего спецназа СПН (Триджент) — только оружие
+ent-RMCSurvivorPresetSPPSpetsnazWeaponOnly = пресет выжившего спецназа СПН (Трайджент) — только оружие
     .desc = { "" }
-ent-RMCSurvivorPresetSPPSpetsnazNoBelt = пресет выжившего спецназа СПН (Триджент) — без пояса
+ent-RMCSurvivorPresetSPPSpetsnazNoBelt = пресет выжившего спецназа СПН (Трайджент) — без пояса
     .desc = { "" }
-ent-RMCSurvivorPresetSPPSpetsnaz = пресет выжившего спецназа СПН (Триджент) — случайный набор
+ent-RMCSurvivorPresetSPPSpetsnaz = пресет выжившего спецназа СПН (Трайджент) — случайный набор
     .desc = { "" }

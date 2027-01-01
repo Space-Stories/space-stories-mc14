@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidBureauObserver = роль призрака межзвездный наблюдатель за правами разумных существ
+ent-RMCRandomHumanoidBureauObserver = межзвёздный наблюдатель за правами разумных существ (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Дружелюбный

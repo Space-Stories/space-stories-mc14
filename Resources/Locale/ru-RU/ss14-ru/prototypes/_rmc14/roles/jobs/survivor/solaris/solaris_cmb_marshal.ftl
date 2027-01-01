@@ -4,6 +4,6 @@ ent-RMCMarshalCMBUniformSurvivorMarshal = { ent-RMCMarshalCMBUniform }
 ent-RMCWebbingSurvivorCMBMarshal = { ent-CMWebbingHolster }
     .desc = { ent-CMWebbingHolster.desc }
     .suffix = Маршал, Выживший, Заполненный
-ent-CMSpawnPointSolarisCMBMarshal = точка появления маршала КМБ (Солярис)
+ent-CMSpawnPointSolarisCMBMarshal = маршала БКМ (Хребет Солярис) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

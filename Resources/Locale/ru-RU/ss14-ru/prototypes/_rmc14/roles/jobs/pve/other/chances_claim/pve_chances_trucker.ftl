@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorChancesTrucker = точка появления дальнобойщика «Претензии Шанса»
+ent-RMCSpawnPointSurvivorChancesTrucker = дальнобойщика «Прииск Ченса» (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCRandomHumanoidSurvivorChancesTrucker = роль призрака дальнобойщика «Претензии Шанса»
+ent-RMCRandomHumanoidSurvivorChancesTrucker = дальнобойщик «Прииск Ченса» (роль призрака)
     .desc = { ent-MarkerBase.desc }

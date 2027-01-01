@@ -1,7 +1,7 @@
-command-description-deletechatmessage-id = Delete a specific chat message by message ID
-command-description-nukechatmessages-usernames = Delete all of the supplied usernames' chat messages posted during this round
-command-description-nukechatmessages-userids = Delete all of the supplied userIds' chat messages posted during this round
+command-description-deletechatmessage-id = Удалить конкретное сообщение в чате по ID сообщения
+command-description-nukechatmessages-usernames = Удалить все сообщения в чате за этот раунд от указанных имён пользователей
+command-description-nukechatmessages-userids = Удалить все сообщения в чате за этот раунд от указанных userId
 
-command-error-deletechatmessage-id-notexist = The message with the supplied ID does not exist
-command-error-nukechatmessages-usernames-usernamenotexist = Username { $username } does not exist
-command-error-nukechatmessages-usernames-usernamenomessages = UserID { $userId } has no messages to nuke
+command-error-deletechatmessage-id-notexist = Сообщение с указанным ID не существует
+command-error-nukechatmessages-usernames-usernamenotexist = Имя пользователя { $username } не существует
+command-error-nukechatmessages-usernames-usernamenomessages = У UserID { $userId } нет сообщений для удаления

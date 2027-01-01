@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidCBRNCombatTech = роль призрака боевого техника РХБЗ
+ent-RMCRandomHumanoidCBRNCombatTech = боевой техник РХБЗ (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок

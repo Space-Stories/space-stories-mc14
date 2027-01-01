@@ -11,12 +11,12 @@ cmd-parse-failure-float = { $arg } не является допустимым fl
 cmd-parse-failure-bool = { $arg } не является допустимым bool.
 cmd-parse-failure-uid = { $arg } не является допустимым UID сущности.
 cmd-parse-failure-mapid = { $arg } не является допустимым MapId.
-cmd-parse-failure-enum = { $arg } is not a { $enum } Enum.
-cmd-parse-failure-grid = { $arg } is not a valid grid.
-cmd-parse-failure-cultureinfo = "{ $arg }" is not valid CultureInfo.
+cmd-parse-failure-enum = { $arg } не является допустимым значением Enum { $enum }.
+cmd-parse-failure-grid = { $arg } не является допустимым гридом.
+cmd-parse-failure-cultureinfo = "{ $arg }" не является допустимым CultureInfo.
 cmd-parse-failure-entity-exist = UID { $arg } не соответствует существующей сущности.
-cmd-parse-failure-session = There is no session with username: { $username }
-cmd-parse-failure-session-guid = There is no session with the GUID: { $guid }
+cmd-parse-failure-session = Сессия с именем пользователя { $username } не найдена.
+cmd-parse-failure-session-guid = Сессия с GUID { $guid } не найдена.
 
 cmd-error-file-not-found = Не удалось найти файл: { $file }.
 cmd-error-dir-not-found = Не удалось найти директорию: { $dir }.
@@ -45,15 +45,15 @@ cmd-cvar-invalid-args = Должно быть представлено ровн�
 cmd-cvar-not-registered = CVar '{ $cvar }' не зарегистрирован. Используйте 'cvar ?' для получения списка всех зарегистрированных CVar-ов.
 cmd-cvar-parse-error = Входное значение имеет неправильный формат для типа { $type }
 cmd-cvar-compl-list = Список доступных CVar-ов
-cmd-cvar-arg-name = <name | ?>
-cmd-cvar-value-hidden = <value hidden>
+cmd-cvar-arg-name = <имя | ?>
+cmd-cvar-value-hidden = <значение скрыто>
 
 ## 'cvar_subs' command
-cmd-cvar_subs-desc = Lists the OnValueChanged subscriptions for a CVar.
-cmd-cvar_subs-help = Использование: { $command } <name>
+cmd-cvar_subs-desc = Выводит список подписок OnValueChanged для CVar.
+cmd-cvar_subs-help = Использование: { $command } <имя>
 
-cmd-cvar_subs-invalid-args = Must provide exactly one argument.
-cmd-cvar_subs-arg-name = <name>
+cmd-cvar_subs-invalid-args = Должен быть предоставлен ровно один аргумент.
+cmd-cvar_subs-arg-name = <имя>
 
 ## 'list' command
 cmd-list-desc = Выводит список доступных команд с опциональным поисковым фильтром
@@ -117,7 +117,7 @@ cmd-exec-desc = Исполняет скриптовый файл из запис
 cmd-exec-help = Использование: { $command } <fileName>
     Каждая строка в файле выполняется как одна команда, если только она не начинается со знака #
 
-cmd-exec-arg-filename = <fileName>
+cmd-exec-arg-filename = <имя файла>
 
 ## 'dump_net_comps' command
 cmd-dump_net_comps-desc = Выводит таблицу сетевых компонентов.
@@ -140,7 +140,7 @@ cmd-monitor-help = Использование: { $command } <name>
     Возможные мониторы: { $monitors }
     Вы также можете использовать специальные значения "-all" и "+all", чтобы соответственно скрыть или показать все мониторы.
 
-cmd-monitor-arg-monitor = <monitor>
+cmd-monitor-arg-monitor = <монитор>
 cmd-monitor-invalid-name = Недопустимое имя монитора
 cmd-monitor-arg-count = Отсутствует аргумент монитора
 cmd-monitor-minus-all-hint = Скрывает все мониторы
@@ -160,9 +160,9 @@ cmd-savemap-not-exist = Целевая карта не существует.
 cmd-savemap-init-warning = Попытка сохранить карту после инициализации без принудительного сохранения.
 cmd-savemap-attempt = Попытка сохранить карту { $mapId } в { $path }.
 cmd-savemap-success = Карта успешно сохранена.
-cmd-savemap-error = Could not save map! See server log for details.
-cmd-hint-savemap-id = <MapID>
-cmd-hint-savemap-path = <Path>
+cmd-savemap-error = Не удалось сохранить карту! Подробности см. в логе сервера.
+cmd-hint-savemap-id = <ID карты>
+cmd-hint-savemap-path = <путь>
 cmd-hint-savemap-force = [bool]
 
 cmd-loadmap-desc = Загружает карту с диска в игру.
@@ -176,7 +176,7 @@ cmd-hint-loadmap-y-position = [y-position]
 cmd-hint-loadmap-rotation = [rotation]
 cmd-hint-loadmap-uids = [float]
 
-cmd-hint-savebp-id = <Grid EntityID>
+cmd-hint-savebp-id = <ID сетки>
 
 ## 'flushcookies' command
 # Note: the flushcookies command is from Robust.Client.WebView, it's not in the main engine code.
@@ -236,27 +236,27 @@ cmd-togglelightbuf-help = Использование: { $command }
 cmd-chunkinfo-desc = Получает информацию о чанке под курсором мыши.
 cmd-chunkinfo-help = Использование: { $command }
 
-cmd-chunkentities-desc = Lists chunk entities in the client viewport OR in the specified range.
-cmd-chunkentities-help = Usage: { $command } [<root entity> <x> <y> <range>]
-cmd-chunkentities-error-invalid-root = Invalid root entity: { $root }
-cmd-chunkentities-error-parse = x, y, and range must be numbers.
-cmd-chunkentities-error-nullspace = Current eye is in nullspace.
-cmd-chunkentities-error-no-map = No map entity for current eye map { $map }.
-cmd-chunkentities-range-header = Chunk entities for { $root } around ({ $x }, { $y }) range { $range }:
-cmd-chunkentities-viewport-header = Chunk entities in client viewport on map { $map } ({ $viewport }):
-cmd-chunkentities-total = Total: { $count }
-cmd-chunkentities-root-count = Root { $root }: { $count }
+cmd-chunkentities-desc = Выводит сущности чанков в области видимости клиента ИЛИ в указанном диапазоне.
+cmd-chunkentities-help = Использование: { $command } [<корневая сущность> <x> <y> <диапазон>]
+cmd-chunkentities-error-invalid-root = Недопустимая корневая сущность: { $root }
+cmd-chunkentities-error-parse = x, y и диапазон должны быть числами.
+cmd-chunkentities-error-nullspace = Текущая камера находится в nullspace.
+cmd-chunkentities-error-no-map = Нет сущности карты для текущей карты камеры { $map }.
+cmd-chunkentities-range-header = Сущности чанков для { $root } вокруг ({ $x }, { $y }) в диапазоне { $range }:
+cmd-chunkentities-viewport-header = Сущности чанков в области видимости клиента на карте { $map } ({ $viewport }):
+cmd-chunkentities-total = Всего: { $count }
+cmd-chunkentities-root-count = Корень { $root }: { $count }
 cmd-chunkentities-entry = { $netEntity } uid={ $uid } root={ $root } chunk={ $chunk } comps={ $componentCount } { $name }
-cmd-chunkentities-arg-root = <root entity>
+cmd-chunkentities-arg-root = <корневая сущность>
 cmd-chunkentities-arg-x = <x>
 cmd-chunkentities-arg-y = <y>
-cmd-chunkentities-arg-range = <range>
+cmd-chunkentities-arg-range = <диапазон>
 
 cmd-rldshader-desc = Перезагружает все шейдеры.
 cmd-rldshader-help = Использование: { $command }
 
 cmd-cldbglyr-desc = Переключение слоёв отладки поле зрения и освещения.
-cmd-cldbglyr-help= Использование: { $command } <layer>: Toggle <layer>
+cmd-cldbglyr-help= Использование: { $command } <слой>: Переключить <слой>
     cldbglyr: Отключить все слои
 
 cmd-key-info-desc = Информация о ключе для клавиши.
@@ -268,9 +268,9 @@ cmd-bind-help = Использование: { $command } { cmd-bind-arg-key } { 
     Обратите внимание, что это НЕ сохраняет привязки автоматически.
     Используйте команду 'svbind', чтобы сохранить конфигурацию привязки.
 
-cmd-bind-arg-key = <KeyName>
-cmd-bind-arg-mode = <BindMode>
-cmd-bind-arg-command = <InputCommand>
+cmd-bind-arg-key = <клавиша>
+cmd-bind-arg-mode = <режим привязки>
+cmd-bind-arg-command = <команда>
 
 cmd-net-draw-interp-desc = Переключает отладочный рисунок сетевой интерполяции.
 cmd-net-draw-interp-help = Использование: { $command }
@@ -323,14 +323,14 @@ cmd-addmap-help = Использование: { $command } <mapID> [initialize]
 cmd-rmmap-desc = Удаляет карту из мира. Вы не можете удалить nullspace.
 cmd-rmmap-help = Использование: { $command } <mapId>
 
-cmd-pausemap-desc = Pauses a map, pausing all simulation processing on it.
-cmd-pausemap-help = Usage: pausemap <map ID>
+cmd-pausemap-desc = Ставит карту на паузу, приостанавливая всю симуляцию на ней.
+cmd-pausemap-help = Использование: pausemap <ID карты>
 
-cmd-unpausemap-desc = Unpauses a map, resuming all simulation processing on it.
-cmd-unpausemap-help = Usage: unpausemap <map ID>
+cmd-unpausemap-desc = Снимает карту с паузы, возобновляя всю симуляцию на ней.
+cmd-unpausemap-help = Использование: unpausemap <ID карты>
 
-cmd-querymappaused-desc = Check whether a map is paused or not.
-cmd-querymappaused-help = Usage: querymappaused <map ID>
+cmd-querymappaused-desc = Проверяет, поставлена ли карта на паузу.
+cmd-querymappaused-help = Использование: querymappaused <ID карты>
 
 cmd-savegrid-desc = Сериализует грид на диск.
 cmd-savegrid-help = Использование: { $command } <gridID> <Path>
@@ -404,7 +404,7 @@ cmd-restart-help = Использование: { $command }
 
 cmd-shutdown-desc = Корректно выключает сервер.
 cmd-shutdown-help = Использование: { $command }
-cmd-shutdown-hint-1 = Reason
+cmd-shutdown-hint-1 = Причина
 
 cmd-saveconfig-desc = Сохраняет конфигурацию клиента в файл конфигурации.
 cmd-saveconfig-help = Использование: { $command }
@@ -466,13 +466,13 @@ cmd-fuck-help = Использование: { $command }
 cmd-showpos-desc = Включает отрисовку для всех позиций сущностей в игре.
 cmd-showpos-help = Использование: { $command }
 
-cmd-showrot-desc = Show the rotation of all entities on the screen.
+cmd-showrot-desc = Показывает поворот всех сущностей на экране.
 cmd-showrot-help = Использование: { $command }
 
-cmd-showvel-desc = Show the local velocity of all entites on the screen.
+cmd-showvel-desc = Показывает локальную скорость всех сущностей на экране.
 cmd-showvel-help = Использование: { $command }
 
-cmd-showangvel-desc = Show the angular velocity of all entities on the screen.
+cmd-showangvel-desc = Показывает угловую скорость всех сущностей на экране.
 cmd-showangvel-help = Использование: { $command }
 
 cmd-sggcell-desc = Перечисляет сущности в ячейке сетки привязки.
@@ -594,24 +594,24 @@ cmd-vfs_ls-help = Использование: { $command } <path>
     vfs_list /Assemblies
 
 cmd-vfs_ls-err-args = Нужен ровно 1 аргумент.
-cmd-vfs_ls-hint-path = <path>
+cmd-vfs_ls-hint-path = <путь>
 
-cmd-reloadtiletextures-desc = Reloads the tile texture atlas to allow hot reloading tile sprites
+cmd-reloadtiletextures-desc = Перезагружает атлас текстур плиток для горячей перезагрузки спрайтов плиток.
 cmd-reloadtiletextures-help = Использование: { $command }
 
-cmd-audio_length-desc = Shows the length of an audio file
+cmd-audio_length-desc = Показывает длительность аудиофайла.
 cmd-audio_length-help = Использование: { $command } { cmd-audio_length-arg-file-name }
-cmd-audio_length-arg-file-name = <file name>
+cmd-audio_length-arg-file-name = <имя файла>
 
 ## PVS
-cmd-pvs-override-info-desc = Prints information about any PVS overrides associated with an entity.
-cmd-pvs-override-info-empty = Entity { $nuid } has no PVS overrides.
-cmd-pvs-override-info-global = Entity { $nuid } has a global override.
-cmd-pvs-override-info-clients = Entity { $nuid } has a session override for { $clients }.
+cmd-pvs-override-info-desc = Выводит информацию о любых переопределениях PVS, связанных с сущностью.
+cmd-pvs-override-info-empty = У сущности { $nuid } нет переопределений PVS.
+cmd-pvs-override-info-global = У сущности { $nuid } есть глобальное переопределение.
+cmd-pvs-override-info-clients = У сущности { $nuid } есть переопределение сессии для { $clients }.
 
-cmd-localization_set_culture-desc = Set DefaultCulture for the client LocalizationManager
-cmd-localization_set_culture-help = Использование: { $command } <cultureName>
-cmd-localization_set_culture-culture-name = <cultureName>
-cmd-localization_set_culture-changed = Localization changed to { $code } ({ $nativeName } / { $englishName })
+cmd-localization_set_culture-desc = Устанавливает DefaultCulture для клиентского LocalizationManager.
+cmd-localization_set_culture-help = Использование: { $command } <имя культуры>
+cmd-localization_set_culture-culture-name = <имя культуры>
+cmd-localization_set_culture-changed = Локализация изменена на { $code } ({ $nativeName } / { $englishName })
 
 cmd-addmap-hint-2 = runMapInit [true / false]

@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSurvivorFiorinaEngineer = точка появления инженера выжившего фиорины
+ent-RMCSpawnPointSurvivorFiorinaEngineer = инженера — выжившего (Фиорина) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

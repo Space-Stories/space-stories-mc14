@@ -1,2 +1,2 @@
-ent-RMCCrateBlackMarketCLF = немаркированный ящик снабжения КФО
+ent-RMCCrateBlackMarketCLF = немаркированный ящик снабжения КОФ
     .desc = Что в ящике? Есть только один способ узнать!

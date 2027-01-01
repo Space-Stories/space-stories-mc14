@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidPizzaDeliveryBoy = разносчик пиццы роль призрака
+ent-RMCRandomHumanoidPizzaDeliveryBoy = разносчик пиццы (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Нейтральный

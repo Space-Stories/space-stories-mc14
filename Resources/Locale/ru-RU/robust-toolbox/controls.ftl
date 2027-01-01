@@ -10,4 +10,4 @@ color-selector-input-hex = Hex
 color-selector-sliders-rgb = RGB
 color-selector-sliders-hsv = HSV
 
-option-button-filter = Filter
+option-button-filter = Фильтр

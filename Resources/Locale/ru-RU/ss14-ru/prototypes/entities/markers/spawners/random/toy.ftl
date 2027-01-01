@@ -1,7 +1,7 @@
-ent-ToySpawner = спавнер игрушки
+ent-ToySpawner = игрушки (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-FigureSpawner = спавнер фигурки
+ent-FigureSpawner = фигурки (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-SpacemenFigureSpawner = спавнер минифигурки космонавтов
+ent-SpacemenFigureSpawner = минифигурок космонавтов (точка появления)
     .desc = { ent-MarkerBase.desc }
     .suffix = Только для библиотекарей, маппить с осторожностью!

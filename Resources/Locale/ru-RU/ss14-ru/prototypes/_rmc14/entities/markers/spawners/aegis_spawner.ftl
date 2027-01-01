@@ -1,2 +1,2 @@
-ent-RMCAegisSpawner = спавнер ящиков ЭГИДА
+ent-RMCAegisSpawner = ящика ЭГИДА (точка появления)
     .desc = { ent-MarkerBase.desc }

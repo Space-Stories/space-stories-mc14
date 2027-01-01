@@ -1,6 +1,6 @@
-ent-RandomAnomalySpawner = спавнер случайный аномалия
+ent-RandomAnomalySpawner = случайной аномалии (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-RandomRockAnomalySpawner = спавнер случайный каменная аномалия
+ent-RandomRockAnomalySpawner = случайной каменной аномалии (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-RandomAnomalyInjectorSpawner = спавнер случайный аномалия-иньектор
+ent-RandomAnomalyInjectorSpawner = случайного инъектора аномалии (точка появления)
     .desc = { ent-MarkerBase.desc }

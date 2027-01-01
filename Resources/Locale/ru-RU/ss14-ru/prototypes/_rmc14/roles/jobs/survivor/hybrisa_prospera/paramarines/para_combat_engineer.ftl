@@ -1,3 +1,3 @@
-ent-RMCSpawnPointParaAssaultEngineer = точка появления штурмового инженера парадесанта
+ent-RMCSpawnPointParaAssaultEngineer = штурмового инженера парадесанта (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

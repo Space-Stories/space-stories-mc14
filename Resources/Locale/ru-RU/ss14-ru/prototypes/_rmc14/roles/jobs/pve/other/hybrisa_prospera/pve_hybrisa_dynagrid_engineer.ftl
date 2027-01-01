@@ -1,3 +1,3 @@
-ent-RMCSpawnPointPVEDynagridEngineer = точка спавна инженер Динагрида
+ent-RMCSpawnPointPVEDynagridEngineer = инженера ДайнаГрида (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

@@ -12,7 +12,7 @@ rmc-dogtags-info-read-start = Здесь { $tags ->
     [one] один жетон. На нём написано:
     [few] { $tags } жетона. На них написано:
     *[other] { $tags } жетонов. На них написано:
-}
+  }
 
 rmc-dogtags-info-read = { $number }. «{ $name } — { $assignment } — { $bloodtype }»
 

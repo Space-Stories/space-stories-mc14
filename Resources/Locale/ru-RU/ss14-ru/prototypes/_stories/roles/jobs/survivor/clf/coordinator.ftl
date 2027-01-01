@@ -1,3 +1,3 @@
-ent-STSpawnPointSurvivorCLFCoordinator = survivor clf coordinator spawn point
+ent-STSpawnPointSurvivorCLFCoordinator = координатора КОФ (выживший) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

@@ -1,4 +1,4 @@
-ent-RMCSpawnPointSurvivorHybrisaCivilian = точка появления гибриса гражданского
+ent-RMCSpawnPointSurvivorHybrisaCivilian = гражданского (Процветающая Гибриза) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-RMCGearSurvivorPresetHybrisaCivilian = пресет гибриса гражданского

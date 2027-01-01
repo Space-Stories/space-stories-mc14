@@ -1,3 +1,3 @@
-ent-CMSpawnPointTyrargoSmartGunOperator = точка появления тяжёлого пулемётчика морпеха Тирарго
+ent-CMSpawnPointTyrargoSmartGunOperator = тяжёлого пулемётчика морпеха Тирарго (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

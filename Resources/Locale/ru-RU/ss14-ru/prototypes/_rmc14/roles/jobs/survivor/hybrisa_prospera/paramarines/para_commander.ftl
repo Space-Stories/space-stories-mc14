@@ -1,3 +1,3 @@
-ent-RMCSpawnPointParaCommander = точка появления командира парадесанта
+ent-RMCSpawnPointParaCommander = командира парадесанта (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

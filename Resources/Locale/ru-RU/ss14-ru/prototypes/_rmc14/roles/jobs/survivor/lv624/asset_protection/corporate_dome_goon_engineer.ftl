@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorLV624CorporateDomeGoonEngineer = точка возрождения для инженера-громилы корпоративной купола, выжившего уровня 624
+ent-RMCSpawnPointSurvivorLV624CorporateDomeGoonEngineer = инженера-охранника корпоративного купола — выжившего LV-624 (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCGearSurvivorPresetLV624CorporateDomeGoonEngineer = предустановка для колониста уровня 624
+ent-RMCGearSurvivorPresetLV624CorporateDomeGoonEngineer = пресет колониста LV-624
     .desc = { ent-RMCSurvivorPresetSecurity.desc }

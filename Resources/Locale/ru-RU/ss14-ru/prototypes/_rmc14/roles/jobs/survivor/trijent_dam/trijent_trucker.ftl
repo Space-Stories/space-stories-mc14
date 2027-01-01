@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorTrijentTrucker = точка возрождения триджент-тракера
+ent-RMCSpawnPointSurvivorTrijentTrucker = дальнобойщика (Дамба Трайджент) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCGearSurvivorPresetTrijentTrucker = пресет колониста триджент-тракера
+ent-RMCGearSurvivorPresetTrijentTrucker = пресет колониста — дальнобойщика (Дамба Трайджент)
     .desc = { ent-RMCSurvivorPresetTrucker.desc }

@@ -1,13 +1,13 @@
 ent-BaseCartridgePistol = патрон (.35 авто)
     .desc = { ent-BaseCartridge.desc }
 ent-CartridgePistol = патрон (.35 авто)
-    .desc = Arguably the most popular caliber on the market, used by all manner of pistols and submachine guns. Standard kinetic ammunition is common and useful in most situations.
+    .desc = Пожалуй, самый популярный калибр на рынке, используемый в самых разных пистолетах и пистолетах-пулемётах. Стандартные кинетические боеприпасы распространены и полезны в большинстве ситуаций.
 ent-CartridgePistolPractice = патрон (.35 авто учебный)
-    .desc = Arguably the most popular caliber on the market, used by all manner of pistols and submachine guns. Chalk ammunition is generally non-harmful, used for practice.
+    .desc = Пожалуй, самый популярный калибр на рынке, используемый в самых разных пистолетах и пистолетах-пулемётах. Меловые патроны, как правило, безвредны и используются для тренировок.
 ent-CartridgePistolIncendiary = патрон (.35 авто зажигательный)
-    .desc = Arguably the most popular caliber on the market, used by all manner of pistols and submachine guns. Incendiary ammunition contains a self-igniting compound that sets the target ablaze.
+    .desc = Пожалуй, самый популярный калибр на рынке, используемый в самых разных пистолетах и пистолетах-пулемётах. Зажигательные патроны содержат самовоспламеняющийся состав, поджигающий цель.
 ent-CartridgePistolUranium = патрон (.35 авто урановый)
-    .desc = Arguably the most popular caliber on the market, used by all manner of pistols and submachine guns. Uranium core ammunition features a load of fissile material, irradiating the target from the inside.
+    .desc = Пожалуй, самый популярный калибр на рынке, используемый в самых разных пистолетах и пистолетах-пулемётах. Патроны с урановым сердечником содержат делящийся материал, облучающий цель изнутри.
 ent-CartridgePistolSpent = патрон (.35 авто)
     .desc = { ent-BaseCartridgePistol.desc }
     .suffix = Использован

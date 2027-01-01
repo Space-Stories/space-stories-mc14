@@ -1,3 +1,3 @@
-ent-CMSpawnPointForeconSmartGunOperator = точка спавна оператора умной пушки ФОРКОН
+ent-CMSpawnPointForeconSmartGunOperator = смартганнера ФОРРЕКОН (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

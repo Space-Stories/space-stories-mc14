@@ -1,2 +1,2 @@
-ent-BedsheetSpawner = спавнер случайное одеяло
+ent-BedsheetSpawner = случайного одеяла (точка появления)
     .desc = { ent-MarkerBase.desc }

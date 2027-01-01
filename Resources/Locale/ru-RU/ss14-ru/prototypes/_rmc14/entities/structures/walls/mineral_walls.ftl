@@ -1,12 +1,12 @@
 ent-RMCWallSandstone = стена из песчаника
-    .desc = Тяжелая стена из песчаника.
+    .desc = Тяжёлая стена из песчаника.
 ent-RMCWallSandstoneTemple = стена храма из песчаника
-    .desc = Тяжелая стена из песчаника.
+    .desc = Тяжёлая стена из песчаника.
 ent-RMCWallSandstoneTempleTimed = { ent-RMCWallSandstoneTemple }
     .desc = { ent-RMCWallSandstoneTemple.desc }
     .suffix = Временный
 ent-RMCWallSandstoneTempleRuned = стена храма из песчаника с рунами
-    .desc = Тяжелая стена из песчаника с изящной резьбой и рунами, начертанными на ее лицевой стороне.
+    .desc = Тяжёлая стена из песчаника с изящной резьбой и рунами, начертанными на ее лицевой стороне.
 ent-RMCWallSandstoneTempleGrey = { ent-RMCWallSandstoneTemple }
     .desc = { ent-RMCWallSandstoneTemple.desc }
 ent-RMCWallSandstoneMemorial = мемориальная стена

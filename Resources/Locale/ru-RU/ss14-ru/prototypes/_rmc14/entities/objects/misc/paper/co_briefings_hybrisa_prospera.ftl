@@ -1,12 +1,12 @@
 ent-RMCPaperCOBriefingHybrisaUnaligned = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Гибрис Проспера, Вне фракций
+    .suffix = Процветающая Гибриза, Вне фракций
 ent-RMCPaperCOBriefingHybrisaHawks = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Гибрис Проспера, Ястребы
+    .suffix = Процветающая Гибриза, Ястребы
 ent-RMCPaperCOBriefingHybrisaDoves = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Гибрис Проспера, Голуби
+    .suffix = Процветающая Гибриза, Голуби
 ent-RMCPaperCOBriefingHybrisaMagpies = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Гибрис Проспера, Сороки
+    .suffix = Процветающая Гибриза, Сороки

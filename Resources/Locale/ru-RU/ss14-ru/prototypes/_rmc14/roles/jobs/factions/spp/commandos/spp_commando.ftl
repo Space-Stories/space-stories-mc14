@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidSPPCommando = роль призрака бойца спецназа СПН (DEATHSQUAD)
+ent-RMCRandomHumanoidSPPCommando = боец спецназа СПН (DEATHSQUAD) (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок

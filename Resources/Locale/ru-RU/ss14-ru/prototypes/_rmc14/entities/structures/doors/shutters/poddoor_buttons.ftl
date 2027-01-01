@@ -152,4 +152,4 @@ ent-RMCPodDoorButtonSPP = { ent-RMCPodDoorButton }
     .suffix = Закрытый, СПН
 ent-RMCPodDoorButtonHybrisaCavesLockdown = Блокировка пещер
     .desc = { ent-RMCPodDoorButton.desc }
-    .suffix = Гибриса
+    .suffix = Процветающая Гибриза
