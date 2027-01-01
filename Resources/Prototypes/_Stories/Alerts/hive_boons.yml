@@ -1,0 +1,66 @@
+- type: alert
+  id: HiveBoonFireResistance
+  # Раскомментить, если нужна компактность. Каждый новый дар встает на место уже АКТИВНОГО дара, т.е. как бы вытесняя его.
+  # TODO: Вместить все дары в один выпадающий/раскрывающийся список.
+  #category: HiveBoon
+  icons:
+  - sprite: /Textures/_Stories/Interface/Alerts/hive_boons.rsi
+    state: fire_resistance
+  name: hive-boon-fire-resistance-name
+  description: hive-boon-fire-resistance-desc
+
+- type: alert
+  id: HiveBoonEvolution
+  #category: HiveBoon
+  icons:
+  - sprite: /Textures/_Stories/Interface/Alerts/hive_boons.rsi
+    state: evolution
+  name: hive-boon-evolution-name
+  description: hive-boon-evolution-desc
+
+- type: alert
+  id: HiveBoonAggression
+  #category: HiveBoon
+  icons:
+  - sprite: /Textures/_Stories/Interface/Alerts/hive_boons.rsi
+    state: aggression
+  name: hive-boon-aggression-name
+  description: hive-boon-aggression-desc
+
+- type: alert
+  id: HiveBoonAggressionMajor
+  #category: HiveBoon
+  icons:
+  - sprite: /Textures/_Stories/Interface/Alerts/hive_boons.rsi
+    state: aggression_major
+  name: hive-boon-aggression-major-name
+  description: hive-boon-aggression-major-desc
+
+- type: alert
+  id: HiveBoonFortification
+  #category: HiveBoon
+  icons:
+  - sprite: /Textures/_Stories/Interface/Alerts/hive_boons.rsi
+    state: fortification
+  name: hive-boon-fortification-name
+  description: hive-boon-fortification-desc
+
+- type: alert
+  id: HiveBoonAdaptability
+  #category: HiveBoon
+  icons:
+  - sprite: /Textures/_Stories/Interface/Alerts/hive_boons.rsi
+    state: adaptability
+  name: hive-boon-adaptability-name
+  description: hive-boon-adaptability-desc
+
+- type: alert
+  id: HiveBoonEvolutionMajor
+  #category: HiveBoon
+  icons:
+  - sprite: /Textures/_Stories/Interface/Alerts/hive_boons.rsi
+    state: evolution_major
+  name: hive-boon-evolution-major-name
+  description: hive-boon-evolution-major-desc
+
+
