@@ -5,7 +5,7 @@ rmc-medical-examine-headless = [color=purple][italic]{ CAPITALIZE(SUBJECT($victi
 rmc-medical-examine-unconscious = [color=lightblue]{ CAPITALIZE(SUBJECT($victim)) } { GENDER($victim) ->
     [epicene] кажется
     *[other] кажется
-  } без сознания.[/color]
+} без сознания.[/color]
 
 rmc-medical-examine-dead = [color=red]{ CAPITALIZE(SUBJECT($victim)) } не дышит.[/color]
 

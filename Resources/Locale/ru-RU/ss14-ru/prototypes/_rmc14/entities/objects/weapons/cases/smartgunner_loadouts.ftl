@@ -1,13 +1,13 @@
-ent-CMSmartGunOperatorEquipmentCase = кейс системы умного оружия M56B
+ent-CMSmartGunOperatorEquipmentCase = кейс смартгана M56B
     .desc =
-        Большой кейс, в котором находится умная пушка M56B, боевая упряжь M56B, налобный прицел и блок питания.
+        Большой кейс, в котором находится смартган M56B, боевая упряжь M56B, налобный прицел и блок питания.
 
         ПРИМЕЧАНИЕ: Вы не можете поместить предметы обратно в этот кейс.
 ent-CMSmartGunOperatorEquipmentCaseBelt = { ent-CMSmartGunOperatorEquipmentCase }
     .desc = { ent-CMSmartGunOperatorEquipmentCase.desc }
-ent-CMCOSmartGunOperatorEquipmentCase = кейс системы умного оружия M56B
+ent-CMCOSmartGunOperatorEquipmentCase = кейс смартгана M56B
     .desc =
-        Большой кейс, в котором находится умная пушка M56B "Кавалер", боевая упряжь M56B, налобный прицел и блок питания.
+        Большой кейс, в котором находится смартган M56B «Кавалер», боевая упряжь M56B, налобный прицел и блок питания.
 
         ПРИМЕЧАНИЕ: Вы не можете поместить предметы обратно в этот кейс.
 ent-CMCOSmartGunOperatorEquipmentCaseBelt = { ent-CMCOSmartGunOperatorEquipmentCase }

@@ -94,7 +94,7 @@ rmc-overwatch-console-announcement-cooldown = Следующее объявле�
     [one] секунду
     [few] секунды
     *[other] секунд
-  }.
+}.
 rmc-overwatch-console-no-warhead-loaded = [color=red][bold]БОЕГОЛОВКА НЕ ЗАРЯЖЕНА[/bold][/color]
 
 # Transfer messages

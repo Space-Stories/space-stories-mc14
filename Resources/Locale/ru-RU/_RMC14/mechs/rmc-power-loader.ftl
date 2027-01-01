@@ -9,7 +9,7 @@ rmc-power-loader-discard-empty = Вы выбрасываете пустые { $a
 rmc-power-loader-transfer-ammo = Вы переводите { $rounds } { $rounds ->
     [one] патрон
     *[other] патронов
-  } в { $ammo }.
+} в { $ammo }.
 rmc-power-loader-wrong-weapon = Это не тот тип патронов!
 rmc-power-loader-wrong-ammo = Это разные типы патронов!
 rmc-power-loader-full-ammo = { CAPITALIZE($ammo) } заполнена!

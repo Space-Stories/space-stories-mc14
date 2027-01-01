@@ -53,13 +53,13 @@ liar-word-18 = ничто
 liar-word-replacement-18 = что-то
 
 liar-word-19 = тут
-liar-word-replacement-19 = ""
+liar-word-replacement-19 = { "" }
 
 liar-word-20 = не тут
 liar-word-replacement-20 = тут
 
 liar-word-21 = здесь
-liar-word-replacement-21 = ""
+liar-word-replacement-21 = { "" }
 
 liar-word-22 = не здесь
 liar-word-replacement-22 = здесь
@@ -129,4 +129,4 @@ liar-word-43 = нужно
 liar-word-replacement-43 = не нужно
 
 liar-word-44 = не
-liar-word-replacement-44 = ""
+liar-word-replacement-44 = { "" }

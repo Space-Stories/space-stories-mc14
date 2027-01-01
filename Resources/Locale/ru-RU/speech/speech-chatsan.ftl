@@ -34,8 +34,9 @@ chatsan-replacement-12 = честно говоря
 chatsan-word-13 = маякни
 chatsan-replacement-13 = дай мне знать
 
-chatsan-word-14 = тв
-chatsan-replacement-14 = твой
+#RMC14: Disabled (conflicts with ТВ = television)
+#chatsan-word-14 = тв
+#chatsan-replacement-14 = твой
 
 chatsan-word-15 = ёпт
 chatsan-replacement-15 = да ёлки-палки
@@ -46,8 +47,9 @@ chatsan-replacement-16 = если мне не изменяет память
 chatsan-word-17 = нз
 chatsan-replacement-17 = не за что
 
-chatsan-word-18 = иду
-chatsan-replacement-18 = уже в пути
+# Disabled (ordinary Russian word)
+#chatsan-word-18 = иду
+#chatsan-replacement-18 = уже в пути
 
 chatsan-word-19 = неважн
 chatsan-replacement-19 = неважно
@@ -63,8 +65,9 @@ chatsan-replacement-please = пожалуйста
 chatsan-word-24 = реал
 chatsan-replacement-24 = на полном серьёзе
 
-chatsan-word-25 = бб
-chatsan-replacement-25 = пока-пока
+#RMC14: Disabled (conflicts with ББ = armor-piercing)
+#chatsan-word-25 = бб
+#chatsan-replacement-25 = пока-пока
 
 chatsan-word-26 = кст
 chatsan-replacement-26 = кстати
@@ -81,8 +84,9 @@ chatsan-replacement-29 = спасибо большое
 chatsan-word-30 = афк
 chatsan-replacement-30 = спит
 
-chatsan-word-31 = заткнись
-chatsan-replacement-31 = попридержи язык
+# Disabled (ordinary Russian word)
+#chatsan-word-31 = заткнись
+#chatsan-replacement-31 = попридержи язык
 
 chatsan-word-32 = го
 chatsan-replacement-32 = погнали
@@ -91,14 +95,15 @@ chatsan-replacement-32 = погнали
 #chatsan-word-33 = gl
 #chatsan-replacement-33 = good luck
 
-chatsan-word-34 = а ты
-chatsan-replacement-34 = а как у тебя
+# Disabled (ordinary Russian phrase)
+#chatsan-word-34 = а ты
+#chatsan-replacement-34 = а как у тебя
 
-chatsan-word-35 = пиши
-chatsan-replacement-35 = свяжись со мной
+#chatsan-word-35 = пиши
+#chatsan-replacement-35 = свяжись со мной
 
-chatsan-word-36 = свали
-chatsan-replacement-36 = уходи отсюда
+#chatsan-word-36 = свали
+#chatsan-replacement-36 = уходи отсюда
 
 chatsan-word-37 = всм
 chatsan-replacement-37 = в смысле
@@ -137,8 +142,9 @@ chatsan-replacement-48 = прямо сейчас
 chatsan-word-49 = щас
 chatsan-replacement-49 = в данный момент
 
-chatsan-word-50 = клянусь
-chatsan-replacement-50 = клянусь чем угодно
+# Disabled (ordinary Russian word)
+#chatsan-word-50 = клянусь
+#chatsan-replacement-50 = клянусь чем угодно
 
 chatsan-word-51 = быстр
 chatsan-replacement-51 = по-быстрому
@@ -167,14 +173,15 @@ chatsan-replacement-58 = приветствую
 chatsan-word-59 = сорян
 chatsan-replacement-59 = моя ошибка
 
-chatsan-word-60 = господи
-chatsan-replacement-60 = боже правый
+# Disabled (ordinary Russian words)
+#chatsan-word-60 = господи
+#chatsan-replacement-60 = боже правый
 
-chatsan-word-61 = вылетаю
-chatsan-replacement-61 = уже бегу
+#chatsan-word-61 = вылетаю
+#chatsan-replacement-61 = уже бегу
 
-chatsan-word-62 = в пути
-chatsan-replacement-62 = скоро буду
+#chatsan-word-62 = в пути
+#chatsan-replacement-62 = скоро буду
 
 chatsan-word-63 = пон
 chatsan-replacement-63 = понятно

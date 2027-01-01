@@ -57,7 +57,7 @@ rmc-job-description-spp-gunner-pve = Поддерживайте своё отд�
 rmc-job-name-spp-rifleman-pve = Стрелок
 rmc-job-prefix-spp-rifleman-pve = СТР.
 rmc-ghost-name-spp-rifleman-pve = Стрелок СПН
-rmc-job-description-spp-rifleman-pve = Следуйте приказам командира отделения. Выполняйте свою работу и стреляйте туда, куда необходимо.
+rmc-job-description-spp-rifleman-pve = Следуйте приказам командира отряда. Выполняйте свою работу и стреляйте туда, куда необходимо.
 
 rmc-job-name-spp-corpsman = Фельдшер
 rmc-job-prefix-spp-corpsman = ФЕЛЬД.
