@@ -622,7 +622,7 @@
     icon:
       sprite: _Stories/Actions/xeno_actions.rsi
       state: prae_acid_ball
-    useDelay: 18
+    useDelay: 0 # Stories-AcidBallFix
   - type: TargetAction
     range: 15
     checkCanAccess: false
