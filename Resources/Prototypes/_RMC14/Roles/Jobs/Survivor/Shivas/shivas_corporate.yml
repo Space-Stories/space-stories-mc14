@@ -7,7 +7,24 @@
   spawnMenuRoleName: Corporate Liaison (Shivas Survivor)
   camouflageStartingGear: null
   icon: "CMJobIconLiaison"
-
+  ranks:
+    RMCRankWeYaDivisionManager:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 1260000 # 350 hours
+    RMCRankWeYaAssistantManager:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 630000 # 175 hours
+    RMCRankWeYaExecutiveSupervisor:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 252000 # 70 hours
+    RMCRankWeYaExecutiveSpecialist:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 90000 # 25 hours
+    RMCRankWeYaSeniorExecutive: []
 - type: startingGear
   parent: RMCGearSurvivorCorporate
   id: RMCGearSurvivorShivasCorporateLiaison

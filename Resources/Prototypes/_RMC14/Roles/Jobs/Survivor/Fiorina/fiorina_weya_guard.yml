@@ -8,8 +8,20 @@
   - ColonistSec
   - ColonistCorporate
   spawnMenuRoleName: We-Ya Corporate Security (Fiorina Survivor)
-  icon: "RMCJobIconPMCGoonStandard"
-  hasIcon: true
+  ranks:
+    RMCRankWeYaBodyguardPPC:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorSecurity
+      time: 630000 # 175 hours
+    RMCRankWeYaBodyguardPPS:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorSecurity
+      time: 252000 # 70 hours
+    RMCRankWeYaBodyguardPPO:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorSecurity
+      time: 36000 # 10 hours
+    RMCRankWeYaBodyguardTPPO: []
   special:
   - !type:AddComponentSpecial
     components:

@@ -5,6 +5,25 @@
   spawnMenuRoleName: Trijent Corporation Liaison (Trijent Survivor)
   startingGear: RMCGearSurvivorTrijentCorporate
   icon: "CMJobIconLiaison"
+  ranks:
+    RMCRankTrijentExecutiveSupervisor:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 1260000 # 350 hours
+    RMCRankTrijentExecutiveSpecialist:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 630000 # 175 hours
+    RMCRankTrijentSeniorSpecialist:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 252000 # 70 hours
+    RMCRankTrijentSpecialist:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 90000 # 25 hours
+    RMCRankTrijentJuniorSpecialist: []
+
 
 - type: startingGear
   parent: RMCGearSurvivorCorporate

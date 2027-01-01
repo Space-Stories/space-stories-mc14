@@ -8,7 +8,7 @@
   icon: "RMCJobIconPMCGoonLead"
   hasIcon: true
   ranks:
-    RMCRankCivilianSeniorOfficer: []
+    RMCRankWeYaGoonCommander: []
   special:
   - !type:AddComponentSpecial
     components:

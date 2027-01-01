@@ -7,6 +7,10 @@
   icon: "RMCJobIconGenericColonistCorporate"
   hasIcon: true
   ranks:
+    RMCRankWeYaExecutiveSupervisor:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 1260000 # 350 hours
     RMCRankWeYaExecutiveSpecialist:
     - !type:RoleTimeRequirement
       role: CMJobSurvivorCorporate

@@ -9,6 +9,10 @@
   spawnMenuRoleName: Halcyon Liaison (Sorokyne Survivor)
   icon: "RMCJobIconHalcyonExec"
   ranks:
+    RMCRankHalcyonExecutiveSupervisor:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 1260000 # 350 hours
     RMCRankHalcyonExecutiveSpecialist:
     - !type:RoleTimeRequirement
       role: CMJobSurvivorCorporate

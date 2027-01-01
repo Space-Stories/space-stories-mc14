@@ -10,7 +10,7 @@
   greeting: rmc-job-greeting-corporate-dome-security
   hasIcon: true
   ranks:
-    RMCRankCivilianOfficer: []
+    RMCRankWeYaGoonSynthetic: []
   # Stories-SurvivorSpawnerFallback-Start
   survivorSpawnerFallback:
   - CMSurvivorLV624CorporateDomeGoon
