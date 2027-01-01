@@ -16,6 +16,7 @@ using Content.Shared._RMC14.Xenonids.Parasite;
 using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared._RMC14.Xenonids.Rest;
 using Content.Shared.ActionBlocker;
+using Content.Shared.Climbing.Systems;
 using Content.Shared.Coordinates;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
@@ -57,6 +58,7 @@ public sealed partial class XenoLeapSystem : EntitySystem
     [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly BlindableSystem _blindable = default!;
+    [Dependency] private ClimbSystem _climb = default!;
     [Dependency] private readonly RMCCameraShakeSystem _cameraShake = default!;
     [Dependency] private readonly SharedColorFlashEffectSystem _colorFlash = default!;
     [Dependency] private readonly DamageableSystem _damagable = default!;
@@ -905,6 +907,9 @@ public sealed partial class XenoLeapSystem : EntitySystem
 
             _fixtures.DestroyFixture(leaping, LeapSensorFixtureId, manager: fixtures);
         }
+
+        // Если после прыжка ксенос оказался на столе, раме и т.п., он остаётся "сверху"
+        _climb.SyncClimbingState(leaping);
 
         RemCompDeferred<XenoLeapingComponent>(leaping);
 
