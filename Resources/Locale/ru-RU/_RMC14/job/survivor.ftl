@@ -146,7 +146,7 @@ rmc-job-greeting-varadero = В соленом вечернем бризе раз
 
 rmc-job-name-surivor-beach-bum = Пляжный бродяга
 
-rmc-job-name-survivor-new-varadero-contractor = Гражданский подрядчик ООН
+rmc-job-name-survivor-new-varadero-contractor = Гражданский подрядчик США
 
 rmc-job-prefix-survivor-varadero-rifleman = КМП СТР
 
@@ -159,8 +159,8 @@ rmc-job-prefix-survivor-varadero-synth = КМП США СИН
 rmc-job-name-survivor-varadero-radio-operator = Оператор радиосвязи
 rmc-job-prefix-survivor-varadero-radio-operator = КМП США ОПРС
 
-rmc-job-name-survivor-varadero-un-asst-rep = Помощник представителя США
-rmc-job-prefix-survivor-varadero-un-asst-rep = США ПОМ ПРЕД
+rmc-job-name-survivor-varadero-un-asst-rep = Сотрудник посольства США
+rmc-job-prefix-survivor-varadero-un-asst-rep = США ПОС СОТР
 
 rmc-job-name-survivor-varadero-firefighter = Аэродромный пожарный
 rmc-job-prefix-survivor-varadero-firefighter = КМП США АЭПОЖ

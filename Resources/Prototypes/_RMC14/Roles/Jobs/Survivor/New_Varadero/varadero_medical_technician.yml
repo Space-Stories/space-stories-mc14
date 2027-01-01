@@ -9,11 +9,11 @@
   icon: "RMCJobIconSurvivorNVMedicalTechnician"
   hasIcon: true
   ranks:
-    RMCRankSergeant:
+    RMCRankNavyPettyOfficer2ndClass:
     - !type:RoleTimeRequirement
       role: CMJobSurvivorDoctor
       time: 252000 # 70 hours
-    RMCRankCorporal: []
+    RMCRankNavyPettyOfficer3rdClass: []
   special:
   - !type:AddComponentSpecial
     components:

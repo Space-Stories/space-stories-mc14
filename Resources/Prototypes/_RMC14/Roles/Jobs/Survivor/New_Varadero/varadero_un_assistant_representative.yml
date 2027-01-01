@@ -6,7 +6,24 @@
   spawnMenuRoleName: UN Assistant Representative (NV Survivor)
   greeting: rmc-job-greeting-varadero
   ranks:
-    RMCRankCivilianRepresentative: []
+    RMCRankCivilianDeputyChiefOfMission:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 1260000 # 350 hours
+    RMCRankCivilianSecretary1st:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 630000 # 175 hours
+    RMCRankCivilianSecretary2nd:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 252000 # 70 hours
+    RMCRankCivilianSecretary3rd:
+    - !type:RoleTimeRequirement
+      role: CMJobSurvivorCorporate
+      time: 90000 # 25 hours
+    RMCRankCivilianJuniorEmbassy: []
+  
   hasIcon: false
   accessGroups:
   - Colony

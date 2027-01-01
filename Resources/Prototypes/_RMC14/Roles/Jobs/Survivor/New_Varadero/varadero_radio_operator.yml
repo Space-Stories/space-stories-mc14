@@ -8,11 +8,11 @@
   icon: RMCJobIconSurvivorNVRTO
   hasIcon: true
   ranks:
-    RMCRankSergeant:
+    RMCRankNavyPettyOfficer2ndClass:
     - !type:RoleTimeRequirement
       role: CMJobSurvivor
       time: 252000 # 70 hours
-    RMCRankCorporal: []
+    RMCRankNavyPettyOfficer3rdClass: []
   spawnMenuRoleName: UNMC Radio Operator (NV Survivor)
   special:
   - !type:AddComponentSpecial
