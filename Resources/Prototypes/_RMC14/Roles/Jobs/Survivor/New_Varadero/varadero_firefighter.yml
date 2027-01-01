@@ -7,11 +7,11 @@
   greeting: rmc-job-greeting-varadero
   spawnMenuRoleName: UNMC Airport Firefighter (NV Survivor)
   ranks:
-    RMCRankSergeant:
+    RMCRankNavyPettyOfficer2ndClass:
     - !type:RoleTimeRequirement
       role: CMJobSurvivorDoctor
       time: 252000 # 70 hours
-    RMCRankCorporal: []
+    RMCRankNavyPettyOfficer3rdClass: []
   icon: "RMCJobIconSurvivorNVFirefighter"
   hasIcon: true
   special:

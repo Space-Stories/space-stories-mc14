@@ -8,7 +8,7 @@
   ranks:
     RMCRankCivilianRegentsProfessor:
     - !type:RoleTimeRequirement
-      role: CMJobSurvivorScientist
+      role: CMJobSurvivorCorporate
       time: 252000 # 70 hours
     RMCRankCivilianProfessor: []
   hasIcon: false

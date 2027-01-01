@@ -7,7 +7,7 @@
   startingGear: RMCGearSurvivorUNMCVeteranRifleman
   greeting: rmc-job-greeting-varadero
   ranks:
-    RMCRankLanceCorporal: []
+    RMCRankNavySeaman: []
   spawnMenuRoleName: UNMC Veteran Rifleman (NV Survivor)
   icon: "RMCJobIconForeconRifleman"
   hasIcon: true

@@ -6,7 +6,7 @@
   startingGear: RMCGearSurvivorUNMCRifleman
   greeting: rmc-job-greeting-varadero
   ranks:
-    RMCRankPrivateFirstClass: []
+    RMCRankNavySeamanApprentice: []
   spawnMenuRoleName: UNMC Rifleman (NV Survivor)
   icon: "RMCJobIconForeconRifleman"
   hasIcon: true

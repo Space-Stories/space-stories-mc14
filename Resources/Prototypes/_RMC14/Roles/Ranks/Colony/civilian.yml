@@ -36,11 +36,6 @@
   prefix: Почет. проф.
 
 - type: rank
-  id: RMCRankCivilianRepresentative
-  name: Представитель
-  prefix: Предс.
-
-- type: rank
   id: RMCRankCivilianOfficer
   name: Офицер
   prefix: Офиц.
@@ -49,3 +44,51 @@
   id: RMCRankCivilianSeniorOfficer
   name: Старший Офицер
   prefix: Ст. Офиц.
+
+- type: rank
+  id: RMCRankCivilianJuniorEmbassy
+  name: Младший сотрудник посольства
+  prefix: Мл. Сотр.
+  paygrade: US2
+
+- type: rank
+  id: RMCRankCivilianSecretary3rd
+  name: Третий секретарь
+  prefix: Тр. Сек.
+  paygrade: US3
+
+- type: rank
+  id: RMCRankCivilianSecretary2nd
+  name: Второй секретарь
+  prefix: Вт. Сек.
+  paygrade: US4
+
+- type: rank
+  id: RMCRankCivilianSecretary1st
+  name: Первый секретарь
+  prefix: Пр. Сек.
+  paygrade: US5
+
+- type: rank
+  id: RMCRankCivilianCounselor
+  name: Советник
+  prefix: Советник
+  paygrade: US6
+
+- type: rank
+  id: RMCRankCivilianMinisterCounselor
+  name: Министр-советник
+  prefix: Мин. Советник
+  paygrade: US7
+
+- type: rank
+  id: RMCRankCivilianDeputyChiefOfMission
+  name: Заместитель Посла
+  prefix: Зам. Посла
+  paygrade: US8
+
+- type: rank
+  id: RMCRankCivilianAmbassador
+  name: Посол
+  prefix: Посол
+  paygrade: US9

@@ -6,11 +6,11 @@
   greeting: rmc-job-greeting-varadero
   startingGear: RMCGearSurvivorUNMCGroundCrewman
   ranks:
-    RMCRankCorporal:
+    RMCRankNavyPettyOfficer3rdClass:
     - !type:RoleTimeRequirement
       role: CMJobSurvivorEngineer
       time: 252000 # 70 hours
-    RMCRankLanceCorporal: []
+    RMCRankNavySeaman: []
   spawnMenuRoleName: UNMC Ground Crew (NV Survivor)
   icon: "CMJobIconCombatTech"
   hasIcon: true
