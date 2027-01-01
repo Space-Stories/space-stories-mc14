@@ -556,6 +556,7 @@ public sealed class ImpactEffectEvent : EntityEventArgs
 [ByRefEvent]
 public record struct ProjectileReflectAttemptEvent(EntityUid ProjUid, ProjectileComponent Component, bool Cancelled) : IInventoryRelayEvent
 {
+    public bool ParryChecked; // Stories-Parry
     SlotFlags IInventoryRelayEvent.TargetSlots => SlotFlags.WITHOUT_POCKET;
 }
 

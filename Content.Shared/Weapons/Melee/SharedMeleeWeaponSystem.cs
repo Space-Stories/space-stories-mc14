@@ -48,6 +48,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using ItemToggleMeleeWeaponComponent = Content.Shared.Item.ItemToggle.Components.ItemToggleMeleeWeaponComponent;
+using Content.Shared._Stories.Weapons.Parry;
 
 namespace Content.Shared.Weapons.Melee;
 
@@ -76,6 +77,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     // RMC14 start
     [Dependency] private IConfigurationManager _configuration = default!;
     [Dependency] private SharedXenoHiveSystem _hive = default!;
+    [Dependency] private ParrySystem _parry = default!; // Stories-Parry
     [Dependency] private SharedRMCMeleeWeaponSystem _rmcMelee = default!;
     [Dependency] private SharedEntityStorageSystem _storage = default!;
     // RMC14 end
@@ -611,6 +613,15 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         // Sawmill.Debug($"Melee damage is {damage.Total} out of {component.Damage.Total}");
 
+        // Stories-Parry-Start
+        if (_parry.TryParry(target.Value, user, meleeUid, ParryAttack.Melee))
+        {
+            var parriedEvent = new MeleeHitEvent(new List<EntityUid>(), user, meleeUid, damage, null);
+            RaiseLocalEvent(meleeUid, parriedEvent);
+            _meleeSound.PlaySwingSound(user, meleeUid, component);
+            return;
+        }
+        // Stories-Parry-End
         // RMC14
         if (_rmcMelee.TryOverrideHit(user, target.Value))
             return;
@@ -757,6 +768,11 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             if (entity == user ||
                 !damageQuery.HasComponent(entity))
                 continue;
+
+            // Stories-Parry-Start
+            if (_parry.TryParry(entity, user, meleeUid, ParryAttack.Melee))
+                continue;
+            // Stories-Parry-End
 
             targets.Add(entity);
         }
@@ -1034,6 +1050,11 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         {
             return false;
         }
+
+        // Stories-Parry-Start
+        if (_parry.TryParry(target.Value, user, meleeUid, ParryAttack.Melee))
+            return true;
+        // Stories-Parry-End
 
         // RMC14
         var cmDisarmEvent = new CMDisarmEvent(user);

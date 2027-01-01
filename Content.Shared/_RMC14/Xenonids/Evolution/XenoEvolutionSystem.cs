@@ -38,6 +38,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Prototypes;
+using Content.Shared._Stories.Xenonids.Evolution;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
@@ -298,6 +299,10 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             return;
         }
 
+        // Stories-HiveInterference-Start
+        if (IsCasteChangeBlocked(xeno))
+            return;
+        // Stories-HiveInterference-End
         if (!BanishedCheckPopup(xeno, false))
             return;
 
@@ -514,6 +519,15 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         Transmute(xeno, args.Choice);
     }
 
+    // Stories-HiveInterference-Start
+    private bool IsCasteChangeBlocked(EntityUid xeno, bool doPopup = true)
+    {
+        var attempt = new XenoEvolveAttemptEvent(doPopup);
+        RaiseLocalEvent(xeno, ref attempt);
+        return attempt.Cancelled;
+    }
+    // Stories-HiveInterference-End
+
     public bool ContainedCheckPopup(EntityUid xeno, bool doPopup = true)
     {
         if (!_container.IsEntityInContainer(xeno))
@@ -541,6 +555,11 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
 
     private bool CanTransmutePopup(Entity<XenoComponent> xeno, bool doPopup = true)
     {
+        // Stories-HiveInterference-Start
+        if (IsCasteChangeBlocked(xeno, doPopup))
+            return false;
+        // Stories-HiveInterference-End
+
         if (xeno.Comp.Tier is <= 0 or > 3)
         {
             if (doPopup)
@@ -649,6 +668,11 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
 
     private bool CanEvolvePopup(Entity<XenoEvolutionComponent> xeno, EntProtoId newXeno, bool doPopup = true, bool ignoreEvolvesTo = false, List<XenoTierReservation>? reserved = null, bool ignoreFixable = false)
     {
+        // Stories-HiveInterference-Start
+        if (IsCasteChangeBlocked(xeno, doPopup))
+            return false;
+        // Stories-HiveInterference-End
+
         if (!BanishedCheckPopup(xeno, false, doPopup))
             return false;
 
@@ -958,6 +982,11 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
 
     private bool TryEnterRaffle(Entity<XenoEvolutionComponent> xeno, EntProtoId target, List<EntProtoId>? path = null)
     {
+        // Stories-HiveInterference-Start
+        if (IsCasteChangeBlocked(xeno))
+            return false;
+        // Stories-HiveInterference-End
+
         if (!_mobState.IsAlive(xeno) || !_mind.TryGetMind(xeno, out _, out _))
             return false;
 
@@ -2386,6 +2415,10 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
 
     private void TryDevolve(Entity<XenoDevolveComponent> xeno, EntProtoId to, bool damagedCheck = true)
     {
+        // Stories-HiveInterference-Start
+        if (IsCasteChangeBlocked(xeno, _net.IsServer))
+            return;
+        // Stories-HiveInterference-End
         if (!BanishedCheckPopup(xeno))
             return;
 

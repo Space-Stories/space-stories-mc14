@@ -14,6 +14,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using Content.Shared._Stories.Hunter.Marking.Components; // Stories-Hunter
+using Content.Shared._Stories.Xenonids.HiveInterference;
 
 namespace Content.Shared.Chat;
 
@@ -44,6 +45,7 @@ public abstract partial class SharedChatSystem : EntitySystem
     public bool ChatNameLinks { get; private set; }
 
     [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private SharedHiveInterferenceSystem _hiveInterference = default!; // Stories-HiveInterference
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -297,6 +299,11 @@ public abstract partial class SharedChatSystem : EntitySystem
             }
             // RMC14
 
+            // Stories-HiveInterference-Start
+            if (channel?.ID == HivemindChannel.Id && !_hiveInterference.CanUseHivemind(source, quiet))
+                return false;
+            // Stories-HiveInterference-End
+
             return true;
         }
 
@@ -376,6 +383,11 @@ public abstract partial class SharedChatSystem : EntitySystem
             return false;
         }
         // RMC14
+
+        // Stories-HiveInterference-Start
+        if (channel?.ID == HivemindChannel.Id && !_hiveInterference.CanUseHivemind(source, quiet))
+            return false;
+        // Stories-HiveInterference-End
 
         var prefixEv = new ChatGetPrefixEvent(channel);
         RaiseLocalEvent(source, ref prefixEv);

@@ -29,6 +29,7 @@ using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Content.Shared._Stories.Xenonids.HiveInterference;
 
 namespace Content.Shared._RMC14.Xenonids.Heal;
 
@@ -39,6 +40,7 @@ public abstract partial class SharedXenoHealSystem : EntitySystem
     [Dependency] private EntityLookupSystem _entityLookup = default!;
     [Dependency] private SharedRMCFlammableSystem _flammable = default!;
     [Dependency] private SharedXenoHiveSystem _hive = default!;
+    [Dependency] private SharedHiveInterferenceSystem _hiveInterference = default!; // Stories-HiveInterference
     [Dependency] private SharedInteractionSystem _interact = default!;
     [Dependency] private SharedJitteringSystem _jitter = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -338,6 +340,7 @@ public abstract partial class SharedXenoHealSystem : EntitySystem
         }
 
         EntityManager.RemoveComponents(target, args.ComponentsRemove);
+        _hiveInterference.Cleanse(target); // Stories-HiveInterference
 
         _jitter.DoJitter(target, TimeSpan.FromSeconds(1), true, 80, 8, true);
 

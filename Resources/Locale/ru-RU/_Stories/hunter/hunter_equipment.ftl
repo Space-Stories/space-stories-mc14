@@ -96,3 +96,7 @@ st-powerarmor-ap-boost-enabled = Ваши пластины поднимаютс�
 st-powerarmor-ap-boost-disabled = Пластины опускаются!
 st-powerarmor-ap-boost-disabled-no-bracer = Необходим наруч!
 st-powerarmor-ap-boost-disabled-no-power = Энергия закончилась!
+
+stories-alerts-bracer-power-name = Заряд наручей
+stories-alerts-bracer-power-desc = Энергия наручей. Тратится на маскировку, плазмакастер и другие функции, восстанавливается со временем.
+stories-alerts-bracer-power-charge = Заряд: { $charge } / { $max }
