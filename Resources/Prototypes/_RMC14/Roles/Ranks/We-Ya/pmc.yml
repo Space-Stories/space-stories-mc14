@@ -86,7 +86,7 @@
   id: RMCRankWeYaFieldOperationsLeader
   name: Руководитель полевых операций
   prefix: РПО.
-  paygrade: PMC-FOL
+  paygrade: ЧВК-РПО
 
 - type: rank
   id: RMCRankWeYaForceLeader

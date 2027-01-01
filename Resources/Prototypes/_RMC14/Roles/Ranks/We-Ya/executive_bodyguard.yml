@@ -1,29 +1,29 @@
 - type: rank
   id: RMCRankWeYaBodyguardTPPO
-  name: Trainee Personal Protection Officer
-  prefix: TPPO.
-  paygrade: WY-SEC-1
+  name: Стажер-телохранитель
+  prefix: Стж.ТХ.
+  paygrade: ВЯ-ОХР-1
   jobIcon: RMCJobIconExecutiveBodyguardTPPO
 
 - type: rank
   id: RMCRankWeYaBodyguardPPO
-  name: Personal Protection Officer
-  prefix: PPO.
-  paygrade: WY-SEC-2
+  name: Телохранитель
+  prefix: Телохр.
+  paygrade: ВЯ-ОХР-2
   jobIcon: RMCJobIconExecutiveBodyguard
 
 - type: rank
   id: RMCRankWeYaBodyguardPPS
-  name: Personal Protection Specialist
-  prefix: PPS.
-  paygrade: WY-SEC-3
+  name: Специалист-телохранитель
+  prefix: Спц.ТХ.
+  paygrade: ВЯ-ОХР-3
   jobIcon: RMCJobIconExecutiveBodyguardPPS
 
 - type: rank
   id: RMCRankWeYaBodyguardPPC
-  name: Personal Protection Coordinator
-  prefix: PPC.
-  paygrade: WY-SEC-4
+  name: Координатор телохранителей
+  prefix: Коорд.ТХ.
+  paygrade: ВЯ-ОХР-4
   jobIcon: RMCJobIconExecutiveBodyguardPPC
 
 - type: rank
