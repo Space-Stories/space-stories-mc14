@@ -22,7 +22,7 @@ CMJobExecutiveOfficer = Исполнительный офицер
 # Special operation capable
 rmc-job-prefix-forecon-marksman = МАРКСМН
 rmc-job-prefix-forecon-support-tech = ТП
-rmc-job-prefix-forecon-co = КО ФОРКОН
+rmc-job-prefix-forecon-co = КО ФОРРЕКОН
 
 # Admin only right now.
 cm-job-name-high-command = Верховное Командование

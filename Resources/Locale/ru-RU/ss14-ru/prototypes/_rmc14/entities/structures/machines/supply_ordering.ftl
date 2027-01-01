@@ -1,3 +1,3 @@
-ent-RMCSupplyOrderingConsole = supply ordering console
-    .desc = Prints supply requisition forms.
+ent-RMCSupplyOrderingConsole = консоль заказа снабжения
+    .desc = Печатает бланки запросов на снабжение.
     .suffix = { ent-CMASRSConsole.suffix }

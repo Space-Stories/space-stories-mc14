@@ -4,9 +4,9 @@ cmd-roleban-desc = Запрещает пользователю играть на
 cmd-roleban-help = Использование: roleban <name or user ID> <job> <reason> [продолжительность в минутах, не указывать или 0 для навсегда]
 
 ## Completion result hints
-cmd-roleban-hint-1 = <name or user ID>
-cmd-roleban-hint-2 = <job>
-cmd-roleban-hint-3 = <reason>
+cmd-roleban-hint-1 = <имя или ID пользователя>
+cmd-roleban-hint-2 = <должность>
+cmd-roleban-hint-3 = <причина>
 cmd-roleban-hint-4 = [продолжительность в минутах, не указывать или 0 для навсегда]
 cmd-roleban-hint-5 = [тяжесть]
 
@@ -26,7 +26,7 @@ cmd-roleunban-unable-to-parse-id = Не удалось спарсить { $id } 
                                    { $help }
 
 ## Completion result hints
-cmd-roleunban-hint-1 = <role ban id>
+cmd-roleunban-hint-1 = <ID бана роли>
 
 
 ### Localization for roleban list command
@@ -35,7 +35,7 @@ cmd-rolebanlist-desc = Список запретов ролей игрока
 cmd-rolebanlist-help = Использование: <name or user ID> [include unbanned]
 
 ## Completion result hints
-cmd-rolebanlist-hint-1 = <name or user ID>
+cmd-rolebanlist-hint-1 = <имя или ID пользователя>
 cmd-rolebanlist-hint-2 = [include unbanned]
 
 

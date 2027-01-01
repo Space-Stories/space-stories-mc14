@@ -115,11 +115,6 @@ public sealed partial class XenoToggleChargingSystem : EntitySystem
         SubscribeLocalEvent<XenoToggleChargingParalyzeComponent, XenoToggleChargingCollideEvent>(
             OnChargingParalyzeCollide);
 
-        SubscribeLocalEvent<XenoToggleChargingStopComponent, XenoToggleChargingCollideEvent>(OnChargingStopCollide);
-
-        SubscribeLocalEvent<HiveLeaderComponent, XenoToggleChargingCollideEvent>(OnLeaderCollide);
-        // Stories-CrusherCharger-End
-
         Subs.CVar(_config, CCVars.RelativeMovement, v => _relativeMovement = v, true);
 
         UpdatesAfter.Add(typeof(SharedPhysicsSystem));
@@ -131,7 +126,8 @@ public sealed partial class XenoToggleChargingSystem : EntitySystem
         args.Handled = true;
 
         var ent = args.Charger;
-        if (args.Stage < damage.Comp.MinimumStage) // Stories-CrusherCharger
+        var stage = args.ImpactStage;
+        if (stage < damage.Comp.MinimumStage)
             return;
 
         if (_net.IsServer)
@@ -142,7 +138,7 @@ public sealed partial class XenoToggleChargingSystem : EntitySystem
         // TODO RMC14 this needs to keep the charge going if the entity is deleted (or queue deleted)
         // Stories-CrusherCharger-Start
         var destroyNow = damage.Comp.Destroy &&
-            (damage.Comp.DestroyMinimumStage is not { } destroyMin || args.Stage >= destroyMin);
+            (damage.Comp.DestroyMinimumStage is not { } destroyMin || stage >= destroyMin);
 
         if (destroyNow)
         {
@@ -173,7 +169,6 @@ public sealed partial class XenoToggleChargingSystem : EntitySystem
                 );
             }
 
-            var stage = args.Stage; // Stories-CrusherCharger
             if (damage.Comp.StageMultipliers != null &&
                 damage.Comp.StageMultipliers.TryGetValue(stage, out var stageMult))
             {
@@ -246,8 +241,7 @@ public sealed partial class XenoToggleChargingSystem : EntitySystem
             return;
         }
 
-        if (!ent.Comp.Enabled ||
-            args.Charger.Comp.Stage == 0)
+        if (!ent.Comp.Enabled || args.ImpactStage == 0)
         {
             ResetStage(args.Charger);
             return;
@@ -342,7 +336,7 @@ public sealed partial class XenoToggleChargingSystem : EntitySystem
     {
         args.Handled = true;
 
-        var stage = args.Stage; // Stories-CrusherCharger
+        var stage = args.ImpactStage;
         if (stage <= 0)
             return;
 
@@ -353,29 +347,6 @@ public sealed partial class XenoToggleChargingSystem : EntitySystem
             ? ent.Comp.MaxStageDuration
             : ent.Comp.Duration;
         _stun.TryParalyze(ent, duration, false);
-    }
-
-    private void OnChargingStopCollide(Entity<XenoToggleChargingStopComponent> ent,
-        ref XenoToggleChargingCollideEvent args)
-    {
-        // Stories-CrusherCharger-Start
-        if (_mobState.IsDead(ent.Owner))
-            return;
-        // Stories-CrusherCharger-End
-
-        args.Handled = true;
-        ResetStage(args.Charger);
-    }
-
-    private void OnLeaderCollide(Entity<HiveLeaderComponent> ent, ref XenoToggleChargingCollideEvent args)
-    {
-        // Stories-CrusherCharger-Start
-        if (_mobState.IsDead(ent.Owner))
-            return;
-        // Stories-CrusherCharger-End
-
-        args.Handled = true;
-        ResetStage(args.Charger);
     }
 
     private void OnXenoToggleChargingAction(Entity<XenoToggleChargingComponent> ent,
@@ -711,7 +682,12 @@ public sealed partial class XenoToggleChargingSystem : EntitySystem
                     continue;
                 }
 
-                var ev = new XenoToggleChargingCollideEvent(hit.Crusher, hit.Crusher.Comp.Stage); // Stories-CrusherCharger
+                var stopsCharge = (HasComp<XenoToggleChargingStopComponent>(hit.Target) || HasComp<HiveLeaderComponent>(hit.Target))
+                    && !_mobState.IsDead(hit.Target); // Stories-CrusherCharger
+                if (stopsCharge)
+                    ResetStage(hit.Crusher);
+
+                var ev = new XenoToggleChargingCollideEvent(hit.Crusher, hit.Crusher.Comp.Stage, Handled: stopsCharge);
                 RaiseLocalEvent(hit.Target, ref ev);
 
                 if (!ev.Handled)

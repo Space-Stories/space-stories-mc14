@@ -2,6 +2,7 @@
 - type: entity
   parent: RMCPouchSling
   id: STPouchSlingWorkingJoePDA
+  name: Working Joe sling pouch
   suffix: Working Joe PDA
   components:
   - type: Storage
@@ -14,6 +15,7 @@
 - type: entity
   parent: RMCPouchConstruction
   id: STPouchConstructionWorkingJoe
+  name: Working Joe construction pouch
   suffix: Working Joe Full
   components:
   - type: StorageFill
@@ -24,6 +26,7 @@
 - type: entity
   parent: RMCWebbingDropPouch
   id: STWebbingDropPouchWorkingJoe
+  name: Working Joe drop pouch
   suffix: Working Joe Full
   components:
   - type: StorageFill
@@ -36,6 +39,7 @@
 - type: entity
   parent: CMJumpsuitAverageJoe
   id: STJumpsuitAverageJoeDropPouch
+  name: Working Joe uniform
   suffix: Working Joe, Filled Drop Pouch
   components:
   - type: WebbingClothing
@@ -44,6 +48,7 @@
 - type: entity
   parent: CMBeltUtility
   id: STBeltUtilityWorkingJoe
+  name: Working Joe utility belt
   suffix: Working Joe Filled
   components:
   - type: StorageFill
@@ -61,6 +66,7 @@
 - type: entity
   parent: RMCOuterClothingExternalWebbing
   id: STOuterClothingExternalWebbingWorkingJoe
+  name: Working Joe external webbing
   suffix: Working Joe
   components:
   - type: AllowSuitStorage

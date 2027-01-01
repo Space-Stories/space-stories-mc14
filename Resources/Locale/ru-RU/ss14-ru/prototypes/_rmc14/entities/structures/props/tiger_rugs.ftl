@@ -12,4 +12,4 @@ ent-RMCPropTigerRugSkin = { ent-RMCPropTigerRugOrange }
     .suffix = Шкура
 ent-RMCPropTigerRugHotline = { ent-RMCPropTigerRugOrange }
     .desc = { ent-RMCPropTigerRugOrange.desc }
-    .suffix = Hotline
+    .suffix = Хотлайн

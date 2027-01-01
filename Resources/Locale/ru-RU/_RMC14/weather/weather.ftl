@@ -20,7 +20,7 @@ rmc-storm-siren-message = { $siren } ревёт. ВНИМАНИЕ. ВНИМАН�
 
 rmc-weather-command-description = Управляет погодным циклом RMC.
 rmc-weather-command-help = Использование: rmcweather status <ID_карты> | start <ID_карты> <индекс_события> [now] | end <ID_карты>
-rmc-weather-command-not-enough-arguments = Недостаточно аргументов. Использование: rmcweather status <mapId> | start <mapId> <eventIndex> [now] | end <mapId>
+rmc-weather-command-not-enough-arguments = Недостаточно аргументов. Использование: rmcweather status <ID_карты> | start <ID_карты> <индекс_события> [now] | end <ID_карты>
 rmc-weather-command-unknown-action = Неизвестное действие погоды RMC '{ $action }'.
 rmc-weather-command-missing-event = Не указан индекс события.
 rmc-weather-command-map-id-integer = ID карты должен быть целым числом.

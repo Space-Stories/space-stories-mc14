@@ -1,4 +1,4 @@
-ent-RMCSpawnPointRecruit = точка появления новобранцев
+ent-RMCSpawnPointRecruit = новобранца (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-RMCNewGhostRecruit = { "" }

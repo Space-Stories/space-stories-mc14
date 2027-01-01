@@ -1,4 +1,4 @@
-ent-RMCDrinkSpawner = случайный спавнер напитков
+ent-RMCDrinkSpawner = случайного напитка (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-RMCFoodSpawner = случайный спавнер еды
+ent-RMCFoodSpawner = случайной еды (точка появления)
     .desc = { ent-MarkerBase.desc }

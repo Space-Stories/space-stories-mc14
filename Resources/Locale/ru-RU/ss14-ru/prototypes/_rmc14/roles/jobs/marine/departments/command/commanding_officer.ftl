@@ -1,5 +1,5 @@
-ent-CMSpawnPointCommandingOfficer = точка появления коммандующего офицера
+ent-CMSpawnPointCommandingOfficer = командующего офицера (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCGuidebookRoleCO = Коммандующий офицер
+ent-RMCGuidebookRoleCO = Командующий офицер
     .desc = Коммандующий офицер.

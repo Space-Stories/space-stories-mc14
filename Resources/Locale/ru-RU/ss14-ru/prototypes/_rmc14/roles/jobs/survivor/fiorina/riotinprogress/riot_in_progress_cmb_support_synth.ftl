@@ -1,3 +1,3 @@
-ent-RMCSpawnPointCMBRiotInProgressCMBSupportSynth = точка появления синтетика поддержки БКМ
+ent-RMCSpawnPointCMBRiotInProgressCMBSupportSynth = синтетика поддержки БКМ (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = Спец. выживший, Бунт на Фиорине

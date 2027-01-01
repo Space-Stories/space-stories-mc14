@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidWeYaCommando = we-ya commando ghost role standard
+ent-RMCRandomHumanoidWeYaCommando = боец коммандос Ве-Я стандарт (роль призрака)
     .desc = { ent-RMCRandomHumanoidPMCStandardM63B2.desc }
-    .suffix = Spawner, Player, Low Threat
+    .suffix = Спавнер, Игрок, Низкая угроза

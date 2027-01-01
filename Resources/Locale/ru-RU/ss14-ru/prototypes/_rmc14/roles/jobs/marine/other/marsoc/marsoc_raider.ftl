@@ -1,4 +1,4 @@
-ent-RMCRandomHumanoidMarineRaider = роль призрака морпех рейдер
+ent-RMCRandomHumanoidMarineRaider = морпех-рейдер (роль призрака)
     .desc = { "" }
     .suffix = Роль
 ent-RMCDogtagMarineRaider = жетон морпеха-рейдера

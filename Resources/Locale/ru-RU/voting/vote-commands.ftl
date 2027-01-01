@@ -6,7 +6,7 @@ cmd-createvote-desc = Создаёт голосование
 cmd-createvote-help = Использование: createvote <'restart'|'preset'|'map'>
 cmd-createvote-cannot-call-vote-now = Сейчас вы не можете запустить голосование!
 cmd-createvote-invalid-vote-type = Неверный тип голосования
-cmd-createvote-arg-vote-type = <vote type>
+cmd-createvote-arg-vote-type = <тип голосования>
 
 ## 'customvote' command
 
@@ -14,13 +14,13 @@ cmd-customvote-desc = Создаёт настраиваемое голосова
 cmd-customvote-help = Использование: customvote <title> <option1> <option2> [option3...]
 cmd-customvote-on-finished-tie = Ничья между { $ties }!
 cmd-customvote-on-finished-win = { $winner } побеждает!
-cmd-customvote-arg-title = <title>
-cmd-customvote-arg-option-n = <option{ $n }>
+cmd-customvote-arg-title = <заголовок>
+cmd-customvote-arg-option-n = <вариант{ $n }>
 
 ## 'vote' command
 
 cmd-vote-desc = Голосует в активном голосовании
-cmd-vote-help = vote <voteId> <option>
+cmd-vote-help = vote <ID голосования> <вариант>
 cmd-vote-cannot-call-vote-now = Сейчас вы не можете запустить голосование!
 cmd-vote-on-execute-error-must-be-player = Должен быть игроком
 cmd-vote-on-execute-error-invalid-vote-id = Неверное ID голосования
@@ -40,4 +40,4 @@ cmd-cancelvote-help = Использование: cancelvote <id>
                       Вы можете найти ID с помощью команды listvotes.
 cmd-cancelvote-error-invalid-vote-id = Неверный ID голосования
 cmd-cancelvote-error-missing-vote-id = Отсутствует ID
-cmd-cancelvote-arg-id = <id>
+cmd-cancelvote-arg-id = <ID>

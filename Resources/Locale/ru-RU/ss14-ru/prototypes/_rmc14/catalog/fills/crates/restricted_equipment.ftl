@@ -1,4 +1,4 @@
-ent-RMCCrateRestrictedEquipmentArmorM4 = ящик брони М4 (1 шлем, 1 броня)
+ent-RMCCrateRestrictedEquipmentArmorM4 = ящик брони M4 (1 шлем, 1 броня)
     .desc = { ent-RMCCrateBase.desc }
 ent-RMCCrateRestrictedEquipmentArmorB12 = ящик брони B12 (1 шлем, 1 броня)
     .desc = { ent-RMCCrateBase.desc }

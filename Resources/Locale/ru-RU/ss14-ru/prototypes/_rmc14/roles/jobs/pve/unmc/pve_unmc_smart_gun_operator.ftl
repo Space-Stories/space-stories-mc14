@@ -1,3 +1,3 @@
-ent-RMCSpawnPointPVESmartGunOperator = точка появления оператора смартгана PVE
+ent-RMCSpawnPointPVESmartGunOperator = оператора смартгана PVE (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

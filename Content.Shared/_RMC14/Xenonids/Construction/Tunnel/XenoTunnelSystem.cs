@@ -37,6 +37,7 @@ using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Serialization;
+using Content.Shared._Stories.ZLevels.Core.EntitySystems;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Xenonids.Construction.Tunnel;
@@ -63,6 +64,7 @@ public sealed partial class XenoTunnelSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] private readonly SharedZLevelsSystem _zLevels = default!; // Stories-ZLevels
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
     [Dependency] private readonly SharedXenoConstructionSystem _xenoConstruct = default!;
     [Dependency] private readonly XenoPlasmaSystem _xenoPlasma = default!;
@@ -581,8 +583,15 @@ public sealed partial class XenoTunnelSystem : EntitySystem
         if (!_container.ContainsEntity(startingTunnel, traversingXeno))
             return;
 
-        if (_transform.GetMap(startingTunnel) != _transform.GetMap(destinationXenoTunnel.Owner))
+        // Stories-ZLevels-Start
+        var startingMap = _transform.GetMap(startingTunnel);
+        var destMap = _transform.GetMap(destinationXenoTunnel.Owner);
+        if (startingMap != destMap &&
+            (startingMap == null || destMap == null || !_zLevels.AreInSameNetwork(startingMap.Value, destMap.Value)))
+        {
             return;
+        }
+        // Stories-ZLevels-End
 
         var mobContainer = _container.EnsureContainer<Container>(destinationXenoTunnel, XenoTunnelComponent.ContainedMobsContainerId);
         if (mobContainer.Count >= destinationXenoTunnel.Comp.MaxMobs)

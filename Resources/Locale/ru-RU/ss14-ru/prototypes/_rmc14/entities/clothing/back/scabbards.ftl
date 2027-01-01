@@ -36,4 +36,4 @@ ent-RMCScabbardKatanaFilled = { ent-RMCScabbardKatana }
     .suffix = Заполненный
 ent-RMCScabbardKatanaSharpFilled = { ent-RMCScabbardKatana }
     .desc = { ent-RMCScabbardKatana.desc }
-    .suffix = Адмем, Заполненный
+    .suffix = Заполненный, Адмем

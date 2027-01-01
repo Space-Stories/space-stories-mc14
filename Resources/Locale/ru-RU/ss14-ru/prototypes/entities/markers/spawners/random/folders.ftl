@@ -1,2 +1,2 @@
-ent-FolderSpawner = спавнер случайная папка
+ent-FolderSpawner = случайной папки (точка появления)
     .desc = { ent-MarkerBase.desc }

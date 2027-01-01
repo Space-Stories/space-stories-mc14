@@ -42,7 +42,7 @@ public abstract class SharedGhostSpectateSystem : EntitySystem
 
         args.Verbs.Add(new AlternativeVerb
         {
-            Priority = 11,
+            Priority = 9,
             Text = Loc.GetString(isSpectatingTarget ? "st-verb-ghost-spectate-stop" : "st-verb-ghost-spectate"),
             Act = () =>
             {
@@ -72,6 +72,7 @@ public abstract class SharedGhostSpectateSystem : EntitySystem
         target = default;
         if (viewer == null ||
             !TryComp<GhostSpectateComponent>(viewer.Value, out var comp) ||
+            comp.LifeStage > ComponentLifeStage.Running ||
             comp.Target is not { } spectated ||
             !Exists(spectated) ||
             TerminatingOrDeleted(spectated))

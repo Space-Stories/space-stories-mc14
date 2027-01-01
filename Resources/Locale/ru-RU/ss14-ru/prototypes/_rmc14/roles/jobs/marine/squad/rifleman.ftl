@@ -1,4 +1,4 @@
-ent-CMSpawnPointRifleman = точка появления стрелка
+ent-CMSpawnPointRifleman = стрелка (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-CMSpawnPointRiflemanAlpha = { ent-CMSpawnPointRifleman }

@@ -11,6 +11,9 @@ on:
 jobs:
   build:
     runs-on: self-hosted
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      MSBUILDDISABLENODEREUSE: 1
 
     steps:
     - uses: actions/checkout@v4.2.2
@@ -47,22 +50,69 @@ jobs:
         SECRET_PATCH: ${{ secrets.SECRET_PATCH }}
       shell: bash
       run: |
-        echo "$SECRET_PATCH" | base64 -d > patch.diff
+        echo "$SECRET_PATCH" | base64 -d > patch.raw
+        if gzip -t patch.raw 2>/dev/null; then
+          gunzip -c patch.raw > patch.diff
+        else
+          mv patch.raw patch.diff
+        fi
+        rm -f patch.raw
         git apply patch.diff
-        rm patch.diff
+        rm -f patch.diff
 
     - name: Build Packaging
-      run: dotnet build Content.Packaging --configuration Release /m
+      run: nice -n 19 ionice -c 3 dotnet build Content.Packaging --configuration Release /m:4
       env:
         version: 1
 
     - name: Package server
-      run: dotnet run --project Content.Packaging server --platform win-x64 --platform linux-x64 --platform osx-x64 --platform linux-arm64
+      run: nice -n 19 ionice -c 3 dotnet run -c Release --no-build --project Content.Packaging -- server --platform linux-x64
       env:
         version: 1
 
+    - name: Build client
+      shell: bash
+      run: |
+        rm -rf bin/Content.Client
+        nice -n 19 ionice -c 3 dotnet build Content.Client/Content.Client.csproj -c Release --nologo /v:m /t:Rebuild /p:FullRelease=true /p:CopyLocalLockFileAssemblies=true /m:4
+      env:
+        version: 1
+
+    - name: Obfuscate client
+      shell: bash
+      run: |
+        export PATH="$PATH:$HOME/.dotnet/tools"
+        if ! command -v obfuscar.console >/dev/null 2>&1; then
+          dotnet tool install --global Obfuscar.GlobalTool
+        fi
+        IN_PATH="$(pwd)/bin/Content.Client"
+        OUT_PATH="$(pwd)/obf"
+        mkdir -p "${OUT_PATH}"
+        cat <<EOF > obfuscate.xml
+        <?xml version="1.0" encoding="utf-8"?>
+        <Obfuscator>
+          <Var name="InPath" value="${IN_PATH}" />
+          <Var name="OutPath" value="${OUT_PATH}" />
+          <Var name="KeepPublicApi" value="true" />
+          <Var name="HidePrivateApi" value="true" />
+          <Var name="RenameProperties" value="false" />
+          <Var name="RenameEvents" value="false" />
+          <Var name="RenameFields" value="false" />
+          <Var name="UseUnicodeNames" value="false" />
+          <Var name="HideStrings" value="false" />
+          <Var name="OptimizeMethods" value="false" />
+          <Var name="SuppressIldasm" value="false" />
+          <Module file="${IN_PATH}/Content.Client.dll">
+            <SkipType name="*" skipMethods="false" skipProperties="true" skipFields="true" skipEvents="true" />
+          </Module>
+        </Obfuscator>
+        EOF
+        nice -n 19 ionice -c 3 obfuscar.console obfuscate.xml
+        cp -f obf/Content.Client.dll bin/Content.Client/Content.Client.dll
+        rm -rf obfuscate.xml obf
+
     - name: Package client
-      run: dotnet run --project Content.Packaging client --no-wipe-release
+      run: nice -n 19 ionice -c 3 dotnet run -c Release --no-build --project Content.Packaging -- client --no-wipe-release --skip-build
       env:
         version: 1
 

@@ -1,3 +1,3 @@
-ent-RMCSpawnPointParaMedicalTechnician = точка появления боевого медика парадесанта
+ent-RMCSpawnPointParaMedicalTechnician = боевого медика парадесанта (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

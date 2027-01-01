@@ -1,0 +1,10 @@
+ent-RMCSkillPresetCLFStandard = Солдат КОФ
+    .desc = { "" }
+ent-RMCSkillPresetCLFEngineer = Инженер КОФ
+    .desc = { ent-RMCSkillPresetCLFStandard.desc }
+ent-RMCSkillPresetCLFMedic = Медик КОФ
+    .desc = { ent-RMCSkillPresetCLFStandard.desc }
+ent-RMCSkillPresetCLFSpecialist = Специалист КОФ
+    .desc = { ent-RMCSkillPresetCLFStandard.desc }
+ent-RMCSkillPresetCLFLeader = Лидер КОФ
+    .desc = { ent-RMCSkillPresetCLFStandard.desc }

@@ -9,7 +9,7 @@ rmc-chat-bans-submit = Выдать
 rmc-chat-bans-no-player-found = [color=red]Игрок с указанным ID или именем не найден. { $target }[/color]
 rmc-chat-bans-no-type-specified = [color=red]Выберите чат для блокировки!![/color]
 rmc-chat-bans-added-admin-alert = { $admin } заблокировал { $target } доступ к { $type } чату до { $date }. Причина: { $reason }
-rmc-chat-bans-dead = мертвых
+rmc-chat-bans-dead = мёртвых
 rmc-chat-bans-looc = LOOC
 rmc-chat-bans-ooc = OOC
 rmc-chat-bans-unban = Разблокировать

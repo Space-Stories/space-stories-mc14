@@ -1,4 +1,4 @@
-ent-RMCSpawnerRandomPillBase = спавнер баночек с таблетками
+ent-RMCSpawnerRandomPillBase = баночки с таблетками (точка появления)
     .desc = Это случайная бутылка с таблетками для выживших.
     .suffix = Базовый
 ent-RMCSpawnerRandomPillBottle = { ent-RMCSpawnerRandomPillBase }

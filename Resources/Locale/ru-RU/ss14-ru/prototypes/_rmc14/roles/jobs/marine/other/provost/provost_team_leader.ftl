@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidProvostTeamLeader = роль призрака командира отряда провост
+ent-RMCRandomHumanoidProvostTeamLeader = командир отряда Провост (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Дружелюбный

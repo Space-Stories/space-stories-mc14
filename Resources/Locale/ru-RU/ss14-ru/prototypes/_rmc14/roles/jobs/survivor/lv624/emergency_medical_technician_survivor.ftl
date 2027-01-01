@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorLV624MedicalTechnician = точка появления медика-техника выжившего lv624
+ent-RMCSpawnPointSurvivorLV624MedicalTechnician = медика-техника-выжившего LV-624 (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCGearSurvivorPresetLV624MedicalTechnician = пресет колониста медика-техника lv624
+ent-RMCGearSurvivorPresetLV624MedicalTechnician = пресет колониста — медика-техника LV-624
     .desc = { ent-RMCSurvivorPresetDoctor.desc }

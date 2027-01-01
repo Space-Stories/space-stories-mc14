@@ -1,4 +1,4 @@
-ent-RMCSpawnPointSurvivorAirportFirefighter = точка появления выжившего аэродромного пожарного
+ent-RMCSpawnPointSurvivorAirportFirefighter = выжившего аэродромного пожарного (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-RMCGearSurvivorPresetAirportFirefighter = пресет аэродромного пожарного Варадеро

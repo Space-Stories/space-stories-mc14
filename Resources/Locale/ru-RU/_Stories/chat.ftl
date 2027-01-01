@@ -1,5 +1,5 @@
 ai-announcement-bioscan-marine =
-    { "[" }font size=14][color=white][bold]ARES v3.2 Отчёт Биосканера[/bold][/color][/font]
+    { "[" }font size=14][color=white][bold]АРИС v3.2 Отчёт Биосканера[/bold][/color][/font]
     { "[" }color=red][font size=13]Биосканирование завершено.
     
     Датчики показывают, что присутствует { $xenoCount } сигнатур неизвестной формы жизни и { $marineCount } известных сигнатур.[/font][/color]

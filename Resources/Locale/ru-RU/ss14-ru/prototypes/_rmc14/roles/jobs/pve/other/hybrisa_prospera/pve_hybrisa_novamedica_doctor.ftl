@@ -1,3 +1,3 @@
-ent-RMCSpawnPointPVENovaMedicaDoctor = точка спавна врач Нова Медика
+ent-RMCSpawnPointPVENovaMedicaDoctor = врача Нова Медика (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

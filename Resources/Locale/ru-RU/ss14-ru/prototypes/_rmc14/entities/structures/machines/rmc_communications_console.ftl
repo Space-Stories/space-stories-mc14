@@ -34,5 +34,3 @@ ent-RMCEscapePodControllerLiaison = { ent-RMCEscapePodController }
     .suffix = Связной, Заправлен
 ent-RMCLifeboatConsole = консоль спасательной шлюпки
     .desc = Компьютер управления спасательной шлюпкой.
-ent-CMGroundsideOperationsConsole = пульт управления наземными операциями
-    .desc = Его можно использовать для различных важных функций.

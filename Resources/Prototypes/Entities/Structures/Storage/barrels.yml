@@ -10,6 +10,7 @@
     state: metalbarrel
     noRot: true
   - type: ZPhysics # Stories-ZLevels
+  - type: VehicleSmashable # Stories-VehicleSmashable
   - type: Fixtures
     fixtures:
       fix1:

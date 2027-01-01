@@ -1,10 +1,10 @@
 ent-BaseCartridgeLightRifle = патрон (.30 винтовочный)
     .desc = { ent-BaseCartridge.desc }
 ent-CartridgeLightRifle = патрон (.30 винтовочный)
-    .desc = A classic intermediate cartridge used by many combat rifles and LMGs. Standard kinetic ammunition is common and useful in most situations.
+    .desc = Классический промежуточный патрон, используемый во многих штурмовых винтовках и ручных пулемётах. Стандартные кинетические боеприпасы распространены и полезны в большинстве ситуаций.
 ent-CartridgeLightRiflePractice = патрон (.30 винтовочный учебный)
-    .desc = A classic intermediate cartridge used by many combat rifles and LMGs. Chalk ammunition is generally non-harmful, used for practice.
+    .desc = Классический промежуточный патрон, используемый во многих штурмовых винтовках и ручных пулемётах. Меловые патроны, как правило, безвредны и используются для тренировок.
 ent-CartridgeLightRifleIncendiary = патрон (.30 винтовочный зажигательный)
-    .desc = A classic intermediate cartridge used by many combat rifles and LMGs. Incendiary ammunition contains a self-igniting compound that sets the target ablaze.
+    .desc = Классический промежуточный патрон, используемый во многих штурмовых винтовках и ручных пулемётах. Зажигательные патроны содержат самовоспламеняющийся состав, поджигающий цель.
 ent-CartridgeLightRifleUranium = патрон (.30 винтовочный урановый)
-    .desc = A classic intermediate cartridge used by many combat rifles and LMGs. Uranium ammunition replaces the lead core of the bullet with fissile material, irradiating the target from the inside.
+    .desc = Классический промежуточный патрон, используемый во многих штурмовых винтовках и ручных пулемётах. В урановых патронах свинцовый сердечник заменён делящимся материалом, облучающим цель изнутри.

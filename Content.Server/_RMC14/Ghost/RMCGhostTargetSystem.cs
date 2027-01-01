@@ -33,6 +33,7 @@ using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.NameModifier.EntitySystems;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
@@ -69,7 +70,7 @@ public sealed partial class RMCGhostTargetSystem : EntitySystem
     private static readonly LocId SurvivorsTitle = "rmc-ghost-target-window-group-survivors";
     private static readonly LocId EscapedTitle = "rmc-ghost-target-window-group-escaped";
     private static readonly LocId OthersTitle = "rmc-ghost-target-window-group-others";
-    private static readonly LocId DeadsTitle = "rmc-ghost-target-window-group-deads";
+    private static readonly LocId DeceasedTitle = "rmc-ghost-target-window-group-deceased";
     private static readonly LocId CryoTitle = "rmc-ghost-target-window-group-cryo";
     private static readonly LocId GhostsTitle = "rmc-ghost-target-window-group-ghosts";
     private static readonly LocId WarpPointsTitle = "rmc-ghost-target-window-group-warp-points";
@@ -119,6 +120,7 @@ public sealed partial class RMCGhostTargetSystem : EntitySystem
             OnTrackedDamageChanged,
             after: [typeof(MobThresholdSystem)]);
         SubscribeLocalEvent<RMCGhostTargetTrackedComponent, EntityTerminatingEvent>(OnTrackedTerminating);
+        SubscribeLocalEvent<RMCGhostTargetTrackedComponent, NameModifiersRefreshedEvent>(OnNameModifiersRefreshed); // Stories-GhostWarpNameFix
 
         SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<PlayerDetachedEvent>(OnPlayerDetached);
@@ -468,6 +470,13 @@ public sealed partial class RMCGhostTargetSystem : EntitySystem
     {
         RefreshEntry(args.Following);
     }
+
+    // Stories-GhostWarpNameFix-Start
+    private void OnNameModifiersRefreshed(Entity<RMCGhostTargetTrackedComponent> ent, ref NameModifiersRefreshedEvent args)
+    {
+        RefreshTarget(ent.Owner);
+    }
+    // Stories-GhostWarpNameFix-End
 
     private void OnGhostVisibilityChanged(Entity<GhostComponent> ent, ref GhostCanInteractChangedEvent args)
     {
@@ -1496,7 +1505,7 @@ public sealed partial class RMCGhostTargetSystem : EntitySystem
         store.SectionRoots.AddRange(factionRoots);
 
         AddRootSection(store, RMCGhostTargetSectionKind.Others, OthersTitle);
-        AddRootSection(store, RMCGhostTargetSectionKind.Dead, DeadsTitle, isExpandedByDefault: false);
+        AddRootSection(store, RMCGhostTargetSectionKind.Dead, DeceasedTitle, isExpandedByDefault: false);
         AddRootSection(store, RMCGhostTargetSectionKind.Cryo, CryoTitle, isExpandedByDefault: false);
         AddRootSection(store, RMCGhostTargetSectionKind.WarpPoints, WarpPointsTitle, isExpandedByDefault: false);
         AddRootSection(store, RMCGhostTargetSectionKind.Ghosts, GhostsTitle, isExpandedByDefault: false);

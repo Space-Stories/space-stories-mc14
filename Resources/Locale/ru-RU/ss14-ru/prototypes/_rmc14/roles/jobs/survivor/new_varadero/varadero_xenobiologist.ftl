@@ -1,4 +1,4 @@
-ent-RMCSpawnPointSurvivorNewVaraderoXenobiologist = точка появления выжившего ксенобиолога Нью-Варадеро
+ent-RMCSpawnPointSurvivorNewVaraderoXenobiologist = выжившего ксенобиолога (Новый Варадеро) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-RMCSurvivorPresetNVXenobiologist = пресет ксенобиолога Варадеро

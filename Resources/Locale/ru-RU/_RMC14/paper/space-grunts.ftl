@@ -1,4 +1,4 @@
-rmc-book-text-space-grunts = { "                        " } [mono][bold][color=black][head=1]КОСМОПЕХИ v2[/head][/bold][/mono]
+rmc-book-text-space-grunts = { "                        " } [mono][bold][color=black][head=1]КОСМОПЕХИ v2[/head][/color][/bold][/mono]
     { "                                   " } [head=3]Игра для 1–4 игроков[/head]
 
     { "[" }italic]Рисунок двух «космопехов», стреляющих в воздух[/italic]

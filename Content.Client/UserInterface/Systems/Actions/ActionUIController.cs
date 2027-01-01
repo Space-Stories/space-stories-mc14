@@ -62,6 +62,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
 
     // RMC14
     [UISystemDependency] private readonly RMCActionsSystem _rmcActions = default!;
+    [UISystemDependency] private readonly Content.Client._RMC14.Xenonids.Despoiler.XenoDespoilerBarrageInputSystem? _despoilerBarrage = default; // Stories-DespoilerCancel
 
     private ActionButtonContainer? _container;
     private readonly List<EntityUid?> _actions = new();
@@ -886,6 +887,9 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
 
         // If we were targeting something else we should stop
         StopTargeting();
+        // Stories-DespoilerCancel-Start
+        _despoilerBarrage?.CancelBarrage();
+        // Stories-DespoilerCancel-End
 
         SelectingTargetFor = uid;
         // TODO inform the server
@@ -941,7 +945,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
     /// <summary>
     /// Switch out of targeting mode if currently selecting target for an action
     /// </summary>
-    private void StopTargeting()
+    public void StopTargeting() // Stories-DespoilerCancel
     {
         if (SelectingTargetFor == null)
             return;

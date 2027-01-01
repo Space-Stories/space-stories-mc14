@@ -31,7 +31,7 @@ rmc-hivemanagement-exchange-larva-not-enough = Нам нужно как мини
 rmc-hivemanagement-exchange-larva-title = Выдать очки эволюции
 rmc-hivemanagement-exchange-larva-description = Выберите ксеноморфа для передачи { $points } очков
   эволюции за счёт закопанной личинки
-rmc-hivemanagement-exchange-larva-need-minutes = Необходимо дать личинкам время для откладки икры, прежде чем приносить их в жертву. Пожалуйста, подождите еще { $minutes } минут
+rmc-hivemanagement-exchange-larva-need-minutes = Необходимо дать личинкам время для откладки икры, прежде чем приносить их в жертву. Пожалуйста, подождите ещё { $minutes } минут
 rmc-hivemanagement-exchange-larva-given-user = { $target } получил { $points } очков эволюции.
 rmc-hivemanagement-exchange-larva-given-target = { $user } передала нам { $points } очков эволюции! Используйте их с умом.
 

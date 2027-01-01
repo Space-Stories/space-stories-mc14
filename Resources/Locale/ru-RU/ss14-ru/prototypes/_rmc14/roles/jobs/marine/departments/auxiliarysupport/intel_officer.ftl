@@ -1,4 +1,4 @@
-ent-CMSpawnPointIntelOfficer = точка появления офицера разведки
+ent-CMSpawnPointIntelOfficer = офицера разведки (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-RMCGuidebookRoleIO = Офицер Разведки

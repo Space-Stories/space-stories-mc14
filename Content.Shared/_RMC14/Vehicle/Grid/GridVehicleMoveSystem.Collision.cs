@@ -5,6 +5,7 @@ using Content.Shared.Damage;
 using Content.Shared.Doors.Components;
 using Content.Shared.Foldable;
 using Content.Shared.Item;
+using Content.Shared.Maps;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Vehicle.Components;
 using Content.Shared._RMC14.Entrenching;
@@ -22,6 +23,8 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Dynamics;
 using Robust.Shared.Collections;
 using Content.Shared._RMC14.Xenonids.Rest;
+using Content.Shared._Stories.ZLevels.Core.Components;
+using Content.Shared._Stories.ZLevels.Ladder;
 
 namespace Content.Shared._RMC14.Vehicle;
 
@@ -90,6 +93,27 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             return true;
 
         var movementAabb = GetMovementAabb(aabb, mover);
+        // Stories-VehicleZLevels-Start
+        if (Transform(grid).MapUid is { } mapUid &&
+            TryComp<ZMapComponent>(mapUid, out var zMap) &&
+            _zLevels.TryMapOffset((mapUid, zMap), -1, out var mapBelow, out var mapBelowComp) &&
+            _zLevels.IsTileOpenDrop(mapUid, world.Position))
+        {
+            var worldDir = GetWorldDirection(grid, travelOverride ?? GetVehicleTravelDirection(mover));
+            if (HasAlignedStairs(mapBelowComp.MapId, movementAabb.Enlarged(1f), world.Position, worldDir, goingUp: false))
+            {
+                if (applyEffects)
+                {
+                    if (TryFindClearVehiclePositionOnMap(uid, mover, mapBelow, mapBelowComp.MapId, world.Position, rotation, worldDir, out var safePos))
+                        TryTransitionVehicleZLevel(uid, mover, -1, mapBelowComp.MapId, safePos);
+                }
+
+                if (debugEnabled)
+                    AddDebugCollisionProbe(uid, mover, fixtures, tx, aabb, movementAabb, world.MapId, true, applyEffects);
+                return false;
+            }
+        }
+        // Stories-VehicleZLevels-End
         _intersecting.Clear();
         _lookup.GetEntitiesIntersecting(world.MapId, aabb, _intersecting, LookupFlags.Dynamic | LookupFlags.Static);
         var hits = _hitsBuffers[_hitsDepth++];
@@ -219,6 +243,28 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 
                 if (candidate.CollisionClass == VehicleCollisionClass.Hard)
                 {
+                    // Stories-VehicleZLevels-Start
+                    if (!candidate.IsVehicle &&
+                        Transform(grid).MapUid is { } upMapUid &&
+                        TryComp<ZMapComponent>(upMapUid, out var upZMap) &&
+                        _zLevels.TryMapOffset((upMapUid, upZMap), 1, out var mapAbove, out var mapAboveComp))
+                    {
+                        var worldDir = GetWorldDirection(grid, travelOverride ?? GetVehicleTravelDirection(mover));
+                        if (HasAlignedStairs(world.MapId, movementAabb, world.Position, worldDir, goingUp: true) &&
+                            !_zLevels.IsTileOpenDrop(mapAbove, candidate.Aabb.Center))
+                        {
+                            if (applyEffects)
+                            {
+                                if (TryFindClearVehiclePositionOnMap(uid, mover, mapAbove, mapAboveComp.MapId, world.Position, rotation, worldDir, out var safePos))
+                                    TryTransitionVehicleZLevel(uid, mover, 1, mapAboveComp.MapId, safePos);
+                            }
+
+                            AddProbe(true);
+                            return false;
+                        }
+                    }
+                    // Stories-VehicleZLevels-End
+
                     var result = HandleHardCollision(
                         uid,
                         mover,
@@ -1391,6 +1437,9 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             return VehicleCollisionClass.SoftMob;
 
         // Stories-VehicleDoorFix-Start
+        if (isSmashable)
+            return VehicleCollisionClass.Breakable;
+
         if (hasDoor && !isBarricade && hardCollidable)
             return VehicleCollisionClass.Hard;
         // Stories-VehicleDoorFix-End
@@ -1423,6 +1472,187 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             ? VehicleCollisionClass.Hard
             : VehicleCollisionClass.Ignore;
     }
+
+    // Stories-VehicleZLevels-Start
+    private bool IsVehicleClearOnMap(
+        EntityUid uid,
+        GridVehicleMoverComponent mover,
+        EntityUid targetMapUid,
+        MapId targetMapId,
+        Vector2 worldPos,
+        Angle worldRot)
+    {
+        if (!physicsQ.TryComp(uid, out var body) || !fixtureQ.TryComp(uid, out var fixtures))
+            return false;
+
+        if (!_zLevels.TryFindGridAt(targetMapUid, worldPos, out var targetGridUid, out var targetGrid))
+            return false;
+
+        if (!_map.TryGetTileRef(targetGridUid, targetGrid, worldPos, out var centerTile) || centerTile.Tile.IsEmpty)
+            return false;
+
+        var tx = new Transform(worldPos, worldRot);
+        if (!TryGetFixtureAabb(fixtures, tx, out var aabb))
+            return false;
+
+        var movementAabb = GetMovementAabb(aabb, mover);
+        _zLevelStaticHits.Clear();
+        _lookup.GetEntitiesIntersecting(targetMapId, movementAabb, _zLevelStaticHits, LookupFlags.Static);
+        foreach (var other in _zLevelStaticHits)
+        {
+            if (other == uid)
+                continue;
+
+            var otherXform = Transform(other);
+            if (!otherXform.Anchored && HasComp<ItemComponent>(other))
+                continue;
+
+            if (!physicsQ.TryComp(other, out var otherBody) || !otherBody.CanCollide)
+                continue;
+
+            if (!fixtureQ.TryComp(other, out var otherFixtures))
+                continue;
+
+            if (HasComp<DoorComponent>(other) ||
+                HasComp<BarricadeComponent>(other) ||
+                HasComp<FoldableComponent>(other) ||
+                HasComp<VehicleSmashableComponent>(other))
+            {
+                continue;
+            }
+
+            if (!_physics.IsHardCollidable((uid, fixtures, body), (other, otherFixtures, otherBody)))
+                continue;
+
+            var otherTx = _physics.GetPhysicsTransform(other, otherXform);
+            if (!TryGetFixtureAabb(otherFixtures, otherTx, out var otherAabb))
+                continue;
+
+            if (HasCollisionOverlap(movementAabb, otherAabb))
+                return false;
+        }
+
+        return true;
+    }
+
+    // Stories-VehicleZLevels-Start
+    private static readonly float[] ZLevelTransitionOffsets = { 0.25f, 0.5f, 0.75f, 1.0f, 1.25f, 1.5f, 1.75f, 2.0f, 2.25f, 2.5f };
+    private static readonly Vector2[] ZLevelCardinalDirs = { Vector2.UnitX, -Vector2.UnitX, Vector2.UnitY, -Vector2.UnitY };
+
+    private bool HasAlignedStairs(MapId mapId, Box2 searchBox, Vector2 worldPos, Vector2 moveDir, bool goingUp)
+    {
+        if (moveDir.LengthSquared() <= MinMoveDistance * MinMoveDistance)
+            return false;
+
+        var dirNorm = moveDir.Normalized();
+        _highGroundIntersecting.Clear();
+        _lookup.GetEntitiesIntersecting(mapId, searchBox, _highGroundIntersecting, LookupFlags.StaticSundries | LookupFlags.Static);
+
+        foreach (var hg in _highGroundIntersecting)
+        {
+            if (HasComp<ZLevelLadderComponent>(hg.Owner) || hg.Comp.Corner)
+                continue;
+
+            var curve = hg.Comp.HeightCurve;
+            if (curve.Count < 2 || MathF.Abs(curve[^1] - curve[0]) < 0.1f)
+                continue;
+
+            var stairXform = Transform(hg.Owner);
+            var stairCard = _transform.GetWorldRotation(stairXform).GetCardinalDir().ToVec();
+            var stairUpDir = curve[^1] - curve[0] > 0f ? stairCard : -stairCard;
+            var requiredDir = goingUp ? stairUpDir : -stairUpDir;
+
+            if (Vector2.Dot(dirNorm, requiredDir) <= 0.5f)
+                continue;
+
+            var stairWorld = _transform.GetWorldPosition(stairXform);
+            var lateral = new Vector2(-requiredDir.Y, requiredDir.X);
+            if (MathF.Abs(Vector2.Dot(worldPos - stairWorld, lateral)) > 1.0f)
+                continue;
+
+            return true;
+        }
+
+        return false;
+    }
+
+    private bool TryFindClearVehiclePositionOnMap(
+        EntityUid uid,
+        GridVehicleMoverComponent mover,
+        EntityUid targetMapUid,
+        MapId targetMapId,
+        Vector2 worldPos,
+        Angle worldRot,
+        Vector2 preferredDir,
+        out Vector2 safePos)
+    {
+        safePos = worldPos;
+        if (IsVehicleClearOnMap(uid, mover, targetMapUid, targetMapId, worldPos, worldRot))
+            return true;
+
+        var dir = preferredDir.LengthSquared() > MinMoveDistance * MinMoveDistance
+            ? preferredDir.Normalized()
+            : Vector2.Zero;
+
+        if (dir != Vector2.Zero)
+        {
+            foreach (var dist in ZLevelTransitionOffsets)
+            {
+                var candidate = worldPos + dir * dist;
+                if (!IsVehicleClearOnMap(uid, mover, targetMapUid, targetMapId, candidate, worldRot))
+                    continue;
+
+                safePos = candidate;
+                return true;
+            }
+
+            return false;
+        }
+
+        foreach (var dist in ZLevelTransitionOffsets)
+        {
+            foreach (var cardinal in ZLevelCardinalDirs)
+            {
+                var candidate = worldPos + cardinal * dist;
+                if (!IsVehicleClearOnMap(uid, mover, targetMapUid, targetMapId, candidate, worldRot))
+                    continue;
+
+                safePos = candidate;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void TryTransitionVehicleZLevel(
+        EntityUid uid,
+        GridVehicleMoverComponent mover,
+        int offset,
+        MapId targetMapId,
+        Vector2 safeWorldPos)
+    {
+        var preservedSpeed = mover.CurrentSpeed;
+        var preservedDir = mover.CurrentDirection;
+
+        _zLevels.TryMove(uid, offset);
+        _transform.SetMapCoordinates(uid, new MapCoordinates(safeWorldPos, targetMapId));
+
+        if (TryComp<ZPhysicsComponent>(uid, out var zPhys))
+        {
+            zPhys.LocalPosition = 0f;
+            zPhys.Velocity = 0f;
+            zPhys.CachedGroundHeight = 0f;
+            DirtyField(uid, zPhys, nameof(ZPhysicsComponent.LocalPosition));
+            DirtyField(uid, zPhys, nameof(ZPhysicsComponent.Velocity));
+        }
+
+        TrySyncMoverToCurrentGrid((uid, mover), centerOnTile: false, force: true);
+        mover.CurrentSpeed = preservedSpeed;
+        mover.CurrentDirection = preservedDir;
+        Dirty(uid, mover);
+    }
+    // Stories-VehicleZLevels-End
 
     private static bool IsNormallyMobPassable(FixturesComponent fixtures)
     {

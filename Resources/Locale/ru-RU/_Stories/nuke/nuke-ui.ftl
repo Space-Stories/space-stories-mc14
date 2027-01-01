@@ -38,7 +38,7 @@ st-nuke-ui-nuke-toggle =
         [true] Отменить фаер-шоу
        *[false] Инициировать фаер-шоу
     }
-st-nuke-window-title = Blockbuster LAFDEDE
+st-nuke-window-title = Блокбастер LAFDEDE
 st-nuke-decryption-complete-ui = Дешифровка завершена.
 st-nuke-not-active = В данный момент не активна.
 st-nuke-disable-safety = Отключить защиту

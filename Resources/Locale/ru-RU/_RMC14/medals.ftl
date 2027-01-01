@@ -25,7 +25,7 @@ rmc-award-recommendation-no-computer = Не удалось сохранить р
 rmc-award-recommendation-success = { $name } успешно рекомендован к награждению { $count }.
 rmc-award-recommendation-out = Вы достигли лимита рекомендаций для награждения.
 rmc-award-recommendation-no-authority = Вы не имеете права рекомендовать присуждение награды.
-rmc-award-recommendation-too-early = Пока еще слишком рано подавать рекомендации для награждения.. Подождите { $minutes } минут.
+rmc-award-recommendation-too-early = Пока ещё слишком рано подавать рекомендации для награждения.. Подождите { $minutes } минут.
 rmc-award-recommendation-rank-unknown = Неизвестное звание
 
 # Medal Recommendation Display

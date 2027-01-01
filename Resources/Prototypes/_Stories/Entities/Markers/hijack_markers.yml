@@ -1,0 +1,23 @@
+- type: entity
+  parent: MarkerBase
+  id: STMarkerDeleteOnHijack
+  name: delete on hijack marker
+  components:
+  - type: DeleteOnHijack
+    onStart: true
+  - type: Sprite
+    layers:
+    - state: red
+
+- type: entity
+  parent: RMCBlockerVehicle
+  id: STBlockerVehicleDeleteOnHijack
+  name: vehicle blocker
+  suffix: DeleteOnHijack, Blocker
+  components:
+  - type: Sprite
+    sprite: _RMC14/Markers/landmarks.rsi
+    state: vehicle_blocker
+    drawdepth: Overdoors
+  - type: DeleteOnHijack
+    onStart: true

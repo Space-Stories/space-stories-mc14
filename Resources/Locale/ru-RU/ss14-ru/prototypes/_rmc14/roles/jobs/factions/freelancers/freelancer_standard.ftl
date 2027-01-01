@@ -1,4 +1,4 @@
-ent-RMCRandomHumanoidFreelancerStandardHostile = роль призрака стрелка фрилансера
+ent-RMCRandomHumanoidFreelancerStandardHostile = стрелок фрилансеров (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Враждебный
 ent-RMCRandomHumanoidFreelancerRiflemanHostile = { ent-RMCRandomHumanoidFreelancerStandardHostile }
@@ -10,7 +10,7 @@ ent-RMCRandomHumanoidFreelancerShotgunnerHostile = { ent-RMCRandomHumanoidFreela
 ent-RMCRandomHumanoidFreelancerMachinegunnerHostile = { ent-RMCRandomHumanoidFreelancerStandardHostile }
     .desc = { ent-RMCRandomHumanoidFreelancerStandardHostile.desc }
     .suffix = Спавнер, Игрок, Враждебный, Пулемётчик
-ent-RMCRandomHumanoidFreelancerStandardFriendly = роль призрака стрелка фрилансера
+ent-RMCRandomHumanoidFreelancerStandardFriendly = стрелок фрилансеров (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Дружелюбный
 ent-RMCRandomHumanoidFreelancerRiflemanFriendly = { ent-RMCRandomHumanoidFreelancerStandardFriendly }

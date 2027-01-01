@@ -1,10 +1,10 @@
-ent-RMCPelletHeavyShotgunBuckshot = тяжелая картечь
+ent-RMCPelletHeavyShotgunBuckshot = тяжёлая картечь
     .desc = { ent-CMPelletShotgunBase.desc }
-ent-RMCPelletHeavyShotgunSlug = Тяжелая пуля
+ent-RMCPelletHeavyShotgunSlug = Тяжёлая пуля
     .desc = { ent-CMPelletShotgunBase.desc }
-ent-RMCPelletHeavyShotgunBeanbag = тяжелая пуля-мешок
+ent-RMCPelletHeavyShotgunBeanbag = тяжёлая пуля-мешок
     .desc = { ent-CMPelletShotgunBase.desc }
-ent-RMCPelletHeavyShotgunFlechette = тяжелый снаряд для ружья
+ent-RMCPelletHeavyShotgunFlechette = тяжёлый снаряд для ружья
     .desc = { ent-CMPelletShotgunBase.desc }
 ent-RMCPelletHeavyShotgunIncendiaryBuckshot = снаряд картечи "дыхание дракона"
     .desc = { ent-RMCPelletHeavyShotgunBuckshot.desc }

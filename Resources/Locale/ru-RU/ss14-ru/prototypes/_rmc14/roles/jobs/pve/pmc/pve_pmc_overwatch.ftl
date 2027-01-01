@@ -1,3 +1,3 @@
-ent-RMCSpawnPointPMCForceCommandPVE = точка появления чвк вея команда силы
+ent-RMCSpawnPointPMCForceCommandPVE = командования сил ЧВК Ве-Я (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = PVE

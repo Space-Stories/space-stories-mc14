@@ -1,12 +1,9 @@
-ent-RMCRandomHumanoidContractorCovertHeavy = роль призрак подрядчик под прикрытием тяжёлый
+ent-RMCRandomHumanoidContractorCovertHeavy = тяжёлый боец подрядчиков под прикрытием (роль призрака)
     .desc = { ent-RMCRandomHumanoidContractorHeavy.desc }
-    .suffix = Спавнер, Игрок, Дружественный, Под прикрытием
+    .suffix = Спавнер, Игрок, Дружелюбный, Под прикрытием
 ent-RMCRandomHumanoidContractorCovertHeavyMAR40LMG = { ent-RMCRandomHumanoidContractorCovertHeavy }
     .desc = { ent-RMCRandomHumanoidContractorCovertHeavy.desc }
-    .suffix = Спавнер, Игрок, Дружественный, Под прикрытием, MAR40 LMG
+    .suffix = Спавнер, Игрок, Дружелюбный, Под прикрытием, MAR-40 LMG
 ent-RMCRandomHumanoidContractorCovertHeavyHAR = { ent-RMCRandomHumanoidContractorCovertHeavy }
     .desc = { ent-RMCRandomHumanoidContractorCovertHeavy.desc }
-    .suffix = Спавнер, Игрок, Дружественный, Под прикрытием, M54CE2
-ent-RMCRandomHumanoidContractorCovertHeavyM60 = { ent-RMCRandomHumanoidContractorCovertHeavy }
-    .desc = { ent-RMCRandomHumanoidContractorCovertHeavy.desc }
-    .suffix = Спавнер, Игрок, Дружественный, Под прикрытием, M60
+    .suffix = Спавнер, Игрок, Дружелюбный, Под прикрытием, M41AE2

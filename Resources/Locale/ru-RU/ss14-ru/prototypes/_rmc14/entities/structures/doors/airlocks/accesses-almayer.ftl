@@ -82,6 +82,3 @@ ent-CMAirlockMaintLiaisonLocked = { ent-CMAirlockMaint }
 ent-CMAirlockHC = дверь верховного командования
     .desc = { ent-CMAirlock.desc }
     .suffix = Верховное командование, Закрытый
-ent-CMAirlockGlassRequisitionsLocked = { ent-CMAirlockGlassEngineer }
-    .suffix = Поставки, Закрытый, Стеклянный
-    .desc = { ent-CMAirlockGlassEngineer.desc }

@@ -1,6 +1,6 @@
-ent-RMCSpawnerHEFAShrapnelsworn = спавнер поклявшегося осколками ОППГ
+ent-RMCSpawnerHEFAShrapnelsworn = поклявшегося осколками ОППГ (точка появления)
     .suffix = Спавнер
     .desc = { ent-MarkerBase.desc }
-ent-RMCRandomHumanoidHEFAShrapnelsworn = роль призрака поклявшегося осколками ОППГ
+ent-RMCRandomHumanoidHEFAShrapnelsworn = поклявшийся осколками ОППГ (роль призрака)
     .suffix = Роль
     .desc = { "" }

@@ -88,6 +88,8 @@ class RunContext:
         self,
         ignore_paths: Optional[List[Path]] = None,
         ignore_untranslated_paths: Optional[List[Path]] = None,
+        ignore_untranslated_words: Optional[List[str]] = None,
+        ignore_untranslated_patterns: Optional[List[str]] = None,
     ):
         self._processed_files: Set[str] = set()
         self.parsed_ftl_cache: Dict[
@@ -100,6 +102,26 @@ class RunContext:
         self.ignore_untranslated_paths: List[str] = [
             os.path.normcase(os.path.abspath(p))
             for p in (ignore_untranslated_paths or [])
+        ]
+        cleaned_words = sorted(
+            {w.strip() for w in (ignore_untranslated_words or []) if w and w.strip()},
+            key=len,
+            reverse=True,
+        )
+        self.ignore_untranslated_words_regex: Optional[re.Pattern[str]] = (
+            re.compile(
+                r"(?<![A-Za-z])(?:"
+                + "|".join(re.escape(w) for w in cleaned_words)
+                + r")(?![A-Za-z])",
+                re.IGNORECASE,
+            )
+            if cleaned_words
+            else None
+        )
+        self.ignore_untranslated_patterns: List[re.Pattern[str]] = [
+            re.compile(p, re.IGNORECASE)
+            for p in (ignore_untranslated_patterns or [])
+            if p and isinstance(p, str)
         ]
 
     def mark_processed(self, filepath: Path) -> bool:
@@ -375,12 +397,20 @@ class LocalizationManager:
         self.prototypes_ru_dir = self.ru_ru_dir / "ss14-ru" / "prototypes"
         self.prototypes_src_dir = self.resources_dir / "Prototypes"
 
-        ignore_paths, ignore_untranslated = self._load_config(config_file)
-        self.context = RunContext(ignore_paths, ignore_untranslated)
+        ignore_paths, ignore_untranslated, ignore_words, ignore_patterns = (
+            self._load_config(config_file)
+        )
+        self.context = RunContext(
+            ignore_paths, ignore_untranslated, ignore_words, ignore_patterns
+        )
 
-    def _load_config(self, config_file: str) -> Tuple[List[Path], List[Path]]:
+    def _load_config(
+        self, config_file: str
+    ) -> Tuple[List[Path], List[Path], List[str], List[str]]:
         ignore_paths: List[Path] = []
         ignore_untranslated_paths: List[Path] = []
+        ignore_untranslated_words: List[str] = []
+        ignore_untranslated_patterns: List[str] = []
 
         config_path = Path(config_file).resolve()
         if not config_path.exists():
@@ -397,6 +427,12 @@ class LocalizationManager:
                             ignore_untranslated_paths.append(
                                 (self.root_dir / p).resolve()
                             )
+                        for w in config_data.get("ignored_untranslated_words", []):
+                            if isinstance(w, str) and w.strip():
+                                ignore_untranslated_words.append(w.strip())
+                        for pat in config_data.get("ignored_untranslated_patterns", []):
+                            if isinstance(pat, str) and pat.strip():
+                                ignore_untranslated_patterns.append(pat.strip())
                 logging.info(f"Конфигурация загружена из {config_path.name}")
             except Exception as e:
                 logging.error(f"Ошибка чтения конфигурации {config_path}: {e}")
@@ -406,7 +442,12 @@ class LocalizationManager:
                 "Игнорирование путей отключено."
             )
 
-        return ignore_paths, ignore_untranslated_paths
+        return (
+            ignore_paths,
+            ignore_untranslated_paths,
+            ignore_untranslated_words,
+            ignore_untranslated_patterns,
+        )
 
     def _get_parsed_ftl(
         self, filepath: Path
@@ -1165,12 +1206,26 @@ class LocalizationManager:
                     if entry.ignore_untranslated:
                         continue
 
+                    version_or_mult_re = re.compile(
+                        r"\bv\d+(?:\.\d+)*[a-z]?\b|\bx\d+\b|(?<![A-Za-z])[A-Za-z]{1,2}(?![A-Za-z])",
+                        re.IGNORECASE,
+                    )
+
                     def is_untranslated(text: str) -> bool:
                         if not text:
                             return False
                         clean_text = FtlParser.TAG_REGEX.sub(
                             "", FtlParser.REF_REGEX.sub("", text)
                         )
+                        if self.context.ignore_untranslated_words_regex:
+                            clean_text = (
+                                self.context.ignore_untranslated_words_regex.sub(
+                                    "", clean_text
+                                )
+                            )
+                        for pat in self.context.ignore_untranslated_patterns:
+                            clean_text = pat.sub("", clean_text)
+                        clean_text = version_or_mult_re.sub("", clean_text)
                         if not clean_text.strip():
                             return False
                         return bool(
@@ -1188,6 +1243,152 @@ class LocalizationManager:
                         untranslated_count += 1
 
         logging.info(f"Найдено потенциально непереведенных строк: {untranslated_count}")
+
+    def _collect_source_references(self) -> Tuple[Set[str], Set[str]]:
+        token_regex = re.compile(r"[A-Za-z][A-Za-z0-9_-]{2,}")
+        proto_id_regex = re.compile(r"^\s*(?:-\s*)?id:\s*['\"]?([A-Za-z0-9_.-]+)['\"]?\s*$", re.MULTILINE)
+        used_tokens: Set[str] = set()
+        prototype_ids: Set[str] = set()
+
+        scan_dirs: List[Path] = []
+        for entry in self.root_dir.iterdir():
+            if entry.is_dir() and (
+                entry.name.startswith("Content.") or entry.name == "RobustToolbox"
+            ):
+                scan_dirs.append(entry)
+
+        scan_dirs.append(self.prototypes_src_dir)
+        server_info_dir = self.resources_dir / "ServerInfo"
+        if server_info_dir.exists():
+            scan_dirs.append(server_info_dir)
+
+        text_exts = {".cs", ".xaml", ".yml", ".xml"}
+        skip_parts = {"bin", "obj", ".git", "node_modules"}
+
+        for scan_dir in scan_dirs:
+            if not scan_dir.exists():
+                continue
+
+            for path in scan_dir.rglob("*"):
+                if not path.is_file() or path.suffix.lower() not in text_exts:
+                    continue
+                if any(part in skip_parts for part in path.parts):
+                    continue
+
+                try:
+                    content = path.read_text(encoding="utf-8", errors="ignore")
+                except OSError:
+                    continue
+
+                used_tokens.update(token_regex.findall(content))
+
+                if scan_dir == self.prototypes_src_dir and path.suffix.lower() == ".yml":
+                    prototype_ids.update(proto_id_regex.findall(content))
+
+        for ftl_dir in (self.ru_ru_dir, self.en_us_dir, self.robust_en_dir):
+            if not ftl_dir.exists():
+                continue
+            for ftl_file in ftl_dir.rglob("*.ftl"):
+                entries, _, _ = self._get_parsed_ftl(ftl_file)
+                for entry in entries.values():
+                    texts = [entry.value] + [a.value for a in entry.attributes.values()]
+                    for text in texts:
+                        for match in FtlParser.REF_REGEX.findall(text):
+                            inner = match.strip("{}").strip()
+                            for ref in token_regex.findall(inner):
+                                used_tokens.add(ref)
+
+        return used_tokens, prototype_ids
+
+    def check_unused(self, remove: bool = False) -> None:
+        if remove:
+            logging.info("Поиск и удаление неиспользуемых строк локализации...")
+        else:
+            logging.info("Поиск неиспользуемых строк локализации...")
+
+        used_tokens, prototype_ids = self._collect_source_references()
+
+        en_keys: Set[str] = set()
+        for en_dir in (self.en_us_dir, self.robust_en_dir):
+            if not en_dir.exists():
+                continue
+            for ftl_file in en_dir.rglob("*.ftl"):
+                entries, _, _ = self._get_parsed_ftl(ftl_file)
+                en_keys.update(entries.keys())
+
+        unused_count = 0
+        modified_files = 0
+        ss14_ru_dir = self.ru_ru_dir / "ss14-ru"
+
+        if not self.ru_ru_dir.exists():
+            logging.info("Папка ru-RU не найдена.")
+            return
+
+        for ftl_file in sorted(self.ru_ru_dir.rglob("*.ftl")):
+            if self.context.is_ignored(ftl_file):
+                continue
+
+            if self.robust_ru_dir in ftl_file.parents:
+                continue
+
+            is_prototype_ftl = ss14_ru_dir in ftl_file.parents
+            entries, trailing, ends = self._get_parsed_ftl(ftl_file)
+            rel_path = ftl_file.relative_to(self.root_dir)
+            keys_to_remove: List[str] = []
+
+            for key in entries:
+                if is_prototype_ftl:
+                    if key.startswith("ent-"):
+                        proto_id = key[4:]
+                        if proto_id not in prototype_ids and key not in used_tokens:
+                            keys_to_remove.append(key)
+                            if not remove:
+                                logging.warning(
+                                    f"Неиспользуемый прототип: {rel_path} -> {key}"
+                                )
+                    elif key not in used_tokens:
+                        keys_to_remove.append(key)
+                        if not remove:
+                            logging.warning(
+                                f"Неиспользуемая строка: {rel_path} -> {key}"
+                            )
+                else:
+                    if key.startswith("ent-"):
+                        proto_id = key[4:]
+                        if (
+                            proto_id not in prototype_ids
+                            and key not in en_keys
+                            and key not in used_tokens
+                        ):
+                            keys_to_remove.append(key)
+                            if not remove:
+                                logging.warning(
+                                    f"Неиспользуемый прототип: {rel_path} -> {key}"
+                                )
+                    elif key not in en_keys and key not in used_tokens:
+                        keys_to_remove.append(key)
+                        if not remove:
+                            logging.warning(
+                                f"Неиспользуемая строка: {rel_path} -> {key}"
+                            )
+
+            if keys_to_remove:
+                unused_count += len(keys_to_remove)
+                if remove:
+                    for key in keys_to_remove:
+                        entries.pop(key, None)
+                    FtlParser.write_file(ftl_file, entries, trailing, ends)
+                    modified_files += 1
+                    logging.info(
+                        f"Удалено {len(keys_to_remove)} неиспользуемых строк из: {rel_path}"
+                    )
+
+        if remove:
+            logging.info(
+                f"Удалено потенциально неиспользуемых строк: {unused_count} (файлов изменено: {modified_files})"
+            )
+        else:
+            logging.info(f"Найдено потенциально неиспользуемых строк: {unused_count}")
 
 
 def setup_logging() -> None:
@@ -1243,6 +1444,16 @@ def main() -> None:
         "--check", action="store_true", help="Проверить непереведенные строки."
     )
     parser.add_argument(
+        "--unused",
+        action="store_true",
+        help="Найти неиспользуемые строки локализации.",
+    )
+    parser.add_argument(
+        "--remove-unused",
+        action="store_true",
+        help="Удалить найденные неиспользуемые строки локализации.",
+    )
+    parser.add_argument(
         "--all",
         action="store_true",
         help="Выполнить все операции (используется по умолчанию, если ничего не передано).",
@@ -1250,7 +1461,17 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    if not any([args.sync, args.prototypes, args.check, args.dashes, args.all]):
+    if not any(
+        [
+            args.sync,
+            args.prototypes,
+            args.check,
+            args.dashes,
+            args.unused,
+            args.remove_unused,
+            args.all,
+        ]
+    ):
         args.all = True
 
     root_path = Path(args.root).resolve()
@@ -1265,6 +1486,8 @@ def main() -> None:
             manager.fix_dashes()
         if args.check or args.all:
             manager.check_untranslated()
+        if args.unused or args.remove_unused:
+            manager.check_unused(remove=args.remove_unused)
 
     except KeyboardInterrupt:
         logging.info("Операция прервана пользователем.")

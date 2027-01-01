@@ -38,8 +38,8 @@ rmc-ghost-role-clf-pve-doctor = Доктор КОФ (PVE)
 rmc-job-name-clf-pve-doctor = Доктор КОФ
 rmc-job-prefix-clf-pve-doctor = Док
 
-rmc-ghost-role-clf-pve-heavy-gunner = Тяжеловооруженный пулеметчик КОФ (PVE)
-rmc-job-name-clf-pve-heavy-gunner = Тяжеловооруженный пулеметчик КОФ
+rmc-ghost-role-clf-pve-heavy-gunner = Тяжеловооруженный пулемётчик КОФ (PVE)
+rmc-job-name-clf-pve-heavy-gunner = Тяжеловооруженный пулемётчик КОФ
 rmc-job-prefix-clf-pve-heavy-gunner = Тяж. Пул.
 
 rmc-ghost-role-clf-pve-standard = Стандартный боец КОФ (PVE)

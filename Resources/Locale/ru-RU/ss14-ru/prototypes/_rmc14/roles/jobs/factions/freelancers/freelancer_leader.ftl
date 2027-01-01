@@ -1,6 +1,6 @@
-ent-RMCRandomHumanoidFreelancerLeaderHostile = роль призрака лидера фрилансеров
+ent-RMCRandomHumanoidFreelancerLeaderHostile = лидер фрилансеров (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Враждебный
-ent-RMCRandomHumanoidFreelancerLeaderFriendly = роль призрака лидера фрилансеров
+ent-RMCRandomHumanoidFreelancerLeaderFriendly = лидер фрилансеров (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Дружелюбный

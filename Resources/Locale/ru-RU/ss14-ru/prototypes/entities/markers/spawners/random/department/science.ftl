@@ -1,8 +1,8 @@
-ent-LootSpawnerScienceMinor = спавнер научных припасов
+ent-LootSpawnerScienceMinor = научных припасов (точка появления)
     .desc = { ent-MarkerBase.desc }
     .suffix = Небольшой, 80%
-ent-LootSpawnerScienceMajor = спавнер научных припасов
+ent-LootSpawnerScienceMajor = научных припасов (точка появления)
     .desc = { ent-MarkerBase.desc }
     .suffix = Большой
-ent-LootSpawnerRoboticsBorgModule = спавнер платы киборга
+ent-LootSpawnerRoboticsBorgModule = платы киборга (точка появления)
     .desc = { ent-MarkerBase.desc }

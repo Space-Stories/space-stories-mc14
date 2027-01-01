@@ -1,4 +1,4 @@
-ent-PottedPlantRandom = спавнер случайное комнатное растение
+ent-PottedPlantRandom = случайного комнатного растения (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-PottedPlantRandomPlastic = спавнер случайное пластиковое комнатное растение
+ent-PottedPlantRandomPlastic = случайного пластикового комнатного растения (точка появления)
     .desc = { ent-MarkerBase.desc }

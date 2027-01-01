@@ -28,6 +28,7 @@ using Content.Server.Temperature.Systems;
 using Content.Server.Voting;
 using Content.Server.Voting.Managers;
 using Content.Shared._RMC14.AlertLevel;
+using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.ARES;
 using Content.Shared._RMC14.Armor.Ghillie;
 using Content.Shared._RMC14.Armor.ThermalCloak;
@@ -166,6 +167,7 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
     [Dependency] private SnowfallSystem _snowfall = default!; // Stories-Snowfall
     [Dependency] private PvsOverrideSystem _pvs = default!;
     [Dependency] private BlackMarketBalanceSystem _blackMarketBalance = default!; // Stories-BlackMarketBalance
+    [Dependency] private AreaSystem _area = default!; // Stories-ZLevels
 
     private readonly HashSet<string> _operationNames = new();
     private readonly HashSet<string> _operationPrefixes = new();

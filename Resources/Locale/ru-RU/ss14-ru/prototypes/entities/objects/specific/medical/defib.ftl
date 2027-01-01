@@ -9,6 +9,6 @@ ent-DefibrillatorOneHandedUnpowered = { ent-BaseDefibrillator }
     .desc = { ent-BaseDefibrillator.desc }
     .suffix = Одноручный, Всегда запитан
 ent-DefibrillatorCompact = компактный дефибриллятор
-    .desc = Теперь и в весёлом размере!
+    .desc = Теперь в карманном формате!
 ent-DefibrillatorSyndicate = дефибриллятор Interdyne
     .desc = Так же служит оружием самообороны против склонных к военным преступлениям тайдеров.

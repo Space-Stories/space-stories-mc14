@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorChancesTerraformingSpecialist = точка появления специалиста по терраформированию
+ent-RMCSpawnPointSurvivorChancesTerraformingSpecialist = специалиста по терраформированию (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCRandomHumanoidSurvivorChancesTerraformingSpecialist = роль призрака специалиста по терраформированию
+ent-RMCRandomHumanoidSurvivorChancesTerraformingSpecialist = специалист по терраформированию (роль призрака)
     .desc = { ent-MarkerBase.desc }

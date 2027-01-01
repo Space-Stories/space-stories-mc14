@@ -1,12 +1,12 @@
 ent-RMCPaperCOBriefingTrijentUnaligned = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Плотина Триджент, Вне фракций
+    .suffix = Дамба Трайджент, Вне фракций
 ent-RMCPaperCOBriefingTrijentHawks = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Плотина Триджент, Ястребы
+    .suffix = Дамба Трайджент, Ястребы
 ent-RMCPaperCOBriefingTrijentDoves = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Плотина Триджент, Голуби
+    .suffix = Дамба Трайджент, Голуби
 ent-RMCPaperCOBriefingTrijentMagpies = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Плотина Триджент, Сороки
+    .suffix = Дамба Трайджент, Сороки

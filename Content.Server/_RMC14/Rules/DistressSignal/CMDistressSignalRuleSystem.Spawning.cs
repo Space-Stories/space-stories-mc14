@@ -565,7 +565,10 @@ public sealed partial class CMDistressSignalRuleSystem
         // Stories-TacticalMapZLevels-Start
         if (TryComp(spawner, out TransformComponent? spawnerXform) &&
             spawnerXform.GridUid is { } spawnerGrid &&
-            HasComp<AreaGridComponent>(spawnerGrid))
+            HasComp<AreaGridComponent>(spawnerGrid) &&
+            (HasComp<RMCPlanetComponent>(spawnerXform.MapUid) ||
+             (TryComp(spawnerGrid, out MetaDataComponent? gridMeta) &&
+              gridMeta.EntityName != "Аванпост Охотников")))
         {
             EnsureComp<TacticalMapComponent>(spawnerGrid);
             if (_zLevels.TryGetMapNetwork(spawnerGrid, out var zNet))

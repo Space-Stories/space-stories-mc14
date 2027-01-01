@@ -1,9 +1,9 @@
-ent-RandomCableHVSpawner = спавнер ВВ-кабель
+ent-RandomCableHVSpawner = ВВ-кабеля (точка появления)
     .desc = { ent-MarkerBase.desc }
     .suffix = 50%
-ent-RandomCableMVSpawner = спавнер СВ-кабель
+ent-RandomCableMVSpawner = СВ-кабеля (точка появления)
     .desc = { ent-MarkerBase.desc }
     .suffix = 50%
-ent-RandomCableApcExtensionSpawner = спавнер НВ-кабель
+ent-RandomCableApcExtensionSpawner = НВ-кабеля (точка появления)
     .desc = { ent-MarkerBase.desc }
     .suffix = 50%

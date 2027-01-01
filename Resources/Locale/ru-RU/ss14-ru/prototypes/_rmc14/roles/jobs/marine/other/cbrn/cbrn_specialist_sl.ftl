@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidCBRNSquadLeader = роль призрака командира отделения РХБЗ
+ent-RMCRandomHumanoidCBRNSquadLeader = командир отряда РХБЗ (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок

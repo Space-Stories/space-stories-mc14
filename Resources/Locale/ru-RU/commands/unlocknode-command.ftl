@@ -1,4 +1,4 @@
 cmd-unlocknode-desc = Разблокировать узел указаного артефакта
-cmd-unlocknode-help = unlocknode <artifact uid> <node uid>
-cmd-unlocknode-artifact-hint = <artifact uid>
-cmd-unlocknode-node-hint = <node uid>
+cmd-unlocknode-help = unlocknode <UID артефакта> <UID узла>
+cmd-unlocknode-artifact-hint = <UID артефакта>
+cmd-unlocknode-node-hint = <UID узла>

@@ -18,6 +18,7 @@
     damageContainer: StructuralInorganic
     damageModifierSet: FlimsyMetallic
   - type: Climbable
+  - type: VehicleSmashable # Stories-VehicleSmashable
   - type: Construction
     graph: Railing
   - type: RCDDeconstructable

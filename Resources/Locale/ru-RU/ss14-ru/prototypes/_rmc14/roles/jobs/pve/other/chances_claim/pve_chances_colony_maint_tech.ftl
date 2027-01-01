@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorChancesColonyMaintTech = точка появления техника по обслуживанию колонии
+ent-RMCSpawnPointSurvivorChancesColonyMaintTech = техника по обслуживанию колонии (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCRandomHumanoidSurvivorChancesColonyMaintTech = роль призрака техника по обслуживанию колонии
+ent-RMCRandomHumanoidSurvivorChancesColonyMaintTech = техник по обслуживанию колонии (роль призрака)
     .desc = { ent-MarkerBase.desc }

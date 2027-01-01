@@ -49,7 +49,7 @@ rmc-announcement-message-raw = [font size=14][bold][color=#CECECE]{ $author }[/c
 
     { $message }[/color][/font]
 
-rmc-announcement-ares-message = [color=#CECECE][font size=14][bold]ARES v3.2 Приказ о порядке проведения операции[/bold][/font][/color][color=red][font size=14][bold]
+rmc-announcement-ares-message = [color=#CECECE][font size=14][bold]АРИС v3.2 Приказ о порядке проведения операции[/bold][/font][/color][color=red][font size=14][bold]
 
     { $message }[/bold][/font][/color]
 
@@ -59,11 +59,11 @@ rmc-announcement-ares-lz-designated = Издан приказ командова
 
 rmc-announcement-lz-designated-overlay = { $name } назначена основной зоной высадки.
 
-rmc-announcement-ares-online = [color=#CECECE][font size=14][bold]ARES в сети[/bold][/font][/color][color=red][font size=14][bold]
+rmc-announcement-ares-online = [color=#CECECE][font size=14][bold]АРИС в сети[/bold][/font][/color][color=red][font size=14][bold]
 
     { $message }[/bold][/font][/color]
 
-rmc-announcement-ares-map = [color=#CECECE][font size=14][bold]Объявление ВКСШ Алмайер[/bold][/font][/color][color=red][font size=14][bold]
+rmc-announcement-ares-map = [color=#CECECE][font size=14][bold]Объявление УДКТ Алмайер[/bold][/font][/color][color=red][font size=14][bold]
 
     { $message }[/bold][/font][/color]
 
@@ -86,7 +86,7 @@ rmc-announcement-emergency-dropship-crash = [font size=14][bold][color=#CECECE]�
 
 rmc-announcement-delta = [color=#CECECE][font size=14][bold]АВАРИЙНОЕ САМОУНИЧТОЖЕНИЕ РАЗРЕШЕНО[/bold][/font][/color][color=red][font size=14][bold]
 
-     ОПАСНОСТЬ, ARES санкционировал аварийное самоуничтожение через перегрузку инженерных реакторов. Квалифицированные инженеры могут настроить активные термоядерные реакторы с помощью мультитула.[/bold][/font][/color]
+     ОПАСНОСТЬ, АРИС санкционировал аварийное самоуничтожение через перегрузку инженерных реакторов. Квалифицированные инженеры могут настроить активные термоядерные реакторы с помощью мультитула.[/bold][/font][/color]
 
 rmc-announcement-general-quarters = ВНИМАНИЕ! БОЕВАЯ ТРЕВОГА. ВСЕМ СРОЧНО ЗАНЯТЬ БОЕВЫЕ ПОСТЫ.
 
@@ -94,7 +94,7 @@ rmc-announcement-dropship-hijack = Обнаружен незапланирова
 
 rmc-announcement-dropship-hijack-hive = Королева приказала металлической птице лететь к металлическому улью в небе! Радуйтесь!
 
-rmc-announcement-ares-command = [color=#CECECE][font size=14][bold]Объявление ARES v3.2[/bold][/font][/color][color=red][font size=14]
+rmc-announcement-ares-command = [color=#CECECE][font size=14][bold]Объявление АРИС v3.2[/bold][/font][/color][color=red][font size=14]
 
     { $message }[/font][/color]
 

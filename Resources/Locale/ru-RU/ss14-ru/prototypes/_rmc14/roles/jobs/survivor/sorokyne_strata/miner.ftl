@@ -1,5 +1,3 @@
-ent-RMCSpawnPointSurvivorSoroMiner = точка появления шахтера сорокина
+ent-RMCSpawnPointSurvivorSoroMiner = шахтёра (Сорокина Страта) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCGearSurvivorPresetSoroMiner = предустановка шахтера сорокина
-    .desc = { ent-RMCSurvivorPresetCivilian.desc }

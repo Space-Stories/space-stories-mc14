@@ -62,6 +62,7 @@ public abstract partial class SharedRMCFishingSystem : EntitySystem
     public bool DoXenoFish(Entity<XenoFishingComponent> xeno, EntityCoordinates coords, out EntityUid? caught, bool doThrow = true, bool pickup = true)
     {
         caught = null;
+        return false; // Stories-NoXenoFishing
         if (!IsFishableWater(coords, xeno))
             return false;
 

@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidRoyalMarinesMedic = роль призрака медицинского техника Королевской морской пехоты
+ent-RMCRandomHumanoidRoyalMarinesMedic = медицинский техник Королевской морской пехоты (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок, Дружелюбный

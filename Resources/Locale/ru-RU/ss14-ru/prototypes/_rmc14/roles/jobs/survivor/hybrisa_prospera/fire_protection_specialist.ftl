@@ -1,4 +1,4 @@
-ent-RMCSpawnPointSurvivorHybrisaFireProtectionSpecialist = точка появления гибриса специалист по пожарной защите
+ent-RMCSpawnPointSurvivorHybrisaFireProtectionSpecialist = специалиста по пожарной защите (Процветающая Гибриза) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-RMCGearSurvivorPresetHybrisaFireProtectionSpecialist = предустановка гибриса специалист по пожарной защите

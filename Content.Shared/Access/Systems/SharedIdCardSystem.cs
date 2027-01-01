@@ -1,4 +1,5 @@
 using System.Globalization;
+using Content.Shared._Stories.Callsign;
 using Content.Shared.Access.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;
@@ -342,7 +343,16 @@ public abstract partial class SharedIdCardSystem : EntitySystem
                     continue;
 
                 if (TryFindIdCard(rename, out var idCard))
-                    TryChangeFullName(idCard, Name(rename), idCard);
+                // Stories-Callsign-Start
+                {
+                    var idName = TryComp(rename, out CallsignComponent? callsign) &&
+                                 !callsign.IsColonist &&
+                                 !string.IsNullOrEmpty(callsign.Callsign)
+                        ? CallsignHelper.FormatIdCardName(Name(rename), callsign.Callsign)
+                        : Name(rename);
+                    TryChangeFullName(idCard, idName, idCard);
+                }
+                // Stories-Callsign-End
             }
         }
         finally

@@ -59,7 +59,7 @@ reagent-name-instant-pineapple-powder = быстрорастворимый ан�
 reagent-desc-instant-pineapple-powder = Ананасовый сок в виде порошка, готовый к смешиванию с водой. Пахнет, какой сюрприз, апельсинами.
 
 reagent-name-instant-orange = быстрорастворимый апельсиновый сок
-reagent-desc-instant-orange = И вкусный, И богатый витамином C, что еще нужно?
+reagent-desc-instant-orange = И вкусный, И богатый витамином C, что ещё нужно?
 
 reagent-name-instant-apple = быстрорастворимый яблочный сок
 reagent-desc-instant-apple = Приятный сладкий вкус яблок, теперь в жидком виде.

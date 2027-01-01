@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: CMDistressSignal
   parent: BaseGameRule
   categories: [ HideSpawnMenu ]
@@ -7,10 +7,10 @@
     minPlayers: 1
   - type: RandomMetadata
     nameSegments:
-    - RMCOperationPrefixes
+    - SSCMOperationPrefixes # Stories-OperationNames
     - RMCOperationNames
-    - RMCOperationSuffixes
-    nameFormat: name-format-rmc-operation
+    - SSCMOperationSuffixes # Stories-OperationNames
+    nameFormat: name-format-sscm-operation # Stories-OperationNames
   - type: CMDistressSignalRule
     autoEnd: true
   - type: RMCFirstDeployment

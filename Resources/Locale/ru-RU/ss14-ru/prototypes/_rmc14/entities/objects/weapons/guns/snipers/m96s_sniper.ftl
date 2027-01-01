@@ -1,5 +1,5 @@
 ent-CMM96SSniperRifle = снайперская винтовка M96S
-    .desc = Тяжёлая снайперская винтовка производства Вооружение Эгида. Имеет оптический прицел и стреляет бронебойными патронами из 15-зарядного магазина. "Мир через превосходство в огневой мощи".
+    .desc = Тяжёлая снайперская винтовка производства «Эгида». Имеет оптический прицел и стреляет бронебойными патронами из 15-зарядного магазина. "Мир через превосходство в огневой мощи".
 ent-CMMagazineSniperM96S = магазин M96S (10x28 мм)
     .desc = Магазин для снайперской винтовки. Точный выстрел наносит существенный урон.
 ent-CMMagazineSniperM96SEmpty = { ent-CMMagazineSniperM96S }
@@ -18,10 +18,4 @@ ent-CMBulletSniper10x28mm = пуля (10x28 мм)
 ent-CMBulletSniper10x28mmIncendiary = зажигательная пуля (10x28 мм)
     .desc = { ent-CMBulletSniper10x28mm.desc }
 ent-CMBulletSniper10x28mmFlak = пуля "воздушный удар" (10x28 мм)
-    .desc = { ent-CMBulletSniper10x28mm.desc }
-ent-CMMagazineSniperM96SAntiMateriel = марксманский магазин XM43E1 (10x99 мм)
-    .desc = Магазин с патронами 10x99 мм для борьбы с боевиками.
-ent-CMCartridgeSniper10x99mmAntiMateriel = патрон (10x99 мм) (антиматериальный)
-    .desc = { ent-CMCartridgeSniper10x28mm.desc }
-ent-CMBulletSniper10x99mmAntiMateriel = пуля (10x99 мм)
     .desc = { ent-CMBulletSniper10x28mm.desc }

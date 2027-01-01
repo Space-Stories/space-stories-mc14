@@ -14,10 +14,10 @@ namespace Content.Server._Stories.ZLevels.Core;
 
 public sealed partial class ZLevelsSystem
 {
-    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
-    [Dependency] private ViewSubscriberSystem _viewSubscriber = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ViewSubscriberSystem _viewSubscriber = default!;
 
     private readonly EntProtoId _zEyeProto = "STZLevelEye";
 
@@ -34,11 +34,27 @@ public sealed partial class ZLevelsSystem
         SubscribeLocalEvent<ZLevelViewerComponent, MapUidChangedEvent>(OnViewerMapUidChanged);
     }
 
+    private EntityUid GetObservedEntity(EntityUid viewerUid)
+    {
+        if (TryComp<EyeComponent>(viewerUid, out var eye) &&
+            eye.Target is { } target &&
+            Exists(target) &&
+            !TerminatingOrDeleted(target))
+        {
+            return target;
+        }
+
+        return viewerUid;
+    }
+
     protected override void OnViewerMove(Entity<ZLevelViewerComponent> ent, ref MoveEvent args)
     {
         base.OnViewerMove(ent, ref args);
 
         if (TerminatingOrDeleted(ent) || !_transform.IsValid(args.NewPosition))
+            return;
+
+        if (GetObservedEntity(ent.Owner) != ent.Owner)
             return;
 
         var worldPosition = _transform.ToMapCoordinates(args.NewPosition).Position;
@@ -60,7 +76,9 @@ public sealed partial class ZLevelsSystem
         var query = EntityQueryEnumerator<ZLevelViewerComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var viewer, out var xform))
         {
-            if (xform.MapUid is not { } mapUid ||
+            var observed = GetObservedEntity(uid);
+            var observedMap = observed == uid ? xform.MapUid : Transform(observed).MapUid;
+            if (observedMap is not { } mapUid ||
                 !TryComp<ZMapComponent>(mapUid, out var zMap) ||
                 zMap.NetworkUid != ent.Owner)
                 continue;
@@ -78,7 +96,15 @@ public sealed partial class ZLevelsSystem
         var query = EntityQueryEnumerator<ZLevelViewerComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var viewer, out var xform))
         {
-            var worldPosition = _transform.GetWorldPosition(xform);
+            var observed = GetObservedEntity(uid);
+            var observedXform = observed == uid ? xform : Transform(observed);
+            if (observedXform.MapUid != viewer.LastObservedMap)
+            {
+                UpdateViewer((uid, viewer));
+                continue;
+            }
+
+            var worldPosition = _transform.GetWorldPosition(observedXform);
 
             foreach (var eye in viewer.Eyes)
             {
@@ -96,6 +122,11 @@ public sealed partial class ZLevelsSystem
         UpdateLookUpAlert(ent);
     }
 
+    protected override void OnViewerLookUpChanged(Entity<ZLevelViewerComponent> ent)
+    {
+        UpdateViewer(ent);
+    }
+
     private void OnCompRemove(Entity<ZLevelViewerComponent> ent, ref ComponentRemove args)
     {
         _alerts.ClearAlert(ent, LookUpAlert);
@@ -103,8 +134,12 @@ public sealed partial class ZLevelsSystem
             _actions.RemoveAction(ent.Comp.ActionEntity);
         _meta.RemoveFlag(ent, MetaDataFlags.ExtraTransformEvents);
 
+        TryComp<ActorComponent>(ent, out var actor);
         foreach (var eye in ent.Comp.Eyes)
         {
+            if (actor != null && !TerminatingOrDeleted(eye))
+                _viewSubscriber.RemoveViewSubscriber(eye, actor.PlayerSession);
+
             QueueDel(eye);
         }
     }
@@ -131,18 +166,24 @@ public sealed partial class ZLevelsSystem
     private void UpdateViewer(Entity<ZLevelViewerComponent> ent)
     {
         var eyes = ent.Comp.Eyes;
+        TryComp<ActorComponent>(ent, out var actor);
         foreach (var eye in ent.Comp.Eyes)
         {
+            if (actor != null && !TerminatingOrDeleted(eye))
+                _viewSubscriber.RemoveViewSubscriber(eye, actor.PlayerSession);
+
             if (!TerminatingOrDeleted(eye))
                 QueueDel(eye);
         }
         eyes.Clear();
 
-        if (!TryComp<ActorComponent>(ent, out var actor))
+        if (actor == null)
             return;
 
-        var xform = Transform(ent);
+        var observed = GetObservedEntity(ent.Owner);
+        var xform = Transform(observed);
         var map = xform.MapUid;
+        ent.Comp.LastObservedMap = map;
 
         if (map is null)
             return;
@@ -161,8 +202,8 @@ public sealed partial class ZLevelsSystem
             eyes.Add(newEye);
         }
 
-        // We constantly load the upper z-levels for the client so that you can quickly look up and climb stairs without PVS lag.
-        for (var i = 1; i <= MaxZLevelsAboveRendering; i++)
+        var maxAbove = ent.Comp.LookUp ? MaxZLevelsAboveRendering : Math.Min(1, MaxZLevelsAboveRendering);
+        for (var i = 1; i <= maxAbove; i++)
         {
             if (!TryMapOffset(map.Value, i, out var mapUidAbove))
                 break;

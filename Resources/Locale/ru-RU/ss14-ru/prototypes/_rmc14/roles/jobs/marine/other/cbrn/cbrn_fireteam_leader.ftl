@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidCBRNFireteamLeader = роль призрака лидера огневой группы РХБЗ
+ent-RMCRandomHumanoidCBRNFireteamLeader = командир огневой группы РХБЗ (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок

@@ -10,6 +10,3 @@ ent-RMCXenoParasiteWatcher = { ent-CMXenoParasiteBase }
 ent-RMCXenoParasitePrimeHiveAssign = { ent-CMXenoParasite }
     .desc = { ent-CMXenoParasite.desc }
     .suffix = Лицехват, Автоназначение, Основной улей
-ent-RMCXenoParasiteObserver = { ent-CMXenoParasiteBase }
-    .suffix = Наблюдатель
-    .desc = { ent-CMXenoParasiteBase.desc }

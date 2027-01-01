@@ -1,3 +1,3 @@
-ent-CMSpawnPointRCMPVERifleman = точка появления стрелка Королевской морской пехоты
+ent-CMSpawnPointRCMPVERifleman = стрелка Королевской морской пехоты (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

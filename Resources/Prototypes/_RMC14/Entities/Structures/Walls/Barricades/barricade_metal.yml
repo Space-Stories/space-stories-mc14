@@ -115,6 +115,7 @@
       - "enum.RMCDamageOverlayVisuals.AdditionalDamageOverlay"
     - type: Damageable
       damageContainer: Inorganic
+    - type: VehicleSmashable # Stories-VehicleSmashable
       damageModifierSet: CMBurnBarricade
     - type: RMCConstructionUpgradeTarget
       upgrades: null
@@ -145,6 +146,7 @@
       - "enum.RMCDamageOverlayVisuals.AdditionalDamageOverlay"
     - type: Damageable
       damageContainer: Inorganic
+    - type: VehicleSmashable # Stories-VehicleSmashable
       damageModifierSet: CMBruteBarricade
     - type: RMCConstructionUpgradeTarget
       upgrades: null
@@ -194,6 +196,7 @@
       - map: [ "acided" ]
     - type: Damageable
       damageContainer: Inorganic
+    - type: VehicleSmashable # Stories-VehicleSmashable
     - type: Destructible
       thresholds:
       - trigger:

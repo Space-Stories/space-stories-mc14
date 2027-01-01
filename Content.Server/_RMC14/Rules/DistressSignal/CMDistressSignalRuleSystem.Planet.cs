@@ -73,6 +73,7 @@ public sealed partial class CMDistressSignalRuleSystem
                     var zMap = mapEnt.Value.Owner;
                     EnsureComp<RMCPlanetComponent>(zMap);
                     EnsureComp<TacticalMapComponent>(zMap);
+                    _area.EnsureInheritedAreaGrid(zMap, map.Owner); // Stories-ZLevels
                     if (planet.Comp.SmallHostVariants != null)
                         EnsureComp<MapProportionalSpawnsComponent>(zMap).Prototypes = planet.Comp.SmallHostVariants;
 
@@ -91,6 +92,7 @@ public sealed partial class CMDistressSignalRuleSystem
                     var zMap = mapEnt.Value.Owner;
                     EnsureComp<RMCPlanetComponent>(zMap);
                     EnsureComp<TacticalMapComponent>(zMap);
+                    _area.EnsureInheritedAreaGrid(zMap, map.Owner); // Stories-ZLevels
                     if (planet.Comp.SmallHostVariants != null)
                         EnsureComp<MapProportionalSpawnsComponent>(zMap).Prototypes = planet.Comp.SmallHostVariants;
 

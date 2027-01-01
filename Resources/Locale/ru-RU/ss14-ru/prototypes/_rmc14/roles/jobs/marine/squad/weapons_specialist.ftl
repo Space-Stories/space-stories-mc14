@@ -1,4 +1,4 @@
-ent-CMSpawnPointWeaponsSpecialist = точка появления специалиста по оружию
+ent-CMSpawnPointWeaponsSpecialist = специалиста по вооружению (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-CMSpawnPointWeaponsSpecialistAlpha = { ent-CMSpawnPointWeaponsSpecialist }

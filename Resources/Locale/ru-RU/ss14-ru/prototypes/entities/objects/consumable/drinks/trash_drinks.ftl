@@ -1,13 +1,13 @@
-ent-DrinkBottleBaseEmpty = base empty bottle
+ent-DrinkBottleBaseEmpty = базовая пустая бутылка
     .desc = Пустая бутылка.
     .suffix = Пустой
-ent-DrinkBottleBaseSmallEmpty = base empty bottle
+ent-DrinkBottleBaseSmallEmpty = базовая пустая бутылка
     .desc = { ent-DrinkBottleBaseEmpty.desc }
     .suffix = { ent-DrinkBottleBaseEmpty.suffix }
-ent-DrinkCartonBaseEmpty = base empty carton
+ent-DrinkCartonBaseEmpty = базовая пустая коробка
     .desc = Пустая упаковка.
     .suffix = Пустой
-ent-DrinkCartonBaseLargeEmpty = base empty bottle
+ent-DrinkCartonBaseLargeEmpty = базовая пустая коробка
     .desc = { ent-DrinkCartonBaseEmpty.desc }
     .suffix = { ent-DrinkCartonBaseEmpty.suffix }
 ent-DrinkBottleAbsinthe = бутылка от Джейлбрейк Верте

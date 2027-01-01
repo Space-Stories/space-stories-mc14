@@ -5,7 +5,7 @@ rmc-ghost-role-information-rcm-rules = Вы являетесь [color=yellow][bo
 
 rmc-ghost-role-information-rcm-description = Обеспечьте выживание корабля США, уничтожайте любых врагов и всячески помогайте экипажу.
 
-rmc-ghost-name-rcm-sgo = Оператор смартгана Королевской морской пехоты (Дружественный)
+rmc-ghost-name-rcm-sgo = Оператор смартгана Королевской морской пехоты (Дружелюбный)
 rmc-job-name-rcm-sgo = Оператор смартгана Королевской морской пехоты
 rmc-job-prefix-rcm-sgo = МПК ОС
 

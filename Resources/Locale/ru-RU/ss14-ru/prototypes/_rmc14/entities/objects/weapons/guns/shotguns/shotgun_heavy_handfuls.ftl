@@ -1,10 +1,10 @@
-ent-RMCShellShotgunHeavyBuckshot = горсть тяжелых картечных снарядов
+ent-RMCShellShotgunHeavyBuckshot = горсть тяжёлых картечных снарядов
     .desc = { ent-CMShellShotgunBase.desc }
-ent-RMCShellShotgunHeavySlugs = горсть тяжелых дробовых пуль
+ent-RMCShellShotgunHeavySlugs = горсть тяжёлых дробовых пуль
     .desc = { ent-CMShellShotgunBase.desc }
-ent-RMCShellShotgunHeavyBeanbag = горсть тяжелых пуль из бобового мешка
+ent-RMCShellShotgunHeavyBeanbag = горсть тяжёлых пуль из бобового мешка
     .desc = { ent-CMShellShotgunBase.desc }
-ent-RMCShellShotgunHeavyFlechette = горсть тяжелых флешетных снарядов
+ent-RMCShellShotgunHeavyFlechette = горсть тяжёлых флешетных снарядов
     .desc = { ent-CMShellShotgunBase.desc }
-ent-RMCShellShotgunIncendiaryHeavyBuckshot = горсть тяжелых картечных снарядов "дыхание дракона"
+ent-RMCShellShotgunIncendiaryHeavyBuckshot = горсть тяжёлых картечных снарядов "дыхание дракона"
     .desc = { ent-CMShellShotgunBuckshot.desc }

@@ -54,6 +54,11 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             ? UpdatePushMovement(uid, mover, grid, gridComp, inputDir, frameTime)
             : UpdateDriveMovement(uid, mover, grid, gridComp, inputDir, frameTime);
 
+        // Stories-VehicleZLevels-Start
+        if (Transform(uid).GridUid != grid)
+            return;
+        // Stories-VehicleZLevels-End
+
         UpdateDerivedTileState(grid, gridComp, mover);
         mover.IsMoving = MathF.Abs(mover.CurrentSpeed) > MinVehicleSpeed;
 
@@ -712,6 +717,14 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
                 if (applyBlockEffects)
                     CanOccupyTransform(uid, mover, grid, candidate, rotation, Clearance, applyEffects: true, debug: false, ignoredEntities: ignoredEntities);
 
+                // Stories-VehicleZLevels-Start
+                if (Transform(uid).GridUid != grid)
+                {
+                    blocked = false;
+                    return true;
+                }
+                // Stories-VehicleZLevels-End
+
                 mover.Position = lastGood;
                 blocked = true;
                 return lastGood != start;
@@ -761,6 +774,13 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         if (applyBlockEffects &&
             !CanOccupyTransform(uid, mover, grid, target, rotation, Clearance, applyEffects: true, debug: false, ignoredEntities: ignoredEntities))
         {
+            // Stories-VehicleZLevels-Start
+            if (Transform(uid).GridUid != grid)
+            {
+                blocked = false;
+                return true;
+            }
+            // Stories-VehicleZLevels-End
             blocked = true;
             return false;
         }

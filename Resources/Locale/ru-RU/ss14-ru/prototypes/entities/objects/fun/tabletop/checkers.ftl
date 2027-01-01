@@ -1,6 +1,6 @@
 ent-CheckerBoard = шашечная доска
     .desc = Шашечная доска. Шашки в комплекте!
-ent-CheckerBoardTabletop = шашки
+ent-CheckerBoardTabletop = шашечная доска
     .desc = { ent-BaseBoardTabletop.desc }
 ent-CheckerPieceWhite = белая шашка
     .desc = { ent-BaseTabletopPiece.desc }

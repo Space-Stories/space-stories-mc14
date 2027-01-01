@@ -1,12 +1,12 @@
-ent-RMCSpawnerRandomTools = случайный спавнер инструментов
+ent-RMCSpawnerRandomTools = случайного инструмента (точка появления)
     .desc = Это случайный инструмент.
-ent-RMCSpawnerRandomToolbox = случайный спавнер ящика с инструментами
+ent-RMCSpawnerRandomToolbox = случайного ящика с инструментами (точка появления)
     .desc = Это случайный набор инструментов.
-ent-RMCSpawnerRandomPowercell = случайный спавнер батареек
+ent-RMCSpawnerRandomPowercell = случайного элемента питания (точка появления)
     .desc = Это случайный элемент питания.
 ent-RMCSpawnerBombSupply = случайная бомба
     .desc = Это случайная бомба
-ent-RMCSpawnerRandomTechnologyScanner = спавнер случайного сканера
+ent-RMCSpawnerRandomTechnologyScanner = случайного технического сканера (точка появления)
     .desc = Это случайный технический сканер.
-ent-RMCSpawnerRandomTechSupply = случайный спавнер технических средств
+ent-RMCSpawnerRandomTechSupply = случайных технических средств (точка появления)
     .desc = Это случайная часть технологических принадлежностей.

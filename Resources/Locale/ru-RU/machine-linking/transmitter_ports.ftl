@@ -40,13 +40,13 @@ signal-port-description-logic-output-high = Этот порт задейству
 signal-port-name-logic-output-low = Низкий уровень
 signal-port-description-logic-output-low = Этот порт задействуется всякий раз, когда входной уровень низкий.
 
-signal-port-name-air-danger = Danger
+signal-port-name-air-danger = Опасность
 signal-port-description-air-danger = Этот порт задействуется с высоким уровнем сигнала когда статус Danger, если статус другой, то с низким уровнем.
 
-signal-port-name-air-warning = Warning
+signal-port-name-air-warning = Предупреждение
 signal-port-description-air-warning = Этот порт задействуется с высоким уровнем сигнала когда статус Warning, если статус другой, то с низким уровнем.
 
-signal-port-name-air-normal = Normal
+signal-port-name-air-normal = Норма
 signal-port-description-air-normal = Этот порт задействуется с высоким уровнем сигнал когда статус Normal, если статус другой, то с низким уровнем.
 
 signal-port-name-decaying = Распад

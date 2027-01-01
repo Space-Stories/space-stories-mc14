@@ -1,4 +1,4 @@
-ent-CMSpawnPointCombatTech = точка появления боевая техника
+ent-CMSpawnPointCombatTech = боевого техника (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-CMSpawnPointCombatTechAlpha = { ent-CMSpawnPointCombatTech }

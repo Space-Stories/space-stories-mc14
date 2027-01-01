@@ -3,6 +3,6 @@ ent-RMCBlackGooGlass = странная бутылка
 ent-RMCBlackGooGlassFull = { ent-RMCBlackGooGlass }
     .desc = { ent-RMCBlackGooGlass.desc }
     .suffix = НЕ МАППИТЬ, Заполненный
-ent-RMCBlackGooGlassAntiZedFull = еще более странная бутылка
+ent-RMCBlackGooGlassAntiZedFull = ещё более странная бутылка
     .desc = Бутылка с синей этикеткой ПРОКЛЯТЬЕ...
     .suffix = НЕ МАППИТЬ, АнтиЗед, Заполненный

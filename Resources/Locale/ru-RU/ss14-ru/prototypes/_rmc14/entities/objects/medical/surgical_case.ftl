@@ -9,6 +9,3 @@ ent-RMCSurgicalCaseRCM = хирургический чемоданчик Кор�
 ent-RMCSurgicalCaseRCMFilled = { ent-RMCSurgicalCaseRCM }
     .desc = { ent-RMCSurgicalCaseRCM.desc }
     .suffix = Заполненный
-ent-CMSurgicalCaseFilledAllTools = { ent-CMSurgicalCase }
-    .suffix = Заполненный, Все инструменты
-    .desc = { ent-CMSurgicalCase.desc }

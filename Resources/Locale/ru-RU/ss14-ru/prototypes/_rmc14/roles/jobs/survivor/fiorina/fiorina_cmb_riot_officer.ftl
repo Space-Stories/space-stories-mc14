@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSurvivorFiorinaRiotOfficer = точка появления офицера спецназа, спровоцировавшего бунт, выжившего Фиорины
+ent-RMCSpawnPointSurvivorFiorinaRiotOfficer = офицера по подавлению беспорядков — выжившего (Фиорина) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

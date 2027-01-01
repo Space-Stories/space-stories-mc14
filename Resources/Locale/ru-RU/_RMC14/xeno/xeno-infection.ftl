@@ -24,4 +24,4 @@ rmc-xeno-infection-burst-soon-self = Вы чувствуете, как что-т
 rmc-xeno-infection-burst-now-victim = Вы чувствуете, как что-то разрывает ваши внутренности!
 rmc-xeno-infection-burst-now-xeno = Мы начинаем вырываться из груди { $victim }!
 
-rmc-xeno-infected-bursted = { CAPITALIZE(SUBJECT($victim)) } { CONJUGATE-HAVE($victim) } гигантская дыра в { POSS-ADJ($victim) } груди!
+rmc-xeno-infected-bursted = У { OBJECT($victim) } в груди гигантская дыра!

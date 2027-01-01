@@ -53,7 +53,7 @@ rmc-xeno-transmute-failed-stance = Мы не можем трансмутиров
 rmc-xeno-transmute-end = Мы приспособились к новой форме.
 rmc-xeno-evolution-ovipositor-needed = Пора осесть и позволить нашим детям расти.
 
-rmc-boon-pylon-announcement-marine = [color=#CECECE][font size=16][bold]Биологический сканер ARES v3.2[/bold][/font][/color][color=red][font size=16]
+rmc-boon-pylon-announcement-marine = [color=#CECECE][font size=16][bold]Биологический сканер АРИС v3.2[/bold][/font][/color][color=red][font size=16]
 
     ТРЕВОГА.
 
@@ -61,13 +61,13 @@ rmc-boon-pylon-announcement-marine = [color=#CECECE][font size=16][bold]Биол
 
     ОПАСНОСТЬ: Угроза усиливает ксеноморфов, наземным силам рекомендуется срочно ликвидировать угрозу.[/font][/color]
 
-rmc-boon-pylon-destroyed-announcement-marine = [color=#CECECE][font size=16][bold]Биологический сканер ARES v3.2[/bold][/font][/color][color=red][font size=16]
+rmc-boon-pylon-destroyed-announcement-marine = [color=#CECECE][font size=16][bold]Биологический сканер АРИС v3.2[/bold][/font][/color][color=red][font size=16]
 
     ТРЕВОГА.
 
     Скопление энергии вокруг ретранслятора связи в { $area } остановлено.[/font][/color]
 
-rmc-boon-king-announcement-marine = [color=#CECECE][font size=16][bold]Биологический сканер ARES v3.2[/bold][/font][/color][color=red][font size=16]
+rmc-boon-king-announcement-marine = [color=#CECECE][font size=16][bold]Биологический сканер АРИС v3.2[/bold][/font][/color][color=red][font size=16]
 
     ТРЕВОГА.
 
@@ -76,28 +76,28 @@ rmc-boon-king-announcement-marine = [color=#CECECE][font size=16][bold]Биол�
     РАСЧЕТНОЕ ВРЕМЯ ДО ЗАВЕРШЕНИЯ — 10 МИНУТ. РЕКОМЕНДУЕТСЯ УНИЧТОЖИТЬ СТРУКТУРУ КСЕНОМОРФОВ В ЭТОМ МЕСТЕ ИЛИ УНИЧТОЖИТЬ ПИЛОН КСЕНОМОРФОВ У ЛЮБОГО РЕТРАНСЛЯТОРА СВЯЗИ.[/font][/color]
 rmc-boon-king-announcement-xenos = Король растёт в { $area }. Защищайте его, а также наши пилоны у их ретрансляторов связи любой ценой!
 
-rmc-boon-king-announcement-paused-marine = [color=#CECECE][font size=16][bold]Биологический сканер ARES v3.2[/bold][/font][/color][color=red][font size=16]
+rmc-boon-king-announcement-paused-marine = [color=#CECECE][font size=16][bold]Биологический сканер АРИС v3.2[/bold][/font][/color][color=red][font size=16]
 
     ТРЕВОГА.
 
     НЕОБЫЧНОЕ СКОПЛЕНИЕ ЭНЕРГИИ В { $area } БЫЛО ПРИОСТАНОВЛЕНО.[/font][/color]
 rmc-boon-king-announcement-paused-xeno = Один из наших пилонов был уничтожен, инкубатор приостановил прогресс!
 
-rmc-boon-king-announcement-resumed-marine = [color=#CECECE][font size=16][bold]Биологический сканер ARES v3.2[/bold][/font][/color][color=red][font size=16]
+rmc-boon-king-announcement-resumed-marine = [color=#CECECE][font size=16][bold]Биологический сканер АРИС v3.2[/bold][/font][/color][color=red][font size=16]
 
     ТРЕВОГА.
 
     НЕОБЫЧНОЕ СКОПЛЕНИЕ ЭНЕРГИИ В { $area } ВОЗОБНОВИЛОСЬ.[/font][/color]
 rmc-boon-king-announcement-resumed-xeno = Прогресс инкубатора возобновился!
 
-rmc-boon-king-announcement-stopped-marine = [color=#CECECE][font size=16][bold]Биологический сканер ARES v3.2[/bold][/font][/color][color=red][font size=16]
+rmc-boon-king-announcement-stopped-marine = [color=#CECECE][font size=16][bold]Биологический сканер АРИС v3.2[/bold][/font][/color][color=red][font size=16]
 
     ТРЕВОГА.
 
     НЕОБЫЧНОЕ СКОПЛЕНИЕ ЭНЕРГИИ В { $area } БЫЛО ОСТАНОВЛЕНО.[/font][/color]
 rmc-boon-king-announcement-stopped-xeno = ИНКУБАТОР БЫЛ УНИЧТОЖЕН! МЕСТЬ!
 
-rmc-boon-king-announcement-minutes-marine = [color=#CECECE][font size=16][bold]Биологический сканер ARES v3.2[/bold][/font][/color][color=red][font size=16]
+rmc-boon-king-announcement-minutes-marine = [color=#CECECE][font size=16][bold]Биологический сканер АРИС v3.2[/bold][/font][/color][color=red][font size=16]
 
     ТРЕВОГА.
 
@@ -106,7 +106,7 @@ rmc-boon-king-announcement-minutes-marine = [color=#CECECE][font size=16][bold]�
     РАСЧЕТНОЕ ВРЕМЯ ДО ЗАВЕРШЕНИЯ — { $minutes } МИНУТ. РЕКОМЕНДУЕТСЯ УНИЧТОЖИТЬ СТРУКТУРУ КСЕНОМОРФОВ В ЭТОМ МЕСТЕ ИЛИ УНИЧТОЖИТЬ ПИЛОН КСЕНОМОРФОВ У ЛЮБОГО РЕТРАНСЛЯТОРА СВЯЗИ.[/font][/color]
 rmc-boon-king-announcement-minutes-xeno = Король вылупится примерно через { $minutes } мин.
 
-rmc-boon-king-announcement-seconds-marine = [color=#CECECE][font size=16][bold]Биологический сканер ARES v3.2[/bold][/font][/color][color=red][font size=16]
+rmc-boon-king-announcement-seconds-marine = [color=#CECECE][font size=16][bold]Биологический сканер АРИС v3.2[/bold][/font][/color][color=red][font size=16]
 
     ТРЕВОГА.
 
@@ -115,7 +115,7 @@ rmc-boon-king-announcement-seconds-marine = [color=#CECECE][font size=16][bold]�
     РАСЧЕТНОЕ ВРЕМЯ ДО ЗАВЕРШЕНИЯ — { $seconds } СЕКУНД. РЕКОМЕНДУЕТСЯ УНИЧТОЖИТЬ СТРУКТУРУ КСЕНОМОРФОВ В ЭТОМ МЕСТЕ ИЛИ УНИЧТОЖИТЬ ПИЛОН КСЕНОМОРФОВ У ЛЮБОГО РЕТРАНСЛЯТОРА СВЯЗИ.[/font][/color]
 rmc-boon-king-announcement-seconds-xeno = Король вылупится примерно через { $seconds } сек.
 
-rmc-boon-king-announcement-hatch-marine = [color=#CECECE][font size=16][bold]Биологический сканер ARES v3.2[/bold][/font][/color][color=red][font size=16]
+rmc-boon-king-announcement-hatch-marine = [color=#CECECE][font size=16][bold]Биологический сканер АРИС v3.2[/bold][/font][/color][color=red][font size=16]
 
     ТРЕВОГА.
 

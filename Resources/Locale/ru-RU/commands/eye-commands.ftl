@@ -5,6 +5,6 @@ cmd-lockeyes-desc = Предотвращает дальнейший поворо
 cmd-lockeyes-help = Использование: lockeyes <true/false>
 
 cmd-rotateeyes-desc = Поворачивает зрение всех игроков на указанный градус
-cmd-rotateeyes-help = rotateeyes <degrees (default 0)>
+cmd-rotateeyes-help = rotateeyes <градусы (по умолчанию 0)>
 cmd-rotateeyes-command-count = Установить { $count } поворот зрения
 

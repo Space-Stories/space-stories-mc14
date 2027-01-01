@@ -137,6 +137,15 @@ namespace Content.Server.Connection
 
         private async Task NetMgrOnConnecting(NetConnectingArgs e)
         {
+            // Stories-HostLoginFix-Start
+            if (string.IsNullOrWhiteSpace(e.UserName))
+            {
+                _sawmill.Warning($"Denied connection with an empty username: {e.UserId} from {e.IP}");
+                e.Deny(string.Empty);
+                return;
+            }
+            // Stories-HostLoginFix-End
+
             var deny = await ShouldDeny(e);
 
             var addr = e.IP.Address;

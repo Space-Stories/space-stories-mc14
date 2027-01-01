@@ -19,6 +19,3 @@ ent-RMCMapInsertVaraderoBaseScenario = { ent-RMCMapInsertVaraderoBase }
 ent-RMCMapInsertVaraderoSurvSpawnTogether = Совместный спавн выживших
     .desc = { ent-RMCMapInsertVaraderoBaseScenario.desc }
     .suffix = Вставка Варадеро
-ent-RMCMapInsertVaraderoResturant = Ресторан
-    .desc = { ent-RMCMapInsertVaraderoBase.desc }
-    .suffix = Вставка Варадеро

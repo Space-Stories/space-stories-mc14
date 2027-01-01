@@ -1,9 +1,9 @@
 st-job-name-clf-survivor-coordinator = Координатор КОФ
-st-job-prefix-clf-survivor-coordinator = CRDN
+st-job-prefix-clf-survivor-coordinator = КООРД
 st-job-name-clf-survivor-synth = Синтетик КОФ
-st-job-prefix-clf-survivor-synth = Syn
+st-job-prefix-clf-survivor-synth = Син
 
-st-job-greeting-clf-survivor = Вы - член Колониального фронта освобождения.
+st-job-greeting-clf-survivor = Вы — член Колониального Освободительного Фронта.
 
   Вы НЕ знаете о морпехах и их намерениях.
 

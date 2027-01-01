@@ -1,6 +1,16 @@
+ent-RMCSkillPresetSPPPrivate = Рядовой СПН
+    .desc = { "" }
+ent-RMCSkillPresetSPPMedic = Медик СПН
+    .desc = { ent-RMCSkillPresetSPPPrivate.desc }
+ent-RMCSkillPresetSPPSapper = Сапёр СПН
+    .desc = { ent-RMCSkillPresetSPPPrivate.desc }
+ent-RMCSkillPresetSPPSpecialist = Специалист СПН
+    .desc = { ent-RMCSkillPresetSPPPrivate.desc }
+ent-RMCSkillPresetSPPLeader = Лидер СПН
+    .desc = { ent-RMCSkillPresetSPPPrivate.desc }
 ent-RMCSkillPresetSurvivorSPPPrivate = Выживший рядовой СПН
     .desc = { ent-RMCSkillPresetSurvivor.desc }
-ent-RMCSkillPresetSurvivorSPPSapper = Выживший сапер СПН
+ent-RMCSkillPresetSurvivorSPPSapper = Выживший сапёр СПН
     .desc = { ent-RMCSkillPresetSurvivorSPPPrivate.desc }
 ent-RMCSkillPresetSurvivorSPPMedic = Выживший медик СПН
     .desc = { ent-RMCSkillPresetSurvivorSPPPrivate.desc }

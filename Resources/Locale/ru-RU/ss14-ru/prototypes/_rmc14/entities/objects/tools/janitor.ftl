@@ -14,6 +14,3 @@ ent-RMCSprayBottleSpaceCleaner = { ent-SprayBottleSpaceCleaner }
     .suffix = RMC
 ent-CMLightReplacer = устройство для замены лампочек
     .desc = Устройство для автоматической замены лампочек. Пополняется работающими лампочками.
-ent-CMLightReplacerEmpty = { ent-CMLightReplacer }
-    .suffix = Пустой
-    .desc = { ent-CMLightReplacer.desc }

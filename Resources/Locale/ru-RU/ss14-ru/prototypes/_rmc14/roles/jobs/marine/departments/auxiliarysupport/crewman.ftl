@@ -1,3 +1,3 @@
-ent-CMSpawnPointCrewman = точка появления экипажа бронетехники
+ent-CMSpawnPointCrewman = экипажа бронетехники (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorChancesAtmosProcessTech = точка появления техника реактора атмосферной переработки
+ent-RMCSpawnPointSurvivorChancesAtmosProcessTech = техника реактора атмосферной переработки (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCRandomHumanoidSurvivorChancesAtmosProcessTech = роль призрака техника реактора атмосферной переработки
+ent-RMCRandomHumanoidSurvivorChancesAtmosProcessTech = техник реактора атмосферной переработки (роль призрака)
     .desc = { ent-MarkerBase.desc }

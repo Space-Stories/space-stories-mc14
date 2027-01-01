@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSurvivorShivasCorporateLiaison = выживший шивы корпорптивный связной точка появления
+ent-RMCSpawnPointSurvivorShivasCorporateLiaison = корпоративного связного-выжившего (Снежок Шивы) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

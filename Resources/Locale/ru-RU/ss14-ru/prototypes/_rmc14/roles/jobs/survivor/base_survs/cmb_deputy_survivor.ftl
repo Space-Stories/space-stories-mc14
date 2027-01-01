@@ -1,4 +1,4 @@
-ent-RMCSpawnPointSurvivorCMBDeputy = точка спавна спавнера заместителя БКМ
+ent-RMCSpawnPointSurvivorCMBDeputy = заместителя БКМ (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-RMCGearSurvivorPresetCMBDeputy = пресет колониста заместителя БКМ

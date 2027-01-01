@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSurvivorShivasPanicRoomResearcher = точка появления спец. выжившего исследователь (бункер Шивы)
+ent-RMCSpawnPointSurvivorShivasPanicRoomResearcher = особого выжившего — исследователя (бункер Шивы) (точка появления)
     .desc = { ent-RMCSpawnPointSurvivorShivasResearcher.desc }
     .suffix = { ent-RMCSpawnPointSurvivorShivasResearcher.suffix }
