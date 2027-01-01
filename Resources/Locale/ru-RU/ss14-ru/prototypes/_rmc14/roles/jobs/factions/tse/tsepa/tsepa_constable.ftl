@@ -1,3 +1,3 @@
-ent-RMCSpawnPointTSEPAConstable = точка спавна констебль ИТСПД
+ent-RMCSpawnPointTSEPAConstable = констебля ИТСПД (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

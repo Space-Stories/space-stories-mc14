@@ -1,4 +1,4 @@
-ent-SpawnMechRipley = спавнер Рипли АВП
+ent-SpawnMechRipley = Рипли АВП (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMechHonker = спавнер Х.О.Н.К.
+ent-SpawnMechHonker = Х.О.Н.К. (точка появления)
     .desc = { ent-MarkerBase.desc }

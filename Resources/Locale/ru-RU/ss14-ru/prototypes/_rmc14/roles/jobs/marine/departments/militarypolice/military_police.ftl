@@ -1,4 +1,4 @@
-ent-CMSpawnPointMilitaryPolice = точка появления военного полицеского
+ent-CMSpawnPointMilitaryPolice = военного полицейского (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-RMCGuidebookRoleMP = Военная Полиция

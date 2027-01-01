@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidCLFCellLeader = роль командира ячейки КОФ
+ent-RMCRandomHumanoidCLFCellLeader = командир ячейки КОФ (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок

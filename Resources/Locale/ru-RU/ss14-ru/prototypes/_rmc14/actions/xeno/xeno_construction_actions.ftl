@@ -1,7 +1,7 @@
 ent-CMGuidebookActionXenoBase = { "" }
     .desc = { "" }
 ent-ActionXenoPlantWeeds = Посадить Сорняки (75)
-    .desc = Посадите узел сорняков, который распространит еще больше сорняков.
+    .desc = Посадите узел сорняков, который распространит ещё больше сорняков.
 ent-ActionXenoChooseStructure = Выбрать Структуру Смолы
     .desc = Выберите структуру для выделения с помощью действия 'Выделить смолу'.
 ent-RMCGuidebookActionXenoChooseResinStructure = { ent-CMGuidebookActionXenoBase }
@@ -17,7 +17,7 @@ ent-ActionXenoOrderConstruction = Заказать Строительство
 ent-RMCGuidebookActionXenoOrderConstruction = Заказать строительство
     .desc = Начинает строительство важной структуры улья.
 ent-ActionXenoResinHole = Сделать Смоляное Отверстие (200)
-    .desc = Помещает отверстие для смолы на сорняки. Оно может быть заполнено котельным газом, кислотой или паразитами.
+    .desc = Помещает отверстие для смолы на сорняки. Оно может быть заполнено газом Бойлера, кислотой или паразитами.
 ent-RMCGuidebookActionXenoPlantResinHole = { ent-CMGuidebookActionXenoBase }
     .desc = { ent-CMGuidebookActionXenoBase.desc }
 ent-ActionXenoFruitChoose = Сменить Фрукт

@@ -6,11 +6,11 @@ stories-law-catalogue-precautionary = Эти обвинения позволяю
 
 stories-law-variable-property-damage-minor-conditions = Разбить окно, повредить стену и т.д. Восстановите прежнее состояние корабля. Если восстановление невозможно, применяется заключение в бриге.
 
-stories-law-variable-property-damage-major-conditions = Нарушение закона в серьезной форме включает в себя разрушение/демонтаж стен или нескольких окон.
+stories-law-variable-property-damage-major-conditions = Нарушение закона в серьёзной форме включает в себя разрушение/демонтаж стен или нескольких окон.
 
 stories-law-variable-insubordination-minor-conditions = Приказ, который не адресован лично, или неуважение к кому-либо более высокого звания или должности, не являющемуся офицером.
 
-stories-law-variable-insubordination-major-conditions = Приказ, лично адресованный человеку, о котором идет речь, с использованием его имени или четким сообщением о том, что он предназначен для него.
+stories-law-variable-insubordination-major-conditions = Приказ, лично адресованный человеку, о котором идёт речь, с использованием его имени или чётким сообщением о том, что он предназначен для него.
 
 stories-law-variable-interference-minor-conditions = Вмешательство без злого умысла, например, блокирование пути или помощь кому-либо подняться.
 
@@ -22,45 +22,23 @@ stories-law-variable-listening-devices-major-conditions = Незаконная �
 
 stories-law-minor-procedure-punishment = Конфискация снаряжения, где уместно.
 
-
-
 stories-law-minor-trespass-punishment = Вывод из зоны. Заключение в бриге назначается по усмотрению офицера.
 
 stories-law-minor-intoxication-punishment = Заключение продлевается до прекращения опьянения.
 
 stories-law-minor-theft-punishment = Возврат предметов владельцу.
 
-
-
-
 stories-law-major-subterfuge-punishment = Изъятие удостоверения личности и высадка на планету.
 
-
-
-
 stories-law-major-manslaughter-punishment = Возможно понижение в звании вместо заключения или дополнительно к нему.
-
-
-
-
-
-
-
-
-
-
-
 
 stories-law-optional-resisting-arrest-minor-conditions = Отказ подчиниться законному обыску или аресту.
 
 stories-law-optional-resisting-arrest-major-conditions = Сопротивление законному аресту со стороны Военной Полиции путем бегства или применения силы.
 
-
 stories-law-optional-confinement-misconduct-minor-conditions = Совершение Мелкого Преступления, находясь под арестом или в камере Брига.
 
 stories-law-optional-confinement-misconduct-major-conditions = Совершение Тяжкого Преступления, находясь под арестом или в камере Брига.
-
-
 
 # Federal law of the United Americas, based on cmss13 code/modules/law/laws/civil_crime.dm.
 rmc-police-law-category-Civil = Федеральный закон

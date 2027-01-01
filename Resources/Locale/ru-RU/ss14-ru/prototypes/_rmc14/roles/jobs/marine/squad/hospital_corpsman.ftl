@@ -1,4 +1,4 @@
-ent-CMSpawnPointHospitalCorpsman = точка появления санитара госпиталя
+ent-CMSpawnPointHospitalCorpsman = санитара госпиталя (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-CMSpawnPointHospitalCorpsmanAlpha = { ent-CMSpawnPointHospitalCorpsman }

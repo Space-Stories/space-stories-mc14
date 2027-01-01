@@ -1,13 +1,13 @@
 ent-RMCShoesBlack = чёрные туфли
-    .desc = Пара черных туфель.
+    .desc = Пара чёрных туфель.
 ent-RMCShoesBrown = коричневые туфли
     .desc = Пара коричневых туфель.
 ent-RMCShoesBlue = синие туфли
     .desc = Пара синих туфель.
 ent-RMCShoesGreen = зелёные туфли
-    .desc = Пара зеленых туфель.
+    .desc = Пара зелёных туфель.
 ent-RMCShoesYellow = жёлтые туфли
-    .desc = Пара желтых туфель.
+    .desc = Пара жёлтых туфель.
 ent-RMCShoesPurple = фиолетовые туфли
     .desc = Пара фиолетовых туфель.
 ent-RMCShoesRed = красные туфли

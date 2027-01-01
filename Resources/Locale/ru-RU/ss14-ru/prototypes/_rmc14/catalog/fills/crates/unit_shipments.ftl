@@ -1,4 +1,4 @@
-ent-RMCCrateRequisitionShipment = consolidated supply shipment
-    .desc = Individually ordered supplies packed for delivery through the ASRS.
+ent-RMCCrateRequisitionShipment = консолидированная поставка снабжения
+    .desc = Индивидуально заказанные припасы, упакованные для доставки через АСПХ.
 ent-RMCPaperRequisitionShipmentInvoice = { ent-RMCPaperRequisitionInvoice }
     .desc = { ent-RMCPaperRequisitionInvoice.desc }

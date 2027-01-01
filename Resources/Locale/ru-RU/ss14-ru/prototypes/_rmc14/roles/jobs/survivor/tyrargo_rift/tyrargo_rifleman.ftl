@@ -1,3 +1,3 @@
-ent-CMSpawnPointTyrargoRifleman = точка появления стрелка морпеха Тирарго
+ent-CMSpawnPointTyrargoRifleman = стрелка морпеха Тирарго (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

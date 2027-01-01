@@ -1,10 +1,10 @@
-ent-SpawnMobMedibot = спавнер медибот
+ent-SpawnMobMedibot = медибота (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMobCleanBot = спавнер чистобот
+ent-SpawnMobCleanBot = чистобота (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMobFireBot = спавнер пожарбот
+ent-SpawnMobFireBot = пожарбота (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMobSupplyBot = спавнер грузбот
+ent-SpawnMobSupplyBot = грузбота (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMobHonkBot = спавнер хонкбот
+ent-SpawnMobHonkBot = хонкбота (точка появления)
     .desc = { ent-MarkerBase.desc }

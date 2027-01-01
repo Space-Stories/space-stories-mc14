@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSPPGunnerPVE = точка появления спн тяжёлый пулемётчик
+ent-RMCSpawnPointSPPGunnerPVE = тяжёлого пулемётчика СПН (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = PVE

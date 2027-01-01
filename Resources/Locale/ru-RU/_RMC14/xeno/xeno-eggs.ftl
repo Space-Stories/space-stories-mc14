@@ -1,5 +1,5 @@
 cm-xeno-egg-clear = Мы очищаем вылупившееся яйцо.
-cm-xeno-egg-not-developed = Яйцо еще не развилось.
+cm-xeno-egg-not-developed = Яйцо ещё не развилось.
 
 cm-xeno-egg-failed-must-weeds = Яйцо должно быть посажено на сорняки.
 cm-xeno-egg-failed-must-hive-weeds = Яйцо должно быть посажено на сорняки в улье.
@@ -8,7 +8,7 @@ cm-xeno-egg-failed-already-there = Там уже есть яйцо.
 cm-xeno-egg-blocked = Здесь уже что-то построено.
 rmc-xeno-egg-blocked-vehicle = Яйцо нельзя отложить внутри техники.
 
-rmc-xeno-egg-dead-child = Этот лицехват мертв.
+rmc-xeno-egg-dead-child = Этот лицехват мёртв.
 rmc-xeno-egg-has-child = Это занято лицехватом.
 rmc-xeno-egg-awake-child = { CAPITALIZE($parasite) } не хочет возвращаться обратно!
 rmc-xeno-egg-fail-return = Это яйцо не может вместить этого лицехвата.

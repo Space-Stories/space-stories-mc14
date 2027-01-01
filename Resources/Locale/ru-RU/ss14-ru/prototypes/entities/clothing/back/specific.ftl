@@ -6,4 +6,4 @@ ent-ClothingBackpackWaterTank = ранцевый водяной резервуа
 ent-ClothingBagPet = сумка питомца
     .desc = Маленькая сумка, предназначенная для использования питомцами и маленькими животными.
 ent-ClothingBackpackHarmpack = H.A.R.M.P.A.C.K.
-    .desc = Now you can reload, punch, and eat a snack — simultaneously.
+    .desc = Теперь вы можете перезаряжаться, бить и перекусывать — одновременно.

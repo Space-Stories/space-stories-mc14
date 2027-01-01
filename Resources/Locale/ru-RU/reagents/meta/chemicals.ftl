@@ -10,8 +10,8 @@ reagent-desc-sodium-carbonate = Белая, не имеющая запаха с�
 reagent-name-artifexium = артифексиум
 reagent-desc-artifexium = Лавандовая смесь микроскопических фрагментов артефактов и сильной кислоты. Обладает способностью активировать артефакты.
 
-reagent-name-artifact-glue = artifact glue
-reagent-desc-artifact-glue = Mixture of glue and artifexium. It can restore durability of nodes in artifact on touch.
+reagent-name-artifact-glue = клей для артефактов
+reagent-desc-artifact-glue = Смесь клея и артифексиума. При касании восстанавливает прочность узлов артефакта.
 
 reagent-name-benzene = бензол
 reagent-desc-benzene = Ароматическое, слегка канцерогенное кольцо углерода, составляющее основу многих органических соединений.

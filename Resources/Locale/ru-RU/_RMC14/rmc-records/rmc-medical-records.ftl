@@ -1,5 +1,5 @@
 rmc-records-examine-verb-text = Посмотреть отчет о сканировании
-rmc-records-examine-no-scan = Отчеты о сканировании отсутствуют
+rmc-records-examine-no-scan = Отчёты о сканировании отсутствуют
 rmc-records-examine-scan-time = Скан от { $time }
 
 rmc-records-autodoc-brute = Обнаружены механические повреждения

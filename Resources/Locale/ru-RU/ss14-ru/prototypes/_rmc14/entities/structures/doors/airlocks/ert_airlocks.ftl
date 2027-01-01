@@ -1,12 +1,12 @@
 ent-RMCAirlockERT = { ent-CMAirlock }
     .desc = { ent-CMAirlock.desc }
-    .suffix = ERT, Always Powered
+    .suffix = ОБР, Всегда под питанием
 ent-RMCAirlockCommandLockedERT = { ent-CMAirlockCommandLocked }
     .desc = { ent-CMAirlockCommandLocked.desc }
-    .suffix = Command, Locked, ERT, Always Powered
+    .suffix = Командование, Заперто, ОБР, Всегда под питанием
 ent-RMCAirlockEngineerERT = { ent-CMAirlockEngineer }
     .desc = { ent-CMAirlockEngineer.desc }
-    .suffix = Engineering, ERT, Always Powered
+    .suffix = Инженерный, ОБР, Всегда под питанием
 ent-RMCAirlockMedicalERT = { ent-CMAirlockMedical }
     .desc = { ent-CMAirlockMedical.desc }
-    .suffix = Medical, ERT, Always Powered
+    .suffix = Медицинский, ОБР, Всегда под питанием

@@ -1,6 +1,6 @@
-ent-RMCRandomHumanoidPMCDirector = роль призрака ЧВК Ве-Я директор
+ent-RMCRandomHumanoidPMCDirector = директор ЧВК Ве-Я (роль призрака)
     .desc = { "" }
     .suffix = Спавнер, Игрок
-ent-RMCSpawnPointPMCSiteDirector = точка появления ЧВК Ве-Я директор
+ent-RMCSpawnPointPMCSiteDirector = директора ЧВК Ве-Я (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

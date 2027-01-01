@@ -35,10 +35,10 @@ cm-chatsan-word-eorg-marine = eorg
 cm-chatsan-replacement-eorg-marine = военные преступления
 
 cm-chatsan-word-xx121-marine = xx121
-cm-chatsan-replacement-xx121-marine = xenonids
+cm-chatsan-replacement-xx121-marine = ксенониды
 
 cm-chatsan-word-xx-121-marine = xx-121
-cm-chatsan-replacement-xx-121-marine = xenonids
+cm-chatsan-replacement-xx-121-marine = ксенониды
 
 cm-chatsan-word-xenoid = xenoid
 cm-chatsan-replacement-xenoid = ксеноморф
@@ -50,7 +50,7 @@ cm-chatsan-word-beno = beno
 cm-chatsan-replacement-beno = ксено
 
 cm-chatsan-word-benos = benos
-cm-chatsan-replacement-benos = ксеносы
+cm-chatsan-replacement-benos = ксеноморфы
 
 cm-chatsan-word-eorg-xeno = eorg
 cm-chatsan-replacement-eorg-xeno = вред сестрам
@@ -58,8 +58,8 @@ cm-chatsan-replacement-eorg-xeno = вред сестрам
 cm-chatsan-word-sniper = снайпер
 cm-chatsan-replacement-sniper = длинный плеватель
 
-cm-chatsan-replacement-xm43e1 = special heavy long spitter
-cm-chatsan-replacement-m96s = special long spitter
+cm-chatsan-replacement-xm43e1 = особый тяжёлый длинный плеватель
+cm-chatsan-replacement-m96s = особый длинный плеватель
 
 cm-chatsan-word-flare = фаер
 cm-chatsan-replacement-flare = светящаяся палка
@@ -67,7 +67,7 @@ cm-chatsan-replacement-flare = светящаяся палка
 cm-chatsan-word-flares = сигналки
 cm-chatsan-replacement-flares = светящиеся палки
 
-cm-chatsan-replacement-flare-cas = green stick
+cm-chatsan-replacement-flare-cas = зелёная палка
 
 cm-chatsan-word-synth = синт
 cm-chatsan-replacement-synth = фальшивый носитель
@@ -186,9 +186,9 @@ cm-chatsan-replacement-orbital-bomb = небесный огонь
 cm-chatsan-word-orbital-bombardment = орбитальная бомбардировка
 cm-chatsan-replacement-orbital-bombardment = небесный огонь
 
-cm-chatsan-replacement-orbital-cannon = skyfire launcher
-cm-chatsan-replacement-orbital-cannon-shell = skyfire stick
-cm-chatsan-replacement-orbital-cannon-fuel = skyfire plasma
+cm-chatsan-replacement-orbital-cannon = метатель небесного огня
+cm-chatsan-replacement-orbital-cannon-shell = палка небесного огня
+cm-chatsan-replacement-orbital-cannon-fuel = плазма небесного огня
 
 cm-chatsan-word-engie = инженер
 cm-chatsan-replacement-engie = носитель строитель
@@ -214,7 +214,7 @@ cm-chatsan-replacement-doc = носитель целитель
 cm-chatsan-word-doctor = доктор
 cm-chatsan-replacement-doctor = носитель целитель
 
-cm-chatsan-word-squad-leader = лидер отряда
+cm-chatsan-word-squad-leader = командир отряда
 cm-chatsan-replacement-squad-leader = носитель лидер
 
 cm-chatsan-word-sl = сл
@@ -262,10 +262,10 @@ rmc-chatsan-replacement-aux-support-officer = молодая носитель к
 rmc-chatsan-word-aso = овп
 rmc-chatsan-replacement-aso = молодая носитель королева
 
-rmc-chatsan-word-honor-guard = почетный караул
+rmc-chatsan-word-honor-guard = почётный караул
 rmc-chatsan-replacement-honor-guard = носитель преторианец
 
-rmc-chatsan-word-honor-guards = почетные караульные
+rmc-chatsan-word-honor-guards = почётные караульные
 rmc-chatsan-replacement-honor-guards = носитель преторианцы
 
 rmc-chatsan-word-brigadier = бригадир
@@ -299,10 +299,10 @@ cm-chatsan-word-felinids = фелиниды
 cm-chatsan-replacement-felinids = кошачьи носители
 
 cm-chatsan-word-vamp = vamp
-cm-chatsan-word-replacement-vamp = vampire lurker
+cm-chatsan-word-replacement-vamp = скрытень-вампир
 
 cm-chatsan-word-vamps = vamps
-cm-chatsan-word-replacement-vamps = vampire lurkers
+cm-chatsan-word-replacement-vamps = скрытни-вампиры
 
 cm-chatsan-word-vulpkanin = вульпканин
 cm-chatsan-replacement-vulpkanin = псовый носитель
@@ -317,10 +317,10 @@ cm-chatsan-word-vulps = вульпы
 cm-chatsan-replacement-vulps = псовые носители
 
 cm-chatsan-word-avali = авали
-cm-chatsan-replacement-avali = четырех-ухий носитель
+cm-chatsan-replacement-avali = четырёх-ухий носитель
 
 cm-chatsan-word-avalis = авали
-cm-chatsan-replacement-avalis = четырех-ухие носители
+cm-chatsan-replacement-avalis = четырёх-ухие носители
 
 cm-chatsan-word-rodentia = грызун
 cm-chatsan-replacement-rodentia = пищащий носитель
@@ -351,7 +351,7 @@ cm-chatsan-word-mrwiggles = mr.wiggles
 cm-chatsan-word-mr-wiggles = mr wiggles
 cm-chatsan-word-mister-wiggles = mister wiggles
 cm-chatsan-word-puppy = puppy
-cm-chatsan-replacement-corgi = canine fuzzy
+cm-chatsan-replacement-corgi = пушистый псовый
 
 cm-chatsan-word-dogs = собаки
 cm-chatsan-word-corgies = corgies
@@ -386,7 +386,7 @@ cm-chatsan-word-farwa = farwa
 cm-chatsan-word-stok = stok
 cm-chatsan-word-neaera = neaera
 cm-chatsan-word-yiren = yiren
-cm-chatsan-replacement-monkey = small host
+cm-chatsan-replacement-monkey = малый носитель
 
 cm-chatsan-word-monkeys = monkeys
 cm-chatsan-word-monkies = monkies
@@ -395,7 +395,7 @@ cm-chatsan-word-farwas = farwas
 cm-chatsan-word-stoks = stoks
 cm-chatsan-word-neaeras = neaeras
 cm-chatsan-word-yirens = yirens
-cm-chatsan-replacement-monkeys = small hosts
+cm-chatsan-replacement-monkeys = малые носители
 
 cm-chatsan-word-grenade = граната
 cm-chatsan-replacement-grenade = гром-палка
@@ -403,10 +403,10 @@ cm-chatsan-replacement-grenade = гром-палка
 cm-chatsan-word-grenades = гранаты
 cm-chatsan-replacement-grenades = гром-палки
 
-cm-chatsan-replacement-training-grenade = fake boomstick
-cm-chatsan-replacement-incendiary-grenade = fire boomstick
-cm-chatsan-replacement-smoke-grenade = smoke boomstick
-cm-chatsan-replacement-wp-grenade = fire smoke boomstick
+cm-chatsan-replacement-training-grenade = фальшивая гром-палка
+cm-chatsan-replacement-incendiary-grenade = огненная гром-палка
+cm-chatsan-replacement-smoke-grenade = дымовая гром-палка
+cm-chatsan-replacement-wp-grenade = огненно-дымовая гром-палка
 
 cm-chatsan-word-gl = граник
 cm-chatsan-replacement-gl = метатель гром-палок
@@ -426,9 +426,9 @@ cm-chatsan-replacement-ammo = плевки
 # TODO RMC14 rouny > runner but only if no rouny was spawned in the round
 
 # cm-chatsan-word-#tank = #tank
-cm-chatsan-replacement-tank = metal beast
+cm-chatsan-replacement-tank = металлический зверь
 
-cm-chatsan-replacement-arc = metal beetle
+cm-chatsan-replacement-arc = металлический жук
 
 cm-chatsan-word-laser = лазер
 cm-chatsan-replacement-laser = точка
@@ -436,21 +436,21 @@ cm-chatsan-replacement-laser = точка
 cm-chatsan-word-lazer = лазер
 cm-chatsan-replacement-lazer = точка
 
-cm-chatsan-replacement-laser-cas = red dot
-cm-chatsan-replacement-laser-range = green dot
+cm-chatsan-replacement-laser-cas = красная точка
+cm-chatsan-replacement-laser-range = зелёная точка
 
-cm-chatsan-replacement-binoculars = far seer
-cm-chatsan-replacement-rangefinder = green dot caller
-cm-chatsan-replacement-laser-designator = red dot caller
-cm-chatsan-replacement-laser-designator-special = special red dot caller
+cm-chatsan-replacement-binoculars = дальний взор
+cm-chatsan-replacement-rangefinder = зовущий зелёную точку
+cm-chatsan-replacement-laser-designator = зовущий красную точку
+cm-chatsan-replacement-laser-designator-special = особый зовущий красную точку
 
-cm-chatsan-word-flamer = огнеметчик
+cm-chatsan-word-flamer = огнемётчик
 cm-chatsan-replacement-flamer = огненный плеватель
 
-cm-chatsan-word-flamethrower = огнемет
+cm-chatsan-word-flamethrower = огнемёт
 cm-chatsan-replacement-flamethrower = огненный плеватель
 
-cm-chatsan-replacement-m34t = special fire spitter
+cm-chatsan-replacement-m34t = особый огненный плеватель
 
 cm-chatsan-word-sadar = садар
 cm-chatsan-replacement-sadar = трубник
@@ -458,12 +458,12 @@ cm-chatsan-replacement-sadar = трубник
 cm-chatsan-word-rocket = ракета
 cm-chatsan-replacement-rocket = взрыв-плевок
 
-cm-chatsan-replacement-rocket-wp = burning boom spit
+cm-chatsan-replacement-rocket-wp = горящий взрыв-плевок
 
-cm-chatsan-word-grenadier = гренадер
+cm-chatsan-word-grenadier = гренадёр
 cm-chatsan-replacement-grenadier = плеватель гром-палками
 
-cm-chatsan-replacement-m83 = special boomstick launcher
+cm-chatsan-replacement-m83 = особый метатель гром-палок
 
 cm-chatsan-word-scout = скаут
 cm-chatsan-replacement-scout = носитель охотник
@@ -471,13 +471,13 @@ cm-chatsan-replacement-scout = носитель охотник
 cm-chatsan-word-scout-specialist = разведчик
 cm-chatsan-replacement-scout-specialist = носитель охотник
 
-cm-chatsan-replacement-scout-m4spr = special spitter
+cm-chatsan-replacement-scout-m4spr = особый плеватель
 
-cm-chatsan-word-mortar = миномет
+cm-chatsan-word-mortar = миномёт
 cm-chatsan-replacement-mortar = небесный взрыв
 
-cm-chatsan-replacement-mortar-kit = skyboom launcher
-cm-chatsan-replacement-mortar-shell = skyboom stick
+cm-chatsan-replacement-mortar-kit = метатель небесного взрыва
+cm-chatsan-replacement-mortar-shell = палка небесного взрыва
 
 cm-chatsan-word-demo = демо
 cm-chatsan-replacement-demo = взрывной трубник
@@ -485,8 +485,8 @@ cm-chatsan-replacement-demo = взрывной трубник
 cm-chatsan-word-demolitionist = подрывник
 cm-chatsan-replacement-demolitionist = взрывной трубник
 
-cm-chatsan-replacement-rocket-launcher = boom tube
-cm-chatsan-replacement-m5atl = special boom tube
+cm-chatsan-replacement-rocket-launcher = взрывная труба
+cm-chatsan-replacement-m5atl = особая взрывная труба
 
 cm-chatsan-word-ws = вс
 cm-chatsan-replacement-ws = особый носитель
@@ -530,7 +530,7 @@ cm-chatsan-replacement-smartgunner = умный плеватель
 cm-chatsan-word-smart-gunner = смартганнер
 cm-chatsan-replacement-smart-gunner = умный плеватель
 
-cm-chatsan-replacement-su6 = small smart spitter
+cm-chatsan-replacement-su6 = малый умный плеватель
 
 cm-chatsan-word-sentry = турель
 cm-chatsan-word-turret = турель
@@ -540,10 +540,10 @@ cm-chatsan-word-sentries = турели
 cm-chatsan-word-turrets = турели
 cm-chatsan-replacement-sentries = авто-плеватели
 
-cm-chatsan-replacement-sniper-sentry = long auto spitter
-cm-chatsan-replacement-shotgun-sentry = scatter auto spitter
-cm-chatsan-replacement-fire-sentry = fire auto spitter
-cm-chatsan-replacement-tesla-sentry = zapping pillar
+cm-chatsan-replacement-sniper-sentry = длинный авто-плеватель
+cm-chatsan-replacement-shotgun-sentry = рассеивающий авто-плеватель
+cm-chatsan-replacement-fire-sentry = огненный авто-плеватель
+cm-chatsan-replacement-tesla-sentry = бьющий током столб
 
 cm-chatsan-word-squad = отряд
 cm-chatsan-replacement-squad = каста
@@ -679,10 +679,10 @@ cm-chatsan-word-barricades = баррикады
 cm-chatsan-word-cades = кады
 cm-chatsan-replacement-barricades = металлическая смола
 
-cm-chatsan-replacement-folding-barricade = metal resin door
+cm-chatsan-replacement-folding-barricade = дверь из металлической смолы
 
-cm-chatsan-replacement-plasteel-barricade = hard metal resin
-cm-chatsan-replacement-folding-plasteel-barricade = hard metal resin door
+cm-chatsan-replacement-plasteel-barricade = твёрдая металлическая смола
+cm-chatsan-replacement-folding-plasteel-barricade = дверь из твёрдой металлической смолы
 
 cm-chatsan-word-barbed = колючая
 cm-chatsan-replacement-barbed = шипастая
@@ -731,7 +731,7 @@ cm-chatsan-word-helmet = шлем
 cm-chatsan-replacement-helmet = головной панцирь
 
 cm-chatsan-word-medkit = аптечка
-cm-chatsan-replacement-medkit = целительный сверток
+cm-chatsan-replacement-medkit = целительный свёрток
 
 cm-chatsan-word-medkits = аптечки
 cm-chatsan-replacement-medkits = целительные свертки
@@ -745,10 +745,10 @@ cm-chatsan-word-autoinjectors = автоинжекторы
 cm-chatsan-replacement-injectors = инструменты жала
 
 cm-chatsan-word-bandage = бинт
-cm-chatsan-replacement-bandage = обертка
+cm-chatsan-replacement-bandage = обёртка
 
 cm-chatsan-word-bandages = бинты
-cm-chatsan-replacement-bandages = обертки
+cm-chatsan-replacement-bandages = обёртки
 
 cm-chatsan-word-baton = дубинка
 cm-chatsan-replacement-baton = шоковая палка
@@ -779,7 +779,7 @@ cm-chatsan-word-generators = генераторы
 cm-chatsan-replacement-generators = ядра света
 
 cm-chatsan-word-gens = gens
-cm-chatsan-word-replacement-gens = light cores
+cm-chatsan-word-replacement-gens = ядра света
 
 cm-chatsan-replacement-wall-apc = коробка света
 
@@ -874,17 +874,17 @@ cm-chatsan-word-batongs = батонги
 cm-chatsan-word-replacement-batongs = ошеломляющие плевки
 
 cm-chatsan-word-batoned = забатонен
-cm-chatsan-word-replacement-batoned = ошеломлен плевком
+cm-chatsan-word-replacement-batoned = ошеломлён плевком
 
 cm-chatsan-word-batonged = забатонен
-cm-chatsan-word-replacement-batonged = ошеломлен плевком
+cm-chatsan-word-replacement-batonged = ошеломлён плевком
 
 cm-chatsan-word-xover = ксовер
 cm-chatsan-word-xenoover = xenover
 cm-chatsan-word-replacement-xover = конец
 
 cm-chatsan-word-m2c = m2c
-cm-chatsan-word-replacement-m2c = heavy mounted spitter
+cm-chatsan-word-replacement-m2c = тяжёлый станковый плеватель
 
 cm-chatsan-word-m13 = м10
 cm-chatsan-word-replacement-m13 = быстрый плеватель
@@ -896,19 +896,19 @@ cm-chatsan-word-p90 = п90
 cm-chatsan-word-replacement-p90 = быстрый плеватель
 
 cm-chatsan-word-pdw90 = pdw90
-cm-chatsan-word-replacement-pdw90 = fast spitter
+cm-chatsan-word-replacement-pdw90 = быстрый плеватель
 
-cm-chatsan-word-m54c = мк2
+cm-chatsan-word-m54c = MK2
 cm-chatsan-word-replacement-m54c = плеватель
 
 cm-chatsan-word-m42a2 = м42а2
 cm-chatsan-word-replacement-m42a2 = рассеивающий плеватель
 
-cm-chatsan-word-replacement-xm51 = wall-melting spitter
+cm-chatsan-word-replacement-xm51 = плавящий стены плеватель
 
-cm-chatsan-word-replacement-xm88 = clicking spitter
+cm-chatsan-word-replacement-xm88 = щёлкающий плеватель
 
-cm-chatsan-word-m34 = огнемет
+cm-chatsan-word-m34 = огнемёт
 cm-chatsan-word-replacement-m34 = огненный плеватель
 
 cm-chatsan-word-c4 = с4
@@ -921,7 +921,7 @@ cm-chatsan-word-alpha = альфа
 cm-chatsan-word-replacement-alpha = красные носители
 
 cm-chatsan-word-bravo = браво
-cm-chatsan-word-replacement-bravo = желтые носители
+cm-chatsan-word-replacement-bravo = жёлтые носители
 
 cm-chatsan-word-charlie = чарли
 cm-chatsan-word-replacement-charlie = фиолетовые носители
@@ -930,13 +930,13 @@ cm-chatsan-word-delta = дельта
 cm-chatsan-word-replacement-delta = синие носители
 
 cm-chatsan-word-echo = эхо
-cm-chatsan-word-replacement-echo = зеленые носители
+cm-chatsan-word-replacement-echo = зелёные носители
 
 cm-chatsan-word-foxtrot = фокстрот
 cm-chatsan-word-replacement-foxtrot = коричневые носители
 
 cm-chatsan-word-thru = thru
-cm-chatsan-replacement-thru = through
+cm-chatsan-replacement-thru = через
 
 cm-chatsan-word-tho = хотя
 cm-chatsan-replacement-tho = хотя
@@ -992,37 +992,37 @@ cm-chatsan-word-clanker = синт
 cm-chatsan-replacement-clanker = синтетик
 
 cm-chatsan-word-rwall = rwall
-cm-chatsan-replacement-rwall = reinforced wall
+cm-chatsan-replacement-rwall = укреплённая стена
 
 cm-chatsan-word-pyro = pyro
-cm-chatsan-word-replacement-pyro = flamewalker
+cm-chatsan-word-replacement-pyro = огненный странник
 
 cm-chatsan-word-pyros = pyros
-cm-chatsan-word-replacement-pyros = flamewalkers
+cm-chatsan-word-replacement-pyros = огненные странники
 
 cm-chatsan-word-fender = fender
-cm-chatsan-word-replacement-fender = defender
+cm-chatsan-word-replacement-fender = защитник
 
 cm-chatsan-word-fenders = fenders
-cm-chatsan-word-replacement-fenders = defenders
+cm-chatsan-word-replacement-fenders = защитники
 
 cm-chatsan-word-senti = senti
-cm-chatsan-word-replacement-senti = sentinel
+cm-chatsan-word-replacement-senti = страж
 
 cm-chatsan-word-sentis = sentis
-cm-chatsan-word-replacement-sentis = sentinels
+cm-chatsan-word-replacement-sentis = стражи
 
 cm-chatsan-word-valk = valk
-cm-chatsan-word-replacement-valk = valkyrie
+cm-chatsan-word-replacement-valk = валькирия
 
 cm-chatsan-word-valks = valks
-cm-chatsan-word-replacement-valks = valkyries
+cm-chatsan-word-replacement-valks = валькирии
 
 cm-chatsan-word-lessy = lessy
-cm-chatsan-word-replacement-lessy = lesser
+cm-chatsan-word-replacement-lessy = низший
 
 cm-chatsan-word-gamba = gamba
-cm-chatsan-word-replacement-gamba = gamble
+cm-chatsan-word-replacement-gamba = ставка
 
 cm-chatsan-word-pheros = pheros
-cm-chatsan-word-replacement-pheros = pheromones
+cm-chatsan-word-replacement-pheros = феромоны

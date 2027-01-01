@@ -1,5 +1,5 @@
 rmc-evacuation-pod-max-occupants = [color=red]Эта эвакуационная капсула рассчитана максимум на { $max } пассажиров! Большее число может привести к аварии и пожару.[/color]
-rmc-evacuation-not-started = Эвакуация еще не началась.
+rmc-evacuation-not-started = Эвакуация ещё не началась.
 rmc-evacuation-pod-already-launched = Спасательная капсула уже запущена!
 rmc-evacuation-pod-crashed = Эта спасательная капсула разбилась!
 rmc-evacuation-pump-examine-empty = Похоже, топлива пока почти нет.

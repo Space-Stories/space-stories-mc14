@@ -1,2 +1,2 @@
-ent-STProjectileOrdnanceShrapnel = shrapnel
+ent-STProjectileOrdnanceShrapnel = шрапнель
     .desc = { ent-CMProjectileShrapnel.desc }

@@ -66,7 +66,7 @@ rmc-overwatch-console-state-dead = Мёртв
 rmc-overwatch-console-state-conscious = В сознании
 rmc-overwatch-console-ssd = (ССД)
 rmc-overwatch-console-na = Н/Д
-rmc-overwatch-console-dead = МЕРТВ
+rmc-overwatch-console-dead = МЁРТВ
 rmc-overwatch-console-alive = ЖИВ
 rmc-overwatch-console-none = НЕТ
 rmc-overwatch-console-deployed = ВЫСАЖЕНО
@@ -94,7 +94,7 @@ rmc-overwatch-console-announcement-cooldown = Следующее объявле�
     [one] секунду
     [few] секунды
     *[other] секунд
-}.
+  }.
 rmc-overwatch-console-no-warhead-loaded = [color=red][bold]БОЕГОЛОВКА НЕ ЗАРЯЖЕНА[/bold][/color]
 
 # Transfer messages
@@ -106,7 +106,7 @@ rmc-overwatch-console-marine-is-kia = { $marineName } мёртв.
 rmc-overwatch-console-transfer-aborted-squad-leader = Перевод отклонён. { $squadName } не может иметь больше КО.
 rmc-overwatch-console-marine-already-in-squad = { $marineName } уже в { $squadName }!
 rmc-overwatch-console-transfer-aborted-job = Перевод отклонён. { $squadName } не может иметь больше { $jobName }.
-rmc-overwatch-console-marine-transferred = { $marineName } был переведен из отряда '{ $oldSquad }' в отряд '{ $newSquad }'. Это действие записано.
+rmc-overwatch-console-marine-transferred = { $marineName } был переведён из отряда '{ $oldSquad }' в отряд '{ $newSquad }'. Это действие записано.
 rmc-overwatch-console-you-transferred = Вы были переведены в отряд { $squadName }!
 rmc-overwatch-console-transfer-marine-title = Перевести морпеха
 rmc-overwatch-console-choose-marine-transfer = Выберите морпеха для перевода
@@ -118,7 +118,7 @@ rmc-overwatch-console-pain-kicked-out = Боль вытолкнула тебя �
 rmc-overwatch-console-offset-calibration = Сдвиг камеры
 
 # Squad message announcements
-rmc-overwatch-console-announce-message = [color={ $color }][bold]Наблюдение:[/bold] { $operatorName } передает: [font size=16][bold]{ $message }[/bold][/font][/color]
+rmc-overwatch-console-announce-message = [color={ $color }][bold]Наблюдение:[/bold] { $operatorName } передаёт: [font size=16][bold]{ $message }[/bold][/font][/color]
 rmc-overwatch-console-announce-leader-message = [color=#3C70FF][bold]Наблюдение — командир отряда:[/bold] { $operatorName } передаёт: [font size=16][bold]{ $message }[/bold][/font][/color]
 rmc-overwatch-console-squad-message-sent = [bold][color=#6685F5]'{ $squadName }' получил сообщение от наблюдателя: '{ $message }'.[/color][/bold]
 rmc-overwatch-console-no-squad-leader = В выбранном отряде нет живого командира.

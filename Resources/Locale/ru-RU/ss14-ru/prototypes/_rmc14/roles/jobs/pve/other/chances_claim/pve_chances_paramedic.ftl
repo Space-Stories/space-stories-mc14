@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorChancesParamedic = точка появления парамедика «Претензии Шанса»
+ent-RMCSpawnPointSurvivorChancesParamedic = парамедика «Прииск Ченса» (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCRandomHumanoidSurvivorChancesParamedic = роль призрака парамедика «Претензии Шанса»
+ent-RMCRandomHumanoidSurvivorChancesParamedic = парамедик «Прииск Ченса» (роль призрака)
     .desc = { ent-MarkerBase.desc }

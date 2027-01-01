@@ -1,3 +1,3 @@
-ent-CMSpawnPointMessTech = точка появления сервисника
+ent-CMSpawnPointMessTech = сервисника (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

@@ -13,7 +13,7 @@ rmc-xeno-fruit-plant-failed-node = Здесь уже есть смоляной �
 # Plant success
 rmc-xeno-fruit-plant-limit-exceeded = Мы не можем поддерживать другой плод, один увядает, чтобы дать возможность жить этому!
 rmc-xeno-fruit-plant-success-self = Мы выделяем часть жизненно важных жидкостей и превращаем их в плод!
-rmc-xeno-fruit-plant-success-others = { CAPITALIZE($xeno) } выделяет жидкость и превращает ее в плод!
+rmc-xeno-fruit-plant-success-others = { CAPITALIZE($xeno) } выделяет жидкость и превращает её в плод!
 
 # Harvest
 rmc-xeno-fruit-crush = Мы измельчаем { $fruit }.
@@ -31,7 +31,7 @@ rmc-xeno-fruit-harvest-success-marine = Вы выкорчевываете { $fru
 rmc-xeno-fruit-pick-prepare = Мы готовимся к употреблению { $fruit }.
 rmc-xeno-fruit-pick-failed-already = { CAPITALIZE($fruit) } уже собирают!
 rmc-xeno-fruit-pick-failed-no-longer = Мы больше не можем потреблять { $fruit }.
-rmc-xeno-fruit-pick-failed-not-mature = { CAPITALIZE($fruit) } еще не созрел. Нужно подождать еще немного.
+rmc-xeno-fruit-pick-failed-not-mature = { CAPITALIZE($fruit) } ещё не созрел. Нужно подождать ещё немного.
 rmc-xeno-fruit-pick-failed-health-full = Мы полностью здоровы! Это было бы пустой тратой...
 rmc-xeno-fruit-pick-failed-health-full-target = Она полностью здорова! Это было бы пустой тратой...
 
@@ -84,7 +84,7 @@ rmc-xeno-fruit-verb-feed = Кормить
 
 # Examine text
 rmc-xeno-fruit-examine-base = Этот фрукт { $growthStatus }.
-rmc-xeno-fruit-examine-growing = все еще [color=darkred]растет[/color]
+rmc-xeno-fruit-examine-growing = все ещё [color=darkred]растёт[/color]
 rmc-xeno-fruit-examine-grown = [color=darkgreen]вырос[/color]
 rmc-xeno-fruit-examine-spent = [color=orange]использован[/color]
 
@@ -103,7 +103,7 @@ rmc-xeno-fruit-weed-boost = Мы чувствуем, что эти сорняк�
 rmc-xeno-fruit-consume-examine = Этот плод оказывает следующие эффекты при употреблении:
 rmc-xeno-fruit-instant-heal = Мгновенно восстанавливает [bold]{ $amount }[/bold] здоровья.
 rmc-xeno-fruit-regen-heal = Восстанавливает [bold]{ $amount }[/bold] здоровья в секунду в течение { $time } секунд.
-rmc-xeno-fruit-shield = Дает сверхщит, равный [bold]{ $percent }%[/bold] от нашего максимального здоровья, но не более [bold]{ $max }[/bold]. Он разрушается через { $duration } секунд, теряя { $decay } в секунду.
+rmc-xeno-fruit-shield = Даёт сверхщит, равный [bold]{ $percent }%[/bold] от нашего максимального здоровья, но не более [bold]{ $max }[/bold]. Он разрушается через { $duration } секунд, теряя { $decay } в секунду.
 rmc-xeno-fruit-cooldown = Уменьшает время перезарядки способностей при следующем применении на [bold]{ $amount }%[/bold], но не более [bold]{ $max }%[/bold]. Этот эффект длится { $time } секунд.
 rmc-xeno-fruit-speed = Для касты { $caste } увеличивает нашу скорость на [bold]{ $amount }%[/bold] в течение { $time } секунд.
 rmc-xeno-fruit-regen-plasma = Восстанавливает [bold]{ $amount }[/bold] плазмы в секунду в течение { $time } секунд.

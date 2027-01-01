@@ -1,6 +1,6 @@
-ent-RMCRandomHumanoidZombie = zombie ghost role
+ent-RMCRandomHumanoidZombie = роль призрака зомби
     .desc = { ent-MarkerBase.desc }
-    .suffix = Spawner, Player, Hostile
+    .suffix = Спавнер, Игрок, Враждебный
 ent-RMCSpawnZombifiedColonist = спавнер зомби
     .desc = { "" }
     .suffix = Колонист

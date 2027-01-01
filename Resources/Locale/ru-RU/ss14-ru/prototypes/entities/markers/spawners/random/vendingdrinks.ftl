@@ -1,3 +1,3 @@
-ent-RandomVendingDrinks = спавнер случайный торговый автомат
+ent-RandomVendingDrinks = случайного торгового автомата (точка появления)
     .desc = { ent-MarkerBase.desc }
     .suffix = Напитки

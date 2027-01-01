@@ -1,10 +1,10 @@
-ent-RandomWoodenSupport = спавнер деревянная балка
+ent-RandomWoodenSupport = деревянной балки (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-RandomWoodenWall = спавнер деревянная стена
+ent-RandomWoodenWall = деревянной стены (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-RandomStalagmiteOrCrystal = спавнер сталагмит или кристалл
+ent-RandomStalagmiteOrCrystal = сталагмита или кристалла (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-RandomBrownStalagmite = спавнер коричневый сталагмит
+ent-RandomBrownStalagmite = коричневого сталагмита (точка появления)
     .desc = { ent-MarkerBase.desc }
-ent-RandomGreyStalagmite = спавнер серый сталагмит
+ent-RandomGreyStalagmite = серого сталагмита (точка появления)
     .desc = { ent-MarkerBase.desc }

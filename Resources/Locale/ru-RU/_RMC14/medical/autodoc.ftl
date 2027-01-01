@@ -1,6 +1,6 @@
 rmc-autodoc-window-title = Медицинская система "Автодок"
 rmc-autodoc-no-occupant = Пациент не обнаружен.
-rmc-autodoc-no-autodoc-connected = Автодок не подключен.
+rmc-autodoc-no-autodoc-connected = Автодок не подключён.
 rmc-autodoc-no-skill = У вас нет подготовки, необходимой для работы с этим оборудованием.
 
 rmc-autodoc-occupant-header = Пациент
@@ -13,7 +13,7 @@ rmc-autodoc-reagents = Реагенты:
 
 rmc-autodoc-status-alive = Жив
 rmc-autodoc-status-critical = Критическое состояние
-rmc-autodoc-status-dead = МЕРТВ
+rmc-autodoc-status-dead = МЁРТВ
 
 rmc-autodoc-damage-header = Повреждения пациента
 rmc-autodoc-brute = Механические:
@@ -53,7 +53,7 @@ rmc-autodoc-larva-starting = Автодок начинает операцию п
 
 rmc-autodoc-no-scan-data = Нет данных сканирования для импорта.
 rmc-autodoc-unneeded = Процедура признана излишней.
-rmc-autodoc-complete = Автодок щелкает и открывается, завершив запрошенные операции.
+rmc-autodoc-complete = Автодок щёлкает и открывается, завершив запрошенные операции.
 rmc-autodoc-patient-dead = Пациент скончался.
 rmc-autodoc-surgery-aborted = Сбой в работе автодока: операция прервана!
 rmc-autodoc-cannot-exit-during-surgery = Вы никак не сможете выбраться, пока эта штука вас оперирует!

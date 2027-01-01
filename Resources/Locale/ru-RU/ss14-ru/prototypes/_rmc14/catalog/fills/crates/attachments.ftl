@@ -38,5 +38,5 @@ ent-RMCCrateAttachmentRifleStock = ящик прикладов винтовки 
     .desc = { ent-RMCCrateBase.desc }
 ent-RMCCrateAttachmentShotgunStock = ящик прикладов дробовика (x4)
     .desc = { ent-RMCCrateBase.desc }
-ent-RMCCrateAttachmentSmgStock = ящик прикладов пистолета-пулемета (x4)
+ent-RMCCrateAttachmentSmgStock = ящик прикладов пистолета-пулемёта (x4)
     .desc = { ent-RMCCrateBase.desc }

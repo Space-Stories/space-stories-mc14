@@ -1,9 +1,9 @@
-ent-RMCSpawnPointSurvivorSecurity = точка спавна выжившего-охраника
+ent-RMCSpawnPointSurvivorSecurity = выжившего-охранника (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCSurvivorPresetSecurity = пресет выжившего-охраника
+ent-RMCSurvivorPresetSecurity = пресет выжившего-охранника
     .desc = { ent-RMCSurvivorPresetCivilian.desc }
-ent-RMCRandomHumanoidSurvivorSecurity = колонист безопасности роль призрака
+ent-RMCRandomHumanoidSurvivorSecurity = охранник-колонист (роль призрака)
     .desc = { ent-MarkerBase.desc }
 
 

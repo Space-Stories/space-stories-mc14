@@ -1,3 +1,3 @@
-ent-CMSpawnPointPanicRoomSurvivor = точка появления спец. выжившего гражданский в бункере
+ent-CMSpawnPointPanicRoomSurvivor = особого выжившего — гражданского в бункере (точка появления)
     .desc = { ent-CMSpawnPointSurvivor.desc }
     .suffix = { ent-CMSpawnPointSurvivor.suffix }

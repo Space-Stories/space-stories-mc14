@@ -1,12 +1,12 @@
 ent-RMCPaperCOBriefingSolarisUnaligned = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Солярис Ридж, Вне фракций
+    .suffix = Хребет Солярис, Вне фракций
 ent-RMCPaperCOBriefingSolarisHawks = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Солярис Ридж, Ястребы
+    .suffix = Хребет Солярис, Ястребы
 ent-RMCPaperCOBriefingSolarisDoves = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Солярис Ридж, Голуби
+    .suffix = Хребет Солярис, Голуби
 ent-RMCPaperCOBriefingSolarisMagpies = { ent-RMCPaperCOBriefingBase }
     .desc = { ent-RMCPaperCOBriefingBase.desc }
-    .suffix = Солярис Ридж, Сороки
+    .suffix = Хребет Солярис, Сороки

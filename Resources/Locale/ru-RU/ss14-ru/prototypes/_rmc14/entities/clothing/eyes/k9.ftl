@@ -1,3 +1,3 @@
-ent-RMCGlassesMedicalHUDGlassesK9 = K9 Rescue Unit HealthMate HUD
-    .desc = A heads-up display that scans the humanoids in view and provides accurate data about their health status, now fitted for a military dog or K9 rescue unit!
+ent-RMCGlassesMedicalHUDGlassesK9 = медицинский визор HealthMate для К9
+    .desc = Дисплей дополненной реальности, сканирующий гуманоидов в поле зрения и выдающий точные данные об их состоянии здоровья — теперь подогнанный для служебной или спасательной собаки К9!
     .suffix = PVE, K9

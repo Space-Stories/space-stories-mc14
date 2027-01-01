@@ -1,8 +1,8 @@
-ent-STActionToggleLookUp = Look up
-    .desc = You lift your head and look up at the sky.
-ent-STActionZFlightUp = Move up
-    .desc = Move up one Z-Level
-ent-STActionZFlightDown = Move down
-    .desc = Move down one Z-Level
-ent-STActionZFlightToggle = Toggle flight mode
-    .desc = Toggle flight mode on or off
+ent-STActionToggleLookUp = Посмотреть вверх
+    .desc = Вы поднимаете голову и смотрите в небо.
+ent-STActionZFlightUp = Подняться
+    .desc = Подняться на один Z-уровень вверх.
+ent-STActionZFlightDown = Спуститься
+    .desc = Спуститься на один Z-уровень вниз.
+ent-STActionZFlightToggle = Переключить режим полёта
+    .desc = Включить или выключить режим полёта.

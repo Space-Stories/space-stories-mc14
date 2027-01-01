@@ -1,3 +1,3 @@
-ent-RMCSpawnPointTSEPASeniorConstable = точка спавна старший констебль ИТСПД
+ent-RMCSpawnPointTSEPASeniorConstable = старшего констебля ИТСПД (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

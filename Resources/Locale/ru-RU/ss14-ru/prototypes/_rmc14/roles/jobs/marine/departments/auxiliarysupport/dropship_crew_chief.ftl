@@ -1,3 +1,3 @@
-ent-CMSpawnPointDCC = точка появления командира экипажа транспортника
+ent-CMSpawnPointDCC = командира экипажа транспортника (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

@@ -1,4 +1,4 @@
-ent-CMSpawnPointSquadLeader = точка появления лидера отряда
+ent-CMSpawnPointSquadLeader = командира отряда (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-CMSpawnPointSquadLeaderAlpha = { ent-CMSpawnPointSquadLeader }

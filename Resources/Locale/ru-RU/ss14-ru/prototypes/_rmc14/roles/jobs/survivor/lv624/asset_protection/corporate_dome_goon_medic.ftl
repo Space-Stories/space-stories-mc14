@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorLV624CorporateDomeGoonMedic = точка возрождения особого выжившего медика-головореза корпоративного купола уровня 624
+ent-RMCSpawnPointSurvivorLV624CorporateDomeGoonMedic = особого выжившего — медика-охранника корпоративного купола LV-624 (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCGearSurvivorPresetLV624CorporateDomeGoonMedic = пресет поселенца уровня 624
+ent-RMCGearSurvivorPresetLV624CorporateDomeGoonMedic = пресет поселенца LV-624
     .desc = { ent-RMCSurvivorPresetSecurity.desc }

@@ -1,3 +1,3 @@
-ent-RMCSpawnPointSurvivorCrashlandingOfficesEngineer = точка появления спец. выжившего инженер ЧВК (офисы после крушения)
+ent-RMCSpawnPointSurvivorCrashlandingOfficesEngineer = особого выжившего — инженера ЧВК (офисы после крушения) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

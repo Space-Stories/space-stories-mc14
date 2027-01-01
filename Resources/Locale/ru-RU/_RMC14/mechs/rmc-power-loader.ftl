@@ -9,13 +9,13 @@ rmc-power-loader-discard-empty = Вы выбрасываете пустые { $a
 rmc-power-loader-transfer-ammo = Вы переводите { $rounds } { $rounds ->
     [one] патрон
     *[other] патронов
-} в { $ammo }.
+  } в { $ammo }.
 rmc-power-loader-wrong-weapon = Это не тот тип патронов!
 rmc-power-loader-wrong-ammo = Это разные типы патронов!
 rmc-power-loader-full-ammo = { CAPITALIZE($ammo) } заполнена!
 
 rmc-power-loader-occupied-weapon = Там уже установлено оружие!
-rmc-power-loader-occupied-deployer = Там уже установлено устройство для развертывания оборудования!
+rmc-power-loader-occupied-deployer = Там уже установлено устройство для развёртывания оборудования!
 rmc-power-loader-occupied-ammo = Сначала нужно разгрузить ящик с патронами!
 rmc-power-loader-occupied-deployable = Сначала нужно разгрузить боеприпасы внутри!
 rmc-power-loader-ammo-no-weapon = Сначала нужно установить оружие!

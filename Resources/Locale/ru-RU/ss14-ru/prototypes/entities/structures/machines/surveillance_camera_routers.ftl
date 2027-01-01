@@ -32,6 +32,6 @@ ent-SurveillanceCameraWirelessRouterBase = маршрутизатор беспр
 ent-SurveillanceCameraWirelessRouterConstructed = { ent-SurveillanceCameraWirelessRouterBase }
     .desc = { ent-SurveillanceCameraWirelessRouterBase.desc }
     .suffix = Построенный
-ent-SurveillanceCameraWirelessRouterEntertainment = entertainment camera router
+ent-SurveillanceCameraWirelessRouterEntertainment = маршрутизатор развлекательных камер
     .desc = { ent-SurveillanceCameraWirelessRouterBase.desc }
     .suffix = Развлекательный

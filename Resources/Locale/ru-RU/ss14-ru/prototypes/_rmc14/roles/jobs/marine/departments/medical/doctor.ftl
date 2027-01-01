@@ -1,4 +1,4 @@
-ent-CMSpawnPointDoctor = точка появления доктора
+ent-CMSpawnPointDoctor = доктора (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-CMGuidebookRoleDoctor = Доктор

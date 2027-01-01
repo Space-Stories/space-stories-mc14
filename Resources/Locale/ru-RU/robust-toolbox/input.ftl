@@ -89,4 +89,4 @@ input-key-Open = Open
 input-key-Paste = Paste
 input-key-Find = Find
 
-input-key-unknown = <unknown key>
+input-key-unknown = <неизвестная клавиша>

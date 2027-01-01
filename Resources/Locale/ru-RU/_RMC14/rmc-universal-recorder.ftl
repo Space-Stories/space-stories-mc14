@@ -46,7 +46,7 @@ rmc-universal-recorder-transcript-language = ({ $language })
 rmc-universal-recorder-tape-side = Сейчас используется [color=lightblue]{ $side }[/color].
 rmc-universal-recorder-tape-side-front = лицевая сторона
 rmc-universal-recorder-tape-side-back = обратная сторона
-rmc-universal-recorder-tape-unspooled = Из кассеты вытянута вся магнитная лента! Возможно, ее можно намотать обратно отверткой.
+rmc-universal-recorder-tape-unspooled = Из кассеты вытянута вся магнитная лента! Возможно, её можно намотать обратно отверткой.
 rmc-universal-recorder-tape-unused = Кассета не использовалась.
 rmc-universal-recorder-tape-bit-used = Использована небольшая часть кассеты.
 rmc-universal-recorder-tape-under-half = Использовано чуть меньше половины кассеты.

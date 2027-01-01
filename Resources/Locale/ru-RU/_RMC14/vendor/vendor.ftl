@@ -1,8 +1,8 @@
 cm-vending-machine-wrong-card = Обнаружен неправильный владелец удостоверения личности.
-cm-vending-machine-access-denied = Доступ запрещен.
+cm-vending-machine-access-denied = Доступ запрещён.
 cm-vending-machine-specialist-max = Этот набор уже занят.
 
-rmc-vending-machine-supply-link-connected = [color=green]Канал снабжения подключен.[/color]
+rmc-vending-machine-supply-link-connected = [color=green]Канал снабжения подключён.[/color]
 rmc-vending-machine-can-hack = Вы считаете, что можете взломать этот автомат с помощью [color=cyan]тюнера доступа[/color], чтобы убрать требования к доступу.
 rmc-vending-machine-cannot-hack = Вы не можете взломать ограничения доступа в { $vendor }.
 rmc-vending-machine-hack-no-skill = Вы не понимаете, как настраивать требования доступа в { $vendor }.
@@ -21,7 +21,7 @@ rmc-vending-machine-restock-finish = Вы закончили пополнени�
 rmc-vending-machine-restock-item-finish = Вы пополнили { THE($vendor) } товаром { THE($item) }.
 rmc-vending-machine-restock-item-full = { THE($vendor) } уже заполнен товаром { THE($item) }!
 rmc-vending-machine-restock-item-invalid = { THE($item) } нельзя пополнить.
-rmc-vending-machine-restock-gun-loaded = { THE($gun) } все еще заряжен. Разрядите его, прежде чем пополнять.
+rmc-vending-machine-restock-gun-loaded = { THE($gun) } все ещё заряжен. Разрядите его, прежде чем пополнять.
 rmc-vending-machine-restock-gun-attachments = { THE($gun) } имеет установленные нестандартные насадки. Снимите их, прежде чем пополнять запасы.
 rmc-vending-machine-restock-mag-not-full = { THE($mag) } не заполнен. Вам нужно наполнить его, прежде чем пополнять запасы.
 rmc-vending-machine-restock-storage-not-empty = { THE($item) } что-то содержит. Опустошите его перед пополнением.

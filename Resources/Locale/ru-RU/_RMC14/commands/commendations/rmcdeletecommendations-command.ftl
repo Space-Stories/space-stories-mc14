@@ -5,15 +5,15 @@ cmd-rmcdeletecommendations-help = Использование:
 
   rmcdeletecommendations round <roundId> <type>
     - Удаляет все награды за конкретный раунд и тип.
-    - Используйте: type commendation filter
+    - Используйте: фильтр по типу награды
 
   rmcdeletecommendations round <roundId> <type> giver <usernameOrId>
-    - Удаляет награды, выданные игроком в раунде и определенного типа.
-    - Используйте: type commendation filter
+    - Удаляет награды, выданные игроком в раунде и определённого типа.
+    - Используйте: фильтр по типу награды
 
   rmcdeletecommendations round <roundId> <type> receiver <usernameOrId>
-    - Удаляет награды, выданные игроку в раунде и определенного типа.
-    - Используйте: type commendation filter
+    - Удаляет награды, выданные игроку в раунде и определённого типа.
+    - Используйте: фильтр по типу награды
 
   Примеры:
     rmcdeletecommendations id 128
@@ -33,7 +33,7 @@ cmd-rmcdeletecommendations-id-header = Награда { $id } удалена:
 cmd-rmcdeletecommendations-round-header = Удалены медали из раунда { $round } ({ $count } всего):
 cmd-rmcdeletecommendations-format = id [{ $id }] { $type }: { $name } — { $giverUserName } ({ $giver }) → { $receiverUserName } ({ $receiver }) Раунд { $round }: { $text }
 cmd-rmcdeletecommendations-admin-announcement = { $admin } удалил награды с ID: { $ids }
-cmd-rmcdeletecommendations-admin-announcement-round = { $admin } удалил медали из раунда { $round }. Удаленный ID: { $ids }
+cmd-rmcdeletecommendations-admin-announcement-round = { $admin } удалил медали из раунда { $round }. Удалённый ID: { $ids }
 
 cmd-rmcdeletecommendations-hint-mode = Тип (id или раунд)
 cmd-rmcdeletecommendations-hint-mode-id = Удалить награду по ID

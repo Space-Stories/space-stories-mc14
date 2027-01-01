@@ -1,2 +1,2 @@
-ent-RMCRandomComputerDisk = случайный спавнер компьютерных дисков
+ent-RMCRandomComputerDisk = случайного компьютерного диска (точка появления)
     .desc = { ent-MarkerBase.desc }

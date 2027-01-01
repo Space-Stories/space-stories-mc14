@@ -1,6 +1,6 @@
 ent-RMCBackpackTyrargoSurvivorFillCMT = { ent-RMCBackpackTyrargo }
     .desc = { ent-RMCBackpackTyrargo.desc }
-    .suffix = Медтехник Тирарго, Заполненный
+    .suffix = Заполненный, Медтехник Тирарго
 ent-RMCBackpackTyrargoSurvivorFillCET = { ent-RMCBackpackTyrargo }
     .desc = { ent-RMCBackpackTyrargo.desc }
-    .suffix = Инженер-техник Тирарго, Заполненный
+    .suffix = Заполненный, Инженер-техник Тирарго

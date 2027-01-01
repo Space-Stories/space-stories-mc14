@@ -1,4 +1,4 @@
-ent-RMCSpawnPointSurvivorNewVaraderoResearchDirector = точка появления выжившего директора исследований Нью-Варадеро
+ent-RMCSpawnPointSurvivorNewVaraderoResearchDirector = выжившего директора исследований (Новый Варадеро) (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-RMCSurvivorPresetNVResearchDirector = пресет директора исследований Варадеро

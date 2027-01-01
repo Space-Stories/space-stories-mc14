@@ -1,2 +1,2 @@
-ent-RandomSoap = спавнер случайное мыло
+ent-RandomSoap = случайного мыла (точка появления)
     .desc = { ent-MarkerBase.desc }

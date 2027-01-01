@@ -1,5 +1,5 @@
-ent-RMCSpawnPointSurvivorLV624CargoTechnician = точка появления археолога выжившего lv624
+ent-RMCSpawnPointSurvivorLV624CargoTechnician = грузчика-выжившего LV-624 (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-RMCGearSurvivorPresetLV624CargoTechnician = предустановка колониста грузового техника lv624
+ent-RMCGearSurvivorPresetLV624CargoTechnician = пресет колониста — грузчика LV-624
     .desc = { ent-RMCSurvivorPresetTrucker.desc }

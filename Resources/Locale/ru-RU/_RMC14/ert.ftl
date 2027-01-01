@@ -46,7 +46,7 @@ rmc-ert-admin-action-force-call-short = Вызвать
 rmc-ert-source-console = Консоль
 rmc-ert-source-handheld = Ручной маяк
 rmc-ert-source-admin = Администратор
-rmc-ert-source-ares = ARES
+rmc-ert-source-ares = АРИС
 
 rmc-ert-state-requested = Запрошено
 rmc-ert-state-pending-admin = Ожидает администратора
@@ -145,7 +145,7 @@ rmc-ert-organization-clf = КОФ
 rmc-ert-organization-contractor = Подрядчики ЭГИДА
 rmc-ert-organization-freelancers = Фрилансеры
 rmc-ert-organization-xenos = Ксеноморфы
-rmc-ert-organization-pizza = Пицца Гэлакси
+rmc-ert-organization-pizza = Галактика Пиццы
 rmc-ert-organization-civilian = Гражданские
 
 rmc-ert-admin-button-cbrn = ОТПРАВИТЬ РХБЗ
@@ -200,7 +200,7 @@ rmc-ert-call-freelancers-hostile-name = Враждебные фрилансер�
 rmc-ert-call-wy-commando-name = Коммандо Ве-Я
 rmc-ert-call-xenos-name = Группа реагирования ксеноморфов
 rmc-ert-call-feral-xenos-name = Группа реагирования диких ксеноморфов
-rmc-ert-call-pizza-name = Шаттл доставки Пицца Гэлакси
+rmc-ert-call-pizza-name = Шаттл доставки Галактика Пиццы
 rmc-ert-call-supply-drop-name = Экстренный сброс припасов
 rmc-ert-call-zombies-name = Толпа зомби
 
@@ -298,7 +298,7 @@ rmc-ert-announcement-recruiting = { $team } принимает добровол�
 rmc-ert-announcement-launch = { $team } запущена.
 
 rmc-ert-announcement-cbrn-dispatch = Верховное командование одобрило реагирование на сигнал бедствия. { $team } собирается.
-rmc-ert-announcement-cbrn-arrival = Внимание, это ВКСШ Курц, мы отправили отряд РХБЗ на ваш корабль по вашему сигналу бедствия. Ожидайте прибытия.
+rmc-ert-announcement-cbrn-arrival = Внимание, это УДКТ Курц, мы отправили отряд РХБЗ на ваш корабль по вашему сигналу бедствия. Ожидайте прибытия.
 rmc-ert-announcement-cbrn-failed = Верховное командование сообщает, что развёртывание { $team } не удалось: { $reason }
 rmc-ert-announcement-cbrn-denied = Верховное командование отклонило запрос бедствия.
 
@@ -341,7 +341,7 @@ rmc-ert-announcement-wy-commando-arrival = { $ship }, это коммерчес�
 rmc-ert-announcement-xenos-arrival = Неопознанные враждебные формы жизни проникли на боевой корабль.
 rmc-ert-announcement-feral-xenos-arrival = Неопознанные дикие формы жизни проникли на боевой корабль.
 
-rmc-ert-announcement-pizza-dispatch = Пицца Гэлакси приняла экстренный заказ доставки. { $team } готовится к развёртыванию.
+rmc-ert-announcement-pizza-dispatch = Галактика Пиццы приняла экстренный заказ доставки. { $team } готовится к развёртыванию.
 rmc-ert-announcement-pizza-arrival = 'С вас... шестнадцать порций сырной картошки, восемь больших пицц с двойной начинкой, девять бутылок "Фор Локо"... алло? Есть кто-нибудь на этом корабле? Ваша пицца остывает.'
 rmc-ert-announcement-supply-drop-dispatch = Получен сигнал автоматического сброса припасов Ве-Я 334-Q. Процедуры стыковки начаты.
 rmc-ert-announcement-supply-drop-arrival = Автоматический сброс припасов Ве-Я 334-Q состыковался с боевым кораблём.

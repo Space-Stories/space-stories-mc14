@@ -1,3 +1,3 @@
-ent-RMCSpawnPointFORECONPVECorpsman = точка появления санитар госпиталя форкон
+ent-RMCSpawnPointFORECONPVECorpsman = санитара госпиталя ФОРРЕКОН (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = PVE

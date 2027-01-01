@@ -1,3 +1,3 @@
-ent-RMCSpawnPointFORECONPVESmartgunner = точка появления оператор смартгана форкон
+ent-RMCSpawnPointFORECONPVESmartgunner = смартганнера ФОРРЕКОН (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = PVE

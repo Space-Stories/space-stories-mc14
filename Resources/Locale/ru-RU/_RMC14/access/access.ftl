@@ -1,1 +1,1 @@
-rmc-access-denied = Доступ запрещен.
+rmc-access-denied = Доступ запрещён.

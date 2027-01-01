@@ -4,7 +4,7 @@ rmc-latejoin-arrival-announcement = { $character } ({ $job }) { GENDER($entity) 
     [female] пробудилась
     [epicene] пробудились
     *[other] пробудился
-} от гиперсна!
+  } от гиперсна!
 rmc-latejoin-arrival-announcement-special = Внимание всему экипажу, { $character } на борту!
 
 rmc-earlyleave-cryo-announcement = { $character } ({ $job }) { GENDER($entity) ->
@@ -12,4 +12,4 @@ rmc-earlyleave-cryo-announcement = { $character } ({ $job }) { GENDER($entity) -
     [female] помещена
     [epicene] помещены
     *[other] помещён
-} в криогенное хранилище!
+  } в криогенное хранилище!

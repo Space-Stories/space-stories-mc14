@@ -1,3 +1,3 @@
-ent-RMCSpawnPointCMBRiotInProgressCMBRiotControlSynth = точка появления синтетика группы по борьбе с беспорядками БКМ
+ent-RMCSpawnPointCMBRiotInProgressCMBRiotControlSynth = синтетика группы по борьбе с беспорядками БКМ (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = Спец. выживший, Бунт на Фиорине

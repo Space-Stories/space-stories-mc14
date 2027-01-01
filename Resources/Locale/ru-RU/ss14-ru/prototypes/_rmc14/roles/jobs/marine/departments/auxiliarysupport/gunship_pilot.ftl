@@ -1,3 +1,3 @@
-ent-CMSpawnPointPilotGunship = точка появления пилота штурмовика
+ent-CMSpawnPointPilotGunship = пилота штурмовика (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }

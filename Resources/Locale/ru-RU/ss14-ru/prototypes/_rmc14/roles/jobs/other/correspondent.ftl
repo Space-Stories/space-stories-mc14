@@ -1,7 +1,7 @@
-ent-CMSpawnPointCorrespondent = точка появления корреспондента
+ent-CMSpawnPointCorrespondent = корреспондента (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
-ent-CMSpawnPointCombatCorrespondent = точка появления военного корреспондента
+ent-CMSpawnPointCombatCorrespondent = военного корреспондента (точка появления)
     .desc = { ent-CMSpawnPointCorrespondent.desc }
     .suffix = { ent-CMSpawnPointCorrespondent.suffix }
 ent-CMGuidebookRoleCorrespondent = Корреспондент

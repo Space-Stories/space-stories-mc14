@@ -1,2 +1,2 @@
-ent-RMCSpawnerRandomBarrel = спавнер случайной бочки
+ent-RMCSpawnerRandomBarrel = случайной бочки (точка появления)
     .desc = Это случайная бочка.

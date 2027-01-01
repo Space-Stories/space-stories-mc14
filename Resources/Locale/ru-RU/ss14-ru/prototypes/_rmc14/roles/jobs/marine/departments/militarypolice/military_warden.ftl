@@ -1,4 +1,4 @@
-ent-CMSpawnPointMilitaryWarden = точка появления смотрителя военной полиции
+ent-CMSpawnPointMilitaryWarden = смотрителя военной полиции (точка появления)
     .desc = { ent-CMSpawnPointJobBase.desc }
     .suffix = { ent-CMSpawnPointJobBase.suffix }
 ent-RMCGuidebookRoleMW = Смотритель Военной Полиции

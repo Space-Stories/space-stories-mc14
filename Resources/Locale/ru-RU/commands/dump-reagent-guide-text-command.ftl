@@ -1,4 +1,4 @@
-cmd-dumpreagentguidetext-desc = Dumps the guidebook text for a reagent to the console.
-cmd-dumpreagentguidetext-help = Usage: dumpreagentguidetext <reagentPrototype>
-cmd-dumpreagentguidetext-nothing-to-dump = Nothing to dump.
+cmd-dumpreagentguidetext-desc = Выводит текст руководства для реагента в консоль.
+cmd-dumpreagentguidetext-help = Использование: dumpreagentguidetext <прототип реагента>
+cmd-dumpreagentguidetext-nothing-to-dump = Нечего выводить.
 cmd-dumpreagentguidetext-skipped = [skipped effect of type { $effect }]
