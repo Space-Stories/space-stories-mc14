@@ -1,4 +1,4 @@
-﻿# Components
+# Components
 - type: entity
   abstract: true
   parent: CMMREComponentBase
@@ -193,24 +193,24 @@
 - type: flavor
   id: Biscuit
   flavorType: Complex
-  description: like biscuits
+  description: как печеньки
 
 - type: flavor
   id: Meatballs
   flavorType: Complex
-  description: like meatballs
+  description: как фрикадельки
 
 - type: flavor
   id: Pretzels
   flavorType: Complex
-  description: like pretzels
+  description: как крендельки
 
 - type: flavor
   id: Peanuts
   flavorType: Complex
-  description: like peanuts
+  description: как арахис
 
 - type: flavor
   id: Sushi
   flavorType: Complex
-  description: like sushi
+  description: как суши
