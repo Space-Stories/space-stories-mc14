@@ -33,8 +33,8 @@
     - SemiAuto
     recoilWielded: 4
     recoilUnwielded: 4
-    scatterWielded: 3
-    scatterUnwielded: 10
+    scatterWielded: 5
+    scatterUnwielded: 14
     baseFireRate: 4.0
     burstScatterMult: 1
   - type: RMCWeaponAccuracy
@@ -57,7 +57,7 @@
           - RMCMagazineRifleL88
           - RMCMagazineRifleL88AP
   - type: GunDamageModifier
-    multiplier: 1.6
+    multiplier: 1.35
   - type: AttachableHolder
     slots:
       rmc-aslot-barrel:
